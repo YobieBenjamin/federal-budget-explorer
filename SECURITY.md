@@ -1,0 +1,72 @@
+# Security
+
+## Reporting a vulnerability
+
+Please report security problems **privately**, not in a public issue:
+
+- GitHub: use **Security → Report a vulnerability** on this repository (private vulnerability reporting), or
+- email yobie AT ieee DOT org with “Federal Budget Explorer security” in the subject.
+
+Include what you found, how to reproduce it, and its impact. You will get an acknowledgement within a few days.
+Please allow reasonable time for a fix before disclosing. Data errors (a wrong number) are not security issues:
+open a normal issue for those, with the official source that shows the correct figure.
+
+## Verifying the published data
+
+Every file in `results/` that the site serves is produced by the GitHub Actions workflow
+`.github/workflows/build.yml` and signed with a build-provenance attestation (Sigstore), and listed in
+`results/SHA256SUMS`.
+
+Check a downloaded file's provenance with the GitHub CLI:
+
+```bash
+gh attestation verify index.json --repo YobieBenjamin/federal-budget-explorer
+gh attestation verify budget_accounts.csv.gz --repo YobieBenjamin/federal-budget-explorer
+```
+
+A successful result shows the file was built by this repository's workflow, from a specific commit, on
+GitHub-hosted runners. Check the checksums:
+
+```bash
+curl -sO https://yobiebenjamin.github.io/federal-budget-explorer/results/SHA256SUMS
+sha256sum -c SHA256SUMS      # in a folder holding the downloaded files
+```
+
+`SHA256SUMS` covers `index.json`, both CSVs, `REPORT.md` and `stats.json`. The CSVs are written
+deterministically, so rebuilding from the same source spreadsheets gives the same checksums
+(`./run.sh --offline` with the same `data/raw/`).
+
+## Design
+
+**The site.**
+- Static files only; no server, accounts, cookies, analytics or third-party scripts, styles or fonts.
+- A Content-Security-Policy limits scripts to the site's own files (no inline script), network requests to the
+  site itself, `api.usaspending.gov` and `api.fiscaldata.treasury.gov`, and forbids plugins, `<base>` and form
+  submission elsewhere.
+- Every string from the index or the live APIs is HTML-escaped before display; links taken from API data are
+  accepted only with `http:` or `https:` schemes.
+- The URL fragment (`#q=…`) holds only the view state; each value is validated (allowed values, numeric
+  ranges, length limits) and none of them can change where data is loaded from.
+- CSV exports neutralise cells that spreadsheet programs would treat as formulas.
+
+**The build.**
+- Two jobs: `build` downloads and parses the untrusted spreadsheets with a read-only token and no stored git
+  credentials; only `publish`, which runs no download or parsing code, can write to the repository and request
+  the attestation token.
+- Actions are pinned to full commit SHAs; Python packages are pinned to exact versions with hashes
+  (`requirements-ci.txt`, installed with `--require-hashes`).
+- Downloads must be real spreadsheets (zip signature and minimum size). `openpyxl` reads them with `defusedxml`
+  installed, which refuses XML entity-expansion attacks. Spreadsheets are parsed for values only (formulas are
+  not evaluated, macros not loaded).
+- Validation tie-outs fail the build on implausible or inconsistent data (see README: “Validation and
+  data-integrity checks”): totals must reconcile with the source database, defense parts must add up to the
+  exhibit totals, row counts may not collapse, and every defense account must map to an OMB account.
+- Provenance of every source file (live download, Internet Archive copy or committed seed copy, with its date)
+  is published in the index and the build report.
+
+**Known residual risks.**
+- The Internet Archive and seed fallbacks mean a file can be older than the official one; it is labelled, not
+  hidden.
+- The integrity of the data depends on the official sources; a wrong number at the source is reproduced.
+- A compromised GitHub account or Actions runner could publish altered data with valid attestations; the
+  checksums and attestations prove origin, not correctness.
