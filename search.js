@@ -161,7 +161,9 @@
         if (it.zeroAll) { quality = Math.min(quality, 2); penalty = 3; }
         out.push({ it, quality, score: (it.size > 0 ? Math.log10(it.size * 1000) : 0) + nameBonus - penalty });
       }
-      out.sort((a, b) => b.quality - a.quality || b.score - a.score || String(a.it.name).localeCompare(String(b.it.name)));
+      // among exact matches (code or full name), the one with the larger request comes first
+      const req = (h) => (h.quality >= 3 ? Math.abs(h.it.request || 0) : 0);
+      out.sort((a, b) => b.quality - a.quality || req(b) - req(a) || b.score - a.score || String(a.it.name).localeCompare(String(b.it.name)));
       return out;
     }
     return { search, parse: (q) => parse(q, aliases) };

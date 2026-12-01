@@ -52,6 +52,8 @@
     {"q": "Space Force", "top": 3, "expect": ["057-3620"], "none": ["^300 "]},
     {"q": "veterans disability", "top": 1, "expect": ["036-0153 Compensation"]},
     {"q": "VA compensation", "top": 1, "expect": ["036-0153 Compensation"]},
+    {"q": "Tax Court", "top": 1, "expect": ["^023-0100 Salaries and Expenses"]},
+    {"q": "Congressional Budget Office", "top": 1, "expect": ["^008-0100 Salaries and Expenses"]},
     {"q": "xyzzy", "top": 1, "expect": [], "max_results": 0}
   ]
 }
