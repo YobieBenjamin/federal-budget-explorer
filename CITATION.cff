@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this tool or its index, please cite it as below and cite the underlying official sources."
+type: software
+title: "Federal Budget Explorer"
+abstract: >-
+  An open, browser-based search interface to the U.S. federal budget that links OMB's Public Budget Database,
+  the Department of Defense budget exhibits, USAspending.gov and Treasury Fiscal Data.
+authors:
+  - family-names: Benjamin
+    given-names: Yobie
+repository-code: "https://github.com/YobieBenjamin/federal-budget-explorer"
+url: "https://yobiebenjamin.github.io/federal-budget-explorer/"
+license: MIT
+keywords: [federal budget, defense budget, USAspending, OMB, open data]
