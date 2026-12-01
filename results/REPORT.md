@@ -1,5 +1,5 @@
 # Federal Budget Explorer — index build report
-Generated 2026-12-01 22:58 UTC
+Generated 2026-12-01 23:11 UTC
 
 | metric | value |
 |---|---|
@@ -7,10 +7,10 @@ Generated 2026-12-01 22:58 UTC
 | omb budget year | 2027 |
 | omb channel | seed |
 | omb as of | 2026-12-01 |
-| omb accounts | 4468 |
-| omb accounts in index | 3225 |
-| omb index by type | expenditure: 2,137, receipt: 1,022, allowance: 8, proposed: 58 |
-| omb index linkable | 1927 |
+| omb accounts | 4424 |
+| omb accounts in index | 3192 |
+| omb index by type | expenditure: 2,106, receipt: 1,020, allowance: 8, proposed: 58 |
+| omb index linkable | 1923 |
 | omb treasury code inferred | 92 accounts (not linked), e.g. 036-0139, 010-8123, 012-0113, 012-0123, 012-0503, 012-0705, 012-0706, 012-3800 |
 | total outlays fy2025 usd | $7.011T |
 | index outlays fy2025 usd | $7.011T |
@@ -39,15 +39,23 @@ Generated 2026-12-01 22:58 UTC
 | dod displayed total mismatches |  |
 | omb raw rows | 10888 |
 | omb index share cgac or inferred | 0.0004 |
-| omb index without treasury code in file | 146 |
+| omb index without treasury code in file | 119 |
 | treasury mts outlays actual year usd | None |
 | omb index rows without any amount | 0 |
-| previous omb rows | 3060 |
-| previous dod rows | 3212 |
+| previous omb rows | 3225 |
+| previous dod rows | 3080 |
 | previous actual outlays usd | $7.011T |
 | previous actual ba usd | $7.602T |
-| previous omb raw rows | None |
-| index bytes | 2828034 |
+| previous omb raw rows | 10888 |
+| omb source sha256 | 960783918c87054b178091d0abb479d09c58de80d54e417d19808dfe2740b7b9 |
+| omb duplicate source rows | 0 |
+| previous omb sha256 | None |
+| anchor same source rows changed | None |
+| anchor agency year moves | 0 |
+| anchor agency year examples |  |
+| change accepted by owner | False |
+| change accepted reason |  |
+| index bytes | 2818851 |
 
 ## Warnings
 - OMB database came from the seed copy (as of 2026-12-01), not a live download
@@ -72,6 +80,9 @@ Generated 2026-12-01 22:58 UTC
 - [x] FY2025 budget authority within 1% of the last published build (same budget year)
 - [x] OMB source row count did not drop more than 2% since the last build
 - [x] FY2025 outlays within 1% of the Treasury's Monthly Treasury Statement (when reachable)
+- [x] same OMB source file as the last build: every account and year identical
+- [x] same budget year, new OMB file: no agency moved >0.5% or >$1B in any year (or the change is accepted)
+- [x] no duplicated rows in the OMB source files
 - [x] at most 1% of active accounts use a CGAC or inferred Treasury code (OMB's code column is filled)
 - [x] each defense exhibit's request within 1% of OMB budget authority for its accounts (same budget year)
 
