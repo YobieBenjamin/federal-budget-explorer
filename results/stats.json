@@ -1,14 +1,16 @@
 {
-  "built_utc": "2026-12-01 21:43",
+  "built_utc": "2026-12-01 22:05",
   "sources_missing_this_run": "none",
   "omb_budget_year": 2027,
   "omb_accounts": 4470,
-  "omb_accounts_in_index": 3060,
+  "omb_accounts_in_index": 2054,
   "total_outlays_fy2025_usd": 7011105000000,
   "total_budget_authority_fy2025_usd": 7601776000000,
   "total_outlays_fy2027_requested_usd": 8092860000000,
   "dod_budget_year": 2027,
   "dod_lines": 3212,
+  "dod_exhibits_missing": "",
+  "omb_index_nonstandard_account_codes": 0,
   "dod_lines_by_exhibit": {
     "C-1": 319,
     "M-1": 421,
@@ -27,5 +29,5 @@
     "RF-1": 26255993000
   },
   "omb_index_rows_without_any_amount": 0,
-  "index_bytes": 2022780
+  "index_bytes": 1520606
 }
