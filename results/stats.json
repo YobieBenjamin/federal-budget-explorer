@@ -1,19 +1,19 @@
 {
-  "built_utc": "2026-12-01 22:42",
+  "built_utc": "2026-12-01 22:58",
   "sources_missing_this_run": "none",
   "omb_budget_year": 2027,
   "omb_channel": "seed",
   "omb_as_of": "2026-12-01",
-  "omb_accounts": 4470,
-  "omb_accounts_in_index": 3227,
+  "omb_accounts": 4468,
+  "omb_accounts_in_index": 3225,
   "omb_index_by_type": {
-    "expenditure": 2139,
+    "expenditure": 2137,
     "receipt": 1022,
     "allowance": 8,
     "proposed": 58
   },
   "omb_index_linkable": 1927,
-  "omb_treasury_code_inferred": "145 accounts (not linked), e.g. 036-0139, 000-0174, 000-0474, 000-0110, 010-8123, 012-0113, 012-0123, 012-0503",
+  "omb_treasury_code_inferred": "92 accounts (not linked), e.g. 036-0139, 010-8123, 012-0113, 012-0123, 012-0503, 012-0705, 012-0706, 012-3800",
   "total_outlays_fy2025_usd": 7011105000000,
   "index_outlays_fy2025_usd": 7011105000000,
   "total_budget_authority_fy2025_usd": 7601776000000,
@@ -34,8 +34,20 @@
     "RF-1": 12
   },
   "dod_request_total_usd": 1450189000000,
-  "dod_request_discretionary_usd": 1071623318000,
-  "dod_request_mandatory_usd": 347315367000,
+  "dod_request_discretionary_usd": 1100188890000,
+  "dod_request_mandatory_usd": 349999367000,
+  "dod_request_discretionary_excl_c1_usd": 1071623318000,
+  "c1_request_total_usd": 31250315000,
+  "c1_request_mandatory_omb_usd": 2684000000,
+  "c1_fy_estimate_omb_budget_authority_usd": 19736000000,
+  "dod_exhibit_tieout_vs_omb": {
+    "C-1": 0.004,
+    "M-1": 0.001,
+    "O-1": 0.024,
+    "P-1": -0.057,
+    "R-1": -0.056,
+    "RF-1": 0.008
+  },
   "dod_enacted_spend_plan_usd": 144586454000,
   "dod_request_by_exhibit_usd": {
     "C-1": 31250315000,
@@ -48,8 +60,15 @@
   "dod_split_mismatches": 0,
   "dod_unmapped_accounts": "",
   "dod_displayed_total_mismatches": "",
+  "omb_raw_rows": 10888,
+  "omb_index_share_cgac_or_inferred": 0.0004,
+  "omb_index_without_treasury_code_in_file": 146,
+  "treasury_mts_outlays_actual_year_usd": null,
   "omb_index_rows_without_any_amount": 0,
   "previous_omb_rows": 3060,
   "previous_dod_rows": 3212,
-  "index_bytes": 2759578
+  "previous_actual_outlays_usd": 7011105000000,
+  "previous_actual_ba_usd": 7601776000000,
+  "previous_omb_raw_rows": null,
+  "index_bytes": 2828034
 }
