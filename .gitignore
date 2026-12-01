@@ -1,5 +1,6 @@
 .venv/
-data/
+data/*
+!data/ACCEPT_CHANGE.txt
 output/
 __pycache__/
 .DS_Store

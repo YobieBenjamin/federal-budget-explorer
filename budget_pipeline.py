@@ -27,6 +27,7 @@ import argparse
 import csv
 import datetime as dt
 import gzip
+import hashlib
 import io
 import json
 import os
@@ -358,8 +359,9 @@ def load_omb(year):
     by_agency = {"ba": defaultdict(lambda: defaultdict(float)), "outlays": defaultdict(lambda: defaultdict(float))}
     by_function = {"ba": defaultdict(lambda: defaultdict(float)), "outlays": defaultdict(lambda: defaultdict(float))}
     tac_by_agency = defaultdict(lambda: defaultdict(int))
-    raw_rows = {}
+    raw_rows, dup_rows, hashes = {}, {}, []
     for g, kind in ((1, "ba"), (2, "outlays")):
+        hashes.append(hashlib.sha256((d / f"BUDGET-{year}-DB-{g}.xlsx").read_bytes()).hexdigest())
         wb, rows = rows_of(d / f"BUDGET-{year}-DB-{g}.xlsx")
         hi = next((i for i, r in enumerate(rows[:10]) if any(str(v or "").strip().lower() == "account name" for v in r)), None)
         if hi is None:
@@ -373,11 +375,15 @@ def load_omb(year):
         def g_(r, name):
             i = ix.get(name.lower())
             return "" if i is None or i >= len(r) or r[i] is None else str(r[i]).strip()
-        raw_rows[kind] = 0
+        raw_rows[kind], seen, dup_rows[kind] = 0, set(), 0
         for r in rows[hi + 1:]:
             if not any(r):
                 continue
             raw_rows[kind] += 1
+            t = tuple(r)
+            if t in seen:        # an identical row twice is a corrupted or doctored file (double counting)
+                dup_rows[kind] += 1
+            seen.add(t)
             code, name, agency = g_(r, "Account Code"), g_(r, "Account Name"), g_(r, "Agency Name")
             tac, cgac = g_(r, "Treasury Agency Code"), g_(r, "CGAC Agency Code")
             sub_code, bea = g_(r, "Subfunction Code"), g_(r, "BEA Category")
@@ -417,10 +423,10 @@ def load_omb(year):
         best = max(c, key=c.get)
         if c[best] >= 0.9 * sum(c.values()):
             modal_tac[ag] = best
+    # one account listed under several bureaus (after a reorganisation) is combined first, so the rows that lost
+    # their Treasury code under the old bureau take the code from the new one
     out = []
-    for a in acc.values():
-        if not a["ba"] and not a["outlays"]:
-            continue
+    for a in merge_bureau_splits([a for a in acc.values() if a["ba"] or a["outlays"]]):
         code = a["account_code"]
         if a["tac"]:
             a["tac_source"] = "treasury"
@@ -434,7 +440,6 @@ def load_omb(year):
         a["account_type"] = classify_account(a, actual)
         main = code[:4] if a["account_type"] == "expenditure" and len(code) == 6 else code   # 4930xx -> 4930
         a["federal_account"] = f"{a['tac']}-{main}" if a["tac"] and main else ""
-        a["note"] = ""
         out.append(a)
     # an inferred code must not collide with a real one (e.g. VA's vocational rehabilitation loans would become
     # 036-0140, which is Medical Community Care): then no code is better than a wrong one
@@ -442,7 +447,6 @@ def load_omb(year):
     for a in out:
         if a["tac_source"] == "inferred" and a["federal_account"] in real:
             a["tac"], a["tac_source"], a["federal_account"] = "", "", ""
-    out = merge_bureau_splits(out, actual)
     for a in out:
         main = a["federal_account"].split("-")[-1] if a["federal_account"] else ""
         # only codes present in OMB's Treasury Agency Code column are linked (not CGAC, not inferred)
@@ -457,37 +461,42 @@ def load_omb(year):
         a["bea"] = "|".join(sorted(x for x in a["bea"] if x))
         a["onoff"] = "|".join(sorted(x for x in a["onoff"] if x))
     log(f"omb: {len(out):,} accounts, years {min(years_all)}-{max(years_all)}")
-    totals = {"raw": raw_total, "by_agency": by_agency, "by_function": by_function, "raw_rows": raw_rows}
+    totals = {"raw": raw_total, "by_agency": by_agency, "by_function": by_function, "raw_rows": raw_rows,
+              "duplicate_rows": dup_rows, "file_sha256": hashes,
+              "sha256": hashlib.sha256("".join(hashes).encode()).hexdigest()}
     return out, sorted(years_all), measure_years, totals
 
 
-def merge_bureau_splits(accounts, actual):
+def merge_bureau_splits(accounts):
     """OMB lists an account under each bureau it has belonged to (e.g. 075-0321 moved between HHS bureaus):
-    the rows share a Treasury account and a name. Combine them so the history is not cut; the latest bureau
-    is kept and the others are noted. The five working capital funds that share 097-4930 have different
-    names and stay separate."""
+    the rows share the agency, the account code and the name. Combine them so the history is not cut; the
+    latest bureau is kept and the others are noted. The Treasury code is the first non-blank one of any of
+    them. (The five working capital funds that share 097-4930 have different codes and names: not merged.)"""
     groups = defaultdict(list)
     for a in accounts:
-        k = (a["federal_account"], a["account"].strip().lower()) if a["federal_account"] and a["account_type"] != "receipt" else id(a)
-        groups[k].append(a)
+        groups[(a["agency_code"], a["account_code"], re.sub(r"\s+", " ", a["account"].strip().lower()))].append(a)
     out = []
-    for g in groups.values():
-        if len(g) == 1:
-            out.append(g[0])
-            continue
+    for g in list(groups.values()):
         last = lambda a: max([y for y in set(a["ba"]) | set(a["outlays"]) if a["ba"].get(y) or a["outlays"].get(y)] or [0])  # noqa: E731
         g.sort(key=last, reverse=True)
         m = g[0]
+        m["note"] = ""
         for o in g[1:]:
             for k in ("ba", "outlays", "ba_mand", "outlays_mand"):
                 for y, v in o[k].items():
                     m[k][y] = m[k].get(y, 0.0) + v
             for k in ("subfunctions", "bea", "onoff"):
                 m[k] |= o[k]
-        others = sorted({o["bureau"] for o in g[1:] if o["bureau"] != m["bureau"]})
-        m["note"] = (f"Combined with the same Treasury account listed under {', '.join(others)} in earlier years"
-                     if others else "Combined from several OMB rows with the same Treasury account and name")
-        m["account_type"] = classify_account(m, actual)
+            m["tac"] = m["tac"] or o["tac"]
+            m["cgac"] = m["cgac"] or o["cgac"]
+        if len(g) > 1:
+            others = sorted({o["bureau"] for o in g[1:] if o["bureau"] != m["bureau"]})
+            m["note"] = (f"Combined with the same account listed under {', '.join(others)} in earlier years"
+                         if others else "Combined from several OMB rows with the same account code and name")
+            tacs = sorted({o["tac"] for o in g if o["tac"]})
+            if len(tacs) > 1:   # the rows disagree on the Treasury code: the latest row's code is used, and said so
+                m["tac"] = g[0]["tac"] or m["tac"]
+                m["note"] += f" (the rows carry Treasury codes {', '.join(tacs)}; the latest, {m['tac']}, is shown)"
         out.append(m)
     return out
 
@@ -849,7 +858,8 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
         rec["outlays_official_total_request_year"] = round(totals["raw"]["outlays"].get(omb_year, 0))
         rec["outlays_expenditure_rows_request_year"] = round(sum(a["outlays"].get(omb_year, 0) for a in accounts if a["account_type"] == "expenditure"))
         idx["reconciliation"]["omb"] = rec
-        idx["sources"]["omb"] = {**omb_src, "selected_years": sel, "raw_rows": totals["raw_rows"]}
+        idx["sources"]["omb"] = {**omb_src, "selected_years": sel, "raw_rows": totals["raw_rows"],
+                                 "sha256": totals["sha256"], "file_sha256": totals["file_sha256"]}
 
     stale_dod = False
     c1_accounts = apply_c1_split(lines, accounts, dod_year, omb_year) if lines else []
@@ -976,6 +986,10 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
         "previous_omb_rows": len(((prev or {}).get("omb") or {}).get("rows", [])),
         "previous_dod_rows": len(((prev or {}).get("dod") or {}).get("rows", [])),
         **previous_anchors(actual),
+        "omb_source_sha256": totals.get("sha256", ""),
+        "omb_duplicate_source_rows": sum(totals.get("duplicate_rows", {}).values()) if accounts else 0,
+        **source_anchors(idx, prev, totals, omb_year),
+        **accepted_change(totals.get("sha256", "")),
         "index_bytes": (OUT / "index.json").stat().st_size,
     }
     return stats
@@ -991,6 +1005,60 @@ def previous_anchors(actual):
     return {"previous_actual_outlays_usd": p.get(f"total_outlays_fy{actual}_usd") if same_year else None,
             "previous_actual_ba_usd": p.get(f"total_budget_authority_fy{actual}_usd") if same_year else None,
             "previous_omb_raw_rows": p.get("omb_raw_rows") if same_year else None}
+
+
+def source_anchors(idx, prev, totals, omb_year):
+    """Compare this build with the last published one.
+    Same OMB source file (same SHA-256): every account's budget authority and outlays must be identical.
+    Same budget year but a different file: no agency may move by more than 0.5% (above $1M) or $1B in any
+    year, estimate and request included. Both are anti-tampering anchors; the owner releases a legitimate
+    change with data/ACCEPT_CHANGE.txt."""
+    out = {"previous_omb_sha256": None, "anchor_same_source_rows_changed": None, "anchor_agency_year_moves": None}
+    if not prev or not prev.get("omb") or not idx.get("omb") or prev["omb"].get("budget") != omb_year:
+        return out
+    po, co = prev["omb"], idx["omb"]
+    out["previous_omb_sha256"] = (prev.get("sources", {}).get("omb") or {}).get("sha256")
+    if out["previous_omb_sha256"] and out["previous_omb_sha256"] == totals.get("sha256"):
+        def rows_by_key(o):
+            F = {f: i for i, f in enumerate(o["fields"])}
+            if "agency_code" not in F:
+                return None
+            return {(r[F["agency_code"]], r[F["account_code"]], re.sub(r"\s+", " ", r[F["account"]].strip().lower())):
+                    (dict(zip(o["years"], r[F["ba"]])), dict(zip(o["years"], r[F["outlays"]]))) for r in o["rows"]}
+        a, b = rows_by_key(po), rows_by_key(co)
+        if a is not None:
+            out["anchor_same_source_rows_changed"] = sum(1 for k in set(a) | set(b) if a.get(k) != b.get(k))
+        return out
+    pa, ca = po.get("totals_by_agency"), co.get("totals_by_agency")
+    if not pa or not ca:
+        return out
+    moves = []
+    for ag in sorted(set(pa) | set(ca)):
+        for m in ("ba", "outlays"):
+            p = dict(zip(po["years"], (pa.get(ag) or {}).get(m, [])))
+            c = dict(zip(co["years"], (ca.get(ag) or {}).get(m, [])))
+            for y in sorted(set(p) & set(c)) if ag in pa and ag in ca else sorted(set(p) | set(c)):
+                pv, cv = p.get(y, 0), c.get(y, 0)
+                diff = abs(cv - pv)   # thousands of dollars
+                if diff > 1_000_000 or (diff > 1_000 and diff > abs(pv) * 0.005):
+                    moves.append(f"{ag} {m} FY{y}: {pv:,.0f} -> {cv:,.0f}")
+    out["anchor_agency_year_moves"] = len(moves)
+    out["anchor_agency_year_examples"] = "; ".join(moves[:5])
+    return out
+
+
+def accepted_change(sha):
+    """data/ACCEPT_CHANGE.txt (committed by the owner) releases a legitimate change of the OMB source: it must
+    contain the new source SHA-256 (as printed in REPORT.md) and a reason."""
+    for p in (DATA / "ACCEPT_CHANGE.txt", ROOT / "data" / "ACCEPT_CHANGE.txt"):
+        try:
+            text = p.read_text()
+        except OSError:
+            continue
+        if sha and sha in text:
+            reason = " ".join(l.strip() for l in text.splitlines() if l.strip() and sha not in l)[:300]
+            return {"change_accepted_by_owner": True, "change_accepted_reason": reason or "(no reason given)"}
+    return {"change_accepted_by_owner": False, "change_accepted_reason": ""}
 
 
 def treasury_full_year_outlays(fy):
@@ -1115,6 +1183,7 @@ def validate(stats, selftest=False):
     a = (y - 2) if y else None
     off_t, off_i = stats.get(f"total_outlays_fy{a}_usd", 0), stats.get(f"index_outlays_fy{a}_usd", 0)
     prev_o, prev_d = stats["previous_omb_rows"], stats["previous_dod_rows"]
+    acc = stats.get("change_accepted_by_owner", False)
     checks = {
         "OMB budget database loaded": bool(y) and stats["omb_accounts"] >= (3 if selftest else 1500),
         "total outlays in a plausible range ($3T-$15T)": selftest or 3e12 <= off_t <= 15e12,
@@ -1136,15 +1205,20 @@ def validate(stats, selftest=False):
             not prev_d or stats["dod_lines"] >= prev_d * (1 - MAX_ROW_DROP),
         # anchors: an actual year's totals do not change between builds of the same budget
         f"FY{a} outlays within 1% of the last published build (same budget year)":
-            not stats["previous_actual_outlays_usd"] or abs(off_t - stats["previous_actual_outlays_usd"]) <= abs(stats["previous_actual_outlays_usd"]) * 0.01,
+            acc or not stats["previous_actual_outlays_usd"] or abs(off_t - stats["previous_actual_outlays_usd"]) <= abs(stats["previous_actual_outlays_usd"]) * 0.01,
         f"FY{a} budget authority within 1% of the last published build (same budget year)":
-            not stats["previous_actual_ba_usd"] or abs(stats.get(f"total_budget_authority_fy{a}_usd", 0) - stats["previous_actual_ba_usd"])
+            acc or not stats["previous_actual_ba_usd"] or abs(stats.get(f"total_budget_authority_fy{a}_usd", 0) - stats["previous_actual_ba_usd"])
             <= abs(stats["previous_actual_ba_usd"]) * 0.01,
         "OMB source row count did not drop more than 2% since the last build":
-            not stats["previous_omb_raw_rows"] or stats["omb_raw_rows"] >= stats["previous_omb_raw_rows"] * 0.98,
+            acc or not stats["previous_omb_raw_rows"] or stats["omb_raw_rows"] >= stats["previous_omb_raw_rows"] * 0.98,
         f"FY{a} outlays within 1% of the Treasury's Monthly Treasury Statement (when reachable)":
             not stats["treasury_mts_outlays_actual_year_usd"] or abs(off_t - stats["treasury_mts_outlays_actual_year_usd"])
             <= stats["treasury_mts_outlays_actual_year_usd"] * 0.01,
+        "same OMB source file as the last build: every account and year identical":
+            not stats["anchor_same_source_rows_changed"],
+        "same budget year, new OMB file: no agency moved >0.5% or >$1B in any year (or the change is accepted)":
+            acc or not stats["anchor_agency_year_moves"],
+        "no duplicated rows in the OMB source files": stats["omb_duplicate_source_rows"] == 0,
         "at most 1% of active accounts use a CGAC or inferred Treasury code (OMB's code column is filled)":
             selftest or stats["omb_index_share_cgac_or_inferred"] <= 0.01,
         "each defense exhibit's request within 1% of OMB budget authority for its accounts (same budget year)":
@@ -1176,6 +1250,11 @@ def write_report(stats, checks):
         warn.append(f"- Defense exhibits not available this run: {stats['dod_exhibits_missing']} (their lines are absent)")
     if stats.get("sources_missing_this_run", "none") != "none":
         warn.append(f"- Sources missing this run: {stats['sources_missing_this_run']}")
+    if stats.get("change_accepted_by_owner"):
+        warn.append(f"- Source change ACCEPTED by the owner (data/ACCEPT_CHANGE.txt, source {stats['omb_source_sha256'][:16]}…): "
+                    f"{stats['change_accepted_reason']}")
+    if stats.get("anchor_agency_year_moves"):
+        warn.append(f"- Agency totals moved since the last build: {stats.get('anchor_agency_year_examples', '')}")
     if not stats.get("treasury_mts_outlays_actual_year_usd"):
         warn.append("- Treasury's Monthly Treasury Statement not reachable (or offline build): the outlays anchor was not checked")
     if stats.get("omb_treasury_code_inferred"):
@@ -1469,6 +1548,48 @@ def selftest():
         "source channels recorded": idx["sources"]["dod"]["via"]["p1"] == "archive" and idx["sources"]["omb"]["channel"] == "seed",
         "CSV downloads written": (OUT / "budget_accounts.csv.gz").stat().st_size > 100 and (OUT / "defense_lines.csv.gz").exists(),
     }
+    keys = [(r[F["agency_code"]], r[F["account_code"]], r[F["account"]].lower()) for r in om["rows"]]
+    tests["no two index rows share agency, account code and name"] = len(keys) == len(set(keys))
+    # anti-tampering anchors against the build just made
+    shutil.copy(OUT / "index.json", tmp / "pub.json")
+    PREVIOUS = tmp / "pub.json"
+
+    def rebuild_checks():
+        global OUT
+        keep, OUT = OUT, tmp / "anchor_build"
+        try:
+            st = write_outputs(*load_omb(y), y, [], [], {}, {}, None, [], DOD_HOSTS[0])
+            return st, validate(st, selftest=True)
+        finally:
+            OUT = keep
+    st, chk = rebuild_checks()
+    tests["anchor: same source file -> identical accounts, check passes"] = st["anchor_same_source_rows_changed"] == 0 \
+        and chk["same OMB source file as the last build: every account and year identical"]
+    ombfile = RAW / "omb" / f"BUDGET-{y}-DB-1.xlsx"
+    original = ombfile.read_bytes()
+    wb = openpyxl.load_workbook(ombfile)
+    ws = wb.active
+    for row in ws.iter_rows(min_row=2):
+        if row[0].value == "015":   # Justice +50%
+            for c in row[13:]:
+                if isinstance(c.value, (int, float)):
+                    c.value *= 1.5
+    wb.save(ombfile)
+    st, chk = rebuild_checks()
+    key = "same budget year, new OMB file: no agency moved >0.5% or >$1B in any year (or the change is accepted)"
+    tests["anchor: an agency changed by 50% in a new file of the same budget fails"] = not chk[key]
+    (DATA / "ACCEPT_CHANGE.txt").write_text(f"{st['omb_source_sha256']}\nOMB re-posted the database with corrected Justice figures\n")
+    st2, chk2 = rebuild_checks()
+    tests["anchor: the owner's ACCEPT_CHANGE.txt with the new SHA-256 releases it"] = chk2[key] and st2["change_accepted_by_owner"]
+    (DATA / "ACCEPT_CHANGE.txt").unlink()
+    wb = openpyxl.load_workbook(ombfile)
+    ws = wb.active
+    ws.append([c.value for c in ws[2]])
+    wb.save(ombfile)
+    st, chk = rebuild_checks()
+    tests["duplicated source row fails"] = not chk["no duplicated rows in the OMB source files"]
+    ombfile.write_bytes(original)
+    PREVIOUS = tmp / "none.json"
     # exhibit-level tie-out catches a mis-summed exhibit (e.g. P-1 cost types counted twice)
     fake = [{"exhibit": "P-1", "federal_account": "057-3010", "memo": "", "zero": False, "split": [[0] * 4, [0] * 4, [v, v, 0, None]]}
             for v in (10_000_000, 10_000_000)]
