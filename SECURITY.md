@@ -61,6 +61,12 @@ deterministically, so rebuilding from the same source spreadsheets gives the sam
 - Validation tie-outs fail the build on implausible or inconsistent data (see README: “Validation and
   data-integrity checks”): totals must reconcile with the source database, defense parts must add up to the
   exhibit totals, row counts may not collapse, and every defense account must map to an OMB account.
+- Anti-tampering anchors on the OMB source: the SHA-256 of the source files is recorded in every build. An
+  unchanged file must reproduce every account and year exactly; a changed file for the same budget year may not
+  move any agency's total by more than 0.5% or $1B in any year; duplicated source rows fail. Only the owner can
+  release a legitimate change, by committing `data/ACCEPT_CHANGE.txt` with the new SHA-256 and a reason; the
+  acceptance is recorded in REPORT.md. A change to that file is visible in the repository history, so a doctored
+  source cannot be published silently.
 - Provenance of every source file (live download, Internet Archive copy or committed seed copy, with its date)
   is published in the index and the build report.
 

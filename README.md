@@ -59,7 +59,9 @@ organization, account title, agency or bureau; 1 = every word appears somewhere.
 items are ordered by size (log scale) with a bonus for a match in the name, so a $580B trust fund found through
 its bureau outranks a $3B account that merely has the word in its name. **Size** is one measure throughout:
 an account's outlays in the latest actual year (budget authority if it has no outlays), a defense line's
-requested total (its enacted total if nothing is requested). Offsetting receipts never rank by size.
+largest total of its three years (actual, enacted, request). Offsetting receipts never rank by size, and defense
+lines with no money in any year rank below funded lines. F-35A/CTOL, F-35B/STOVL and F-35C are exact aliases:
+they return only the Air Force, STOVL or carrier-variant lines.
 
 **Filters.** All / Budget accounts / Defense program lines; agency; DoD organization; exhibit; budget
 activity; discretionary / mandatory / both; budget function. Each filter shows how many results it would
@@ -125,12 +127,14 @@ OMB's database and the Pentagon's exhibits are spreadsheets with no search API, 
   every candidate year, including a newly released budget), else `seed/dod/`; a year is used when at least 4 of
   the 6 exhibits are found. The channel (live/archive/seed/cache) and source date of each file are recorded and
   published.
-- **Accounts.** Rows are combined per account (OMB agency, bureau, account code and name). The Treasury agency
-  code is the first non-blank one on any row, else the CGAC code (shown, never linked), else the agency's usual
+- **Accounts.** Rows are combined per account (OMB agency, account code and name): an account OMB lists under
+  more than one bureau after a reorganisation (075-0321 MIECHV, 075-8175 Vaccine Injury, 075-0946 WTC Health,
+  014-1700 BSEE, 014-1917 BOEM …) becomes one row with a continuous history and a note; 39 rows in the FY2027
+  index are combined this way (where the rows carried different Treasury codes, the latest is used and the note
+  says so). Accounts that were renamed are not combined. The Treasury agency code is the first non-blank one on
+  any row, else the CGAC code (shown, never linked), else the agency's usual
   code — only when that code covers at least 90% of the agency's rows and does not collide with a real account
-  (shown as “≈ 036-0139 (inferred)”, never linked); otherwise the code is left blank. Rows that OMB lists under
-  more than one bureau with the same Treasury account and name (e.g. 075-0321, 075-8175, 014-1700, after
-  reorganisations) are combined so the history is continuous, and noted. Each account is typed `expenditure`, `receipt` (6-digit Treasury receipt
+  (shown as “≈ 036-0139 (inferred)”, never linked); otherwise the code is left blank. Each account is typed `expenditure`, `receipt` (6-digit Treasury receipt
   symbols and OMB's “Receipts, …” lines, except the Defense Working Capital Funds 097-4930.01–.05, which are
   spending accounts and link to 097-4930, so five index rows share that code), `allowance` (OMB's government-wide placeholders) or `proposed` (no
   actual amount since FY2000). A USAspending link is offered only for expenditure accounts with a real Treasury
@@ -253,6 +257,15 @@ Every build writes `REPORT.md` and `stats.json` and **fails** (nothing is publis
   are within 1% of the Treasury's Monthly Treasury Statement (checked when the Treasury API is reachable; a
   warning otherwise).
 - At most 1% of active accounts rely on a CGAC or inferred Treasury code (catches a blanked code column).
+- No row of OMB's source files appears twice (a duplicated row double counts).
+- **Anti-tampering anchors on the OMB source.** Each build records the SHA-256 of OMB's two source files
+  (REPORT.md, `sources.omb.sha256` in the index). If the file is the same as last time, every account's budget
+  authority and outlays in every year must be identical to the last published build. If the budget year is the
+  same but the file differs (OMB re-posted it, or someone altered it), no agency may move by more than 0.5% or
+  $1B in any year, estimates and request included. A legitimate change is released only by the owner:
+  commit `data/ACCEPT_CHANGE.txt` containing the new SHA-256 (copy it from the failed build's REPORT.md) and a
+  one-line reason; the build then accepts it, waives the agency, total and row-count anchors for that file, and
+  records the acceptance and the reason in REPORT.md. Remove the file once the change has been published.
 - Each exhibit's request total is within 1% of OMB's budget authority for the accounts it covers (accounts
   shared between exhibits left out), which catches a mis-summed exhibit such as P-1 cost types counted twice.
   On the FY2027 data every exhibit is within 0.06%.
@@ -260,8 +273,8 @@ Every build writes `REPORT.md` and `stats.json` and **fails** (nothing is publis
 Warnings (published in the report, not fatal): sources taken from a seed, cache or Internet Archive copy;
 missing exhibits; Treasury codes that had to be inferred.
 
-Tests: `./run.sh --selftest` runs the pipeline on synthetic spreadsheets with the real column layouts (52
-checks, including the stale-defense fallback and the failure when nothing was published), the search-engine
+Tests: `./run.sh --selftest` runs the pipeline on synthetic spreadsheets with the real column layouts (57
+checks, including the source-file anchors, the owner's acceptance file, duplicated rows, including the stale-defense fallback and the failure when nothing was published), the search-engine
 unit tests, and the golden queries in [`tests/golden.json`](tests/golden.json) against the published index.
 The build job also runs the golden queries against each new index before publishing.
 
