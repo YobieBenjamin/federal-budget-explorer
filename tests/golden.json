@@ -43,6 +43,14 @@
     {"q": "Private Sector Care", "top": 3, "expect": ["Private Sector Care"]},
     {"q": "Burial benefits", "top": 1, "expect": ["036-0139 Burial benefits"]},
     {"q": "African Development Bank", "top": 3, "expect": ["020-0082"]},
+    {"q": "F-35B", "top": 2, "expect": ["JSF STOVL|F-35 STOVL"]},
+    {"q": "F-35C", "top": 1, "expect": ["Joint Strike Fighter CV"]},
+    {"q": "F-35A", "top": 1, "expect": ["^ATA000 F-35$"]},
+    {"q": "THAAD", "top": 1, "expect": ["8046C20200 TERMINAL HIGH ALTITUDE AREA DEFENSE"]},
+    {"q": "Navy", "top": 3, "expect": ["017-1804 Operation and Maintenance, Navy"], "none": ["^300 "]},
+    {"q": "Space Force", "top": 3, "expect": ["057-3620"], "none": ["^300 "]},
+    {"q": "veterans disability", "top": 1, "expect": ["036-0153 Compensation"]},
+    {"q": "VA compensation", "top": 1, "expect": ["036-0153 Compensation"]},
     {"q": "xyzzy", "top": 1, "expect": [], "max_results": 0}
   ]
 }

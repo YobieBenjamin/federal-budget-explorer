@@ -38,6 +38,7 @@
           agencyCode: r[F.agency_code], bureauCode: r[F.bureau_code], tacSource: r[F.tac_source], type,
           linkable: !!r[F.linkable], subf, fns: fcodes, bea: String(r[F.bea] || ""), onoff: r[F.on_off_budget],
           last: r[F.last_active_year], intragov: r[F.intragov] || "", ba, ol, bam: r[F.ba_mandatory], olm: r[F.outlays_mandatory],
+          note: (F.note != null && r[F.note]) || "",
           actual: ol[ai], request: ba[bi], estimate: ba[ei],
           // one size measure for ranking: |outlays| in the latest actual year (budget authority if no outlays);
           // receipts are offsets, not programs, so they never rank by size
@@ -60,8 +61,9 @@
           kind: "dod", id: "d" + n + ":" + r[F.line_id], ex: r[F.exhibit], acct: r[F.account], acctTitle: r[F.account_title],
           org, orgName: orgNames[org] || org, bact: r[F.budget_activity], lineId: r[F.line_id], name: r[F.title],
           fa: r[F.federal_account], linkable: !!r[F.linkable], memo: r[F.memo] || "", cls: r[F.classification],
-          amounts: a, qty: r[F.quantities], request: a[2][0], enacted: a[1][0], actual: a[0][0],
+          amounts: a, qty: r[F.quantities], request: a[2][0], enacted: a[1][0], actual: a[0][0], note: (F.note != null && r[F.note]) || "",
           size: r[F.memo] ? 0 : Math.abs(a[2][0] != null && a[2][0] !== 0 ? a[2][0] : (a[1][0] || a[0][0] || 0)),
+          zeroRequest: a[2][0] === 0,
         };
         it.group = [it.ex, it.acct, it.lineId, it.name].join("|");
         it.fields = [
@@ -93,11 +95,11 @@
     if (years.length && years.length < words.length) words = words.filter((t) => !years.includes(t));   // "navy shipbuilding 2027"
     if (!words.length && all.length) words = all;                                                        // a query of only stop words
     const alts = words.length ? [{ t: words, syn: false }] : [];
-    const joined = " " + words.join(" ") + " ";
+    const joined = " " + all.join(" ") + " ";          // aliases see every word typed ('F-35A' = 'f 35 a', 'a' included)
     for (const a of aliases) {
       const k = " " + a.key + " ";
       if (!joined.includes(k)) continue;
-      const rest = joined.replace(k, " ").trim().split(" ").filter(Boolean);
+      const rest = joined.replace(k, " ").trim().split(" ").filter((t) => t && !STOP.has(t) && !/^(19|20)\d\d$/.test(t));
       for (const alt of a.alts) alts.push({ t: rest.concat(alt), syn: true });
     }
     return { words, alts, compact: compact(q), phrase: " " + words.join(" ") + " " };
@@ -147,8 +149,11 @@
           if (m > best) best = m;
         }
         if (!best) continue;
-        const quality = Math.floor(best), nameBonus = best % 1 ? 1 : 0;
-        out.push({ it, quality, score: (it.size > 0 ? Math.log10(it.size * 1000) : 0) + nameBonus });
+        let quality = Math.floor(best), nameBonus = best % 1 ? 1 : 0, penalty = 0;
+        // a defense line with nothing requested ranks below funded lines of the same match quality
+        // (an exact title match does not lift it above them: THAAD at $0 under MDA vs Army's funded THAAD)
+        if (it.zeroRequest) { quality = Math.min(quality, 2); penalty = 3; }
+        out.push({ it, quality, score: (it.size > 0 ? Math.log10(it.size * 1000) : 0) + nameBonus - penalty });
       }
       out.sort((a, b) => b.quality - a.quality || b.score - a.score || String(a.it.name).localeCompare(String(b.it.name)));
       return out;
