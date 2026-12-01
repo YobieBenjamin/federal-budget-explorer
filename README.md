@@ -126,16 +126,25 @@ OMB's database and the Pentagon's exhibits are spreadsheets with no search API, 
   the 6 exhibits are found. The channel (live/archive/seed/cache) and source date of each file are recorded and
   published.
 - **Accounts.** Rows are combined per account (OMB agency, bureau, account code and name). The Treasury agency
-  code is the first non-blank one on any row, else the CGAC code, else the agency's usual code (marked
-  *inferred*, and not linked). Each account is typed `expenditure`, `receipt` (6-digit Treasury receipt
+  code is the first non-blank one on any row, else the CGAC code (shown, never linked), else the agency's usual
+  code — only when that code covers at least 90% of the agency's rows and does not collide with a real account
+  (shown as “≈ 036-0139 (inferred)”, never linked); otherwise the code is left blank. Rows that OMB lists under
+  more than one bureau with the same Treasury account and name (e.g. 075-0321, 075-8175, 014-1700, after
+  reorganisations) are combined so the history is continuous, and noted. Each account is typed `expenditure`, `receipt` (6-digit Treasury receipt
   symbols and OMB's “Receipts, …” lines, except the Defense Working Capital Funds 097-4930.01–.05, which are
-  spending accounts and link to 097-4930), `allowance` (OMB's government-wide placeholders) or `proposed` (no
+  spending accounts and link to 097-4930, so five index rows share that code), `allowance` (OMB's government-wide placeholders) or `proposed` (no
   actual amount since FY2000). A USAspending link is offered only for expenditure accounts with a real Treasury
   code, not in the legislative branch (000-) or allowances (099-), and not OMB presentation accounts (99xx main
   account, e.g. 075-9915 National Institutes of Health).
 - **Defense lines.** Non-add rows are dropped; P-1 cost types (full funding, advance procurement, less
   prior-year advance procurement) are summed into one line, as the official totals are, and kept separately in
-  the CSV with quantities. Each year's source columns are classified as total, discretionary, mandatory or
+  the CSV with quantities — when the exhibit file carries them (blank, never zero, when it does not).
+  Column spellings are normalised (`PL119-21` → `PL 119-21`; P-1's `FY 2027 Mandatory` → `FY 2027 Mandatory
+  Request`). M-1 lines titled only with a service or personnel-account name (“Navy”) get a descriptive title
+  (“Medicare-Eligible Retiree Health Fund Contribution, Navy — Health care contribution - Enlisted”); the CSV keeps
+  the source title. The C-1 exhibit has no discretionary/mandatory columns: a project is discretionary where OMB
+  shows no mandatory money in its account that year; where OMB does (FY2027 family housing, $2.68B), the split is
+  published at account level from OMB and the projects' parts stay null. Each year's source columns are classified as total, discretionary, mandatory or
   reconciliation, or P.L. 119-21 spend plan, and checked to add up. Lines with zero in every year are dropped
   from the index (kept, flagged, in the CSV). R-1 copies of research activities that O-1 or P-1 already carry
   (Defense Health Program 0130D, Chemical Demilitarization 0390D) are flagged *memo* when the amounts match
@@ -170,11 +179,14 @@ Top level: `schema` (2), `built_utc`, `omb`, `dod`, `sources`, `reconciliation`.
 | `intragov` | text when the account's outlays are a payment to another federal account (counted again there) |
 | `ba`, `outlays` | per year, aligned with `years` |
 | `ba_mandatory`, `outlays_mandatory` | per year, only for accounts that mix discretionary and mandatory rows (else `null`) |
+| `subfunction_codes` | list of subfunction codes (`["051"]`) |
+| `note` | text when rows were combined (e.g. the account moved between bureaus) |
 
 `dod`: `budget`, `columns` (labels of the three years), `parts` (`total`, `disc`, `mand`, `plan`),
 `part_labels`, `source_columns` (the exhibit columns each exhibit had), `source`, `stale` (true when the
 exhibits could not be downloaded and the previously published lines were kept; then `stale_note` says
-since when), and `rows`:
+since when), `c1_accounts` (military construction by Treasury account: OMB budget authority and its mandatory
+part for the three years, and the C-1 projects' request total), `has_quantities`, `has_cost_types`, and `rows`:
 
 | field | meaning |
 |---|---|
@@ -187,12 +199,14 @@ since when), and `rows`:
 | `memo` | text when the line duplicates another exhibit's line and is left out of totals |
 | `classification` | as in the exhibit (U = unclassified) |
 | `amounts` | three years × `[total, discretionary, mandatory/reconciliation, P.L. 119-21 spend plan]`; `null` where the exhibit has no such column for that year |
-| `quantities` | P-1 total quantities for the three years, or `null` |
+| `quantities` | P-1 total quantities for the three years, or `null` when the exhibit file has no quantity columns |
+| `note` | e.g. that a C-1 project's split exists only at account level |
 
 `sources`: `omb` `{year, channel, as_of, url}`; `dod` `{year, exhibits, via: {exhibit: channel}, as_of: {exhibit: date}, missing}`.
 
 `reconciliation`: `omb` (outlays for the latest actual year: official total, every index row, spending
-accounts only, receipts, allowances, proposed, intragovernmental payments; request-year totals) and
+accounts only, receipts, allowances, proposed, intragovernmental payments; the estimate year's and request
+year's totals) and
 `dod_vs_omb` (accounts where the Pentagon's lines and OMB's budget authority differ by more than 2% and
 $100M in the request year).
 
@@ -207,10 +221,12 @@ measure`, then one column per year (1962–). Units: thousands of dollars. A bla
 not cover that year (budget authority starts in 1976); the 1976 transition quarter (TQ) is not included.
 
 `results/defense_lines.csv.gz`: every program line, all-zero placeholders included. Columns: `exhibit,
-account, account_title, organization, budget_activity, subactivity, line_number, line_id, title,
-classification, federal_account, memo, all_zero, cost_type_parts`, then every source amount column in its
+account, account_title, organization, budget_activity, subactivity, line_number, line_id, title (as in the
+source), display_title, classification, federal_account, memo, all_zero, cost_type_parts`, then every source amount column in its
 normalised spelling (blank where the exhibit has no such column), the P-1 cost-type totals per year (`full
-funding`, `advance procurement`, `less prior-year advance procurement`), and the P-1 quantity columns. Units:
+funding`, `advance procurement`, `less prior-year advance procurement`), and the P-1 quantity columns. Cost-type
+and quantity cells are blank (never 0) when the exhibit file lacks them; the index published on 2026-12-01 was
+rebuilt from an earlier CSV without them, and they are populated from the real P-1 by the weekly build. Units:
 thousands of dollars.
 
 Both files are written deterministically (no timestamp inside the gzip), so unchanged data gives identical
@@ -232,11 +248,19 @@ Every build writes `REPORT.md` and `stats.json` and **fails** (nothing is publis
   `DOD_FA_EXCEPTIONS`).
 - No all-zero accounts in the index; index under 8 MB.
 - Neither the account rows nor the defense rows dropped more than 10% since the last publish.
+- Anchors: for the same budget year, the latest actual year's total outlays and budget authority are within 1%
+  of the last published build, and OMB's source row count did not drop more than 2%; the actual year's outlays
+  are within 1% of the Treasury's Monthly Treasury Statement (checked when the Treasury API is reachable; a
+  warning otherwise).
+- At most 1% of active accounts rely on a CGAC or inferred Treasury code (catches a blanked code column).
+- Each exhibit's request total is within 1% of OMB's budget authority for the accounts it covers (accounts
+  shared between exhibits left out), which catches a mis-summed exhibit such as P-1 cost types counted twice.
+  On the FY2027 data every exhibit is within 0.06%.
 
 Warnings (published in the report, not fatal): sources taken from a seed, cache or Internet Archive copy;
 missing exhibits; Treasury codes that had to be inferred.
 
-Tests: `./run.sh --selftest` runs the pipeline on synthetic spreadsheets with the real column layouts (41
+Tests: `./run.sh --selftest` runs the pipeline on synthetic spreadsheets with the real column layouts (52
 checks, including the stale-defense fallback and the failure when nothing was published), the search-engine
 unit tests, and the golden queries in [`tests/golden.json`](tests/golden.json) against the published index.
 The build job also runs the golden queries against each new index before publishing.
@@ -275,11 +299,17 @@ USAspending.gov or Treasury record before it is published or used for a decision
   intragovernmental payments.
 - Intragovernmental payments are counted twice if added to the funds that receive them: 075-0580 Payments to
   the Medicare trust funds; 097-0040 and 097-0041 payments to the Military Retirement Fund (097-0041:
-  **$22.59B in FY2025, $31.55B requested for FY2027**); 097-0850 Medicare-Eligible Retiree Health Care Fund;
-  028-0404 Social Security trust funds; 024-0200 Civil Service Retirement; 024-0206 annuitants' health
-  benefits; 020-0555/0556/0557 interest credited to trust funds and other accounts (part of gross interest
-  020-0550). These carry an INTRAGOVERNMENTAL tag. The list is hand-maintained (`INTRAGOV` in
-  `budget_pipeline.py`) and not complete.
+  **$22.59B in FY2025, $31.55B requested for FY2027**); 097-0850 and the 14 Medicare-eligible retiree health
+  fund contribution accounts (Army, Navy, Marine Corps, Air Force, Space Force, reserve and guard components,
+  Coast Guard, NOAA, HHS) paying into 097-5472; 028-0404 Social Security trust funds; 024-0200 Civil Service
+  Retirement; 024-0206 annuitants' health benefits; Foreign Service, Railroad, judiciary and DC pension and
+  retirement funds; the Unemployment Trust Fund (016-0178); the Postal Service Fund; Superfund and other trust
+  funds; and 020-0555/0556/0557 and 020-1880 (interest credited to government accounts). These carry an
+  INTRAGOVERNMENTAL tag. The list (`INTRAGOV` in `budget_pipeline.py`) was made by reviewing every spending
+  account titled “Payment(s) to”, “Contribution(s) to/for”, “Federal/General Fund payment”, “… Retiree Health
+  Fund Contribution” or “Interest paid to”; payments to states, international organisations, bodies outside
+  the budget and bond issuers are real spending and are not tagged. Accounts with other titles may still be
+  intragovernmental.
 - Net agency and function totals in the detail view come from the whole database and are the right figures to
   quote; budget authority by agency on the live agency chart (USAspending) includes trust funds and offsetting
   collections and sums to more than total outlays.
@@ -289,9 +319,17 @@ USAspending.gov or Treasury record before it is published or used for a decision
   (reconciliation act) spend-plan money; OMB scores that money in FY2025. Prior-year columns of the two sources
   therefore differ by roughly that amount in opposite directions. The site shows the spend plan as a separate
   part and labels the column accordingly.
-- *Proposed mandatory money.* The FY2027 defense request totals **$1.450T** in the exhibits, of which about
-  **$1.072T** is discretionary, **$347.3B** proposed mandatory or reconciliation funding that requires new
-  legislation, and $31.3B military construction (no split). The site shows discretionary by default.
+- *Proposed mandatory money.* The FY2027 defense request totals **$1.450T** in the exhibits. Excluding
+  military construction, **$1.072T** is discretionary and **$347.3B** proposed mandatory or reconciliation
+  funding that requires new legislation. Military construction (C-1, **$31.3B**) has no split in the exhibit;
+  OMB's database puts **$2.68B** of it (family housing) in mandatory. Counting C-1 that way, the request is
+  **$1.100T** discretionary and **$350.0B** mandatory (counting all of C-1 as discretionary would give $1.103T).
+  For FY2026, OMB shows **$19.7B** of military-construction budget authority in the same accounts (OMB's
+  FY2026 estimate column; the C-1 exhibit has no FY2026 amounts). The site shows discretionary by default.
+- *RF-1 FY2026 “Mandatory Enacted”.* The RF-1 exhibit shows $2.05B of FY2026 mandatory enacted money:
+  $2.0B for the National Defense Stockpile, which matches P.L. 119-21 §20004(a)(40) (“$2,000,000,000 … through
+  the National Defense Stockpile Transaction Fund”) exactly, and $52.4M for Air Force working-capital-fund
+  transportation, whose legal source the exhibit does not state. It is shown as mandatory, not as spend plan.
 - *Account placement.* In the FY2027 releases about **$5.76B** of missile defense (THAAD and others) sits in
   Army missile procurement (021-2032) in the Pentagon's P-1 but in Procurement, Defense-wide (097-0300) in
   OMB's database (+$5.76B / −$5.76B). Both are shown as published; the About panel lists every account where
@@ -312,17 +350,23 @@ USAspending.gov or Treasury record before it is published or used for a decision
   printed are in neither source until the next budget. The “FY2026 enacted” column is what the Pentagon's
   exhibit calls enacted when the budget was printed.
 - OMB's FY2026 figures are the budget's **estimate**, not actuals; FY2026 actuals arrive with the next OMB
-  database. For linkable accounts the detail view shows live USAspending.gov obligations and outlays for
-  FY2026 when available (best effort; not shown when USAspending does not return the account).
-- P-1 quantities are in the index and CSV, but unit costs are not computed: quantities and amounts often
-  cover different things (advance procurement, modifications, spares).
-- Interest: gross interest on Treasury debt (020-0550) includes interest credited to trust funds, which is an
-  intragovernmental transfer; net interest (function 900) is the figure to quote. The “interest on the debt”
-  search returns the gross account first.
+  database. The headline and the About panel show the Treasury's actual FY2026 total outlays (September
+  Monthly Treasury Statement) beside OMB's estimate. For linkable accounts the detail view shows live
+  USAspending.gov obligations and outlays for FY2026 (a closed year) when available (best effort; not shown when
+  USAspending does not return the account).
+- P-1 quantities and cost types are carried when the exhibit file has them (blank, never zero, when it does
+  not; the index published on 2026-12-01 has none, see above). Unit costs are not computed: quantities and
+  amounts often cover different things (advance procurement, modifications, spares).
+- Interest: gross interest on Treasury debt securities (subfunction 901) was **$1,215.6B** in FY2025 =
+  020-0550 Interest on Treasury Debt Securities (gross) **$983.3B** + 020-0555 **$187.4B** + 020-0556 **$22.1B**
+  + 020-0557 **$22.8B**. The three 055x accounts credit interest to government accounts (trust funds and
+  others), which comes back to them as receipts; net interest (function 900) was **$970.1B** and is the figure
+  to quote. The “interest on the debt” search returns 020-0550 first.
 - Classified programs appear only as top-line totals (“Classified Programs”) or not at all.
 - The 1976 transition quarter (TQ) is not in the CSV.
-- 145 accounts have no Treasury agency code in OMB's file; their code is inferred from the agency and they are
-  not linked (listed in REPORT.md).
+- 92 accounts in the index have no Treasury agency code in OMB's file; their code is inferred from the agency
+  (shown with ≈, not linked; listed in REPORT.md). A few more have none at all, where the agency mixes codes or
+  the inferred code would belong to another account.
 - Accounts dormant since FY2000 are in the CSV only. Accounts with nothing since FY2021 are hidden in search
   unless “inactive” is ticked.
 
