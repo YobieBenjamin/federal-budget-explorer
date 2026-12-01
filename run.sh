@@ -1,12 +1,27 @@
 #!/usr/bin/env bash
 # One command: ./run.sh            -> download sources, build the index into ./output, validate (exit 1 on failure)
-#              ./run.sh --publish  -> same, then copy the index into results/ and push (what the weekly build does)
-#              ./run.sh --selftest -> offline test on synthetic files with the real layouts
+#              ./run.sh --offline  -> rebuild from the files already downloaded into data/raw
+#              ./run.sh --publish  -> build, then copy the index into results/ and push (what the weekly build does)
+#              ./run.sh --selftest -> offline tests: pipeline on synthetic files with the real layouts, the
+#                                     site's search engine, and the golden queries against results/index.json
 set -euo pipefail
 cd "$(dirname "$0")"
-PUBLISH=0; ARGS=()
-for a in "$@"; do if [[ "$a" == "--publish" ]]; then PUBLISH=1; else ARGS+=("$a"); fi; done
+PUBLISH=0; SELFTEST=0; ARGS=()
+for a in "$@"; do
+  case "$a" in
+    --publish) PUBLISH=1 ;;
+    --selftest) SELFTEST=1; ARGS+=("$a") ;;
+    *) ARGS+=("$a") ;;
+  esac
+done
 if [[ ! -x .venv/bin/python ]]; then python3 -m venv .venv; fi
 .venv/bin/python -c "import openpyxl, requests, defusedxml" 2>/dev/null || .venv/bin/python -m pip install -q -r requirements.txt
 .venv/bin/python budget_pipeline.py "${ARGS[@]+"${ARGS[@]}"}"
+if [[ $SELFTEST == 1 ]]; then
+  if command -v node >/dev/null 2>&1; then
+    node tests/search.test.js ${BUDGET_GOLDEN_INDEX:+"$BUDGET_GOLDEN_INDEX"}
+  else
+    echo "node not found: search tests skipped (install Node.js to run them)"
+  fi
+fi
 if [[ $PUBLISH == 1 ]]; then ./publish.sh; fi
