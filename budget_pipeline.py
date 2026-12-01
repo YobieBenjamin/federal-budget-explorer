@@ -45,6 +45,7 @@ OUT = Path(os.environ.get("BUDGET_OUTPUT_DIR") or (ROOT / "output"))
 # refuse a build whose row counts collapse)
 PREVIOUS = Path(os.environ.get("BUDGET_PREVIOUS_INDEX") or (ROOT / "results" / "index.json"))
 SCHEMA = 2
+OFFLINE = False
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/126.0 Safari/537.36 federal-budget-explorer (+https://github.com/YobieBenjamin/federal-budget-explorer)")
 
@@ -72,18 +73,58 @@ DOD_FA_EXCEPTIONS: dict[str, str] = {}
 
 # accounts whose outlays are payments to other federal accounts: their money is counted again
 # when the receiving fund spends it, so adding them to the receiving account double counts
+_MERHCF = ("Accrual payment to the DoD Medicare-Eligible Retiree Health Care Fund; also counted when the fund "
+           "(097-5472) pays for care")
+# Reviewed by hand from every spending account titled 'Payment(s) to', 'Contribution(s) to/for', 'Federal/General
+# Fund payment', '... Retiree Health Fund Contribution' or 'Interest paid to': only payments that go to another
+# federal account (a trust, special or revolving fund) are listed. Payments to states, international bodies,
+# corporations outside the budget or bond issuers are real spending and are not tagged.
 INTRAGOV = {
     "075-0580": "Payments to the Medicare trust funds; also counted when the Hospital Insurance (075-8005) "
                 "and Supplementary Medical Insurance (075-8004) trust funds pay benefits",
+    "075-0517": "Payment to the Medicare trust funds for military service wage credits; also counted in 075-8005",
     "097-0040": "Payment to the Military Retirement Fund; also counted when the fund (097-8097) pays retirees",
     "097-0041": "Concurrent-receipt accrual payment to the Military Retirement Fund; also counted in 097-8097",
     "097-0850": "Payment to the Medicare-Eligible Retiree Health Care Fund; also counted in 097-5472",
+    **{fa: _MERHCF for fa in ("021-1004", "021-1005", "021-1006", "017-1000", "017-1001", "017-1002", "017-1003",
+                              "057-1007", "057-1008", "057-1009", "057-1010", "070-0616", "013-1465", "075-0170")},
     "028-0404": "General-fund payment to the Social Security trust funds; also counted in 028-8006 and 028-8007",
+    "028-0421": "Payment to the Social Security trust funds for military service wage credits; also counted in 028-8006",
     "024-0200": "Payment to the Civil Service Retirement and Disability Fund; also counted in 024-8135",
     "024-0206": "Government payment for annuitants' health benefits; also counted in the Employees Health Benefits Fund",
-    "020-0555": "Interest credited to trust funds; part of gross interest (020-0550), offset by receipts, not cash spent",
-    "020-0556": "Interest credited to expenditure accounts; part of gross interest (020-0550), not cash spent",
-    "020-0557": "Interest credited to federal funds; part of gross interest (020-0550), not cash spent",
+    "019-0540": "Payment to the Foreign Service Retirement and Disability Fund; also counted when the fund pays annuities",
+    "072-1036": "Payment to the Foreign Service Retirement and Disability Fund; also counted when the fund pays annuities",
+    "060-0113": "Federal payment to the Railroad Retirement accounts; also counted when those accounts pay benefits",
+    "010-0941": "Payment to the judiciary retirement trust funds; also counted when the funds pay annuities",
+    "020-1713": "Federal payment to the District of Columbia Judicial Retirement and Survivors Annuity Fund (a federal trust fund)",
+    "020-1714": "Federal payment to the District of Columbia Pension Fund (020-5511); also counted when the fund pays pensions",
+    "016-0178": "Payment to the Unemployment Trust Fund; also counted when the trust fund pays benefits",
+    "018-1001": "Payment to the Postal Service Fund; also counted when the fund spends",
+    "084-0100": "General-fund payment to the Armed Forces Retirement Home trust fund",
+    "015-0333": "Payment to the Radiation Exposure Compensation Trust Fund; also counted when the fund pays claims",
+    "095-1299": "Payment to the Patient-Centered Outcomes Research Trust Fund",
+    "068-0250": "Payment to the Hazardous Substance Superfund (068-8145); also counted when the Superfund spends",
+    "068-0251": "Payment to the Leaking Underground Storage Tank Trust Fund (068-8153)",
+    "075-0147": "Payment to the NIH Innovation Account (CURES Act); also counted when NIH spends it",
+    "075-0148": "Payment to the FDA Innovation Account (CURES Act); also counted when FDA spends it",
+    "069-0149": "General-fund payment to a Highway Trust Fund credit account (upward reestimate)",
+    "069-0250": "Payment to the Airport and Airway Trust Fund",
+    "069-0534": "Payment to the Highway Trust Fund",
+    "011-1750": "General-fund payment to the Trade Enforcement Trust Fund",
+    "095-2726": "Payment to the National Service Trust Fund",
+    "095-0950": "Payment to the Harry S Truman Scholarship Memorial Trust Fund",
+    "095-0900": "Federal payment to the Udall Foundation trust fund",
+    # interest: gross interest on Treasury debt securities (subfunction 901) = 020-0550 plus these three accounts,
+    # which credit interest to government accounts; that interest comes back as receipts of the trust funds and
+    # other accounts (subfunction 902), so net interest (function 900) is far smaller than gross
+    "020-0555": "Interest credited to trust-fund accounts holding Treasury securities: part of gross interest "
+                "(subfunction 901), received back by the trust funds (subfunction 902); not paid to the public",
+    "020-0556": "Interest credited to expenditure accounts holding Treasury securities: part of gross interest "
+                "(subfunction 901), not paid to the public",
+    "020-0557": "Interest credited to federal-fund accounts holding Treasury securities: part of gross interest "
+                "(subfunction 901), not paid to the public",
+    "020-1880": "Interest paid to credit financing accounts (outside the budget totals), offset by interest receipts; "
+                "not paid to the public",
 }
 FUNCTIONS = {
     "050": "National Defense", "150": "International Affairs", "250": "General Science, Space, and Technology",
@@ -317,6 +358,7 @@ def load_omb(year):
     by_agency = {"ba": defaultdict(lambda: defaultdict(float)), "outlays": defaultdict(lambda: defaultdict(float))}
     by_function = {"ba": defaultdict(lambda: defaultdict(float)), "outlays": defaultdict(lambda: defaultdict(float))}
     tac_by_agency = defaultdict(lambda: defaultdict(int))
+    raw_rows = {}
     for g, kind in ((1, "ba"), (2, "outlays")):
         wb, rows = rows_of(d / f"BUDGET-{year}-DB-{g}.xlsx")
         hi = next((i for i, r in enumerate(rows[:10]) if any(str(v or "").strip().lower() == "account name" for v in r)), None)
@@ -331,9 +373,11 @@ def load_omb(year):
         def g_(r, name):
             i = ix.get(name.lower())
             return "" if i is None or i >= len(r) or r[i] is None else str(r[i]).strip()
+        raw_rows[kind] = 0
         for r in rows[hi + 1:]:
             if not any(r):
                 continue
+            raw_rows[kind] += 1
             code, name, agency = g_(r, "Account Code"), g_(r, "Account Name"), g_(r, "Agency Name")
             tac, cgac = g_(r, "Treasury Agency Code"), g_(r, "CGAC Agency Code")
             sub_code, bea = g_(r, "Subfunction Code"), g_(r, "BEA Category")
@@ -366,7 +410,13 @@ def load_omb(year):
                 by_function[kind][fn][y] += v
         wb.close()
     actual = year - 2
-    modal_tac = {ag: max(c, key=c.get) for ag, c in tac_by_agency.items()}
+    # an agency's usual Treasury code is used for accounts that have none only when it covers at least 90%
+    # of that agency's rows (agencies such as Legislative Branch or VA mix several codes)
+    modal_tac = {}
+    for ag, c in tac_by_agency.items():
+        best = max(c, key=c.get)
+        if c[best] >= 0.9 * sum(c.values()):
+            modal_tac[ag] = best
     out = []
     for a in acc.values():
         if not a["ba"] and not a["outlays"]:
@@ -377,26 +427,69 @@ def load_omb(year):
         elif a["cgac"]:
             a["tac"], a["tac_source"] = a["cgac"], "cgac"
         elif a["agency_code"] in modal_tac:
-            # neither code is filled on any row (e.g. VA Burial benefits): use the agency's usual code
+            # neither code is filled on any row: use the agency's usual code (shown as inferred, never linked)
             a["tac"], a["tac_source"] = modal_tac[a["agency_code"]], "inferred"
         else:
             a["tac_source"] = ""
         a["account_type"] = classify_account(a, actual)
         main = code[:4] if a["account_type"] == "expenditure" and len(code) == 6 else code   # 4930xx -> 4930
         a["federal_account"] = f"{a['tac']}-{main}" if a["tac"] and main else ""
-        a["linkable"] = (a["account_type"] == "expenditure" and a["tac_source"] in ("treasury", "cgac")
+        a["note"] = ""
+        out.append(a)
+    # an inferred code must not collide with a real one (e.g. VA's vocational rehabilitation loans would become
+    # 036-0140, which is Medical Community Care): then no code is better than a wrong one
+    real = {a["federal_account"] for a in out if a["tac_source"] in ("treasury", "cgac")}
+    for a in out:
+        if a["tac_source"] == "inferred" and a["federal_account"] in real:
+            a["tac"], a["tac_source"], a["federal_account"] = "", "", ""
+    out = merge_bureau_splits(out, actual)
+    for a in out:
+        main = a["federal_account"].split("-")[-1] if a["federal_account"] else ""
+        # only codes present in OMB's Treasury Agency Code column are linked (not CGAC, not inferred)
+        a["linkable"] = (a["account_type"] == "expenditure" and a["tac_source"] == "treasury"
                          and re.fullmatch(r"\d{3}-\d{4}", a["federal_account"]) is not None
                          and a["tac"] not in ("000", "099") and not main.startswith("99"))
         a["intragov"] = INTRAGOV.get(a["federal_account"], "")
         active = [y for y in set(a["ba"]) | set(a["outlays"]) if a["ba"].get(y) or a["outlays"].get(y)]
         a["last_active_year"] = max(active) if active else None
+        a["subfunction_codes"] = sorted({x.split(" ")[0] for x in a["subfunctions"] if x and x[:3].isdigit()})
         a["subfunctions"] = "|".join(sorted(x for x in a["subfunctions"] if x))
         a["bea"] = "|".join(sorted(x for x in a["bea"] if x))
         a["onoff"] = "|".join(sorted(x for x in a["onoff"] if x))
-        out.append(a)
     log(f"omb: {len(out):,} accounts, years {min(years_all)}-{max(years_all)}")
-    totals = {"raw": raw_total, "by_agency": by_agency, "by_function": by_function}
+    totals = {"raw": raw_total, "by_agency": by_agency, "by_function": by_function, "raw_rows": raw_rows}
     return out, sorted(years_all), measure_years, totals
+
+
+def merge_bureau_splits(accounts, actual):
+    """OMB lists an account under each bureau it has belonged to (e.g. 075-0321 moved between HHS bureaus):
+    the rows share a Treasury account and a name. Combine them so the history is not cut; the latest bureau
+    is kept and the others are noted. The five working capital funds that share 097-4930 have different
+    names and stay separate."""
+    groups = defaultdict(list)
+    for a in accounts:
+        k = (a["federal_account"], a["account"].strip().lower()) if a["federal_account"] and a["account_type"] != "receipt" else id(a)
+        groups[k].append(a)
+    out = []
+    for g in groups.values():
+        if len(g) == 1:
+            out.append(g[0])
+            continue
+        last = lambda a: max([y for y in set(a["ba"]) | set(a["outlays"]) if a["ba"].get(y) or a["outlays"].get(y)] or [0])  # noqa: E731
+        g.sort(key=last, reverse=True)
+        m = g[0]
+        for o in g[1:]:
+            for k in ("ba", "outlays", "ba_mand", "outlays_mand"):
+                for y, v in o[k].items():
+                    m[k][y] = m[k].get(y, 0.0) + v
+            for k in ("subfunctions", "bea", "onoff"):
+                m[k] |= o[k]
+        others = sorted({o["bureau"] for o in g[1:] if o["bureau"] != m["bureau"]})
+        m["note"] = (f"Combined with the same Treasury account listed under {', '.join(others)} in earlier years"
+                     if others else "Combined from several OMB rows with the same Treasury account and name")
+        m["account_type"] = classify_account(m, actual)
+        out.append(m)
+    return out
 
 
 def classify_account(a, actual_year):
@@ -505,7 +598,10 @@ def load_dod(year):
             amt, qty = [], []
             for i, h in enumerate(hdr):
                 if re.match(r"fy ?20\d\d", h.lower()):
-                    (qty if "quantity" in h.lower() else amt).append((norm_col(h), i))
+                    n = norm_col(h)
+                    if re.fullmatch(rf"FY {year} Mandatory", n):   # P-1 says 'Mandatory', the others 'Mandatory Request'
+                        n += " Request"
+                    (qty if "quantity" in h.lower() else amt).append((n, i))
             for h, _ in amt:
                 if h not in cols_seen:
                     cols_seen.append(h)
@@ -566,6 +662,11 @@ def load_dod(year):
                 tgt[c] = tgt.get(c, 0) + v
     lines = list(merged.values())
     for l in lines:
+        # M-1 titles some lines with just the service or personnel account ('Navy', 'Military Personnel, Army'):
+        # give them a descriptive title from the account and budget activity (the CSV keeps the source title)
+        l["display_title"] = (f"{l['account_title']} — {l['budget_activity']}"
+                              if BARE_TITLE.fullmatch(l["title"]) and l["account_title"] and l["account_title"] != l["title"]
+                              else l["title"])
         l["split"] = split_amounts(l, ex_cols.get(l["exhibit"], []), year)
         l["zero"] = all(not v for part in l["split"] for v in part if v is not None)
     mark_memo(lines, year)
@@ -575,6 +676,46 @@ def load_dod(year):
 
 
 SPLIT_PARTS = ("total", "disc", "mand", "plan")
+BARE_TITLE = re.compile(r"(Army|Navy|Air Force|Marine Corps|Space Force|(Military|Reserve|National Guard) Personnel, .+)")
+
+
+def apply_c1_split(lines, accounts, dod_year, omb_year):
+    """The C-1 exhibit has no discretionary/mandatory columns. OMB's database has the split by account (BEA
+    category). Where OMB shows no mandatory money in a C-1 account for a year, every project in it is
+    discretionary (discretionary = total). Where it does (the FY2027 family-housing request), the split exists
+    only at account level: the projects' parts stay null and the account-level split from OMB is published.
+    -> list of account-level rows {federal_account, account, years, omb_ba, omb_ba_mandatory, c1_lines}."""
+    if dod_year != omb_year:
+        return []
+    acct = {}
+    for a in accounts:
+        if a["account_type"] in ("expenditure", "proposed") and a["federal_account"]:
+            m = acct.setdefault(a["federal_account"], {"account": a["account"], "ba": defaultdict(float), "mand": defaultdict(float)})
+            for y, v in a["ba"].items():
+                m["ba"][y] += v
+            for y, v in a["ba_mand"].items():
+                m["mand"][y] += v
+    ys = (dod_year - 2, dod_year - 1, dod_year)
+    rows = {}
+    for l in lines:
+        if l["exhibit"] != "C-1":
+            continue
+        a = acct.get(l["federal_account"])
+        for yi, y in enumerate(ys):
+            t = l["split"][yi][0]
+            if t is None or a is None:
+                continue
+            if abs(a["mand"].get(y, 0)) < 0.5:
+                l["split"][yi][1], l["split"][yi][2] = t, 0
+            else:
+                l["c1_account_split"] = True
+        if a is not None:
+            r = rows.setdefault(l["federal_account"], {"federal_account": l["federal_account"], "account": a["account"],
+                                                       "years": list(ys), "omb_ba": [round(a["ba"].get(y, 0)) for y in ys],
+                                                       "omb_ba_mandatory": [round(a["mand"].get(y, 0)) for y in ys],
+                                                       "c1_lines_request": 0})
+            r["c1_lines_request"] += l["split"][2][0] or 0
+    return sorted(rows.values(), key=lambda r: -abs(r["omb_ba"][2]))
 
 
 def split_amounts(l, cols, year):
@@ -674,7 +815,7 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
                          a["account_code"], a["tac_source"], a["account_type"], int(a["linkable"]), a["subfunctions"],
                          a["bea"], a["onoff"], a["last_active_year"], a["intragov"],
                          [round(a["ba"].get(y, 0)) for y in idx_years], [round(a["outlays"].get(y, 0)) for y in idx_years],
-                         mixed(a, "ba"), mixed(a, "outlays")])
+                         mixed(a, "ba"), mixed(a, "outlays"), a["subfunction_codes"], a["note"]])
         sel = [actual, omb_year - 1, omb_year]
 
         def tot(src):
@@ -686,7 +827,8 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
             "units": "thousands of dollars", "source": OMB_PAGE.format(y=omb_year),
             "fields": ["agency", "bureau", "account", "federal_account", "agency_code", "bureau_code", "account_code",
                        "tac_source", "account_type", "linkable", "subfunctions", "bea", "on_off_budget",
-                       "last_active_year", "intragov", "ba", "outlays", "ba_mandatory", "outlays_mandatory"],
+                       "last_active_year", "intragov", "ba", "outlays", "ba_mandatory", "outlays_mandatory",
+                       "subfunction_codes", "note"],
             "rows": rows,
             "functions": FUNCTIONS,
             # net of everything in the database (offsetting receipts included): the official totals
@@ -701,13 +843,16 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
         for t in ("expenditure", "receipt", "allowance", "proposed"):
             rec[f"outlays_{t}_rows"] = round(sum(a["outlays"].get(actual, 0) for a in accounts if a["account_type"] == t))
         rec["outlays_intragovernmental_payment_rows"] = round(sum(a["outlays"].get(actual, 0) for a in accounts if a["intragov"]))
+        rec["estimate_year"] = omb_year - 1
+        rec["outlays_official_total_estimate_year"] = round(totals["raw"]["outlays"].get(omb_year - 1, 0))
         rec["request_year"] = omb_year
         rec["outlays_official_total_request_year"] = round(totals["raw"]["outlays"].get(omb_year, 0))
         rec["outlays_expenditure_rows_request_year"] = round(sum(a["outlays"].get(omb_year, 0) for a in accounts if a["account_type"] == "expenditure"))
         idx["reconciliation"]["omb"] = rec
-        idx["sources"]["omb"] = {**omb_src, "selected_years": sel}
+        idx["sources"]["omb"] = {**omb_src, "selected_years": sel, "raw_rows": totals["raw_rows"]}
 
     stale_dod = False
+    c1_accounts = apply_c1_split(lines, accounts, dod_year, omb_year) if lines else []
     if lines:
         labels = [f"FY{dod_year - 2} actual", f"FY{dod_year - 1} enacted", f"FY{dod_year} request"]
         drows = []
@@ -718,9 +863,11 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
                    if any(c.startswith(f"FY {y}") and "total" in c.lower() for c in l["quantities"]) else None
                    for y in (dod_year - 2, dod_year - 1, dod_year)]
             fa = l["federal_account"]
+            note = ("C-1 has no discretionary/mandatory columns and OMB shows mandatory money in this account: "
+                    "the split is available only at account level (OMB)") if l.get("c1_account_split") else ""
             drows.append([l["exhibit"], l["account"], l["account_title"], l["organization"], l["budget_activity"],
-                          l["line_id"], l["title"], fa, int(bool(fa in fa_omb and fa_omb[fa]["linkable"])),
-                          l["memo"], l["classification"], l["split"], qty if any(q is not None for q in qty) else None])
+                          l["line_id"], l["display_title"], fa, int(bool(fa in fa_omb and fa_omb[fa]["linkable"])),
+                          l["memo"], l["classification"], l["split"], qty if any(q is not None for q in qty) else None, note])
         idx["dod"] = {
             "budget": dod_year, "units": "thousands of dollars", "columns": labels,
             "parts": list(SPLIT_PARTS),
@@ -728,8 +875,12 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
                             "plan": "P.L. 119-21 spend plan"},
             "source_columns": ex_cols, "source": DOD_PAGE.format(h=dod_host, y=dod_year), "stale": False,
             "fields": ["exhibit", "account", "account_title", "organization", "budget_activity", "line_id", "title",
-                       "federal_account", "linkable", "memo", "classification", "amounts", "quantities"],
+                       "federal_account", "linkable", "memo", "classification", "amounts", "quantities", "note"],
             "rows": drows,
+            # C-1 military construction by account, with OMB's discretionary/mandatory split (OMB budget authority)
+            "c1_accounts": c1_accounts,
+            "has_quantities": any(r[12] for r in drows),
+            "has_cost_types": any(l["cost"] for l in lines),
         }
         idx["sources"]["dod"] = dod_src
         idx["reconciliation"]["dod_vs_omb"] = tieout(lines, accounts, dod_year, omb_year)
@@ -762,10 +913,10 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
     qty_cols = sorted({c for l in lines for c in l["quantities"]})
     gz_csv(OUT / "defense_lines.csv.gz",
            ["exhibit", "account", "account_title", "organization", "budget_activity", "subactivity", "line_number",
-            "line_id", "title", "classification", "federal_account", "memo", "all_zero", "cost_type_parts"]
+            "line_id", "title", "display_title", "classification", "federal_account", "memo", "all_zero", "cost_type_parts"]
            + dod_cols + cost_cols + qty_cols,
            [[l[k] for k in ("exhibit", "account", "account_title", "organization", "budget_activity", "subactivity",
-                            "line_number", "line_id", "title", "classification", "federal_account", "memo")]
+                            "line_number", "line_id", "title", "display_title", "classification", "federal_account", "memo")]
             + [int(l["zero"]), l["n_parts"]]
             + [round(l["amounts"][c]) if c in l["amounts"] else "" for c in dod_cols]
             + [cost_value(l, y, c) for y in (dod_year - 2, dod_year - 1, dod_year)
@@ -795,8 +946,18 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
         "dod_exhibits_missing": ", ".join(dod_src.get("missing", [])),
         "dod_lines_by_exhibit": {e: sum(l["exhibit"] == e for l in live) for e in sorted({l["exhibit"] for l in live})},
         "dod_request_total_usd": round(sum(headline_total(l) for l in counted) * 1000),
-        "dod_request_discretionary_usd": round(sum(l["split"][2][1] or 0 for l in counted) * 1000),
-        "dod_request_mandatory_usd": round(sum(l["split"][2][2] or 0 for l in counted) * 1000),
+        # C-1 projects are discretionary where OMB shows no mandatory money in their account; where it does
+        # (family housing, FY2027), the split comes from OMB at account level
+        "dod_request_discretionary_usd": round((sum(l["split"][2][1] or 0 for l in counted)
+                                                + sum(r["omb_ba"][2] - r["omb_ba_mandatory"][2] for r in c1_accounts
+                                                      if r["omb_ba_mandatory"][2])) * 1000),
+        "dod_request_mandatory_usd": round((sum(l["split"][2][2] or 0 for l in counted)
+                                            + sum(r["omb_ba_mandatory"][2] for r in c1_accounts)) * 1000),
+        "dod_request_discretionary_excl_c1_usd": round(sum(l["split"][2][1] or 0 for l in counted if l["exhibit"] != "C-1") * 1000),
+        "c1_request_total_usd": round(sum(headline_total(l) for l in counted if l["exhibit"] == "C-1") * 1000),
+        "c1_request_mandatory_omb_usd": round(sum(r["omb_ba_mandatory"][2] for r in c1_accounts) * 1000),
+        "c1_fy_estimate_omb_budget_authority_usd": round(sum(r["omb_ba"][1] for r in c1_accounts) * 1000),
+        "dod_exhibit_tieout_vs_omb": exhibit_tieout(lines, accounts, dod_year, omb_year),
         "dod_enacted_spend_plan_usd": round(sum(l["split"][1][3] or 0 for l in counted) * 1000),
         "dod_request_by_exhibit_usd": {e: round(sum(headline_total(l) for l in counted if l["exhibit"] == e) * 1000)
                                        for e in sorted({l["exhibit"] for l in counted})},
@@ -804,13 +965,70 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
         "dod_unmapped_accounts": ", ".join(sorted({f"{l['account']}->{l['federal_account'] or '?'}" for l in live
                                                    if l["federal_account"] not in fa_omb and l["federal_account"] not in DOD_FA_EXCEPTIONS})),
         "dod_displayed_total_mismatches": displayed_mismatches(displayed),
+        "omb_raw_rows": sum(totals.get("raw_rows", {}).values()) if accounts else 0,
+        "omb_index_share_cgac_or_inferred": round(sum(a["tac_source"] in ("cgac", "inferred") for a in in_index
+                                                      if (a["last_active_year"] or 0) >= (actual or 0)) /
+                                                  max(1, sum(1 for a in in_index if (a["last_active_year"] or 0) >= (actual or 0))), 4),
+        "omb_index_without_treasury_code_in_file": sum(a["tac_source"] != "treasury" for a in in_index),
+        "treasury_mts_outlays_actual_year_usd": treasury_full_year_outlays(actual) if accounts else None,
         "omb_index_rows_without_any_amount": sum(1 for a in in_index if not any(a["ba"].get(y) for y in idx_years)
                                                  and not any(a["outlays"].get(y) for y in idx_years)),
         "previous_omb_rows": len(((prev or {}).get("omb") or {}).get("rows", [])),
         "previous_dod_rows": len(((prev or {}).get("dod") or {}).get("rows", [])),
+        **previous_anchors(actual),
         "index_bytes": (OUT / "index.json").stat().st_size,
     }
     return stats
+
+
+def previous_anchors(actual):
+    """Figures from the last published build (results/stats.json next to the previous index)."""
+    try:
+        p = json.loads((PREVIOUS.parent / "stats.json").read_text())
+    except Exception:  # noqa: BLE001
+        return {"previous_actual_outlays_usd": None, "previous_actual_ba_usd": None, "previous_omb_raw_rows": None}
+    same_year = p.get("omb_budget_year") and actual and int(p["omb_budget_year"]) - 2 == actual
+    return {"previous_actual_outlays_usd": p.get(f"total_outlays_fy{actual}_usd") if same_year else None,
+            "previous_actual_ba_usd": p.get(f"total_budget_authority_fy{actual}_usd") if same_year else None,
+            "previous_omb_raw_rows": p.get("omb_raw_rows") if same_year else None}
+
+
+def treasury_full_year_outlays(fy):
+    """Total outlays for a closed fiscal year from the Monthly Treasury Statement (September issue), in dollars;
+    None when the Treasury API cannot be reached (offline builds, blocked networks)."""
+    if OFFLINE or not fy:
+        return None
+    try:
+        s = session()
+        r = s.get("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/mts/mts_table_1",
+                  params={"filter": f"classification_desc:eq:Year-to-Date,record_date:eq:{fy}-09-30", "page[size]": "20"}, timeout=30)
+        rows = [x for x in r.json().get("data", []) if x.get("record_date") == f"{fy}-09-30"]
+        best = max(rows, key=lambda x: float(x.get("src_line_nbr") or 0))
+        return round(float(best["current_month_gross_outly_amt"]))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def exhibit_tieout(lines, accounts, dod_year, omb_year):
+    """Request-year total of each exhibit vs OMB budget authority of the accounts it covers (accounts shared with
+    another exhibit are left out). Shifts between accounts inside one exhibit cancel out; a mis-summed exhibit
+    (e.g. P-1 cost types counted twice) does not. -> {exhibit: percent difference}"""
+    if dod_year != omb_year or not lines:
+        return {}
+    ba = defaultdict(float)
+    for a in accounts:
+        if a["account_type"] in ("expenditure", "proposed") and a["federal_account"]:
+            ba[a["federal_account"]] += a["ba"].get(dod_year, 0)
+    live = [l for l in lines if not l["memo"] and not l["zero"]]
+    out = {}
+    for ex in sorted({l["exhibit"] for l in live}):
+        fas = {l["federal_account"] for l in live if l["exhibit"] == ex}
+        shared = {fa for fa in fas if any(l["exhibit"] != ex and l["federal_account"] == fa for l in live)}
+        dod = sum(headline_total(l) for l in live if l["exhibit"] == ex and l["federal_account"] not in shared)
+        omb = sum(ba[fa] for fa in fas - shared)
+        if omb:
+            out[ex] = round(100 * (dod - omb) / abs(omb), 3)
+    return out
 
 
 def upgrade_dod_block(prev):
@@ -820,12 +1038,12 @@ def upgrade_dod_block(prev):
     try:
         if prev.get("schema") or d["fields"][-1] != "amounts":
             return False
-        d["rows"] = [[ex, acct, at, org, ba, lid, title, fa, 0, "", "", [[v, None, None, None] for v in vals], None]
+        d["rows"] = [[ex, acct, at, org, ba, lid, title, fa, 0, "", "", [[v, None, None, None] for v in vals], None, ""]
                      for ex, acct, at, org, ba, lid, title, fa, vals in d["rows"]]
     except (KeyError, ValueError, TypeError):
         return False
     d["fields"] = ["exhibit", "account", "account_title", "organization", "budget_activity", "line_id", "title",
-                   "federal_account", "linkable", "memo", "classification", "amounts", "quantities"]
+                   "federal_account", "linkable", "memo", "classification", "amounts", "quantities", "note"]
     d["parts"] = list(SPLIT_PARTS)
     d["part_labels"] = {"total": "total", "disc": "discretionary", "mand": "mandatory / reconciliation",
                         "plan": "P.L. 119-21 spend plan"}
@@ -916,6 +1134,21 @@ def validate(stats, selftest=False):
             not prev_o or stats["omb_accounts_in_index"] >= prev_o * (1 - MAX_ROW_DROP),
         f"defense rows did not drop more than {MAX_ROW_DROP:.0%} since the last publish":
             not prev_d or stats["dod_lines"] >= prev_d * (1 - MAX_ROW_DROP),
+        # anchors: an actual year's totals do not change between builds of the same budget
+        f"FY{a} outlays within 1% of the last published build (same budget year)":
+            not stats["previous_actual_outlays_usd"] or abs(off_t - stats["previous_actual_outlays_usd"]) <= abs(stats["previous_actual_outlays_usd"]) * 0.01,
+        f"FY{a} budget authority within 1% of the last published build (same budget year)":
+            not stats["previous_actual_ba_usd"] or abs(stats.get(f"total_budget_authority_fy{a}_usd", 0) - stats["previous_actual_ba_usd"])
+            <= abs(stats["previous_actual_ba_usd"]) * 0.01,
+        "OMB source row count did not drop more than 2% since the last build":
+            not stats["previous_omb_raw_rows"] or stats["omb_raw_rows"] >= stats["previous_omb_raw_rows"] * 0.98,
+        f"FY{a} outlays within 1% of the Treasury's Monthly Treasury Statement (when reachable)":
+            not stats["treasury_mts_outlays_actual_year_usd"] or abs(off_t - stats["treasury_mts_outlays_actual_year_usd"])
+            <= stats["treasury_mts_outlays_actual_year_usd"] * 0.01,
+        "at most 1% of active accounts use a CGAC or inferred Treasury code (OMB's code column is filled)":
+            selftest or stats["omb_index_share_cgac_or_inferred"] <= 0.01,
+        "each defense exhibit's request within 1% of OMB budget authority for its accounts (same budget year)":
+            selftest or stats["dod_stale"] or all(abs(v) <= 1.0 for v in stats["dod_exhibit_tieout_vs_omb"].values()),
     }
     return checks
 
@@ -943,6 +1176,8 @@ def write_report(stats, checks):
         warn.append(f"- Defense exhibits not available this run: {stats['dod_exhibits_missing']} (their lines are absent)")
     if stats.get("sources_missing_this_run", "none") != "none":
         warn.append(f"- Sources missing this run: {stats['sources_missing_this_run']}")
+    if not stats.get("treasury_mts_outlays_actual_year_usd"):
+        warn.append("- Treasury's Monthly Treasury Statement not reachable (or offline build): the outlays anchor was not checked")
     if stats.get("omb_treasury_code_inferred"):
         warn.append(f"- Treasury agency code inferred (blank in OMB's file): {stats['omb_treasury_code_inferred']}")
     if warn:
@@ -973,6 +1208,8 @@ def main():
         return selftest()
     missing = []
     if a.offline:
+        global OFFLINE
+        OFFLINE = True
         o = sorted((RAW / "omb").glob("BUDGET-*-DB-1.xlsx"))
         omb = int(re.search(r"BUDGET-(\d{4})", o[-1].name).group(1)) if o and not a.skip_omb else None
         dd = sorted((RAW / "dod").glob("FY*_*.xlsx"))
@@ -993,7 +1230,8 @@ def main():
 # Self-test: synthetic files with the real layouts (headers copied from the FY2027 releases)
 # --------------------------------------------------------------------------------------
 def selftest():
-    global DATA, RAW, OUT, PREVIOUS
+    global DATA, RAW, OUT, PREVIOUS, OFFLINE
+    OFFLINE = True
     import tempfile
     import openpyxl
     tmp = Path(tempfile.mkdtemp(prefix="budget_selftest_"))
@@ -1028,6 +1266,11 @@ def selftest():
         ["015", "Department of Justice", "10", "FBI", "0200", "Salaries and Expenses, FBI", "15", "015", "751", "Federal law enforcement", "Discretionary", series(11000000)],
         ["029", "Department of Veterans Affairs", "25", "Benefits Programs", "0102", "Compensation and pensions", "36", "036", "701", "Income security for veterans", "Mandatory", series(190000000)],
         ["029", "Department of Veterans Affairs", "25", "Benefits Programs", "0139", "Burial benefits", "", "", "701", "Income security for veterans", "Mandatory", series(386000)],
+        ["029", "Department of Veterans Affairs", "25", "Benefits Programs", "0102", "Vocational rehabilitation loans", "", "", "702", "Veterans education", "Mandatory", series(1000)],
+        ["029", "Department of Veterans Affairs", "30", "Departmental", "0110", "CGAC-only account", "", "036", "703", "Hospital and medical care for veterans", "Discretionary", series(2000)],
+        ["009", HHS, "15", "Health Resources and Services Administration", "0321", "Maternal, Infant, and Early Childhood Home Visiting Programs", "75", "075", "551", "Health care services", "Mandatory", series(400000, 2000, 2020)],
+        ["009", HHS, "17", "Administration for a Healthy America", "0321", "Maternal, Infant, and Early Childhood Home Visiting Programs", "75", "075", "551", "Health care services", "Mandatory", series(500000, 2021, 2031)],
+        ["007", DOD, "05", "Military Personnel", "1000", "Medicare-Eligible Retiree Health Fund Contribution, Navy", "17", "017", "051", "Department of Defense-Military", "Mandatory", series(2500000)],
         ["184", "International Assistance Programs", "10", "Multilateral Assistance", "0082", "Contribution to the African Development Bank", "", "", "151", "International development", "Discretionary", series(0)],
         ["184", "International Assistance Programs", "10", "Multilateral Assistance", "0082", "Contribution to the African Development Bank", "20", "020", "151", "International development", "Discretionary", series(252000)],
         ["999", "Allowances", "00", "Allowances", "9034", "Adjustment to Certain Accounts", "99", "099", "920", "Allowances", "Discretionary", series(-8000000, 2027)],
@@ -1108,6 +1351,15 @@ def selftest():
     ws.append(["493005D", "Working Capital Fund, Defense-Wide", "DLA", "01", "Supply", "1", "WC01", "Working Capital Fund, DLA",
                1000, 1000, 2000, 500, 2500, 3000, 700, 3700])
     wb.save(RAW / "dod" / f"FY{y}_rf1.xlsx")
+    m1h = ["Account", "Account Title", "Organization", "Budget Activity", "Budget Activity Title", "Line Number", "BSA",
+           "Budget SubActivity (BSA) Title", "FY 2025 Actuals", "FY 2025 Total", "FY 2026 Discretionary Enacted",
+           "FY 2026 Total", "FY 2027 Discretionary Request", "FY 2027 Total"]
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(m1h)
+    ws.append(["1000N", "Medicare-Eligible Retiree Health Fund Contribution, Navy", "N", "01", "Health care contribution - Enlisted",
+               "300", "300", "Navy", 2000000, 2000000, 2100000, 2100000, 2500000, 2500000])
+    wb.save(RAW / "dod" / f"FY{y}_m1.xlsx")
     c1h = ["Account", "Account Title", "Budget Activity", "Budget Activity Title", "Organization", "State Country",
            "State Country Title", "Fiscal Year", "Facility Category Title", "Location Title", "Construction Project",
            "Construction Project Title", "Classification", "FY2027 Authorization Amount", "FY2027 Appropriation Amount",
@@ -1126,9 +1378,9 @@ def selftest():
     ws2.append(["0810A", "Environmental Restoration, Army", "01", "Restoration", "A", "US", "United States", "2027",
                 "Other", "Various", "ER001", "Environmental restoration projects", "U", 5000, 5000, 5000])
     wb.save(RAW / "dod" / f"FY{y}_c1.xlsx")
-    write_source("dod", {"year": y, "host": DOD_HOSTS[0], "exhibits": ["r1", "o1", "p1", "c1", "rf1"],
-                         "via": {"r1": "live", "o1": "live", "p1": "archive", "c1": "live", "rf1": "seed"},
-                         "as_of": {}, "missing": ["m1"]})
+    write_source("dod", {"year": y, "host": DOD_HOSTS[0], "exhibits": ["r1", "o1", "p1", "c1", "rf1", "m1"],
+                         "via": {"r1": "live", "o1": "live", "p1": "archive", "c1": "live", "rf1": "seed", "m1": "live"},
+                         "as_of": {}, "missing": []})
     ok = build(y, y, [], DOD_HOSTS[0], selftest=True)
     idx = json.loads((OUT / "index.json").read_text())
     om, dd = idx["omb"], idx["dod"]
@@ -1186,8 +1438,24 @@ def selftest():
             and lines["Hypersonic defense"][D["amounts"]][2] == [550000, 450000, 100000, None],
         "RF-1 mandatory enacted and reconciliation request are 'mandatory'": t("Working Capital Fund, DLA", 1, "mand") == 500
             and t("Working Capital Fund, DLA", 2, "mand") == 700,
-        "C-1: null (not 0) for years the exhibit does not report, no invented split":
-            next(r for r in dd["rows"] if "Grafenwoehr" in r[D["title"]])[D["amounts"]] == [[None] * 4, [None] * 4, [60000, None, None, None]],
+        "C-1: null (not 0) for years the exhibit does not report; discretionary = total where OMB shows no mandatory":
+            next(r for r in dd["rows"] if "Grafenwoehr" in r[D["title"]])[D["amounts"]] == [[None] * 4, [None] * 4, [60000, 60000, 0, None]],
+        "C-1 account-level split from OMB published": any(r["federal_account"] == "021-2050" for r in dd["c1_accounts"]),
+        "P-1 'FY 2027 Mandatory' normalised to 'FY 2027 Mandatory Request'": "FY 2027 Mandatory Request" in dd["source_columns"]["P-1"],
+        "M-1 line titled only 'Navy' gets a descriptive title (CSV keeps the source title)":
+            any(r[D["title"]].startswith("Medicare-Eligible Retiree Health Fund Contribution, Navy — ") for r in dd["rows"])
+            and any(r["title"] == "Navy" for r in dcsv),
+        "inferred code that would collide with a real account is left blank":
+            by_name["Vocational rehabilitation loans"][F["federal_account"]] == "" and by_name["Vocational rehabilitation loans"][F["linkable"]] == 0,
+        "CGAC-only code is used but never linked": by_name["CGAC-only account"][F["tac_source"]] == "cgac"
+            and by_name["CGAC-only account"][F["linkable"]] == 0,
+        "same Treasury account and name under two bureaus combined, history continuous":
+            sum(r[F["account"]].startswith("Maternal, Infant") for r in om["rows"]) == 1
+            and by_name["Maternal, Infant, and Early Childhood Home Visiting Programs"][F["ba"]][om["years"].index(2010)] == 400000
+            and by_name["Maternal, Infant, and Early Childhood Home Visiting Programs"][F["ba"]][om["years"].index(2025)] == 500000
+            and "earlier years" in by_name["Maternal, Infant, and Early Childhood Home Visiting Programs"][F["note"]],
+        "MERHFC contribution accounts tagged intragovernmental": "097-5472" in by_name["Medicare-Eligible Retiree Health Fund Contribution, Navy"][F["intragov"]],
+        "subfunction codes listed": by_name["Grants to States for Medicaid"][F["subfunction_codes"]] == ["551"],
         "C-1 request-year sheet only, with location": any("Grafenwoehr" in x for x in lines) and not any("Old project" in x for x in lines),
         "DoD account mapped to federal account": lines["F-35"][D["federal_account"]] == "057-3010" and lines["F-35 C2D2"][D["federal_account"]] == "057-3600",
         "crosswalk: 0810A -> 097-0810, 493005D -> 097-4930":
@@ -1201,6 +1469,23 @@ def selftest():
         "source channels recorded": idx["sources"]["dod"]["via"]["p1"] == "archive" and idx["sources"]["omb"]["channel"] == "seed",
         "CSV downloads written": (OUT / "budget_accounts.csv.gz").stat().st_size > 100 and (OUT / "defense_lines.csv.gz").exists(),
     }
+    # exhibit-level tie-out catches a mis-summed exhibit (e.g. P-1 cost types counted twice)
+    fake = [{"exhibit": "P-1", "federal_account": "057-3010", "memo": "", "zero": False, "split": [[0] * 4, [0] * 4, [v, v, 0, None]]}
+            for v in (10_000_000, 10_000_000)]
+    acc = [{"account_type": "expenditure", "federal_account": "057-3010", "ba": {2027: 10_000_000}}]
+    tests["exhibit tie-out: matching P-1 passes, double-counted P-1 fails"] = \
+        abs(exhibit_tieout(fake[:1], acc, 2027, 2027)["P-1"]) <= 1 and abs(exhibit_tieout(fake, acc, 2027, 2027)["P-1"]) > 1
+    # anchors: a published FY2025 outlays total that differs by more than 1% fails the build
+    (tmp / "anchor").mkdir()
+    (tmp / "anchor" / "stats.json").write_text(json.dumps({"omb_budget_year": 2027, "total_outlays_fy2025_usd": 1,
+                                                           "omb_raw_rows": 10 ** 6}))
+    PREVIOUS, out_keep, OUT = tmp / "anchor" / "index.json", OUT, tmp / "anchor_out"
+    st = write_outputs(*load_omb(y), y, [], [], {}, {}, None, [], DOD_HOSTS[0])
+    OUT = out_keep
+    chk = validate(st, selftest=True)
+    tests["anchor: FY2025 outlays far from the last build fail"] = not chk["FY2025 outlays within 1% of the last published build (same budget year)"]
+    tests["anchor: OMB source rows far below the last build fail"] = not chk["OMB source row count did not drop more than 2% since the last build"]
+    PREVIOUS = tmp / "none.json"
     # FS-1: a run without defense exhibits keeps the published defense block (marked stale) ...
     shutil.copy(OUT / "index.json", tmp / "published.json")
     PREVIOUS = tmp / "published.json"
