@@ -61,6 +61,9 @@ deterministically, so rebuilding from the same source spreadsheets gives the sam
 - Validation tie-outs fail the build on implausible or inconsistent data (see README: “Validation and
   data-integrity checks”): totals must reconcile with the source database, defense parts must add up to the
   exhibit totals, row counts may not collapse, and every defense account must map to an OMB account.
+- The previous publish that every comparison relies on is itself verified against its `SHA256SUMS` before use;
+  a mismatch, a missing file, or a budget-year disagreement fails the build (fail closed). Only an explicit first
+  build (`BUDGET_FIRST_BUILD=1`, nothing published yet) runs without one.
 - Anti-tampering anchors on the OMB source: the SHA-256 of the source files is recorded in every build. An
   unchanged file must reproduce every account and year exactly; a changed file for the same budget year may not
   move any agency's total by more than 0.5% or $1B in any year; duplicated source rows fail. Only the owner can
