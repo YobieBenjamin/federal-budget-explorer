@@ -1,3 +1,8 @@
-openpyxl>=3.1
-requests>=2.31
-defusedxml>=0.7  # openpyxl uses it to refuse malicious XML in downloaded spreadsheets
+openpyxl==3.1.5
+requests==2.34.2
+defusedxml==0.7.1  # openpyxl uses it to refuse malicious XML in downloaded spreadsheets
+et_xmlfile==2.0.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.20
+urllib3==2.8.0
