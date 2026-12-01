@@ -286,7 +286,7 @@ def fed_account_from_dod(acct):
 
 def load_dod(year):
     d = RAW / "dod"
-    lines, cols_seen = [], []
+    lines, cols_seen, ex_kc = [], [], {}
     for e, label in EXHIBITS.items():
         f = d / f"FY{year}_{e}.xlsx"
         if not f.exists():
@@ -328,6 +328,8 @@ def load_dod(year):
             for h, _ in amt:
                 if h not in cols_seen:
                     cols_seen.append(h)
+            # headline columns are chosen per exhibit: C-1 calls its total "Total Obligation Authority"
+            ex_kc[e.upper().replace("1", "-1")] = key_cols([h for h, _ in amt], year)
             for r in rows[hi + 1:]:
                 if not r or not str(r[i_acct] or "").strip() or str(r[i_acct]).strip() == "Account":
                     continue
@@ -351,7 +353,7 @@ def load_dod(year):
     # procurement, less prior-year AP ...); sum them, as the official totals do
     merged = {}
     for l in lines:
-        k = (l["exhibit"], l["account"], l["line_id"], l["title"], l["organization"])
+        k = (l["exhibit"], l["account"], l["organization"], l["budget_activity"], l["line_id"], l["title"])
         m = merged.get(k)
         if m is None:
             merged[k] = l
@@ -362,7 +364,7 @@ def load_dod(year):
                 m["amounts"][c] = m["amounts"].get(c, 0) + v
     lines = list(merged.values())
     log(f"dod: {len(lines):,} program lines after combining cost types")
-    return lines, cols_seen
+    return lines, cols_seen, ex_kc
 
 
 def key_cols(cols, year):
@@ -376,13 +378,18 @@ def key_cols(cols, year):
     picked = [(f"FY{year - 2} actual", pick(year - 2, "total", "actual")),
               (f"FY{year - 1} enacted", pick(year - 1, "total", "enacted")),
               (f"FY{year} request", pick(year, "total", "request"))]
-    return [(lbl, c) for lbl, c in picked if c]
+    return picked   # (label, source column or None) — always three, so every exhibit lines up
+
+
+def headline(l, ex_kc):
+    return [round(l["amounts"].get(c, 0)) if c else 0 for _, c in ex_kc.get(l["exhibit"], [])] or [0, 0, 0]
 
 
 # --------------------------------------------------------------------------------------
 # Output + validation
 # --------------------------------------------------------------------------------------
-def write_outputs(accounts, years, omb_year, lines, dod_cols, dod_year, missing, dod_host):
+def write_outputs(accounts, years, omb_year, lines, dod_cols, dod_year, missing, dod_host, ex_kc=None):
+    ex_kc = ex_kc or {}
     OUT.mkdir(parents=True, exist_ok=True)
     idx_years = [y for y in years if y >= FIRST_YEAR]
     built = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
@@ -398,17 +405,18 @@ def write_outputs(accounts, years, omb_year, lines, dod_cols, dod_year, missing,
             "fields": ["agency", "bureau", "account", "federal_account", "subfunctions", "bea", "ba", "outlays"],
             "rows": [[a["agency"], a["bureau"], a["account"], a["federal_account"], a["subfunctions"], a["bea"],
                       [round(a["ba"].get(y, 0)) for y in idx_years], [round(a["outlays"].get(y, 0)) for y in idx_years]]
-                     for a in accounts if not a["receipts_line"]],
+                     for a in accounts if not a["receipts_line"]
+                     and any(a["ba"].get(y) or a["outlays"].get(y) for y in idx_years)],   # skip accounts dormant since 2000
         }
     if lines:
-        kc = key_cols(dod_cols, dod_year)
+        labels = [lbl for lbl, _ in key_cols([], dod_year)]
         idx["dod"] = {
-            "budget": dod_year, "units": "thousands of dollars", "columns": [k for k, _ in kc],
-            "source_columns": [c for _, c in kc], "source": DOD_PAGE.format(h=dod_host, y=dod_year),
+            "budget": dod_year, "units": "thousands of dollars", "columns": labels,
+            "source_columns": {e: [c for _, c in kc] for e, kc in ex_kc.items()}, "source": DOD_PAGE.format(h=dod_host, y=dod_year),
             "fields": ["exhibit", "account", "account_title", "organization", "budget_activity", "line_id", "title",
                        "federal_account", "amounts"],
             "rows": [[l["exhibit"], l["account"], l["account_title"], l["organization"], l["budget_activity"],
-                      l["line_id"], l["title"], l["federal_account"], [round(l["amounts"].get(c, 0)) for _, c in kc]]
+                      l["line_id"], l["title"], l["federal_account"], headline(l, ex_kc)]
                      for l in lines],
         }
     (OUT / "index.json").write_text(json.dumps(idx, separators=(",", ":")))
@@ -441,7 +449,10 @@ def write_outputs(accounts, years, omb_year, lines, dod_cols, dod_year, missing,
         f"total_outlays_fy{omb_year}_requested_usd": round(out_(omb_year)) if accounts else 0,
         "dod_budget_year": dod_year, "dod_lines": len(lines),
         "dod_lines_by_exhibit": {e: sum(l["exhibit"] == e for l in lines) for e in sorted({l["exhibit"] for l in lines})},
-        "dod_request_total_usd": round(sum(l["amounts"].get(c, 0) for l in lines for _, c in key_cols(dod_cols, dod_year)[-1:]) * 1000) if lines else 0,
+        "dod_request_total_usd": round(sum(headline(l, ex_kc)[-1] for l in lines) * 1000) if lines else 0,
+        "dod_request_by_exhibit_usd": {e: round(sum(headline(l, ex_kc)[-1] for l in lines if l["exhibit"] == e) * 1000)
+                                       for e in sorted({l["exhibit"] for l in lines})},
+        "omb_index_rows_without_any_amount": sum(1 for r in (idx["omb"] or {}).get("rows", []) if not any(r[6]) and not any(r[7])),
         "index_bytes": (OUT / "index.json").stat().st_size,
     }
     return stats
@@ -460,6 +471,10 @@ def validate(stats, selftest=False):
         "defense request total plausible ($300B-$2T)": selftest or stats["dod_lines"] == 0
             or 3e11 <= stats["dod_request_total_usd"] <= 2e12,
         "index small enough for phones (< 8 MB)": stats["index_bytes"] < 8e6,
+        # every exhibit that loaded must carry money in its request column (catches a column-name change,
+        # like C-1 calling its total "Total Obligation Authority")
+        "every defense exhibit has a non-zero request": all(v > 0 for v in stats["dod_request_by_exhibit_usd"].values()),
+        "no all-zero accounts in the index": stats["omb_index_rows_without_any_amount"] == 0,
     }
     return checks
 
@@ -471,7 +486,9 @@ def write_report(stats, checks):
     for k, v in stats.items():
         if k == "built_utc":
             continue
-        if k.endswith("_usd") and v:
+        if isinstance(v, dict):
+            v = ", ".join(f"{a}: " + (f"${b / 1e9:,.1f}B" if k.endswith("_usd") else f"{b:,}") for a, b in v.items())
+        elif k.endswith("_usd") and v:
             v = f"${v / 1e12:,.3f}T" if v >= 1e12 else f"${v / 1e9:,.1f}B"
         lines.append(f"| {k.replace('_', ' ')} | {v} |")
     lines += ["", "## Validation"] + [f"- [{'x' if v else ' '}] {k}" for k, v in checks.items()] + ["", "PASSED" if ok else "FAILED"]
@@ -483,8 +500,8 @@ def write_report(stats, checks):
 
 def build(omb_year, dod_year, missing, dod_host, selftest=False):
     accounts, years = load_omb(omb_year) if omb_year else ([], [])
-    lines, cols = load_dod(dod_year) if dod_year else ([], [])
-    stats = write_outputs(accounts, years, omb_year, lines, cols, dod_year, missing, dod_host)
+    lines, cols, ex_kc = load_dod(dod_year) if dod_year else ([], [], {})
+    stats = write_outputs(accounts, years, omb_year, lines, cols, dod_year, missing, dod_host, ex_kc)
     return write_report(stats, validate(stats, selftest))
 
 
@@ -557,6 +574,10 @@ def selftest():
     ws.append(r1h)
     ws.append(["3600F", "Research, Development, Test and Evaluation, Air Force", "F", "07", "Operational systems development",
                "200", "0207142F", "F-35 C2D2", "Y", 900000, None, 900000, 1000000, None, 1000000, 1100000, None, 1100000, "U"])
+    ws.append(["3600F", "Research, Development, Test and Evaluation, Air Force", "F", "05", "System development and demonstration",
+               "92", "0604288F", "Survivable Airborne Operations Center (SAOC)", "Y", 10, None, 10, 20, None, 20, 30, None, 30, "U"])
+    ws.append(["3600F", "Research, Development, Test and Evaluation, Air Force", "F", "04", "Advanced component development",
+               "51", "0604288F", "Survivable Airborne Operations Center (SAOC)", "Y", 1, None, 1, 2, None, 2, 3, None, 3, "U"])
     ws.append(["0400D", "Research, Development, Test and Evaluation, Defense-Wide", "D", "04", "Advanced component development",
                "100", "0604250D8Z", "Hypersonic defense", "Y", 300000, None, 300000, 350000, 50000, 400000, 450000, 100000, 550000, "U"])
     wb.save(RAW / "dod" / f"FY{y}_r1.xlsx")
@@ -584,18 +605,19 @@ def selftest():
     wb.save(RAW / "dod" / f"FY{y}_p1.xlsx")
     c1h = ["Account", "Account Title", "Budget Activity", "Budget Activity Title", "Organization", "State Country",
            "State Country Title", "Fiscal Year", "Facility Category Title", "Location Title", "Construction Project",
-           "Construction Project Title", "Classification", "FY2027 Authorization Amount", "FY2027 Appropriation Amount"]
+           "Construction Project Title", "Classification", "FY2027 Authorization Amount", "FY2027 Appropriation Amount",
+           "FY2027 Total Obligation Authority"]
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "FY 2026"
     ws.append(c1h)
     ws.append(["0720A", "Family Housing Construction, Army", "01", "New Construction", "A", "BE", "Belgium", "2026",
-               "Family Housing", "Chievres AB", "1", "Old project", "U", 1, 1])
+               "Family Housing", "Chievres AB", "1", "Old project", "U", 1, 1, 1])
     ws2 = wb.create_sheet("FY 2027")
     ws2.append([None] * 9 + ["Total of Displayed Rows"])
     ws2.append(c1h)
     ws2.append(["2050A", "Military Construction, Army", "01", "Major Construction", "A", "GY", "Germany", "2027",
-                "Training", "Grafenwoehr", "09324100", "Range control facility", "U", 60000, 60000])
+                "Training", "Grafenwoehr", "09324100", "Range control facility", "U", 60000, 60000, 60000])
     wb.save(RAW / "dod" / f"FY{y}_c1.xlsx")
     ok = build(y, y, [], DOD_HOSTS[0], selftest=True)
     idx = json.loads((OUT / "index.json").read_text())
@@ -615,6 +637,8 @@ def selftest():
         "R-1 total columns used": lines["Hypersonic defense"][8] == [300000, 400000, 550000],
         "DoD account mapped to federal account": lines["F-35"][7] == "057-3010" and lines["F-35 C2D2"][7] == "057-3600",
         "C-1 request-year sheet only, with location": any("Grafenwoehr" in t for t in lines) and not any("Old project" in t for t in lines),
+        "C-1 request uses Total Obligation Authority": next(r for r in dd["rows"] if "Grafenwoehr" in r[6])[8][-1] == 60000,
+        "same program in two budget activities stays two lines": sum(r[6].startswith("Survivable") for r in dd["rows"]) == 2,
         "CSV downloads written": (OUT / "budget_accounts.csv.gz").stat().st_size > 100 and (OUT / "defense_lines.csv.gz").exists(),
     }
     print("\nSELF-TEST")

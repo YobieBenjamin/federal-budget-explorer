@@ -50,7 +50,8 @@ h2{font-size:22px;font-weight:800;font-stretch:112%;letter-spacing:-.01em;margin
 .sub{font-size:13px;color:var(--mute);margin:0 0 10px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-top:1px solid var(--rule)}
 .row.click{cursor:pointer}
-.row.click:hover .n{color:var(--red)}
+.row.click:hover .n,.row.click:focus-visible .n{color:var(--red)}
+.row.click:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .row .n{font-weight:600}
 .row .m{font-size:13px;color:var(--mute)}
 .row .v{font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
@@ -161,7 +162,8 @@ const fedAcctUrl = (c) => `https://www.usaspending.gov/federal_account/${encodeU
 let reportFY = curFY - 1;
 
 // ---------------------------------------------------------------- the weekly index
-const norm = (s) => " " + String(s || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+const norm = (s) => " " + String(s || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ")
+  .replace(/([a-z])([0-9])/g, "$1 $2").replace(/([0-9])([a-z])/g, "$1 $2").replace(/\s+/g, " ").trim() + " ";
 const SYN = { jsf: "f 35", "joint strike fighter": "f 35", nih: "national institutes of health", cdc: "disease control",
   fema: "emergency management", nasa: "national aeronautics", faa: "federal aviation", snap: "supplemental nutrition",
   va: "veterans", irs: "internal revenue", fbi: "federal bureau of investigation", noaa: "oceanic and atmospheric",
@@ -192,13 +194,13 @@ function findBudget(q) {
   let n = norm(q).trim();
   for (const [k, v] of Object.entries(SYN)) if (n === k || n === v) n = v;
   if (!n) return [];
-  const phrase = " " + n + " ", toks = n.split(" ").filter((t) => t.length > 1 || /\d/.test(t));
+  const phrase = " " + n + " ", toks = n.split(" ").filter((t) => t.length > 1);
   const scored = [];
   for (const it of items) {
     let s = 0;
     if (it.hn.includes(phrase)) s = 4;
     else if (it.hay.includes(phrase)) s = 3;
-    else if (it.hn.includes(" " + n)) s = 2;
+    else if (n.length >= 3 && it.hn.includes(" " + n)) s = 2;
     else if (toks.length > 1 && toks.every((t) => it.hay.includes(" " + t))) s = 1;
     if (s) scored.push([s, it]);
   }
@@ -239,7 +241,11 @@ function renderBudget(reset) {
     : list.length ? rows + (list.length > page.length ? `<button class="more" id="more" type="button">Show more (${(list.length - page.length).toLocaleString()} left)</button>` : "")
     : `<p class="empty">No budget account or program line is named like that. Try the formal name (e.g. “Aircraft Procurement”) or a contractor name in the contracts column.</p>`;
   $("#bsub").textContent = IDX ? `${list.length.toLocaleString()} matches among ${items.length.toLocaleString()} budget accounts and defense program lines.` : "";
-  document.querySelectorAll("#bud .row[data-i]").forEach((el) => (el.onclick = () => detail(page[+el.dataset.i])));
+  document.querySelectorAll("#bud .row[data-i]").forEach((el) => {
+    el.tabIndex = 0; el.setAttribute("role", "button");
+    el.onclick = () => detail(page[+el.dataset.i]);
+    el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); detail(page[+el.dataset.i]); } };
+  });
   const m = $("#more"); if (m) m.onclick = () => renderBudget(false);
 }
 
@@ -265,6 +271,7 @@ function detail(it) {
         <a href="${esc(d.source)}" target="_blank" rel="noopener">Pentagon budget materials, FY${d.budget} (exhibits and justification books) →</a></div>
       ${d.columns.map((c, j) => `<div class="row"><div><div class="n">${esc(c)}</div></div><div class="v">${money(v[j])}</div>
         <div class="track"><i style="width:${(100 * Math.max(v[j], 0) / max).toFixed(1)}%;background:${j === v.length - 1 ? "var(--red)" : "var(--bar)"}"></i></div></div>`).join("")}
+      ${it.ex === "C-1" ? `<p class="sub" style="margin-top:10px">The C-1 lists construction projects in the FY${d.budget} request only, so earlier years show no amount for this project.</p>` : ""}
       <p class="sub" style="margin-top:10px">Amounts are totals across the line’s cost types (base, advance procurement, reconciliation funding), as in the official exhibit. Program detail is in the justification books linked above.</p>`;
     $("#dlg").showModal();
   }
