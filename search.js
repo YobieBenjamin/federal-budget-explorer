@@ -62,8 +62,9 @@
           org, orgName: orgNames[org] || org, bact: r[F.budget_activity], lineId: r[F.line_id], name: r[F.title],
           fa: r[F.federal_account], linkable: !!r[F.linkable], memo: r[F.memo] || "", cls: r[F.classification],
           amounts: a, qty: r[F.quantities], request: a[2][0], enacted: a[1][0], actual: a[0][0], note: (F.note != null && r[F.note]) || "",
-          size: r[F.memo] ? 0 : Math.abs(a[2][0] != null && a[2][0] !== 0 ? a[2][0] : (a[1][0] || a[0][0] || 0)),
-          zeroRequest: a[2][0] === 0,
+          // size: the largest of the three years' totals (a program funded last year but not requested still ranks)
+          size: r[F.memo] ? 0 : Math.max(...a.map((y) => Math.abs(y[0] || 0))),
+          zeroAll: a.every((y) => !y[0]),
         };
         it.group = [it.ex, it.acct, it.lineId, it.name].join("|");
         it.fields = [
@@ -86,7 +87,12 @@
       const key = toks(k).join(" ");
       if (key) out.push({ key, alts: vs.map((v) => toks(v).filter((t) => !STOP.has(t))) });
     }
-    return out.sort((a, b) => b.key.length - a.key.length);
+    // exact aliases REPLACE the words typed (F-35A means the Air Force variant only, not every F-35 line)
+    for (const [k, vs] of Object.entries((syn && syn.exact_aliases) || {})) {
+      const key = toks(k).join(" ");
+      if (key) out.push({ key, exact: true, alts: vs.map((v) => toks(v).filter((t) => !STOP.has(t))) });
+    }
+    return out.sort((a, b) => (b.exact ? 1 : 0) - (a.exact ? 1 : 0) || b.key.length - a.key.length);
   }
   function parse(q, aliases) {
     const all = toks(q);
@@ -100,6 +106,7 @@
       const k = " " + a.key + " ";
       if (!joined.includes(k)) continue;
       const rest = joined.replace(k, " ").trim().split(" ").filter((t) => t && !STOP.has(t) && !/^(19|20)\d\d$/.test(t));
+      if (a.exact) { alts.length = 0; for (const alt of a.alts) alts.push({ t: rest.concat(alt), syn: false }); break; }
       for (const alt of a.alts) alts.push({ t: rest.concat(alt), syn: true });
     }
     return { words, alts, compact: compact(q), phrase: " " + words.join(" ") + " " };
@@ -150,9 +157,8 @@
         }
         if (!best) continue;
         let quality = Math.floor(best), nameBonus = best % 1 ? 1 : 0, penalty = 0;
-        // a defense line with nothing requested ranks below funded lines of the same match quality
-        // (an exact title match does not lift it above them: THAAD at $0 under MDA vs Army's funded THAAD)
-        if (it.zeroRequest) { quality = Math.min(quality, 2); penalty = 3; }
+        // a defense line with no money in any year ranks below funded lines of the same match quality
+        if (it.zeroAll) { quality = Math.min(quality, 2); penalty = 3; }
         out.push({ it, quality, score: (it.size > 0 ? Math.log10(it.size * 1000) : 0) + nameBonus - penalty });
       }
       out.sort((a, b) => b.quality - a.quality || b.score - a.score || String(a.it.name).localeCompare(String(b.it.name)));

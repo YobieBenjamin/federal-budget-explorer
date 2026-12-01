@@ -1,104 +1,329 @@
 {
   "_about": "Search aliases. Each key (an acronym or common name) ADDS the listed phrases to a search; the words typed are always searched too. Keys and phrases are matched after normalisation (lower case, punctuation removed, letters and digits split: 'F-35' = 'f 35'). Every phrase must match whole words. tests/golden.json checks the important ones against the real index.",
   "aliases": {
-    "icbm": ["ground based strategic deterrent", "intercontinental ballistic missile"],
-    "gbsd": ["ground based strategic deterrent", "icbm"],
-    "sentinel": ["ground based strategic deterrent"],
-    "lgm 35": ["ground based strategic deterrent"],
-    "jsf": ["f 35", "joint strike fighter"],
-    "joint strike fighter": ["f 35", "jsf"],
-    "f 35": ["joint strike fighter", "jsf"],
-    "f 35 a": ["f 35 air force", "ctol"],
-    "f 35 b": ["jsf stovl", "f 35 stovl"],
-    "f 35 c": ["joint strike fighter cv", "f 35 cv"],
-    "ctol": ["f 35 air force"],
-    "stovl": ["jsf stovl", "f 35 stovl"],
-    "veterans disability": ["compensation", "compensation and pensions"],
-    "va compensation": ["compensation", "compensation and pensions"],
-    "disability compensation": ["compensation", "compensation and pensions"],
-    "thaad": ["terminal high altitude area defense"],
-    "b 21": ["long range strike"],
-    "lrs b": ["b 21", "long range strike"],
-    "long range strike": ["b 21"],
-    "dhp": ["defense health program", "combat and operational medicine", "private sector care", "in house care"],
-    "defense health": ["combat and operational medicine", "private sector care", "in house care"],
-    "defense health program": ["combat and operational medicine", "private sector care", "in house care"],
-    "tricare": ["private sector care", "combat and operational medicine"],
-    "nnsa": ["national nuclear security administration"],
-    "nuclear weapons": ["national nuclear security administration", "weapons activities"],
-    "pell": ["student financial assistance"],
-    "pell grant": ["student financial assistance"],
-    "snap": ["supplemental nutrition assistance program"],
-    "food stamp": ["supplemental nutrition assistance program"],
-    "wic": ["women infants and children"],
-    "tanf": ["temporary assistance for needy families"],
-    "welfare": ["temporary assistance for needy families"],
-    "head start": ["children and families services programs"],
-    "border wall": ["procurement construction and improvements customs and border protection", "border security", "border barrier"],
-    "border barrier": ["procurement construction and improvements customs and border protection", "border security"],
-    "cbp": ["customs and border protection"],
-    "ice": ["immigration and customs enforcement"],
-    "tsa": ["transportation security administration"],
-    "usda": ["department of agriculture"],
-    "hhs": ["department of health and human services"],
-    "dhs": ["department of homeland security"],
-    "doe": ["department of energy"],
-    "dod": ["department of defense"],
-    "doj": ["department of justice"],
-    "dot": ["department of transportation"],
-    "hud": ["department of housing and urban development"],
-    "va": ["department of veterans affairs", "veterans"],
-    "epa": ["environmental protection agency"],
-    "nih": ["national institutes of health"],
-    "cdc": ["centers for disease control"],
-    "cms": ["centers for medicare and medicaid services"],
-    "fda": ["food and drug administration"],
-    "fema": ["federal emergency management agency", "disaster relief fund"],
-    "nasa": ["national aeronautics and space administration"],
-    "noaa": ["national oceanic and atmospheric administration"],
-    "faa": ["federal aviation administration"],
-    "fbi": ["federal bureau of investigation"],
-    "irs": ["internal revenue service"],
-    "ssa": ["social security administration"],
-    "nsf": ["national science foundation"],
-    "usaid": ["agency for international development"],
-    "darpa": ["defense advanced research projects agency"],
-    "socom": ["special operations command"],
-    "ussocom": ["special operations command", "socom"],
-    "mda": ["missile defense agency"],
-    "dha": ["defense health agency"],
-    "disa": ["defense information systems agency"],
-    "dla": ["defense logistics agency"],
-    "dtra": ["defense threat reduction agency"],
-    "sbir": ["small business innovation research"],
-    "medicare": ["supplementary medical insurance", "hospital insurance trust fund"],
-    "social security": ["old age and survivors insurance", "disability insurance trust fund"],
-    "student loan": ["direct student loan", "federal family education loan"],
-    "interest on the debt": ["interest on treasury debt securities"],
-    "national debt interest": ["interest on treasury debt securities"],
-    "aircraft carrier": ["cvn", "ford class"],
-    "destroyer": ["ddg"],
-    "frigate": ["ffg"],
-    "submarine": ["ssn", "ssbn"],
-    "chips act": ["creating helpful incentives to produce semiconductors"],
-    "ai": ["artificial intelligence"],
-    "wildfire": ["wildland fire", "fire suppression"],
-    "disaster relief": ["disaster relief fund"]
+    "icbm": [
+      "ground based strategic deterrent",
+      "intercontinental ballistic missile"
+    ],
+    "gbsd": [
+      "ground based strategic deterrent",
+      "icbm"
+    ],
+    "sentinel": [
+      "ground based strategic deterrent"
+    ],
+    "lgm 35": [
+      "ground based strategic deterrent"
+    ],
+    "jsf": [
+      "f 35",
+      "joint strike fighter"
+    ],
+    "joint strike fighter": [
+      "f 35",
+      "jsf"
+    ],
+    "f 35": [
+      "joint strike fighter",
+      "jsf"
+    ],
+    "veterans disability": [
+      "compensation",
+      "compensation and pensions"
+    ],
+    "va compensation": [
+      "compensation",
+      "compensation and pensions"
+    ],
+    "disability compensation": [
+      "compensation",
+      "compensation and pensions"
+    ],
+    "thaad": [
+      "terminal high altitude area defense"
+    ],
+    "b 21": [
+      "long range strike"
+    ],
+    "lrs b": [
+      "b 21",
+      "long range strike"
+    ],
+    "long range strike": [
+      "b 21"
+    ],
+    "dhp": [
+      "defense health program",
+      "combat and operational medicine",
+      "private sector care",
+      "in house care"
+    ],
+    "defense health": [
+      "combat and operational medicine",
+      "private sector care",
+      "in house care"
+    ],
+    "defense health program": [
+      "combat and operational medicine",
+      "private sector care",
+      "in house care"
+    ],
+    "tricare": [
+      "private sector care",
+      "combat and operational medicine"
+    ],
+    "nnsa": [
+      "national nuclear security administration"
+    ],
+    "nuclear weapons": [
+      "national nuclear security administration",
+      "weapons activities"
+    ],
+    "pell": [
+      "student financial assistance"
+    ],
+    "pell grant": [
+      "student financial assistance"
+    ],
+    "snap": [
+      "supplemental nutrition assistance program"
+    ],
+    "food stamp": [
+      "supplemental nutrition assistance program"
+    ],
+    "wic": [
+      "women infants and children"
+    ],
+    "tanf": [
+      "temporary assistance for needy families"
+    ],
+    "welfare": [
+      "temporary assistance for needy families"
+    ],
+    "head start": [
+      "children and families services programs"
+    ],
+    "border wall": [
+      "procurement construction and improvements customs and border protection",
+      "border security",
+      "border barrier"
+    ],
+    "border barrier": [
+      "procurement construction and improvements customs and border protection",
+      "border security"
+    ],
+    "cbp": [
+      "customs and border protection"
+    ],
+    "ice": [
+      "immigration and customs enforcement"
+    ],
+    "tsa": [
+      "transportation security administration"
+    ],
+    "usda": [
+      "department of agriculture"
+    ],
+    "hhs": [
+      "department of health and human services"
+    ],
+    "dhs": [
+      "department of homeland security"
+    ],
+    "doe": [
+      "department of energy"
+    ],
+    "dod": [
+      "department of defense"
+    ],
+    "doj": [
+      "department of justice"
+    ],
+    "dot": [
+      "department of transportation"
+    ],
+    "hud": [
+      "department of housing and urban development"
+    ],
+    "va": [
+      "department of veterans affairs",
+      "veterans"
+    ],
+    "epa": [
+      "environmental protection agency"
+    ],
+    "nih": [
+      "national institutes of health"
+    ],
+    "cdc": [
+      "centers for disease control"
+    ],
+    "cms": [
+      "centers for medicare and medicaid services"
+    ],
+    "fda": [
+      "food and drug administration"
+    ],
+    "fema": [
+      "federal emergency management agency",
+      "disaster relief fund"
+    ],
+    "nasa": [
+      "national aeronautics and space administration"
+    ],
+    "noaa": [
+      "national oceanic and atmospheric administration"
+    ],
+    "faa": [
+      "federal aviation administration"
+    ],
+    "fbi": [
+      "federal bureau of investigation"
+    ],
+    "irs": [
+      "internal revenue service"
+    ],
+    "ssa": [
+      "social security administration"
+    ],
+    "nsf": [
+      "national science foundation"
+    ],
+    "usaid": [
+      "agency for international development"
+    ],
+    "darpa": [
+      "defense advanced research projects agency"
+    ],
+    "socom": [
+      "special operations command"
+    ],
+    "ussocom": [
+      "special operations command",
+      "socom"
+    ],
+    "mda": [
+      "missile defense agency"
+    ],
+    "dha": [
+      "defense health agency"
+    ],
+    "disa": [
+      "defense information systems agency"
+    ],
+    "dla": [
+      "defense logistics agency"
+    ],
+    "dtra": [
+      "defense threat reduction agency"
+    ],
+    "sbir": [
+      "small business innovation research"
+    ],
+    "medicare": [
+      "supplementary medical insurance",
+      "hospital insurance trust fund"
+    ],
+    "social security": [
+      "old age and survivors insurance",
+      "disability insurance trust fund"
+    ],
+    "student loan": [
+      "direct student loan",
+      "federal family education loan"
+    ],
+    "interest on the debt": [
+      "interest on treasury debt securities"
+    ],
+    "national debt interest": [
+      "interest on treasury debt securities"
+    ],
+    "aircraft carrier": [
+      "cvn",
+      "ford class"
+    ],
+    "destroyer": [
+      "ddg"
+    ],
+    "frigate": [
+      "ffg"
+    ],
+    "submarine": [
+      "ssn",
+      "ssbn"
+    ],
+    "chips act": [
+      "creating helpful incentives to produce semiconductors"
+    ],
+    "ai": [
+      "artificial intelligence"
+    ],
+    "wildfire": [
+      "wildland fire",
+      "fire suppression"
+    ],
+    "disaster relief": [
+      "disaster relief fund"
+    ]
   },
   "dod_orgs": {
-    "A": "Army", "N": "Navy", "M": "Marine Corps", "F": "Air Force", "S": "Space Force",
-    "OSD": "Office of the Secretary of Defense", "SOCOM": "Special Operations Command (SOCOM)",
-    "MDA": "Missile Defense Agency (MDA)", "DHA": "Defense Health Agency (DHA)",
-    "DISA": "Defense Information Systems Agency (DISA)", "DARPA": "Defense Advanced Research Projects Agency (DARPA)",
-    "DLA": "Defense Logistics Agency (DLA)", "DEFW": "Defense-wide", "TJS": "The Joint Staff",
-    "DTRA": "Defense Threat Reduction Agency (DTRA)", "CYBER": "Cyber Command", "CBDP": "Chemical and Biological Defense Program",
-    "NSA": "National Security Agency", "DODEA": "DoD Education Activity", "DHRA": "Defense Human Resources Activity",
-    "DCSA": "Defense Counterintelligence and Security Agency", "IG": "DoD Inspector General",
-    "DSCA": "Defense Security Cooperation Agency", "DCAA": "Defense Contract Audit Agency",
-    "DCMA": "Defense Contract Management Agency", "OTE": "Operational Test and Evaluation", "WHS": "Washington Headquarters Services",
-    "DIA": "Defense Intelligence Agency", "DTIC": "Defense Technical Information Center",
-    "DPAA": "Defense POW/MIA Accounting Agency", "DAU": "Defense Acquisition University", "DLSA": "Defense Legal Services Agency",
-    "DTSA": "Defense Technology Security Administration", "OLDCC": "Office of Local Defense Community Cooperation",
-    "TRANS": "Transportation Command", "DFAS": "Defense Finance and Accounting Service", "DECA": "Defense Commissary Agency"
-  }
+    "A": "Army",
+    "N": "Navy",
+    "M": "Marine Corps",
+    "F": "Air Force",
+    "S": "Space Force",
+    "OSD": "Office of the Secretary of Defense",
+    "SOCOM": "Special Operations Command (SOCOM)",
+    "MDA": "Missile Defense Agency (MDA)",
+    "DHA": "Defense Health Agency (DHA)",
+    "DISA": "Defense Information Systems Agency (DISA)",
+    "DARPA": "Defense Advanced Research Projects Agency (DARPA)",
+    "DLA": "Defense Logistics Agency (DLA)",
+    "DEFW": "Defense-wide",
+    "TJS": "The Joint Staff",
+    "DTRA": "Defense Threat Reduction Agency (DTRA)",
+    "CYBER": "Cyber Command",
+    "CBDP": "Chemical and Biological Defense Program",
+    "NSA": "National Security Agency",
+    "DODEA": "DoD Education Activity",
+    "DHRA": "Defense Human Resources Activity",
+    "DCSA": "Defense Counterintelligence and Security Agency",
+    "IG": "DoD Inspector General",
+    "DSCA": "Defense Security Cooperation Agency",
+    "DCAA": "Defense Contract Audit Agency",
+    "DCMA": "Defense Contract Management Agency",
+    "OTE": "Operational Test and Evaluation",
+    "WHS": "Washington Headquarters Services",
+    "DIA": "Defense Intelligence Agency",
+    "DTIC": "Defense Technical Information Center",
+    "DPAA": "Defense POW/MIA Accounting Agency",
+    "DAU": "Defense Acquisition University",
+    "DLSA": "Defense Legal Services Agency",
+    "DTSA": "Defense Technology Security Administration",
+    "OLDCC": "Office of Local Defense Community Cooperation",
+    "TRANS": "Transportation Command",
+    "DFAS": "Defense Finance and Accounting Service",
+    "DECA": "Defense Commissary Agency"
+  },
+  "exact_aliases": {
+    "f 35 a": [
+      "f 35 air force"
+    ],
+    "ctol": [
+      "f 35 air force"
+    ],
+    "f 35 b": [
+      "jsf stovl",
+      "f 35 stovl"
+    ],
+    "stovl": [
+      "jsf stovl",
+      "f 35 stovl"
+    ],
+    "f 35 c": [
+      "joint strike fighter cv",
+      "f 35 cv"
+    ]
+  },
+  "_about_exact_aliases": "exact_aliases replace the words typed instead of adding to them (F-35A means the Air Force variant only)."
 }

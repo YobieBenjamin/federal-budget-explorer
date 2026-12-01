@@ -213,8 +213,10 @@ function rowHtml(e) {
       <div class="trio">${dodTrio(its)}</div>`;
   const sub = its.length > 1 ? `<div class="subrows">${its.map((x) => `<div class="row click" data-id="${esc(x.id)}"><div><div class="m">${esc(x.bact)}${x.memo ? " · memo" : ""}</div></div><div class="v">${K(dodVal(x, 2, state.m))}<small>${esc(d.columns[2])}</small></div></div>`).join("")}</div>` : "";
   const tot = its.map((x) => dodVal(x, 2, state.m)); const total = tot.every((x) => x === null) ? null : tot.reduce((a, x) => a + (x || 0), 0);
+  // C-1 projects in accounts where OMB shows mandatory money: the split exists only at account level
+  const c1mixed = it.ex === "C-1" && /account level/.test(it.note) && state.m === "d" ? `<span class="chip" title="${esc(it.note)}">incl. mandatory (see account)</span>` : "";
   return `<div class="row${its.length > 1 ? "" : " click"}" ${its.length > 1 ? "" : `data-id="${esc(it.id)}"`}><div>${head}</div>
-    <div class="v">${K(total)}<small>${esc(d.columns[2])}${state.m === "d" && it.amounts[2][1] !== null ? ", discretionary" : ", total"} (TOA)</small></div>${sub}</div>`;
+    <div class="v">${K(total)}<small>${esc(d.columns[2])}${state.m === "d" && it.amounts[2][1] !== null ? ", discretionary" : ", total"} (TOA)</small>${c1mixed}</div>${sub}</div>`;
 }
 
 function spark(it) {
