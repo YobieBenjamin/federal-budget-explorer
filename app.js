@@ -68,6 +68,7 @@ async function loadIndex() {
   ITEMS.forEach((it) => BYID.set(it.id, it));
   ENGINE = BudgetSearch.createEngine(ITEMS, syn);
   const o = IDX.omb, d = IDX.dod;
+  headNote();
   $("#built").textContent = `index built ${IDX.built_utc} UTC` + (o ? `; OMB FY${o.budget} budget` : "") + (d ? `; DoD FY${d.budget} exhibits${d.stale ? " (stale)" : ""}` : "");
   renderAbout();
 }
@@ -80,6 +81,8 @@ function dodVal(it, j, mode) {
   if (mode === "a" || dsc === null || dsc === undefined) return t;     // C-1 has no split: its total is shown
   return dsc;
 }
+/* how an account's Treasury code is shown: inferred codes are marked, missing ones said so */
+const faLabel = (it) => !it.fa ? "no Treasury code in OMB’s file" : it.tacSource === "inferred" ? `≈ ${it.fa} (inferred)` : it.fa;
 const isInactive = (it) => it.kind === "acct" && (it.last ?? 0) < O().actual_through - 4;
 const reqOf = (it) => it.kind === "acct" ? it.request : dodVal(it, 2, state.m);
 const priorOf = (it) => it.kind === "acct" ? it.estimate : dodVal(it, 1, state.m);
@@ -189,9 +192,9 @@ function tagsOf(it) {
 function dodTrio(its) {
   const d = D(), sum = (j, p) => { const v = its.map((x) => x.amounts[j][p]); return v.every((x) => x === null || x === undefined) ? null : v.reduce((a, x) => a + (x || 0), 0); };
   const val = (j) => state.m === "a" || sum(j, 1) === null ? sum(j, 0) : sum(j, 1);
-  const mand = sum(2, 2), plan = sum(1, 3);
+  const mand = sum(2, 2), plan = sum(1, 3), mand1 = sum(1, 2);
   return `<span>${esc(d.columns[0])} (TOA) <b>${K(val(0))}</b></span>`
-    + `<span>${esc(d.columns[1])} <b>${K(val(1))}</b>${state.m === "d" && plan ? `<span class="chip" title="FY${d.budget - 1} part of the P.L. 119-21 reconciliation act's spend plan (OMB scores it in FY${d.budget - 2})">+${K(plan)} P.L.119-21 plan</span>` : ""}</span>`
+    + `<span>${esc(d.columns[1])} <b>${K(val(1))}</b>${state.m === "d" && plan ? `<span class="chip" title="FY${d.budget - 1} part of the P.L. 119-21 reconciliation act's spend plan (OMB scores it in FY${d.budget - 2})">+${K(plan)} P.L.119-21 plan</span>` : ""}${state.m === "d" && mand1 ? `<span class="chip" title="Shown by the exhibit as mandatory enacted">+${K(mand1)} mandatory enacted</span>` : ""}</span>`
     + `<span>${esc(d.columns[2])} <b>${K(val(2))}</b>${state.m === "d" && mand ? `<span class="chip" title="Requested as mandatory or reconciliation funding: needs new legislation">+${K(mand)} proposed mandatory</span>` : ""}<span class="pill">not enacted</span></span>`;
 }
 
@@ -200,7 +203,7 @@ function rowHtml(e) {
   if (it.kind === "acct") {
     const o = O(), ai = yIdx(o.actual_through), bi = yIdx(o.budget), mixed = Array.isArray(it.bam);
     return `<div class="row click" data-id="${esc(it.id)}"><div><div class="n">${tagsOf(it)}${esc(it.name)}</div>
-      <div class="m">${esc(it.agency)} · ${esc(it.bureau)}${it.fa ? " · " + esc(it.fa) : ""}${it.bea ? " · " + esc(it.bea.replace("|", " & ")) : ""}</div>
+      <div class="m">${esc(it.agency)} · ${esc(it.bureau)} · ${esc(faLabel(it))}${it.bea ? " · " + esc(it.bea.replace("|", " & ")) : ""}</div>
       <div class="trio"><span>FY${o.actual_through} actual outlays <b>${K(it.ol[ai])}</b></span><span>FY${o.budget} request, budget authority <b>${K(it.ba[bi])}</b>${mixed && it.bam[bi] ? `<span class="chip">of which mandatory ${K(it.bam[bi])}</span>` : ""}</span></div></div>
       <div>${spark(it)}</div></div>`;
   }
@@ -211,7 +214,7 @@ function rowHtml(e) {
   const sub = its.length > 1 ? `<div class="subrows">${its.map((x) => `<div class="row click" data-id="${esc(x.id)}"><div><div class="m">${esc(x.bact)}${x.memo ? " · memo" : ""}</div></div><div class="v">${K(dodVal(x, 2, state.m))}<small>${esc(d.columns[2])}</small></div></div>`).join("")}</div>` : "";
   const tot = its.map((x) => dodVal(x, 2, state.m)); const total = tot.every((x) => x === null) ? null : tot.reduce((a, x) => a + (x || 0), 0);
   return `<div class="row${its.length > 1 ? "" : " click"}" ${its.length > 1 ? "" : `data-id="${esc(it.id)}"`}><div>${head}</div>
-    <div class="v">${K(total)}<small>${esc(d.columns[2])}${state.m === "d" ? ", discretionary" : ", total"} (TOA)</small></div>${sub}</div>`;
+    <div class="v">${K(total)}<small>${esc(d.columns[2])}${state.m === "d" && it.amounts[2][1] !== null ? ", discretionary" : ", total"} (TOA)</small></div>${sub}</div>`;
 }
 
 function spark(it) {
@@ -279,7 +282,8 @@ function acctDetail(it) {
       <button type="button" class="btnlink" id="showlines">Show these lines</button></p>`; })() : "";
   setTimeout(() => { const b = $("#showlines"); if (b) b.onclick = () => { $("#dlg").close(); state.q = it.fa; state.t = "dod"; $("#q").value = it.fa; runAll(); }; }, 0);
   return `<h3 id="dlg-title" tabindex="-1">${esc(it.name)}</h3>
-    <p class="sub">${tagsOf(it)} ${esc(it.agency)} · ${esc(it.bureau)} · account ${esc(it.fa || it.code || "(no code)")}${it.tacSource === "inferred" ? " (Treasury code inferred: blank in OMB’s file)" : ""} · ${esc(it.bea.replace("|", " & "))} · ${esc(it.onoff || "")}</p>
+    <p class="sub">${tagsOf(it)} ${esc(it.agency)} · ${esc(it.bureau)} · account ${esc(faLabel(it))}${it.tacSource === "inferred" ? " (blank in OMB’s file; taken from the agency’s usual code)" : ""} · OMB code ${esc(it.code || "n/a")} · ${esc(it.bea.replace("|", " & "))} · ${esc(it.onoff || "")}</p>
+    ${it.note ? `<p class="sub">${esc(it.note)}.</p>` : ""}
     ${it.intragov ? `<p class="banner">Intragovernmental: ${esc(it.intragov)}. Adding this account to the receiving fund double counts.</p>` : ""}
     ${it.type === "receipt" ? `<p class="banner">Offsetting receipt account: collections recorded as negative spending. Not a program; no USAspending page.</p>` : ""}
     <div class="links">${it.linkable ? `<a href="${fedAcctUrl(it.fa)}" target="_blank" rel="noopener">Account ${esc(it.fa)} on USAspending.gov →</a>` : `<span class="sub">No USAspending.gov account page (${it.type !== "expenditure" ? it.type : it.tacSource === "inferred" ? "Treasury code not in OMB’s file" : "presentation or legislative-branch account"})</span>`}
@@ -303,7 +307,7 @@ function liveActuals(it) {
   const t = liveSnap(), fy = O().estimate_year, top = /^(021|017|057)$/.test(it.fa.slice(0, 3)) ? "097" : it.fa.slice(0, 3);
   get(`${US}/agency/${top}/federal_account/?fiscal_year=${fy}&limit=100&filter=${encodeURIComponent(it.name.slice(0, 60))}`, t.signal)
     .then((r) => { if (!t.current()) return; const x = (r.results || []).find((a) => a.code === it.fa);
-      if (x) $("#snap").textContent = `FY${fy} so far, reported to USAspending.gov (live): ${money(x.obligated_amount)} obligated, ${money(x.gross_outlay_amount)} gross outlays (OMB’s estimate above: ${K(it.ol[yIdx(fy)])} outlays).`; })
+      if (x) $("#snap").textContent = `${fy < curFY ? `FY${fy} (closed year)` : `FY${fy} so far`}, as reported to USAspending.gov (live): ${money(x.obligated_amount)} obligated, ${money(x.gross_outlay_amount)} gross outlays. OMB’s budget estimate for FY${fy} (table below): ${K(it.ol[yIdx(fy)])} outlays.`; })
     .catch(() => {});
 }
 
@@ -323,7 +327,7 @@ function dodDetail(it) {
   };
   return `<h3 id="dlg-title" tabindex="-1">${esc(it.name)}</h3>
     <p class="sub">${tagsOf(it)} ${esc(it.orgName)} · ${esc(it.acctTitle)} (${esc(it.acct)}) · ${esc(it.bact)} · ${esc(it.lineId)}${it.cls ? " · classification " + esc(it.cls) : ""}</p>
-    ${it.memo ? `<p class="banner">Memo line: ${esc(it.memo)}.</p>` : ""}
+    ${it.memo ? `<p class="banner">Memo line: ${esc(it.memo)}.</p>` : ""}${it.note ? `<p class="banner">${esc(it.note)}.</p>` : ""}
     <div class="links">${it.linkable ? `<a href="${fedAcctUrl(it.fa)}" target="_blank" rel="noopener">Account ${esc(it.fa)} on USAspending.gov →</a>` : ""}
       <a href="${esc(safeUrl(d.source))}" target="_blank" rel="noopener">Pentagon budget materials, FY${d.budget} (exhibits and justification books) →</a></div>
     <div class="scroll"><table><caption class="sr">Amounts by year and type of funding, total obligational authority</caption><thead><tr><th scope="col" class="l">Year (TOA)</th>${labels.map((l) => `<th scope="col">${l}</th>`).join("")}</tr></thead><tbody>${[0, 1, 2].map(yr).join("")}</tbody></table></div>
@@ -331,8 +335,16 @@ function dodDetail(it) {
     ${it.qty ? `<p class="sub">Quantities (P-1): ${it.qty.map((q, j) => `${esc(d.columns[j])} ${q === null ? "n/a" : q.toLocaleString()}`).join(" · ")}</p>` : ""}
     ${parent ? `<p class="sub">Parent account (OMB): <button type="button" class="btnlink" data-open="${esc(parent.id)}">${esc(parent.name)} (${esc(parent.fa)})</button> — FY${o.budget} request ${K(parent.request)} budget authority.</p>` : `<p class="sub">Treasury account ${esc(it.fa || "n/a")}.</p>`}
     ${group.length ? `<p class="sub">Same program in other budget activities: ${group.map((x) => `<button type="button" class="btnlink" data-open="${esc(x.id)}">${esc(x.bact)}</button>`).join(", ")}</p>` : ""}
-    ${it.ex === "C-1" ? `<p class="sub">The C-1 lists construction projects in the FY${d.budget} request only, so earlier years are n/a.</p>` : ""}
+    ${it.ex === "C-1" ? `<p class="sub">The C-1 lists construction projects in the FY${d.budget} request only, so earlier years are n/a.</p>${c1Account(it.fa)}` : ""}
     <p class="sub">FY${d.budget - 1} “enacted” is the exhibit’s total, including any P.L. 119-21 (reconciliation) spend-plan money, which OMB scores in FY${d.budget - 2}. The FY${d.budget} request includes proposed mandatory or reconciliation funding that needs new law. Amounts are totals across the line’s cost types, as in the official exhibit.</p>`;
+}
+
+/* C-1 has no discretionary/mandatory columns: the account-level split comes from OMB's database */
+function c1Account(fa) {
+  const r = (D().c1_accounts || []).find((x) => x.federal_account === fa); if (!r) return "";
+  return `<h4>Account ${esc(fa)} ${esc(r.account)} — OMB budget authority, account level</h4><div class="scroll"><table><thead><tr><th class="l">Year</th><th>Total</th><th>Discretionary</th><th>Mandatory</th></tr></thead><tbody>
+    ${r.years.map((y, j) => `<tr><td class="l">FY${y} (OMB ${["actual", "estimate", "request"][j]})</td><td>${K(r.omb_ba[j])}</td><td>${K(r.omb_ba[j] - r.omb_ba_mandatory[j])}</td><td>${K(r.omb_ba_mandatory[j])}</td></tr>`).join("")}
+    </tbody></table></div><p class="sub">Source: OMB Public Budget Database (BEA category by account). The C-1 projects in this account add to ${K(r.c1_lines_request)} for FY${r.years[2]}.</p>`;
 }
 
 function drawLines(box, ys, series, cut) {
@@ -369,6 +381,14 @@ function renderAbout() {
     ${d ? `<li>Pentagon FY${d.budget} exhibits: ${Object.entries((s.dod && s.dod.via) || {}).map(([e, v]) => `${esc(e.toUpperCase())} ${esc(ch(v))}${s.dod.as_of && s.dod.as_of[e] ? ` (${esc(s.dod.as_of[e])})` : ""}`).join("; ") || "n/a"}${d.stale ? " — <b>stale</b>: " + esc(d.stale_note || "") : ""}.</li>` : ""}</ul>
     <h3>Timing: why OMB and the Pentagon differ</h3>
     <p>The Pentagon’s exhibits show FY${d ? d.budget - 1 : ""} “enacted” including the P.L. 119-21 (reconciliation) spend plan; OMB scores that money in FY${d ? d.budget - 2 : ""}. The FY${d ? d.budget : ""} request includes proposed mandatory/reconciliation money that needs new law. The page shows discretionary amounts by default; switch “Defense amounts” to include the rest. Continuing resolutions and supplementals after the budget was printed are not in either source.</p>
+    ${d ? `<h3>Defense detail in this build</h3><ul>
+      <li>P-1 quantities and cost types (full funding, advance procurement, less prior-year advance procurement): ${d.has_quantities || d.has_cost_types ? "included where the exhibit reports them (blank where it does not)" : "<b>not available in this build</b> — the exhibit files used lacked them; they are populated from the real P-1 when the weekly build downloads it. Blank, never zero, where missing"}.</li>
+      ${(d.c1_accounts || []).length ? `<li>Military construction (C-1) has no discretionary/mandatory columns. From OMB at account level: FY${d.budget - 1} budget authority ${K(d.c1_accounts.reduce((a, r) => a + r.omb_ba[1], 0))} (OMB’s FY${d.budget - 1} estimate column); FY${d.budget} request ${K(d.c1_accounts.reduce((a, r) => a + r.omb_ba[2], 0))}, of which mandatory ${K(d.c1_accounts.reduce((a, r) => a + r.omb_ba_mandatory[2], 0))} (family housing). Projects in accounts with no mandatory money count as discretionary.</li>` : ""}
+      ${d.budget === 2027 ? "" : "<!-- RF-1 note applies to the FY2027 exhibit only -->"}<li${d.budget === 2027 ? "" : " hidden"}>RF-1’s FY${d.budget - 1} “Mandatory Enacted” ($2.05B in the FY2027 exhibit) is $2.0B for the National Defense Stockpile, matching P.L. 119-21 §20004(a)(40) exactly, plus $52.4M for Air Force working-capital-fund transportation whose source is not stated in the exhibit.</li></ul>` : ""}
+    ${rec ? `<h3>FY${rec.estimate_year}: OMB’s estimate vs the Treasury’s actual</h3><div class="scroll"><table><tbody>
+      <tr><td class="l">Total outlays, OMB budget estimate (Public Budget Database)</td><td>${K(rec.outlays_official_total_estimate_year)}</td></tr>
+      <tr><td class="l">Total outlays, actual (Monthly Treasury Statement, September)</td><td>${MTS_FULL && MTS_FULL.fy === rec.estimate_year ? money(MTS_FULL.outlays) : "not available"}</td></tr>
+    </tbody></table></div>` : ""}
     ${rec ? `<h3>Gross vs net (FY${rec.year} outlays)</h3>
     <div class="scroll"><table><tbody>
       <tr><td class="l">Official total (every account, offsetting receipts netted)</td><td>${K(rec.outlays_official_total)}</td></tr>
@@ -384,6 +404,12 @@ function renderAbout() {
 }
 
 // ---------------------------------------------------------------- Treasury headline
+let MTS_FULL = null;
+function headNote() {
+  const rec = IDX && IDX.reconciliation && IDX.reconciliation.omb;
+  $("#headnote").textContent = MTS_FULL && rec && rec.estimate_year === MTS_FULL.fy
+    ? `Actual (Treasury). OMB’s budget had estimated FY${MTS_FULL.fy} outlays at ${K(rec.outlays_official_total_estimate_year)}; the account figures on this page use OMB’s estimate for FY${MTS_FULL.fy}.` : "";
+}
 /* rows are chosen by record date and line number, never by position:
    - current fiscal-year-to-date = the highest-numbered Year-to-Date line of the latest statement
    - last complete fiscal year = the same line of the September statement of that year */
@@ -403,6 +429,8 @@ async function figures() {
     const bal = (v) => { v = Number(v); return { word: v < 0 ? "deficit" : "surplus", abs: Math.abs(v) }; };
     const fb = bal(full.current_month_dfct_sur_amt), cb = bal(cur.current_month_dfct_sur_amt), d = debt.data[0];
     const month = new Date(cur.record_date + "T12:00").toLocaleString("en-US", { month: "long", year: "numeric" });
+    MTS_FULL = { fy: fullFY, outlays: Number(full.current_month_gross_outly_amt) };
+    headNote(); if (IDX) renderAbout();
     $("#headline").textContent = `In fiscal ${fullFY} the federal government spent ${money(full.current_month_gross_outly_amt)} and took in ${money(full.current_month_gross_rcpt_amt)}, a ${fb.word} of ${money(fb.abs)}.`;
     const figs = [[money(full.current_month_gross_outly_amt), `FY${fullFY} outlays`], [money(full.current_month_gross_rcpt_amt), `FY${fullFY} receipts`],
       [money(fb.abs), `FY${fullFY} ${fb.word}`, fb.word === "deficit" ? "red" : ""], [money(d.tot_pub_debt_out_amt), `debt outstanding, ${d.record_date}`]];
