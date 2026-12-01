@@ -3,414 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.usaspending.gov https://api.fiscaldata.treasury.gov; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Federal Budget Explorer</title>
-<meta name="description" content="Search the U.S. federal budget in one place: every budget account since 2000, every Pentagon program line, contracts and grants, and agency budgets. Live from official sources; every number links to its official record.">
+<meta name="description" content="Search the U.S. federal budget in one place: every budget account since 2000, every Pentagon program line, contracts and grants, and agency budgets. Every number links to its official record.">
 <meta property="og:title" content="Federal Budget Explorer">
-<meta property="og:description" content="One search box for the U.S. federal budget, including defense program lines. Live from OMB, the Pentagon comptroller, USAspending.gov and the Treasury.">
+<meta property="og:description" content="One search box for the U.S. federal budget, including defense program lines, from OMB, the Pentagon comptroller, USAspending.gov and the Treasury.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
 <style>
-/* VOICE work: a public reference desk for budget researchers
-   IDEA the Treasury statement / timetable: hard numbers in big hanging columns, thin rules
-   PICTURE agency budget bars, full width, each a door into that agency; sparklines on every account
-   COLOUR white, black, signal red #e4002b for deficit, matches and requests; one grey
-   TYPE Archivo wide 800 for figures + Archivo text
-   LAYOUT laptop: figures row, search, two result columns, agency bars; phone: stacked in that order */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#666,#9a9a9a);--rule:light-dark(#d9d9d9,#2c2c2c);--red:#e4002b;--bar:light-dark(#111,#e8e8e8);--soft:light-dark(#f3f3f3,#1b1b1b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* a public reference desk for budget researchers: hard numbers in hanging columns, thin rules, one signal red */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5f5f5f;--rule:#d9d9d9;--line:#767676;--red:#c8002a;--bar:#111;--soft:#f3f3f3;--hatch:#9a9a9a;--link:#1f5fbf}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0e0e;--ink:#f2f2f2;--mute:#a3a3a3;--rule:#2c2c2c;--line:#8a8a8a;--red:#ff5a73;--bar:#e8e8e8;--soft:#1b1b1b;--hatch:#777;--link:#7fb0ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0e0e;--ink:#f2f2f2;--mute:#a3a3a3;--rule:#2c2c2c;--line:#8a8a8a;--red:#ff5a73;--bar:#e8e8e8;--soft:#1b1b1b;--hatch:#777;--link:#7fb0ff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
 a{color:inherit}
-.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--bg);padding:6px 10px;z-index:9}
+.band{padding-block:clamp(22px,3vw,40px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 header{border-top:8px solid var(--ink)}
-h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;font-stretch:112%;margin:0 0 6px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 6px}
 .byline{margin:0 0 14px;font-size:14px;color:var(--mute)}
 .lede{max-width:780px;margin:0;color:var(--mute)}
-.headline{font-size:clamp(19px,2vw,23px);font-weight:600;line-height:1.3;margin:24px 0 14px;max-width:900px}
+.headline{font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.3;margin:24px 0 14px;max-width:900px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));border-top:2px solid var(--ink)}
 .fig{padding:12px 14px 10px 0;border-bottom:1px solid var(--rule)}
-.fig b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap;line-height:1.1}
+.fig b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.1;font-variant-numeric:tabular-nums}
 .fig span{font-size:13px;color:var(--mute)}
 .fig.red b{color:var(--red)}
 .src{font-size:13px;color:var(--mute);margin:8px 0 0}
 .search{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.search input{flex:1 1 320px;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
-.search select,.search button{font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;min-height:48px}
+.search input{flex:1 1 300px;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+select,.search button,.tools button{font:inherit;font-size:15px;padding:10px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;min-height:44px}
 .search button{background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:14px;align-items:center}
-.chips button,.seg button{font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);padding:5px 10px;cursor:pointer}
+.chips button,.seg button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:6px 10px;cursor:pointer;min-height:32px}
 .chips button:hover,.seg button:hover{border-color:var(--ink)}
 .seg{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:22px}
-h2{font-size:22px;font-weight:800;font-stretch:112%;letter-spacing:-.01em;margin:0 0 4px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:22px}
+h2{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0 0 4px}
 .sub{font-size:13px;color:var(--mute);margin:0 0 10px}
+.facets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:6px 0 8px}
+.facets label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:2px}
+.facets select{font-size:14px;padding:6px 8px;min-height:36px;border-width:1px;border-color:var(--line)}
+.tools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;margin:0 0 8px}
+.tools label{display:inline-flex;gap:6px;align-items:center;min-height:32px}
+.tools input[type=checkbox]{width:18px;height:18px}
+.tools button{font-size:14px;padding:6px 10px;min-height:36px;border-width:1px;cursor:pointer}
+.banner{border-left:4px solid var(--red);background:var(--soft);padding:8px 12px;font-size:13px;margin:0 0 10px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-top:1px solid var(--rule)}
 .row.click{cursor:pointer}
-.row.click:hover .n,.row.click:focus-visible .n{color:var(--red)}
-.row.click:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.row.click:hover .n{color:var(--red)}
 .row .n{font-weight:600}
 .row .m{font-size:13px;color:var(--mute)}
 .row .v{font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .row .v small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
 .row .track{grid-column:1/-1;height:6px;background:var(--soft)}
-.row .track i{display:block;height:100%;background:var(--red)}
-.tag{display:inline-block;font-size:11px;font-weight:700;padding:0 5px;border:1px solid var(--ink);margin-right:6px;vertical-align:1px}
+.row .track i{display:block;height:100%;max-width:100%;background:var(--red)}
+.subrows{grid-column:1/-1;margin:4px 0 0 14px;border-left:2px solid var(--rule);padding-left:10px}
+.subrows .row{padding:6px 0}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:0 5px;border:1px solid var(--ink);margin-right:6px;vertical-align:1px;white-space:nowrap}
 .tag.def{border-color:var(--red);color:var(--red)}
-.trio{display:flex;gap:12px;font-size:13px;font-variant-numeric:tabular-nums;flex-wrap:wrap;margin-top:2px}
+.tag.warn{border-style:dashed}
+.trio{display:flex;gap:4px 14px;font-size:13px;font-variant-numeric:tabular-nums;flex-wrap:wrap;margin-top:2px}
 .trio b{font-weight:700}
+.chip{display:inline-block;font-size:12px;border:1px dashed var(--hatch);padding:0 5px;margin-left:4px;color:var(--mute);white-space:nowrap}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:9px;padding:0 7px;background:var(--soft);border:1px solid var(--line);margin-left:4px;white-space:nowrap}
 .spark{width:120px;height:30px;display:block;margin-left:auto}
 .empty,.status{color:var(--mute);padding:10px 0;border-top:1px solid var(--rule);margin:0}
 .status.err{color:var(--red)}
-.more{font:inherit;font-size:14px;margin-top:8px;border:1px solid var(--ink);background:none;color:var(--ink);padding:6px 12px;cursor:pointer}
-.ag{display:grid;grid-template-columns:minmax(9em,22em) minmax(0,1fr) auto;align-items:center;gap:12px;padding:7px 0;border:0;border-top:1px solid var(--rule);cursor:pointer;background:none;width:100%;text-align:left;font:inherit;color:inherit}
-.ag:hover .nm,.ag[aria-pressed=true] .nm{color:var(--red)}
+.more{font:inherit;font-size:14px;margin-top:8px;border:1px solid var(--ink);background:none;color:var(--ink);padding:8px 12px;cursor:pointer;min-height:40px}
+.ag{display:grid;grid-template-columns:minmax(9em,22em) minmax(0,1fr) auto;align-items:center;gap:12px;padding:7px 0;border:0;border-top:1px solid var(--rule);cursor:pointer;background:none;width:100%;text-align:left;font:inherit;color:inherit;min-height:36px}
+.ag:hover .nm,.ag[aria-expanded=true] .nm{color:var(--red)}
 .ag .nm{font-weight:600;font-size:15px}
-.ag .bars{position:relative;height:18px}
-.ag .bars i{position:absolute;left:0;top:0;height:100%;background:var(--bar)}
-.ag .bars s{position:absolute;left:0;top:6px;height:6px;background:var(--red);text-decoration:none}
+.ag .bars{position:relative;height:18px;overflow:hidden}
+.ag .bars i{position:absolute;left:0;top:0;height:100%;max-width:100%;background:var(--bar)}
+.ag .bars s{position:absolute;left:0;top:6px;height:6px;max-width:100%;background:var(--red);text-decoration:none}
 .ag .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:6.5em;text-align:right}
-.legend{display:flex;gap:18px;font-size:13px;color:var(--mute);margin:0 0 6px;flex-wrap:wrap}
+.legend{display:flex;gap:6px 18px;font-size:13px;color:var(--mute);margin:0 0 6px;flex-wrap:wrap}
 .legend i{display:inline-block;width:14px;height:10px;background:var(--bar);margin-right:6px;vertical-align:middle}
 .legend s{display:inline-block;width:14px;height:4px;background:var(--red);margin-right:6px;vertical-align:middle}
 .drill{border:2px solid var(--ink);padding:16px;margin:8px 0 14px}
-.drill h3{margin:0 0 4px;font-size:20px;font-weight:800;font-stretch:112%}
+.drill h3{margin:0 0 4px;font-size:20px;font-weight:800}
 .drill .cols{margin-top:10px}
-dialog{border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0;width:min(900px,94vw);max-height:90vh}
+dialog{border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:0;width:min(940px,94vw);max-height:90vh}
 dialog::backdrop{background:rgb(0 0 0 / .45)}
 .dlg{padding:20px}
-.dlg h3{font-size:24px;font-weight:800;font-stretch:112%;margin:0 32px 4px 0;line-height:1.15}
-.close{position:sticky;top:0;float:right;font:inherit;font-size:26px;line-height:1;border:0;background:var(--bg);color:var(--ink);cursor:pointer;padding:8px 14px}
+.dlg h3{font-size:22px;font-weight:800;margin:0 40px 4px 0;line-height:1.2}
+.close{position:sticky;top:0;float:right;font:inherit;font-size:26px;line-height:1;border:0;background:var(--bg);color:var(--ink);cursor:pointer;padding:8px 14px;min-width:44px;min-height:44px}
 .chart{position:relative;height:260px;margin:10px 0}
 .chart svg{position:absolute;inset:0;width:100%;height:100%}
-.chart svg text{font:12px Archivo,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.chart svg text{font:12px system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}
 th,td{padding:5px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
+td.l,th.l{text-align:left;white-space:normal}
 .links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:10px 0}
+.splitbar{display:flex;height:12px;background:var(--soft);margin:4px 0 2px;overflow:hidden}
+.splitbar i{display:block;height:100%;background:var(--bar)}
+.splitbar i.mand{background:repeating-linear-gradient(45deg,var(--red) 0 4px,transparent 4px 7px);outline:1px solid var(--red);outline-offset:-1px}
+.splitbar i.plan{background:repeating-linear-gradient(-45deg,var(--hatch) 0 3px,transparent 3px 6px)}
+.btnlink{font:inherit;background:none;border:0;padding:0;color:var(--link);text-decoration:underline;cursor:pointer}
+details.about{border-top:2px solid var(--ink);margin-top:18px;padding-top:8px}
+details.about summary{font-weight:800;font-size:18px;cursor:pointer;min-height:32px}
 footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.ag{grid-template-columns:minmax(0,1fr) auto}.ag .bars{grid-column:1/-1;grid-row:2}.spark{display:none}}
 @media(prefers-reduced-motion:no-preference){.track i,.ag .bars i{transition:width .5s ease}}
+@media print{.search,.chips,.seg,.facets,.tools,.more,#agencies-band,.close,.skip{display:none!important}body{font-size:12px}.cols{grid-template-columns:1fr}dialog{position:static;border:0;width:auto;max-height:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#q">Skip to search</a>
 <header class="band"><div class="wrap">
   <h1>Federal Budget Explorer</h1>
   <p class="byline">Yobie Benjamin | yobie AT ieee DOT org | <a href="https://www.linkedin.com/in/yobie" target="_blank" rel="noopener">linkedin.com/in/yobie</a></p>
-  <p class="lede">One search box for the U.S. federal budget: every budget account since 2000 with the latest request, every Pentagon program line, contracts and grants, and agency budgets. Figures come from OMB, the Pentagon comptroller, USAspending.gov and the Treasury, and every row links to its official record.</p>
+  <p class="lede">One search box for the U.S. federal budget: every budget account since 2000 with the latest request, every Pentagon program line, contracts and grants, and agency budgets. Figures come from OMB, the Pentagon comptroller, USAspending.gov and the Treasury. This is an independent tool, not an official source: check figures against the linked records.</p>
   <p class="headline" id="headline">Loading the latest Treasury figures…</p>
   <div class="figs" id="figs"></div>
   <p class="src">Source: <a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/" target="_blank" rel="noopener">Monthly Treasury Statement</a> and <a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/" target="_blank" rel="noopener">Debt to the Penny</a>, U.S. Treasury Fiscal Data API, live.</p>
 </div></header>
 
-<section class="band" style="padding-top:0"><div class="wrap">
-  <form class="search" id="form">
-    <input id="q" type="search" placeholder="Search programs, accounts, contractors… e.g. F-35, hypersonic, Medicaid" aria-label="Search the federal budget" autocomplete="off">
-    <select id="fy" aria-label="Fiscal year for contracts and grants"></select>
-    <select id="kind" aria-label="Award type"><option value="contracts">Contracts</option><option value="grants">Grants</option></select>
+<main>
+<section class="band" style="padding-top:0" aria-label="Search"><div class="wrap">
+  <form class="search" id="form" role="search">
+    <label class="sr" for="q">Search the federal budget</label>
+    <input id="q" type="search" placeholder="Programs, accounts, codes, contractors… e.g. F-35, ICBM, Medicaid, 057-3010" autocomplete="off" maxlength="200">
+    <label class="sr" for="fy">Fiscal year for contracts and grants</label>
+    <select id="fy"></select>
+    <label class="sr" for="kind">Award type</label>
+    <select id="kind"><option value="contracts">Contracts</option><option value="grants">Grants</option></select>
     <button type="submit">Search</button>
   </form>
   <div class="chips" id="chips"></div>
+  <p id="live" class="sr" role="status" aria-live="polite"></p>
   <div class="cols" id="results" hidden>
     <div>
       <h2>In the budget</h2>
-      <p class="sub" id="bsub">Budget accounts and defense program lines whose names match.</p>
-      <div class="seg" id="seg"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="acct" aria-pressed="false">Budget accounts</button><button type="button" data-k="dod" aria-pressed="false">Defense program lines</button></div>
+      <div id="banner"></div>
+      <p class="sub" id="bsub"></p>
+      <div class="seg" id="seg" role="group" aria-label="Show"><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="acct" aria-pressed="false">Budget accounts</button><button type="button" data-k="dod" aria-pressed="false">Defense program lines</button></div>
+      <div class="facets" id="facets"></div>
+      <div class="tools" id="tools">
+        <label for="sort">Sort <select id="sort">
+          <option value="rel">Relevance</option><option value="size">Size</option><option value="req">Request (largest)</option>
+          <option value="chg">Change in request ($)</option><option value="chgp">Change in request (%)</option><option value="name">Name A–Z</option></select></label>
+        <label for="mode">Defense amounts <select id="mode"><option value="d">Discretionary only</option><option value="a">Incl. mandatory, reconciliation &amp; spend plan</option></select></label>
+        <label><input type="checkbox" id="rcpt"> offsetting receipts</label>
+        <label><input type="checkbox" id="inact"> inactive since FY2021</label>
+        <button type="button" id="export">Export CSV</button>
+        <button type="button" id="copy">Copy link</button>
+      </div>
       <div id="bud"></div>
     </div>
-    <div><h2 id="awh">Contracts</h2><p class="sub" id="awsub">Largest awards with activity in the fiscal year, by total award value. Live from USAspending.gov.</p><div id="aw"></div></div>
+    <div><h2 id="awh">Contracts</h2><p class="sub" id="awsub">Largest awards with activity in the fiscal year, by total award value. Live from USAspending.gov.</p><div id="aw" aria-live="polite"></div></div>
   </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band" style="padding-top:0" id="agencies-band" aria-labelledby="agh"><div class="wrap">
   <h2 id="agh">Where the money goes, by agency</h2>
-  <p class="sub">Budget authority for the latest reporting year. Click an agency to see its budget functions and largest accounts.</p>
-  <div class="legend"><span><i></i>budget authority</span><span><s></s>spent (outlays)</span></div>
-  <div id="drill"></div>
+  <p class="sub">Budget authority for the latest reporting year, from USAspending.gov. Select an agency to see its budget functions and largest accounts.</p>
+  <div class="legend"><span><i></i>budget authority</span><span><s></s>outlays</span></div>
+  <div id="drill" aria-live="polite"></div>
   <div id="agencies"><p class="status">Loading agencies…</p></div>
   <p class="src">Source: <a href="https://api.usaspending.gov/" target="_blank" rel="noopener">USAspending.gov API</a>, live.</p>
 </div></section>
+</main>
 
 <footer class="band"><div class="wrap">
-  <p>Runs entirely in your browser. Contracts, grants, agency budgets and Treasury figures are fetched live from official APIs. Budget accounts and defense program lines come from a small index rebuilt weekly from OMB’s Public Budget Database and the Pentagon comptroller’s budget exhibits (<span id="built">—</span>). U.S. Government data is public domain. Classified programs appear only as top-line totals or not at all.
-  · <a href="results/budget_accounts.csv.gz">all accounts (CSV)</a> · <a href="results/defense_lines.csv.gz">all defense lines (CSV)</a> · <a href="https://github.com/YobieBenjamin/federal-budget-explorer">source &amp; method</a></p>
+  <details class="about" id="about"><summary>About the data: sources, timing, reconciliation, limits</summary><div id="about-body"><p>Loading…</p></div></details>
+  <p>Runs entirely in your browser. Contracts, grants, agency budgets and Treasury figures are fetched live from official APIs. Budget accounts and defense program lines come from an index rebuilt weekly from OMB’s Public Budget Database and the Pentagon comptroller’s budget exhibits (<span id="built">—</span>). U.S. Government data is public domain. Classified programs appear only as top-line totals or not at all.
+  · <a href="results/budget_accounts.csv.gz">all accounts (CSV)</a> · <a href="results/defense_lines.csv.gz">all defense lines (CSV)</a> · <a href="results/SHA256SUMS">checksums</a> · <a href="https://github.com/YobieBenjamin/federal-budget-explorer">source, method &amp; known problems</a></p>
 </div></footer>
 
-<dialog id="dlg"><button class="close" id="dlg-x" aria-label="Close">×</button><div class="dlg" id="dlg-body"></div></dialog>
-
-<script>
-{
-const US = "https://api.usaspending.gov/api/v2", TR = "https://api.fiscaldata.treasury.gov/services/api/fiscal_service";
-const $ = (s) => document.querySelector(s);
-const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const money = (v) => {
-  v = Number(v); if (!isFinite(v) || v === 0) return "—";
-  const a = Math.abs(v), s = v < 0 ? "−$" : "$";
-  return a >= 1e12 ? s + (a / 1e12).toFixed(2) + "T" : a >= 1e9 ? s + (a / 1e9).toFixed(a >= 1e11 ? 0 : 1) + "B"
-    : a >= 1e6 ? s + (a / 1e6).toFixed(1) + "M" : a >= 1e3 ? s + Math.round(a / 1e3) + "K" : s + Math.round(a);
-};
-const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-const post = (u, b) => fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) })
-  .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
-const fail = (el, e) => { el.innerHTML = `<p class="status err">Could not reach the official source (${esc(e.message)}). Try again in a moment.</p>`; };
-const now = new Date(), curFY = now.getFullYear() + (now.getMonth() >= 9 ? 1 : 0);
-const fedAcctUrl = (c) => `https://www.usaspending.gov/federal_account/${encodeURIComponent(c)}`;
-let reportFY = curFY - 1;
-
-// ---------------------------------------------------------------- the weekly index
-const norm = (s) => " " + String(s || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ")
-  .replace(/([a-z])([0-9])/g, "$1 $2").replace(/([0-9])([a-z])/g, "$1 $2").replace(/\s+/g, " ").trim() + " ";
-const SYN = { jsf: "f 35", "joint strike fighter": "f 35", nih: "national institutes of health", cdc: "disease control",
-  fema: "emergency management", nasa: "national aeronautics", faa: "federal aviation", snap: "supplemental nutrition",
-  va: "veterans", irs: "internal revenue", fbi: "federal bureau of investigation", noaa: "oceanic and atmospheric",
-  darpa: "defense advanced research", sbir: "small business innovation", icbm: "sentinel", gbsd: "sentinel", b21: "b 21" };
-let IDX = null, items = [];
-async function loadIndex() {
-  try {
-    IDX = window.BUDGET_INDEX || await get(window.BUDGET_INDEX_URL || "results/index.json");
-  } catch (e) { IDX = null; return; }
-  const o = IDX.omb, d = IDX.dod;
-  if (o) for (const r of o.rows) {
-    const [agency, bureau, account, fa, subf, bea, ba, ol] = r;
-    items.push({ t: "acct", name: account, agency, bureau, fa, subf, bea, ba, ol,
-      key: o.years.indexOf(o.budget), act: o.years.indexOf(o.actual_through),
-      size: Math.abs(ba[o.years.indexOf(o.actual_through)] || ol[o.years.indexOf(o.actual_through)] || 0),
-      hn: norm(account), hay: norm([account, bureau, agency, fa, subf].join(" ")) });
-  }
-  if (d) for (const r of d.rows) {
-    const [ex, acct, acctTitle, org, ba, id, title, fa, vals] = r;
-    items.push({ t: "dod", name: title, ex, acct, acctTitle, ba, id, fa, vals,
-      size: Math.abs(vals[vals.length - 1] || vals[vals.length - 2] || 0),
-      hn: norm(title), hay: norm([title, id, acctTitle, ba, ex].join(" ")) });
-  }
-  $("#built").textContent = `index built ${IDX.built_utc} UTC` + (o ? `; OMB FY${o.budget} budget` : "") + (d ? `; DoD FY${d.budget} exhibits` : "");
-}
-
-function findBudget(q) {
-  let n = norm(q).trim();
-  for (const [k, v] of Object.entries(SYN)) if (n === k || n === v) n = v;
-  if (!n) return [];
-  const phrase = " " + n + " ", toks = n.split(" ").filter((t) => t.length > 1);
-  const scored = [];
-  for (const it of items) {
-    let s = 0;
-    if (it.hn.includes(phrase)) s = 4;
-    else if (it.hay.includes(phrase)) s = 3;
-    else if (n.length >= 3 && it.hn.includes(" " + n)) s = 2;
-    else if (toks.length > 1 && toks.every((t) => it.hay.includes(" " + t))) s = 1;
-    if (s) scored.push([s, it]);
-  }
-  scored.sort((a, b) => b[0] - a[0] || b[1].size - a[1].size);
-  return scored.map((x) => x[1]);
-}
-
-function spark(it) {
-  const o = IDX.omb, v = it.ba.map((x) => x * 1000), W = 120, H = 30;
-  const hi = Math.max(...v, 0), lo = Math.min(...v, 0), span = (hi - lo) || 1;
-  const X = (i) => (i / (v.length - 1)) * (W - 2) + 1, Y = (x) => H - 2 - ((x - lo) / span) * (H - 6);
-  const cut = o.years.indexOf(o.actual_through);
-  const p = (a, b) => v.slice(a, b + 1).map((x, i) => `${X(a + i).toFixed(1)},${Y(x).toFixed(1)}`).join(" ");
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${p(0, cut)}" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <polyline points="${p(cut, v.length - 1)}" fill="none" stroke="#e4002b" stroke-width="1.5" stroke-dasharray="3 2"/></svg>`;
-}
-
-let budHits = [], budShown = 0, budKind = "all";
-function renderBudget(reset) {
-  const list = budHits.filter((x) => budKind === "all" || x.t === budKind);
-  if (reset) budShown = 0;
-  const page = list.slice(0, (budShown += 25));
-  const o = IDX && IDX.omb, d = IDX && IDX.dod;
-  const rows = page.map((it, i) => {
-    if (it.t === "acct") {
-      const a = it.ba[it.act] * 1000, rq = it.ba[it.key] * 1000;
-      return `<div class="row click" data-i="${i}"><div><div class="n"><span class="tag">ACCOUNT</span>${esc(it.name)}</div>
-        <div class="m">${esc(it.agency)} · ${esc(it.bureau)}${it.fa ? " · " + esc(it.fa) : ""}</div>
-        <div class="trio"><span>FY${o.actual_through} actual <b>${money(a)}</b></span><span>FY${o.budget} request <b>${money(rq)}</b></span></div></div>
-        <div>${spark(it)}</div></div>`;
-    }
-    const c = d.columns, v = it.vals.map((x) => x * 1000);
-    return `<div class="row click" data-i="${i}"><div><div class="n"><span class="tag def">${esc(it.ex)}</span>${esc(it.name)}</div>
-      <div class="m">${esc(it.acctTitle)} · ${esc(it.id)}</div>
-      <div class="trio">${c.map((h, j) => `<span>${esc(h)} <b>${money(v[j])}</b></span>`).join("")}</div></div>
-      <div class="v">${money(v[v.length - 1])}<small>${esc(c[c.length - 1])}</small></div></div>`;
-  }).join("");
-  $("#bud").innerHTML = !IDX ? `<p class="empty">The budget index is not available yet (it is rebuilt weekly). Contracts and grants still search live.</p>`
-    : list.length ? rows + (list.length > page.length ? `<button class="more" id="more" type="button">Show more (${(list.length - page.length).toLocaleString()} left)</button>` : "")
-    : `<p class="empty">No budget account or program line is named like that. Try the formal name (e.g. “Aircraft Procurement”) or a contractor name in the contracts column.</p>`;
-  $("#bsub").textContent = IDX ? `${list.length.toLocaleString()} matches among ${items.length.toLocaleString()} budget accounts and defense program lines.` : "";
-  document.querySelectorAll("#bud .row[data-i]").forEach((el) => {
-    el.tabIndex = 0; el.setAttribute("role", "button");
-    el.onclick = () => detail(page[+el.dataset.i]);
-    el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); detail(page[+el.dataset.i]); } };
-  });
-  const m = $("#more"); if (m) m.onclick = () => renderBudget(false);
-}
-
-// ---------------------------------------------------------------- detail dialog
-function detail(it) {
-  const body = $("#dlg-body");
-  if (it.t === "acct") {
-    const o = IDX.omb, ys = o.years, ba = it.ba.map((x) => x * 1000), ol = it.ol.map((x) => x * 1000);
-    body.innerHTML = `<h3>${esc(it.name)}</h3><p class="sub">${esc(it.agency)} · ${esc(it.bureau)}${it.fa ? " · federal account " + esc(it.fa) : ""} · ${esc(it.bea.replace(/\|/g, ", "))}</p>
-      <div class="links">${it.fa ? `<a href="${fedAcctUrl(it.fa)}" target="_blank" rel="noopener">Actual spending on USAspending.gov →</a>` : ""}
-        <a href="${esc(o.source)}" target="_blank" rel="noopener">OMB Public Budget Database, FY${o.budget} →</a></div>
-      <div class="legend"><span><i></i>budget authority</span><span><s></s>outlays</span><span>FY${o.actual_through + 1}+ are estimates and the FY${o.budget} request (dashed)</span></div>
-      <div class="chart" id="ch"></div>
-      <div class="scroll"><table><thead><tr><th>Fiscal year</th><th>Budget authority</th><th>Outlays</th><th></th></tr></thead><tbody>
-      ${ys.map((y, i) => `<tr><td>FY${y}</td><td>${money(ba[i])}</td><td>${money(ol[i])}</td><td>${y <= o.actual_through ? "actual" : y === o.estimate_year ? "estimate" : y === o.budget ? "request" : "projection"}</td></tr>`).reverse().join("")}
-      </tbody></table></div><p class="sub" style="margin-top:8px">Subfunctions: ${esc(it.subf.replace(/\|/g, "; "))}</p>`;
-    $("#dlg").showModal();
-    drawLines($("#ch"), ys, [ba, ol], o.actual_through);
-  } else {
-    const d = IDX.dod, v = it.vals.map((x) => x * 1000), max = Math.max(...v.map(Math.abs), 1);
-    body.innerHTML = `<h3>${esc(it.name)}</h3><p class="sub">${esc(it.ex)} · ${esc(it.acctTitle)} (${esc(it.acct)}) · ${esc(it.ba)} · ${esc(it.id)}</p>
-      <div class="links">${it.fa ? `<a href="${fedAcctUrl(it.fa)}" target="_blank" rel="noopener">Account ${esc(it.fa)} spending on USAspending.gov →</a>` : ""}
-        <a href="${esc(d.source)}" target="_blank" rel="noopener">Pentagon budget materials, FY${d.budget} (exhibits and justification books) →</a></div>
-      ${d.columns.map((c, j) => `<div class="row"><div><div class="n">${esc(c)}</div></div><div class="v">${money(v[j])}</div>
-        <div class="track"><i style="width:${(100 * Math.max(v[j], 0) / max).toFixed(1)}%;background:${j === v.length - 1 ? "var(--red)" : "var(--bar)"}"></i></div></div>`).join("")}
-      ${it.ex === "C-1" ? `<p class="sub" style="margin-top:10px">The C-1 lists construction projects in the FY${d.budget} request only, so earlier years show no amount for this project.</p>` : ""}
-      <p class="sub" style="margin-top:10px">Amounts are totals across the line’s cost types (base, advance procurement, reconciliation funding), as in the official exhibit. Program detail is in the justification books linked above.</p>`;
-    $("#dlg").showModal();
-  }
-}
-
-function drawLines(box, ys, series, cut) {
-  const draw = () => {
-    const W = box.clientWidth, H = box.clientHeight, L = 56, R = 10, T = 10, B = 26;
-    // the scale includes zero and any negative years (refunds, offsetting collections, credit reestimates)
-    const hi = Math.max(...series.flat(), 0), lo = Math.min(...series.flat(), 0), span = (hi - lo) || 1;
-    const X = (i) => L + (i / (ys.length - 1)) * (W - L - R), Y = (v) => T + (1 - (v - lo) / span) * (H - T - B);
-    const ci = ys.indexOf(cut);
-    const tv = [0, .25, .5, .75, 1].map((f) => lo + f * span);
-    const ticks = tv.map((t) => `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="currentColor" stroke-opacity=".12"/>
-      <text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${Math.abs(t) < span * 1e-9 ? "$0" : money(t)}</text>`).join("")
-      + (lo < 0 ? `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" stroke-opacity=".5"/>
-        <text x="${W - R}" y="${Y(0) - 4}" text-anchor="end">$0</text>` : "");
-    const step = W < 520 ? 10 : 5;
-    const xl = ys.map((y, i) => y % step === 0 ? `<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${y}</text>` : "").join("");
-    const line = (s, col, a, b, dash) => `<polyline fill="none" stroke="${col}" stroke-width="2" ${dash ? 'stroke-dasharray="5 4"' : ""}
-      points="${s.slice(a, b + 1).map((v, i) => `${X(a + i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}"/>`;
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${ticks}${xl}
-      ${line(series[0], "currentColor", 0, ci)}${line(series[0], "currentColor", ci, ys.length - 1, 1)}
-      ${line(series[1], "#e4002b", 0, ci)}${line(series[1], "#e4002b", ci, ys.length - 1, 1)}</svg>`;
-  };
-  draw();
-  const ro = new ResizeObserver(draw); ro.observe(box);
-  $("#dlg").addEventListener("close", () => ro.disconnect(), { once: true });
-}
-
-// ---------------------------------------------------------------- Treasury headline
-async function figures() {
-  try {
-    const [mts, debt] = await Promise.all([
-      get(`${TR}/v1/accounting/mts/mts_table_1?filter=classification_desc:eq:Year-to-Date&sort=-record_date,src_line_nbr&page[size]=2`),
-      get(`${TR}/v2/accounting/od/debt_to_penny?sort=-record_date&page[size]=1`)]);
-    const [full, ytd] = mts.data, d = debt.data[0];
-    const fy = Number(full.record_fiscal_year), month = new Date(full.record_date + "T00:00").toLocaleString("en-US", { month: "long" });
-    $("#headline").textContent = `In fiscal ${fy - 1} the federal government spent ${money(full.current_month_gross_outly_amt)} and took in ${money(full.current_month_gross_rcpt_amt)}, a deficit of ${money(full.current_month_dfct_sur_amt)}.`;
-    $("#figs").innerHTML = [
-      [money(full.current_month_gross_outly_amt), `FY${fy - 1} outlays`], [money(full.current_month_gross_rcpt_amt), `FY${fy - 1} receipts`],
-      [money(full.current_month_dfct_sur_amt), `FY${fy - 1} deficit`, "red"], [money(ytd.current_month_dfct_sur_amt), `FY${fy} deficit through ${month}`, "red"],
-      [money(d.tot_pub_debt_out_amt), `debt outstanding, ${d.record_date}`]]
-      .map(([v, l, c]) => `<div class="fig ${c || ""}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
-  } catch (e) { $("#headline").textContent = "Treasury figures are unavailable right now."; }
-}
-
-// ---------------------------------------------------------------- agencies
-let agencies = [];
-async function loadAgencies() {
-  try {
-    const r = await get(`${US}/references/toptier_agencies/?sort=budget_authority_amount&order=desc`);
-    agencies = r.results.filter((a) => a.budget_authority_amount > 0);
-    reportFY = Number(agencies[0]?.active_fy) || reportFY;
-    $("#agh").textContent = `Where the money goes, by agency (FY${reportFY})`;
-    const max = agencies[0].budget_authority_amount;
-    $("#agencies").innerHTML = agencies.slice(0, 25).map((a) => `
-      <button class="ag" data-c="${esc(a.toptier_code)}" aria-pressed="false"><span class="nm">${esc(a.agency_name)}</span>
-        <span class="bars"><i style="width:${(100 * a.budget_authority_amount / max).toFixed(2)}%"></i><s style="width:${(100 * Math.max(0, a.outlay_amount) / max).toFixed(2)}%"></s></span>
-        <span class="v">${money(a.budget_authority_amount)}</span></button>`).join("")
-      + `<p class="sub" style="margin-top:8px">The 25 largest of ${agencies.length} agencies. Budget authority includes trust funds and offsetting collections, so agencies sum to more than total outlays.</p>`;
-    document.querySelectorAll(".ag").forEach((b) => (b.onclick = () => drill(b.dataset.c, b)));
-  } catch (e) { fail($("#agencies"), e); }
-}
-
-async function drill(code, btn) {
-  document.querySelectorAll(".ag").forEach((b) => b.setAttribute("aria-pressed", b === btn));
-  const a = agencies.find((x) => x.toptier_code === code), box = $("#drill");
-  box.innerHTML = `<div class="drill"><p class="status">Loading ${esc(a.agency_name)}…</p></div>`;
-  box.scrollIntoView({ behavior: "smooth", block: "start" });
-  try {
-    const [bf, fa] = await Promise.all([
-      get(`${US}/agency/${code}/budget_function/?fiscal_year=${reportFY}&limit=10&order=desc&sort=obligated_amount`),
-      get(`${US}/agency/${code}/federal_account/?fiscal_year=${reportFY}&limit=12&order=desc&sort=obligated_amount`)]);
-    const rows = (list, nameOf, link) => {
-      const max = Math.max(...list.map((x) => x.obligated_amount || 0), 1);
-      return list.map((x) => `<div class="row"><div><div class="n">${link ? `<a href="${link(x)}" target="_blank" rel="noopener">${esc(nameOf(x))}</a>` : esc(nameOf(x))}</div>
-        <div class="m">spent ${money(x.gross_outlay_amount)}</div></div><div class="v">${money(x.obligated_amount)}</div>
-        <div class="track"><i style="width:${(100 * (x.obligated_amount || 0) / max).toFixed(1)}%;background:var(--bar)"></i></div></div>`).join("") || `<p class="empty">No data reported.</p>`;
-    };
-    box.innerHTML = `<div class="drill"><h3>${esc(a.agency_name)}</h3>
-      <p class="sub">FY${reportFY}: ${money(a.budget_authority_amount)} budget authority · ${money(a.obligated_amount)} obligated · ${money(a.outlay_amount)} spent ·
-        <a href="https://www.usaspending.gov/agency/${esc(a.agency_slug)}?fy=${reportFY}" target="_blank" rel="noopener">agency profile</a>
-        ${a.congressional_justification_url ? ` · <a href="${esc(a.congressional_justification_url)}" target="_blank" rel="noopener">budget justification</a>` : ""}</p>
-      <div class="cols"><div><h2>By budget function</h2><p class="sub">Obligated in FY${reportFY}</p>${rows(bf.results, (x) => x.name)}</div>
-      <div><h2>Largest accounts</h2><p class="sub">Obligated in FY${reportFY}; click for the official account page</p>
-        ${rows(fa.results, (x) => `${x.name} (${x.code})`, (x) => fedAcctUrl(x.code))}</div></div></div>`;
-  } catch (e) { fail(box, e); }
-}
-
-// ---------------------------------------------------------------- search
-function search(q) {
-  q = q.trim();
-  if (!q) return;
-  const fy = Number($("#fy").value), kind = $("#kind").value;
-  history.replaceState(null, "", "#q=" + encodeURIComponent(q) + "&fy=" + fy + "&kind=" + kind);
-  $("#results").hidden = false;
-  budHits = IDX ? findBudget(q) : [];
-  renderBudget(true);
-  $("#awh").textContent = kind === "grants" ? "Grants" : "Contracts";
-  $("#aw").innerHTML = `<p class="status">Searching USAspending.gov…</p>`;
-  const codes = kind === "grants" ? ["02", "03", "04", "05"] : ["A", "B", "C", "D"];
-  post(`${US}/search/spending_by_award/`, {
-    filters: { keywords: [q], award_type_codes: codes, time_period: [{ start_date: `${fy - 1}-10-01`, end_date: `${fy}-09-30` }] },
-    fields: ["Award ID", "Recipient Name", "Award Amount", "Awarding Agency", "Awarding Sub Agency", "Description", "generated_internal_id"],
-    limit: 15, page: 1, sort: "Award Amount", order: "desc" })
-    .then((r) => {
-      const list = r.results || [], max = Math.max(...list.map((x) => x["Award Amount"] || 0), 1);
-      $("#aw").innerHTML = list.length ? list.map((x) => `<div class="row"><div>
-          <div class="n"><a href="https://www.usaspending.gov/award/${encodeURIComponent(x.generated_internal_id)}" target="_blank" rel="noopener">${esc(x["Recipient Name"] || "Recipient not listed")}</a></div>
-          <div class="m">${esc(x["Awarding Sub Agency"] || x["Awarding Agency"])} · ${esc(x["Award ID"])}</div>
-          <div class="m">${esc(String(x.Description || "").slice(0, 140))}</div></div><div class="v">${money(x["Award Amount"])}</div>
-          <div class="track"><i style="width:${(100 * (x["Award Amount"] || 0) / max).toFixed(1)}%"></i></div></div>`).join("")
-        : `<p class="empty">No ${kind} matched “${esc(q)}” in FY${fy}.</p>`;
-    }).catch((e) => fail($("#aw"), e));
-}
-
-// ---------------------------------------------------------------- wire
-for (let y = curFY; y >= 2008; y--) $("#fy").insertAdjacentHTML("beforeend", `<option value="${y}">FY${y}</option>`);
-$("#fy").value = String(curFY - 1);
-const examples = ["F-35", "hypersonic", "shipbuilding", "Sentinel", "Medicaid", "National Institutes of Health", "wildfire", "border"];
-$("#chips").innerHTML = "Try: " + examples.map((x) => `<button type="button">${esc(x)}</button>`).join("");
-document.querySelectorAll("#chips button").forEach((b) => (b.onclick = () => { $("#q").value = b.textContent; search(b.textContent); }));
-document.querySelectorAll("#seg button").forEach((b) => (b.onclick = () => {
-  budKind = b.dataset.k;
-  document.querySelectorAll("#seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-  renderBudget(true);
-}));
-$("#form").addEventListener("submit", (e) => { e.preventDefault(); search($("#q").value); });
-$("#dlg-x").onclick = () => $("#dlg").close();
-$("#dlg").addEventListener("click", (e) => { if (e.target.id === "dlg") $("#dlg").close(); });
-const h = new URLSearchParams(location.hash.slice(1));
-if (h.get("fy")) $("#fy").value = h.get("fy");
-if (h.get("kind")) $("#kind").value = h.get("kind");
-figures();
-loadAgencies();
-loadIndex().then(() => { if (h.get("q")) { $("#q").value = h.get("q"); search(h.get("q")); } else if ($("#q").value) search($("#q").value); });
-}
-</script>
+<dialog id="dlg" aria-labelledby="dlg-title"><button class="close" id="dlg-x" type="button" aria-label="Close">×</button><div class="dlg" id="dlg-body"></div></dialog>
+<script src="search.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
