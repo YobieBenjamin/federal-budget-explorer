@@ -128,11 +128,67 @@ def stage_dod(s):
                 return y
             if got:
                 log(f"dod: FY{y} only {len(got)} exhibits from {h}")
+        # The comptroller's site refuses most non-browser clients; the Internet Archive keeps copies
+        got = wayback_exhibits(s, y, d)
+        if len(got) >= 4:
+            log(f"dod: FY{y} exhibits from the Internet Archive: {', '.join(got)}")
+            (d / "SOURCE").write_text(json.dumps({"year": y, "host": DOD_HOSTS[0], "exhibits": got, "via": "web.archive.org"}))
+            for f in d.glob("FY*_*.xlsx"):
+                if not f.name.startswith(f"FY{y}_"):
+                    f.unlink()
+            return y
     if (d / "SOURCE").exists():
         y = json.loads((d / "SOURCE").read_text())["year"]
         log(f"dod: WARNING download failed; using cached FY{y}")
         return y
     return seed("dod", d, r"FY(\d{4})_(\w+)\.xlsx")
+
+
+WAYBACK_CDX = "https://web.archive.org/cdx/search/cdx"
+WAYBACK_GET = "https://web.archive.org/web/{ts}id_/{url}"
+WAYBACK_SAVE = "https://web.archive.org/save/{url}"
+
+
+def wayback_latest(s, url):
+    try:
+        r = s.get(WAYBACK_CDX, params={"url": url, "filter": "statuscode:200", "output": "json",
+                                       "fl": "timestamp,original", "limit": "-1"}, timeout=60)
+        rows = r.json() if r.status_code == 200 and r.text.strip() else []
+        return rows[-1] if len(rows) > 1 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def wayback_exhibits(s, y, d: Path):
+    """Latest archived copy of each exhibit; if the year is archived but some exhibits are not,
+    ask the Archive to capture them (Save Page Now) and try again."""
+    got, missing = [], []
+    for e in EXHIBITS:
+        hit = None
+        for h in DOD_HOSTS:
+            hit = wayback_latest(s, h + DOD_XLSX.format(y=y, e=e))
+            if hit:
+                break
+        if hit and fetch(s, WAYBACK_GET.format(ts=hit[0], url=hit[1]), d / f"FY{y}_{e}.xlsx", 5000):
+            got.append(e)
+        else:
+            missing.append(e)
+        time.sleep(2)
+    if got and missing:
+        for e in list(missing):
+            url = DOD_HOSTS[0] + DOD_XLSX.format(y=y, e=e)
+            try:
+                s.get(WAYBACK_SAVE.format(url=url), timeout=180)
+            except Exception:  # noqa: BLE001
+                pass
+            time.sleep(20)
+            hit = wayback_latest(s, url)
+            if hit and fetch(s, WAYBACK_GET.format(ts=hit[0], url=hit[1]), d / f"FY{y}_{e}.xlsx", 5000):
+                got.append(e)
+                missing.remove(e)
+    if got:
+        log(f"dod: FY{y} Internet Archive copies: {', '.join(got)}" + (f"; not archived: {', '.join(missing)}" if missing else ""))
+    return got
 
 
 def seed(kind, d: Path, rx):
