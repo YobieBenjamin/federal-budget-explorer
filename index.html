@@ -210,7 +210,8 @@ function findBudget(q) {
 
 function spark(it) {
   const o = IDX.omb, v = it.ba.map((x) => x * 1000), W = 120, H = 30;
-  const max = Math.max(...v.map(Math.abs), 1), X = (i) => (i / (v.length - 1)) * (W - 2) + 1, Y = (x) => H - 2 - (Math.max(x, 0) / max) * (H - 6);
+  const hi = Math.max(...v, 0), lo = Math.min(...v, 0), span = (hi - lo) || 1;
+  const X = (i) => (i / (v.length - 1)) * (W - 2) + 1, Y = (x) => H - 2 - ((x - lo) / span) * (H - 6);
   const cut = o.years.indexOf(o.actual_through);
   const p = (a, b) => v.slice(a, b + 1).map((x, i) => `${X(a + i).toFixed(1)},${Y(x).toFixed(1)}`).join(" ");
   return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${p(0, cut)}" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -280,11 +281,15 @@ function detail(it) {
 function drawLines(box, ys, series, cut) {
   const draw = () => {
     const W = box.clientWidth, H = box.clientHeight, L = 56, R = 10, T = 10, B = 26;
-    const max = Math.max(...series.flat().map((x) => Math.max(x, 0)), 1);
-    const X = (i) => L + (i / (ys.length - 1)) * (W - L - R), Y = (v) => T + (1 - Math.max(v, 0) / max) * (H - T - B);
+    // the scale includes zero and any negative years (refunds, offsetting collections, credit reestimates)
+    const hi = Math.max(...series.flat(), 0), lo = Math.min(...series.flat(), 0), span = (hi - lo) || 1;
+    const X = (i) => L + (i / (ys.length - 1)) * (W - L - R), Y = (v) => T + (1 - (v - lo) / span) * (H - T - B);
     const ci = ys.indexOf(cut);
-    const ticks = [0, .25, .5, .75, 1].map((f) => `<line x1="${L}" x2="${W - R}" y1="${Y(f * max)}" y2="${Y(f * max)}" stroke="currentColor" stroke-opacity=".12"/>
-      <text x="${L - 6}" y="${Y(f * max) + 4}" text-anchor="end">${f ? money(f * max) : "$0"}</text>`).join("");
+    const tv = [0, .25, .5, .75, 1].map((f) => lo + f * span);
+    const ticks = tv.map((t) => `<line x1="${L}" x2="${W - R}" y1="${Y(t)}" y2="${Y(t)}" stroke="currentColor" stroke-opacity=".12"/>
+      <text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${Math.abs(t) < span * 1e-9 ? "$0" : money(t)}</text>`).join("")
+      + (lo < 0 ? `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" stroke-opacity=".5"/>
+        <text x="${W - R}" y="${Y(0) - 4}" text-anchor="end">$0</text>` : "");
     const step = W < 520 ? 10 : 5;
     const xl = ys.map((y, i) => y % step === 0 ? `<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${y}</text>` : "").join("");
     const line = (s, col, a, b, dash) => `<polyline fill="none" stroke="${col}" stroke-width="2" ${dash ? 'stroke-dasharray="5 4"' : ""}

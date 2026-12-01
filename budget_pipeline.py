@@ -111,36 +111,37 @@ def stage_omb(s):
 
 
 def stage_dod(s):
+    """Each exhibit separately: comptroller site (both domains), then the Internet Archive.
+    A year is used if at least 4 of the 6 exhibits are found; missing ones are reported, never
+    replaced by a stale file from an earlier run."""
     d = RAW / "dod"
+    d.mkdir(parents=True, exist_ok=True)
     for y in budget_years():
-        for h in DOD_HOSTS:
-            got = {}
-            for e in EXHIBITS:
-                if fetch(s, h + DOD_XLSX.format(y=y, e=e), d / f"FY{y}_{e}.xlsx", 5000):
-                    got[e] = True
+        got, via = [], {}
+        for e in EXHIBITS:
+            dest = d / f"FY{y}_{e}.xlsx"
+            dest.unlink(missing_ok=True)
+            for h in DOD_HOSTS:
+                if fetch(s, h + DOD_XLSX.format(y=y, e=e), dest, 5000):
+                    got.append(e); via[e] = h
+                    break
                 time.sleep(1)
-            if len(got) >= 4:
-                log(f"dod: FY{y} exhibits from {h}: {', '.join(got)}")
-                (d / "SOURCE").write_text(json.dumps({"year": y, "host": h, "exhibits": list(got)}))
-                for f in d.glob("FY*_*.xlsx"):
-                    if not f.name.startswith(f"FY{y}_"):
-                        f.unlink()
-                return y
-            if got:
-                log(f"dod: FY{y} only {len(got)} exhibits from {h}")
-        # The comptroller's site refuses most non-browser clients; the Internet Archive keeps copies
-        got = wayback_exhibits(s, y, d)
+        missing = [e for e in EXHIBITS if e not in got]
+        if missing and (got or y <= budget_years()[1]):
+            for e in wayback_exhibits(s, y, d, only=missing):
+                got.append(e); via[e] = "web.archive.org"
         if len(got) >= 4:
-            log(f"dod: FY{y} exhibits from the Internet Archive: {', '.join(got)}")
-            (d / "SOURCE").write_text(json.dumps({"year": y, "host": DOD_HOSTS[0], "exhibits": got, "via": "web.archive.org"}))
+            missing = [e for e in EXHIBITS if e not in got]
+            log(f"dod: FY{y} exhibits: " + ", ".join(f"{e} ({via[e]})" for e in EXHIBITS if e in got)
+                + (f"; MISSING: {', '.join(missing)}" if missing else ""))
+            (d / "SOURCE").write_text(json.dumps({"year": y, "host": DOD_HOSTS[0], "exhibits": got,
+                                                  "via": via, "missing": missing}))
             for f in d.glob("FY*_*.xlsx"):
-                if not f.name.startswith(f"FY{y}_"):
+                if not f.name.startswith(f"FY{y}_") or not any(f.name == f"FY{y}_{e}.xlsx" for e in got):
                     f.unlink()
             return y
-    if (d / "SOURCE").exists():
-        y = json.loads((d / "SOURCE").read_text())["year"]
-        log(f"dod: WARNING download failed; using cached FY{y}")
-        return y
+        for e in got:
+            (d / f"FY{y}_{e}.xlsx").unlink(missing_ok=True)
     return seed("dod", d, r"FY(\d{4})_(\w+)\.xlsx")
 
 
@@ -159,11 +160,11 @@ def wayback_latest(s, url):
         return None
 
 
-def wayback_exhibits(s, y, d: Path):
+def wayback_exhibits(s, y, d: Path, only=None):
     """Latest archived copy of each exhibit; if the year is archived but some exhibits are not,
     ask the Archive to capture them (Save Page Now) and try again."""
     got, missing = [], []
-    for e in EXHIBITS:
+    for e in (only or list(EXHIBITS)):
         hit = None
         for h in DOD_HOSTS:
             hit = wayback_latest(s, h + DOD_XLSX.format(y=y, e=e))
@@ -267,7 +268,10 @@ def load_omb(year):
             continue
         a["subfunctions"] = "|".join(sorted(x for x in a["subfunctions"] if x))
         a["bea"] = "|".join(sorted(x for x in a["bea"] if x))
-        a["receipts_line"] = a["account"].lower().startswith("receipts") or not a["federal_account"]
+        # receipt and transfer accounts (6-digit codes such as 075-800410: trust-fund interest, premiums,
+        # negative subsidies) are not spending programs and have no USAspending account page
+        a["receipts_line"] = (a["account"].lower().startswith("receipts") or not a["federal_account"]
+                              or not re.fullmatch(r"\d{4}", a["account_code"]))
         out.append(a)
     log(f"omb: {len(out):,} accounts, years {min(years_all)}-{max(years_all)}")
     return out, sorted(years_all)
@@ -423,11 +427,12 @@ def write_outputs(accounts, years, omb_year, lines, dod_cols, dod_year, missing,
 
     with gzip.open(OUT / "budget_accounts.csv.gz", "wt", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["agency", "bureau", "account", "federal_account", "subfunctions", "bea_category", "measure"]
+        w.writerow(["agency", "bureau", "account", "federal_account", "account_type", "subfunctions", "bea_category", "measure"]
                    + [str(y) for y in years])
         for a in accounts:
             for m in ("ba", "outlays"):
-                w.writerow([a["agency"], a["bureau"], a["account"], a["federal_account"], a["subfunctions"], a["bea"],
+                w.writerow([a["agency"], a["bureau"], a["account"], a["federal_account"],
+                            "receipt/transfer" if a["receipts_line"] else "expenditure", a["subfunctions"], a["bea"],
                             "budget authority" if m == "ba" else "outlays"] + [round(a[m].get(y, 0)) for y in years])
     with gzip.open(OUT / "defense_lines.csv.gz", "wt", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
@@ -448,6 +453,10 @@ def write_outputs(accounts, years, omb_year, lines, dod_cols, dod_year, missing,
         f"total_budget_authority_fy{omb_year - 2}_usd": round(ba(omb_year - 2)) if accounts else 0,
         f"total_outlays_fy{omb_year}_requested_usd": round(out_(omb_year)) if accounts else 0,
         "dod_budget_year": dod_year, "dod_lines": len(lines),
+        "dod_exhibits_missing": ", ".join(json.loads((RAW / "dod" / "SOURCE").read_text()).get("missing", []))
+                                if (RAW / "dod" / "SOURCE").exists() else "",
+        "omb_index_nonstandard_account_codes": sum(1 for r in (idx["omb"] or {}).get("rows", [])
+                                                   if not re.fullmatch(r"\d{3}-\d{4}", r[3])),
         "dod_lines_by_exhibit": {e: sum(l["exhibit"] == e for l in lines) for e in sorted({l["exhibit"] for l in lines})},
         "dod_request_total_usd": round(sum(headline(l, ex_kc)[-1] for l in lines) * 1000) if lines else 0,
         "dod_request_by_exhibit_usd": {e: round(sum(headline(l, ex_kc)[-1] for l in lines if l["exhibit"] == e) * 1000)
@@ -475,6 +484,7 @@ def validate(stats, selftest=False):
         # like C-1 calling its total "Total Obligation Authority")
         "every defense exhibit has a non-zero request": all(v > 0 for v in stats["dod_request_by_exhibit_usd"].values()),
         "no all-zero accounts in the index": stats["omb_index_rows_without_any_amount"] == 0,
+        "every indexed account has a linkable federal account code": stats["omb_index_nonstandard_account_codes"] == 0,
     }
     return checks
 
@@ -491,6 +501,12 @@ def write_report(stats, checks):
         elif k.endswith("_usd") and v:
             v = f"${v / 1e12:,.3f}T" if v >= 1e12 else f"${v / 1e9:,.1f}B"
         lines.append(f"| {k.replace('_', ' ')} | {v} |")
+    if stats.get("dod_exhibits_missing") or stats.get("sources_missing_this_run", "none") != "none":
+        lines += ["", "## Warnings"]
+        if stats.get("dod_exhibits_missing"):
+            lines.append(f"- Defense exhibits not available this run: {stats['dod_exhibits_missing']} (their lines are absent)")
+        if stats.get("sources_missing_this_run", "none") != "none":
+            lines.append(f"- Sources missing this run: {stats['sources_missing_this_run']}")
     lines += ["", "## Validation"] + [f"- [{'x' if v else ' '}] {k}" for k, v in checks.items()] + ["", "PASSED" if ok else "FAILED"]
     (OUT / "REPORT.md").write_text("\n".join(lines) + "\n")
     (OUT / "stats.json").write_text(json.dumps(stats, indent=2))
@@ -560,6 +576,8 @@ def selftest():
                    "Discretionary"] + pad + series(1000000))
         ws.append(["001", "Legislative Branch", "00", "Legislative Branch", "", "Receipts, Central fiscal operations",
                    "", "", "803", "Central fiscal operations", "Mandatory"] + pad + series(-287))
+        ws.append(["009", "Department of Health and Human Services", "38", "Centers for Medicare and Medicaid Services",
+                   "800410", "Federal Contributions, FSMI Fund", "75", "075", "571", "Medicare", "Mandatory"] + pad + series(-90000000))
         ws.append(["015", "Department of Justice", "10", "FBI", "0200", "Salaries and Expenses, FBI", "15", "015",
                    "751", "Federal law enforcement", "Discretionary"] + pad + series(11000000))
         wb.save(RAW / "omb" / f"BUDGET-{y}-DB-{g}.xlsx")
@@ -628,6 +646,7 @@ def selftest():
     tests = {
         "report passed": ok,
         "receipts lines kept out of the index": not any(r[2].startswith("Receipts") for r in om["rows"]),
+        "6-digit receipt/transfer accounts kept out of the index": not any(r[3] == "075-800410" for r in om["rows"]),
         "rows of one account summed across BEA categories": by_name["Grants to States for Medicaid"][6][yi] == 601000000,
         "federal account code built": by_name["Aircraft Procurement, Air Force"][3] == "057-3010",
         "years trimmed to 2000+": om["years"][0] == 2000 and om["years"][-1] == 2031,

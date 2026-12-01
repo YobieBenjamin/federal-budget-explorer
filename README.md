@@ -42,6 +42,14 @@ If the Pentagon's site refuses the automated download, the build falls back to t
 - Defense program lines show the exhibit's totals: base plus reconciliation (PL 119-21) funding, and for
   procurement the sum of cost types (weapon system cost, advance procurement, prior-year adjustments);
   “memo, non-add” rows are excluded, as in the official totals.
+- The search index holds **expenditure accounts** (4-digit codes such as `057-3010`). OMB's receipt and transfer
+  accounts (6-digit codes such as `075-800410`: trust-fund interest, premiums, negative subsidies) are not spending
+  programs and have no USAspending page; they stay in `budget_accounts.csv.gz` (`account_type` column) but not in search.
+- Many accounts have negative years (offsetting collections, credit reestimates); charts and tables show them as negative.
+- **OMB and the Pentagon do not always agree.** Summing the Pentagon's program lines by account matches OMB's budget
+  authority within 2% for most accounts, but not all: in the FY2027 releases about $5.8B (THAAD and other missile
+  defense) sits in Army missile procurement (021-2032) in the Pentagon's P-1 but in Procurement, Defense-Wide
+  (097-0300) in OMB's database. Both figures are shown as published; neither is adjusted.
 - Classified programs appear only as top-line totals or not at all, as in the official sources.
 - Budget authority by agency includes trust funds and offsetting collections, so agencies sum to more than total outlays.
 
