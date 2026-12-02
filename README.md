@@ -483,7 +483,7 @@ recorded data.
 <!-- GENERATED: live figures (budget_pipeline.py --gen-docs); do not edit by hand -->
 #### Worked example with the figures recorded by the last build
 
-Recorded 2026-12-02 04:09 UTC from the Treasury Fiscal Data API (`results/live_snapshot.json`).
+Recorded 2026-12-02 19:43 UTC from the Treasury Fiscal Data API (`results/live_snapshot.json`).
 
 **National debt** ([Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/)):
 
