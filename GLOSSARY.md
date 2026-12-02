@@ -128,7 +128,7 @@ The deficit is one year's spending minus revenue; the debt is the total borrowed
 
 *Why it matters.* Each year's deficit adds to the debt.
 
-*Example.* Last full fiscal year's deficit: (live figure on the site); debt outstanding: (live figure on the site) (Treasury, live).
+*Example.* Last full fiscal year's deficit or surplus (receipts minus outlays): (live figure on the site); debt outstanding: (live figure on the site) (Treasury, live).
 
 *Common mistake.* Using the two words interchangeably.
 

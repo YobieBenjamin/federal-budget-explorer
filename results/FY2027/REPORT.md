@@ -1,5 +1,5 @@
 # Federal Budget Explorer — index build report
-Generated 2026-12-02 03:04 UTC
+Generated 2026-12-02 03:13 UTC
 
 | metric | value |
 |---|---|
