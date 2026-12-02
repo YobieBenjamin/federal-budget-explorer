@@ -1,0 +1,28 @@
+{
+  "_about": "Build-time sources for derived measures (docs/COMPARE_METHOD.md 1.4-1.5). These URLs are fetched by the weekly build, never by the browser. They could not be tested from the development environment; the first CI run confirms them, and an unreachable source only warns (previous values are kept, marked stale).",
+  "hist10_1": {
+    "source": "OMB Historical Table 10.1, Gross Domestic Product and Deflators Used in the Historical Tables (fiscal years)",
+    "urls": [
+      "https://www.govinfo.gov/content/pkg/BUDGET-{y}-TAB/xls/hist10z1.xlsx",
+      "https://www.govinfo.gov/content/pkg/BUDGET-{y}-TAB/xls/BUDGET-{y}-TAB-11-1.xlsx"
+    ]
+  },
+  "population": {
+    "source": "U.S. Census Bureau, Population Estimates Program (July 1 resident population, national)",
+    "urls": [
+      "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv",
+      "https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/national/totals/nst-est2019-alldata.csv"
+    ],
+    "projection_urls": [
+      "https://www2.census.gov/programs-surveys/popproj/datasets/2023/2023-popproj/np2023_d1_mid.csv"
+    ]
+  },
+  "households": {
+    "source": "U.S. Census Bureau, Current Population Survey ASEC, Table HH-1 (households)",
+    "urls": ["https://www2.census.gov/programs-surveys/demo/tables/families/time-series/households/hh1.xls"]
+  },
+  "program_activity": {
+    "source": "USAspending.gov, program activity obligations by federal account (File B)",
+    "url": "https://api.usaspending.gov/api/v2/federal_accounts/{fa}/program_activities/?fiscal_year={fy}&limit=100"
+  }
+}

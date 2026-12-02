@@ -39,12 +39,20 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+import derived as derived_mod  # noqa: E402
+import editions  # noqa: E402
+import glossary as glossary_mod  # noqa: E402
+import programs as programs_mod  # noqa: E402
 DATA = Path(os.environ.get("BUDGET_DATA_DIR") or (ROOT / "data"))
 RAW = DATA / "raw"
 OUT = Path(os.environ.get("BUDGET_OUTPUT_DIR") or (ROOT / "output"))
 # the index currently published (used to keep the defense block if a run cannot fetch it, and to
 # refuse a build whose row counts collapse)
-PREVIOUS = Path(os.environ.get("BUDGET_PREVIOUS_INDEX") or (ROOT / "results" / "index.json"))
+RESULTS = Path(os.environ.get("BUDGET_RESULTS_DIR") or (ROOT / "results"))
+# the previous publish this build is compared with: the same budget year's edition if published, else the
+# current edition (chosen in main() once the budget year is known); BUDGET_PREVIOUS_INDEX overrides
+PREVIOUS = Path(os.environ.get("BUDGET_PREVIOUS_INDEX") or (RESULTS / "index.json"))
 SCHEMA = 2
 OFFLINE = False
 PIPELINE_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -359,6 +367,8 @@ def load_omb(year):
     raw_total = {"ba": defaultdict(float), "outlays": defaultdict(float)}
     by_agency = {"ba": defaultdict(lambda: defaultdict(float)), "outlays": defaultdict(lambda: defaultdict(float))}
     by_function = {"ba": defaultdict(lambda: defaultdict(float)), "outlays": defaultdict(lambda: defaultdict(float))}
+    dd = lambda: {"ba": defaultdict(lambda: defaultdict(float)), "outlays": defaultdict(lambda: defaultdict(float))}  # noqa: E731
+    by_subfunction, by_onoff, by_bea, by_sub_bea = dd(), dd(), dd(), dd()
     tac_by_agency = defaultdict(lambda: defaultdict(int))
     raw_rows, dup_rows, hashes = {}, {}, []
     for g, kind in ((1, "ba"), (2, "outlays")):
@@ -415,6 +425,10 @@ def load_omb(year):
                     a[kind + "_mand"][y] = a[kind + "_mand"].get(y, 0.0) + v
                 by_agency[kind][agency][y] += v
                 by_function[kind][fn][y] += v
+                by_subfunction[kind][sub_code][y] += v
+                by_onoff[kind][g_(r, "On- or Off- Budget")][y] += v
+                by_bea[kind][bea][y] += v
+                by_sub_bea[kind][f"{sub_code}|{bea}"][y] += v
         wb.close()
     actual = year - 2
     # an agency's usual Treasury code is used for accounts that have none only when it covers at least 90%
@@ -463,6 +477,7 @@ def load_omb(year):
         a["onoff"] = "|".join(sorted(x for x in a["onoff"] if x))
     log(f"omb: {len(out):,} accounts, years {min(years_all)}-{max(years_all)}")
     totals = {"raw": raw_total, "by_agency": by_agency, "by_function": by_function, "raw_rows": raw_rows,
+              "by_subfunction": by_subfunction, "by_onoff": by_onoff, "by_bea": by_bea, "by_sub_bea": by_sub_bea,
               "duplicate_rows": dup_rows, "file_sha256": hashes,
               "sha256": hashlib.sha256("".join(hashes).encode()).hexdigest()}
     return out, sorted(years_all), measure_years, totals
@@ -953,6 +968,14 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
             # net of everything in the database (offsetting receipts included): the official totals
             "totals_by_agency": tot(totals["by_agency"]),
             "totals_by_function": {k: v for k, v in tot(totals["by_function"]).items() if k},
+            "totals_by_subfunction": {k: v for k, v in tot(totals["by_subfunction"]).items() if k},
+            "totals_by_on_off_budget": {k: v for k, v in tot(totals["by_onoff"]).items() if k},
+            "totals_by_bea": {k: v for k, v in tot(totals["by_bea"]).items() if k},
+            "totals_by_subfunction_bea": {k: v for k, v in tot(totals["by_sub_bea"]).items() if k and not k.startswith("|")},
+            # gross: spending accounts only (no offsetting receipts), for the gross-vs-net comparison
+            "gross_by_agency": {ag: {"ba": [round(sum(a["ba"].get(y, 0) for a in accts)) for y in idx_years],
+                                     "outlays": [round(sum(a["outlays"].get(y, 0) for a in accts)) for y in idx_years]}
+                                for ag, accts in _group([a for a in accounts if a["account_type"] == "expenditure"], "agency").items()},
         }
         out_all = sum(a["outlays"].get(actual, 0) for a in accounts)
         rec = {"year": actual, "units": "thousands of dollars",
@@ -1014,6 +1037,22 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
         idx["reconciliation"]["dod_vs_omb"] = prev.get("reconciliation", {}).get("dod_vs_omb", [])
         stale_dod = True
         log("dod: WARNING exhibits unavailable; keeping the previously published defense lines (marked stale)")
+    # ---- programs, derived measures, review items (docs/COMPARE_METHOD.md)
+    review = []
+    if idx["omb"] or idx["dod"]:
+        prev_derived = (prev or {}).get("derived") or {}
+        reg = json.loads((ROOT / "programs.json").read_text())
+        pa_accounts = sorted({p["benefit_only"]["federal_account"] for p in reg["programs"] if p.get("benefit_only")})
+        idx["derived"], dwarn = derived_mod.fetch(omb_year or dod_year, prev_derived, offline=OFFLINE, program_accounts=pa_accounts,
+                                                  tmp=DATA)
+        review += [("derived measures", w) for w in dwarn]
+        idx["programs"], pwarn = programs_mod.resolve(reg, idx, idx["derived"], prev)
+        review += [("program registry", w) for w in pwarn]
+        review += [("curation", w) for w in review_candidates(accounts, lines, idx, prev)]
+        # edition-specific notes shown on the site (prose that would otherwise be typed into app.js)
+        npath = ROOT / "editions" / f"FY{omb_year or dod_year}" / "site_notes.json"
+        if npath.exists():
+            idx["notes"] = json.loads(npath.read_text())
     (OUT / "index.json").write_text(json.dumps(idx, separators=(",", ":")))
 
     gz_csv(OUT / "budget_accounts.csv.gz",
@@ -1102,8 +1141,37 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
         **source_anchors(idx, prev, totals, omb_year),
         **accepted_change(totals.get("sha256", "")),
         "index_bytes": (OUT / "index.json").stat().st_size,
+        "dod_enacted_discretionary_usd": round(sum(l["split"][1][1] or 0 for l in counted) * 1000) if lines else 0,
+        "c1_request_authorization_usd": round(sum(l["amounts"].get(f"FY {dod_year} Authorization", 0) for l in counted if l["exhibit"] == "C-1") * 1000) if lines else 0,
+        "c1_request_appropriation_usd": round(sum(l["amounts"].get(f"FY {dod_year} Appropriation", 0) for l in counted if l["exhibit"] == "C-1") * 1000) if lines else 0,
+        "omb_combined_rows": sum(1 for a in in_index if a.get("note")),
+        "omb_treasury_code_inferred_count": sum(1 for a in in_index if a["tac_source"] == "inferred"),
+        "edition_partial": bool(lines) and bool(omb_year) and dod_year != omb_year,
+        **highest_year_check(prev, omb_year),
     }
+    # review items: curated lists that may go stale warn (never block) and go into one review issue per edition
+    for u in [x for x in stats["dod_unmapped_accounts"].split(", ") if x]:
+        review.append(("defense crosswalk", f"DoD account {u} does not map to an OMB account; its lines are published without a USAspending link"))
+    for r in (idx.get("reconciliation") or {}).get("dod_vs_omb", []):
+        review.append(("OMB vs DoD", f"{r['federal_account']} {r['account']}: DoD lines differ from OMB budget authority by {r['difference'] * 1000 / 1e9:+.2f}B (FY{r['year']})"))
+    if stats["omb_channel"] in ("seed", "cache"):
+        review.append(("sources", f"OMB database from the {stats['omb_channel']} copy"))
+    for e, v in (read_source("dod").get("via") or {}).items():
+        if v != "live":
+            review.append(("sources", f"defense exhibit {e.upper()} from: {v}"))
+    if stats["omb_treasury_code_inferred"]:
+        review.append(("Treasury codes", f"inferred codes: {stats['omb_treasury_code_inferred']}"))
+    if stats["edition_partial"]:
+        review.append(("partial edition", f"FY{omb_year} edition uses FY{dod_year} defense exhibits (FY{omb_year} not yet released or not yet passing)"))
+    stats["_review"] = review
     return stats
+
+
+def _group(items, key):
+    out = defaultdict(list)
+    for x in items:
+        out[x[key]].append(x)
+    return out
 
 
 def previous_anchors(actual):
@@ -1319,13 +1387,14 @@ def validate(stats, selftest=False):
             and all(v > 0 for v in stats["dod_request_by_exhibit_usd"].values())),
         "defense discretionary + mandatory + spend plan = exhibit total on every line": stats["dod_split_mismatches"] == 0,
         "defense 'Total of Displayed Rows' matches the lines (where the file carries one)": stats["dod_displayed_total_mismatches"] == "",
-        "every defense account maps to an OMB account (or a listed exception)": stats["dod_unmapped_accounts"] == "",
         "index small enough for phones (< 8 MB)": stats["index_bytes"] < 8e6,
         "no all-zero accounts in the index": stats["omb_index_rows_without_any_amount"] == 0,
-        f"account rows did not drop more than {MAX_ROW_DROP:.0%} since the last publish":
-            not prev_o or stats["omb_accounts_in_index"] >= prev_o * (1 - MAX_ROW_DROP),
-        f"defense rows did not drop more than {MAX_ROW_DROP:.0%} since the last publish":
-            not prev_d or stats["dod_lines"] >= prev_d * (1 - MAX_ROW_DROP),
+        f"account rows did not drop more than {MAX_ROW_DROP:.0%} since the last publish of the same budget year":
+            not prev_o or not stats.get("previous_same_budget_year") or stats["omb_accounts_in_index"] >= prev_o * (1 - MAX_ROW_DROP),
+        f"defense rows did not drop more than {MAX_ROW_DROP:.0%} since the last publish of the same budget year":
+            not prev_d or not stats.get("previous_same_budget_year") or stats["dod_lines"] >= prev_d * (1 - MAX_ROW_DROP),
+        "previous publish is not older than the highest budget year ever published (and neither is this build)":
+            stats.get("highest_year_ok", True),
         # anchors: an actual year's totals do not change between builds of the same budget
         f"FY{a} outlays within 1% of the last published build (same budget year)":
             acc or not stats["previous_actual_outlays_usd"] or abs(off_t - stats["previous_actual_outlays_usd"]) <= abs(stats["previous_actual_outlays_usd"]) * 0.01,
@@ -1386,6 +1455,14 @@ def write_report(stats, checks):
         warn.append(f"- Treasury agency code inferred (blank in OMB's file): {stats['omb_treasury_code_inferred']}")
     if warn:
         lines += ["", "## Warnings"] + warn
+    review = stats.pop("_review", [])
+    stats["review_item_count"] = len(review)
+    if review:
+        lines += ["", f"## Review items ({len(review)}; publishing continues, see REVIEW.md)"] + [f"- [{c}] {t}" for c, t in review[:60]]
+        if len(review) > 60:
+            lines.append(f"- … {len(review) - 60} more in REVIEW.md")
+    y = stats.get("omb_budget_year") or stats.get("dod_budget_year")
+    (OUT / "REVIEW.md").write_text(review_markdown(y, review, stats))
     lines += ["", "## Validation"] + [f"- [{'x' if v else ' '}] {k}" for k, v in checks.items()] + ["", "PASSED" if ok else "FAILED"]
     (OUT / "REPORT.md").write_text("\n".join(lines) + "\n")
     (OUT / "stats.json").write_text(json.dumps(stats, indent=2))
@@ -1398,7 +1475,151 @@ def build(omb_year, dod_year, missing, dod_host, selftest=False):
     lines, cols, ex_cols, displayed = load_dod(dod_year) if dod_year else ([], [], {}, {})
     stats = write_outputs(accounts, years, measure_years, totals, omb_year, lines, cols, ex_cols, displayed,
                           dod_year, missing, dod_host)
-    return write_report(stats, validate(stats, selftest))
+    review = stats["_review"]
+    idx = json.loads((OUT / "index.json").read_text())
+    if idx.get("omb") or idx.get("dod"):
+        # glossary examples are filled from this edition's data; an unresolved reference drops the example (warning)
+        gl = glossary_mod.load()
+        problems = glossary_mod.lint(gl)
+        stats["glossary_lint_problems"] = "; ".join(problems)
+        built, gwarn = glossary_mod.build(gl, idx, stats, idx.get("derived"))
+        (OUT / "glossary.json").write_text(json.dumps(built, separators=(",", ":"), ensure_ascii=False))
+        review += [("glossary", w) for w in gwarn]
+        (OUT / "programs.json").write_text(json.dumps(idx.get("programs") or {}, indent=1))
+    checks = validate(stats, selftest)
+    checks["glossary text passes lint (required entries, no digits or dollar amounts typed by hand, no judgment words)"] = \
+        not stats.get("glossary_lint_problems")
+    return write_report(stats, checks)
+
+
+def gen_docs():
+    """README figures block and GLOSSARY.md, from the current edition (nothing typed by hand)."""
+    led = editions.ledger(RESULTS)
+    y = led.get("current")
+    folder = RESULTS / f"FY{y}" if y else RESULTS
+    idx = json.loads((folder / "index.json").read_text())
+    stats = json.loads((folder / "stats.json").read_text())
+    readme = ROOT / "README.md"
+    readme.write_text(editions.replace_generated(readme.read_text(), editions.generated_readme_block(idx, stats)))
+    gpath = folder / "glossary.json"
+    if gpath.exists():
+        (ROOT / "GLOSSARY.md").write_text(glossary_mod.markdown(json.loads(gpath.read_text()), y or idx["omb"]["budget"]))
+    print(f"docs regenerated from the FY{y} edition")
+
+
+def highest_year_check(prev, omb_year):
+    """A3: a previous publish rewritten to an older budget year (with matching checksums) would skip every
+    same-year comparison. The highest budget year ever published (editions.json, edition folders, git history)
+    must not be above the previous publish's year or this build's."""
+    led_root = PREVIOUS.parent.parent if re.fullmatch(r"FY\d{4}", PREVIOUS.parent.name) else PREVIOUS.parent
+    high, ev = None, ""
+    for res in {RESULTS.resolve(), led_root.resolve()}:
+        h, e = editions.highest_recorded_year(ROOT, res)
+        if h and (high is None or h > high):
+            high, ev = h, e
+    py = ((prev or {}).get("omb") or {}).get("budget") or ((prev or {}).get("dod") or {}).get("budget")
+    ok = not high or ((not py or py >= high) and (not omb_year or omb_year >= high))
+    return {"highest_budget_year_recorded": high, "highest_budget_year_evidence": ev, "highest_year_ok": ok,
+            "previous_budget_year": py, "previous_same_budget_year": bool(py) and py == omb_year}
+
+
+INTRAGOV_CANDIDATE = re.compile(r"^(Payments? to|Contributions? (to|for)|Federal contributions?|Government contributions?|General Fund Payment|"
+                                r"Federal Payments? to|Interest Paid to)|Retiree Health Fund Contribution", re.I)
+INTRAGOV_REVIEWED_NOT = re.compile(r"Payments? to States|Territories|Air Carriers|Issuer|International|Development Bank|Development Fund|"
+                                   r"Development Association|Monetary Fund|Reconstruction and Development|Peacekeeping|Legal Services|"
+                                   r"Neighborhood Reinvestment|Asia Foundation|Taiwan|Puerto Rico|Copyright|District of Columbia (Courts|Public|Corrections|"
+                                   r"Federal Pension|Mayor)|Court Services|Standard Setting|Wool|Alaska|Institute|Tribe|Sioux|Wildlife|Kaho|endowment|"
+                                   r"Ricky Ray|Jump Start|Renewable Energy|Commissary|Limitation|Disaster Tax Relief|Amtrak|AMTRAK|Federal Power Act|"
+                                   r"Coal Fee|Multilateral|Enterprise for the Americas|North American Development|Inter-American|EBRD|Asian Development|"
+                                   r"African Development|Canada|Center for Middle|Foreign Service Retirement|Grants-in-aid|Manufactured Housing|"
+                                   r"Cheyenne|Santee|Yankton|Opioid|Resolution Funding Corporation|Annuity Benefits, United States Secret Service", re.I)
+
+
+def review_candidates(accounts, lines, idx, prev):
+    """Curated lists that may need updating for a new edition -> review items (warnings)."""
+    out = []
+    for a in accounts:
+        if (a["account_type"] == "expenditure" and INTRAGOV_CANDIDATE.search(a["account"]) and not a["intragov"]
+                and not INTRAGOV_REVIEWED_NOT.search(a["account"]) and (a["last_active_year"] or 0) >= (idx["omb"] or {}).get("actual_through", 0)):
+            out.append(f"intragovernmental candidate not tagged: {a['federal_account']} {a['account']}")
+    if lines:
+        by_acct = defaultdict(set)
+        for l in lines:
+            if not l["zero"]:
+                by_acct[l["account"]].add(l["exhibit"])
+        for acct, exs in sorted(by_acct.items()):
+            if len(exs) > 1 and not any(l["memo"] for l in lines if l["account"] == acct):
+                out.append(f"memo candidate: account {acct} appears in {', '.join(sorted(exs))} with no memo lines flagged")
+        # line moves against the previous publish (same or previous edition)
+        pd_ = (prev or {}).get("dod")
+        if pd_:
+            F = {f: i for i, f in enumerate(pd_["fields"])}
+            old = {(r[F["exhibit"]], r[F["account"]], r[F["line_id"]]): r[F["title"]] for r in pd_["rows"]}
+            new = {(l["exhibit"], l["account"], l["line_id"]): l["display_title"] for l in lines if not l["zero"]}
+            gone, came = sorted(set(old) - set(new)), sorted(set(new) - set(old))
+            title_new = defaultdict(list)
+            for k in came:
+                title_new[re.sub(r"\W+", " ", new[k].lower()).strip()].append(k)
+            for k in gone[:200]:
+                t = re.sub(r"\W+", " ", old[k].lower()).strip()
+                to = title_new.get(t)
+                out.append(f"line moved or removed: {'/'.join(k)} '{old[k]}'" + (f" -> now {', '.join('/'.join(x) for x in to)}" if to else ""))
+            if came:
+                out.append(f"{len(came)} line IDs appear that were not in the previous publish (e.g. {', '.join('/'.join(k) for k in came[:8])})")
+    # accounts renamed, added or gone against the previous publish (a new edition renames and adds accounts)
+    po = (prev or {}).get("omb")
+    if po and idx.get("omb"):
+        F = {f: i for i, f in enumerate(po["fields"])}
+        old = defaultdict(set)
+        for r in po["rows"]:
+            old[(r[F["federal_account"]], r[F["account_code"]])].add(r[F["account"]])
+        new = defaultdict(set)
+        for a in accounts:
+            if a["federal_account"] and any(a["ba"].get(y) or a["outlays"].get(y) for y in idx["omb"]["years"]):
+                new[(a["federal_account"], a["account_code"])].add(a["account"])
+        renamed = [(k, sorted(old[k]), sorted(new[k])) for k in sorted(set(old) & set(new)) if k[0] and old[k] != new[k]]
+        for (fa, code), o_, n_ in renamed[:100]:
+            out.append(f"account renamed since the previous publish: {fa} '{' / '.join(o_)}' -> '{' / '.join(n_)}' (check RENAMES, programs.json, synonyms.json)")
+        added = sorted(k for k in set(new) - set(old) if k[0])
+        gone = sorted(k for k in set(old) - set(new) if k[0])
+        by_key = {(a["federal_account"], a["account_code"]): a for a in accounts}
+        by_ = idx["omb"]["budget"]
+        live = [k for k in added if any(by_key[k]["ba"].get(y) for y in (by_ - 1, by_))]   # new money, not a revived history
+        for fa, c in live[:30]:
+            out.append(f"new account since the previous publish: {fa} {' / '.join(sorted(new[(fa, c)]))} (check programs.json, synonyms.json)")
+        if len(added) > len(live[:30]):
+            out.append(f"{len(added) - len(live[:30])} other account(s) not in the previous publish (no money in the estimate or request year), "
+                       "e.g. " + ", ".join(f"{fa} {' / '.join(sorted(new[(fa, c)]))}" for fa, c in [k for k in added if k not in live[:30]][:5]))
+        if gone:
+            out.append(f"{len(gone)} account(s) of the previous publish not in this one: " + ", ".join(f"{fa} {' / '.join(sorted(old[(fa, c)]))}" for fa, c in gone[:10]))
+    merges = [a for a in accounts if a.get("note")]
+    names = defaultdict(set)
+    for a in accounts:
+        names[(a["agency_code"], a["account_code"], a["tac"])].add(a["account"])
+    for (ag, code, tac), ns in names.items():
+        if len(ns) > 1 and len(code) == 4 and tac and code != "0000" and not any("plug" in n.lower() for n in ns):
+            out.append(f"rename candidate (not combined): {tac}-{code} has names {' / '.join(sorted(ns))}")
+    _ = merges
+    return out
+
+
+def review_markdown(year, review, stats):
+    lines = [f"# Review FY{year} edition", "",
+             "Generated by the weekly build. Publishing continued; these curated items may need an update. Nothing here "
+             "changed published numbers silently: unreviewed items carry a visible badge on the site. Close this issue once "
+             "the lists are updated (programs.json `reviewed_for_budget_year`, INTRAGOV, synonyms.json, tests/editions/FY"
+             f"{year}/golden_content.json).", "", f"Build: {stats.get('built_utc')} UTC. Evidence: REPORT.md of results/FY{year}/.", ""]
+    cats = defaultdict(list)
+    for c, t in review:
+        cats[c].append(t)
+    for c, items in cats.items():
+        lines += [f"## {c} ({len(items)})", ""] + [f"- [ ] {t}" for t in items[:150]]
+        if len(items) > 150:
+            lines.append(f"- … {len(items) - 150} more")
+        lines.append("")
+    if not review:
+        lines.append("No review items.")
+    return "\n".join(lines) + "\n"
 
 
 def main():
@@ -1407,9 +1628,17 @@ def main():
     ap.add_argument("--skip-dod", action="store_true")
     ap.add_argument("--offline", action="store_true", help="rebuild from the files already in data/raw (no downloads)")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--publish-edition", action="store_true", help="copy the validated build in output/ into results/FY<year>/")
+    ap.add_argument("--gen-docs", action="store_true", help="regenerate the README figures block and GLOSSARY.md from the current edition")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
+    if a.publish_edition:
+        year, changed = editions.publish(OUT, RESULTS)
+        print(f"published FY{year} edition ({'data changed' if changed else 'report only'})")
+        return gen_docs()
+    if a.gen_docs:
+        return gen_docs()
     missing = []
     if a.offline:
         global OFFLINE
@@ -1422,6 +1651,9 @@ def main():
         s = session()
         omb = None if a.skip_omb else stage_omb(s)
         dod = None if a.skip_dod else stage_dod(s)
+    global PREVIOUS
+    if not os.environ.get("BUDGET_PREVIOUS_INDEX"):
+        PREVIOUS = editions.choose_previous(RESULTS, omb or dod)
     if omb is None:
         missing.append("OMB budget database")
     if dod is None:
@@ -1434,12 +1666,13 @@ def main():
 # Self-test: synthetic files with the real layouts (headers copied from the FY2027 releases)
 # --------------------------------------------------------------------------------------
 def selftest():
-    global DATA, RAW, OUT, PREVIOUS, OFFLINE
+    global DATA, RAW, OUT, PREVIOUS, OFFLINE, RESULTS
     OFFLINE = True
     import tempfile
     import openpyxl
     tmp = Path(tempfile.mkdtemp(prefix="budget_selftest_"))
     DATA, RAW, OUT, PREVIOUS = tmp / "data", tmp / "data" / "raw", tmp / "output", tmp / "none" / "index.json"
+    RESULTS = tmp / "results"          # the self-test never reads the repository's published editions
     first_env = os.environ.get("BUDGET_FIRST_BUILD")
     os.environ["BUDGET_FIRST_BUILD"] = "1"      # the self-test starts with nothing published
 
@@ -1762,6 +1995,50 @@ def selftest():
     st, chk = rebuild_checks()
     tests["no previous publish and no explicit first-build flag fails"] = not chk[vkey]
     os.environ["BUDGET_FIRST_BUILD"] = "1"
+    # A3: a previous publish rewritten to an older budget year, with consistent stats and checksums, fails
+    # when the ledger (or the edition folders, or git history) has recorded a higher budget year
+    hkey = "previous publish is not older than the highest budget year ever published (and neither is this build)"
+    os.environ.pop("BUDGET_FIRST_BUILD")
+    d_old = tmp / "pub_older"
+    d_old.mkdir()
+    (d_old / "index.json").write_bytes(good.replace(b'"budget":2027', b'"budget":2026'))
+    (d_old / "stats.json").write_text(json.dumps({**json.loads((tmp / "pub" / "stats.json").read_text()), "omb_budget_year": 2026}))
+    (d_old / "SHA256SUMS").write_text("".join(f"{hashlib.sha256((d_old / f).read_bytes()).hexdigest()}  {f}\n" for f in ("index.json", "stats.json")))
+    PREVIOUS = d_old / "index.json"
+    st, chk = rebuild_checks()
+    tests["older previous publish with valid checksums, no ledger: checksum check passes (the case A3 exploits)"] = chk[vkey]
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / "editions.json").write_text(json.dumps({"current": 2027, "highest_budget_year": 2027, "editions": [{"year": 2027}]}))
+    st, chk = rebuild_checks()
+    tests["A3: previous publish older than the highest budget year in editions.json fails"] = chk[vkey] and not chk[hkey] \
+        and st["previous_budget_year"] == 2026 and st["highest_budget_year_recorded"] == 2027
+    (RESULTS / "editions.json").unlink()
+    (RESULTS / "FY2028").mkdir()
+    (RESULTS / "FY2028" / "index.json").write_text("{}")
+    st, chk = rebuild_checks()
+    tests["A3: an FY2028 edition folder makes an FY2027 build fail"] = not chk[hkey]
+    shutil.rmtree(RESULTS / "FY2028")
+    PREVIOUS = tmp / "pub" / "index.json"
+    st, chk = rebuild_checks()
+    tests["same-year previous publish passes the highest-year check"] = chk[hkey]
+    os.environ["BUDGET_FIRST_BUILD"] = "1"
+    # editions: publish into results/FY<year>/, never backwards, fixture values never published
+    pub = tmp / "pub_results"
+    yr, _ = editions.publish(OUT, pub)
+    led = editions.ledger(pub)
+    tests["edition published: results/FY2027/ with SHA256SUMS, ledger current, top-level copies"] = yr == 2027 \
+        and (pub / "FY2027" / "SHA256SUMS").exists() and led["current"] == 2027 and (pub / "index.json").exists() \
+        and all(line.split()[0] == hashlib.sha256((pub / "FY2027" / line.split()[1]).read_bytes()).hexdigest()
+                for line in (pub / "FY2027" / "SHA256SUMS").read_text().splitlines())
+    older = tmp / "older_out"
+    shutil.copytree(OUT, older)
+    (older / "index.json").write_bytes((older / "index.json").read_bytes().replace(b'"budget":2027', b'"budget":2026'))
+    try:
+        editions.publish(older, pub)
+        tests["publishing an older edition after a newer one is refused"] = False
+    except SystemExit as e:
+        tests["publishing an older edition after a newer one is refused"] = "Refusing" in str(e)
+    tests["build writes REVIEW.md and the glossary and program registry"] = all((OUT / f).exists() for f in ("REVIEW.md", "glossary.json", "programs.json"))
     PREVIOUS = tmp / "none" / "index.json"
     # exhibit-level tie-out catches a mis-summed exhibit (e.g. P-1 cost types counted twice)
     fake = [{"exhibit": "P-1", "federal_account": "057-3010", "memo": "", "zero": False, "split": [[0] * 4, [0] * 4, [v, v, 0, None]]}

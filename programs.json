@@ -1,0 +1,186 @@
+{
+  "_about": "Program registry (docs/COMPARE_METHOD.md, 1.3). Maps a public program name to its budget components. Every component is resolved against the edition's data at build time; a component that is missing or zero, a cross-check difference over 3%, a swing over 50% from the previous edition, or an entry not reviewed for the edition's budget year opens a review item and shows a 'not reviewed' badge. A component may belong to one program only. Amounts are never typed here except as cited cross-checks.",
+  "glossary_example": "thaad",
+  "programs": [
+    {
+      "id": "thaad", "name": "THAAD (Terminal High Altitude Area Defense)", "kind": "weapon system",
+      "aliases": ["thaad", "terminal high altitude area defense"],
+      "components": [
+        {"type": "line", "exhibit": "P-1", "account": "2032A", "line_id": "8046C20200"},
+        {"type": "line", "exhibit": "P-1", "account": "0300D", "line_id": "MD07"},
+        {"type": "line", "exhibit": "R-1", "account": "2040A", "line_id": "0605058A"}
+      ],
+      "excludes": "Operation and support (in O&M, not separable by line); military personnel; military construction. MDA's 'Ballistic Missile Defense Terminal Defense Segment' R-1 lines (0603881C, 0604876C) are not included: their exhibit titles do not name THAAD.",
+      "caveat": "Procurement moved from MDA (MD07, to FY2026) to the Army (8046C20200, from FY2027). Operation and support costs are not included.",
+      "measure_note": "Procurement and research and development only; one-time and multi-year funding.",
+      "sources": ["DoD P-1 and R-1 exhibits (comptroller.war.gov)", "CRS R49023 (cross-check)"],
+      "cross_check": {"for_budget_year": 2027, "year_slot": "request", "total_usd": 12489000000, "source": "CRS R49023: $10.53B mandatory + $1.96B discretionary"},
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "f-35", "name": "F-35 Lightning II", "kind": "weapon system",
+      "aliases": ["f 35", "jsf", "joint strike fighter"],
+      "components": [
+        {"type": "line", "exhibit": "P-1", "account": "3010F", "line_id": "ATA000"},
+        {"type": "line", "exhibit": "P-1", "account": "1506N", "line_id": "0147"},
+        {"type": "line", "exhibit": "P-1", "account": "1506N", "line_id": "0152"},
+        {"type": "line", "exhibit": "P-1", "account": "3010F", "line_id": "F03500"},
+        {"type": "line", "exhibit": "P-1", "account": "1506N", "line_id": "0592"},
+        {"type": "line", "exhibit": "P-1", "account": "1506N", "line_id": "0593"},
+        {"type": "line", "exhibit": "R-1", "account": "3600F", "line_id": "0604840F"},
+        {"type": "line", "exhibit": "R-1", "account": "1319N", "line_id": "0604840N"},
+        {"type": "line", "exhibit": "R-1", "account": "1319N", "line_id": "0604840M"},
+        {"type": "line", "exhibit": "R-1", "account": "3600F", "line_id": "0207142F"}
+      ],
+      "excludes": "Sustainment (the largest life-cycle cost) is in operation and maintenance and is not visible by line; military construction for F-35 facilities.",
+      "caveat": "Procurement and development lines; sustainment is not included.",
+      "measure_note": "Procurement and research and development only; one-time and multi-year funding.",
+      "sources": ["DoD P-1 and R-1 exhibits (comptroller.war.gov)"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "columbia", "name": "Columbia-class submarine", "kind": "weapon system",
+      "aliases": ["columbia class", "columbia submarine", "ohio replacement", "ssbn 826"],
+      "components": [
+        {"type": "line", "exhibit": "P-1", "account": "1611N", "line_id": "1045"},
+        {"type": "line", "exhibit": "P-1", "account": "1612N", "line_id": "1045"},
+        {"type": "line", "exhibit": "R-1", "account": "1319N", "line_id": "0603595N"}
+      ],
+      "excludes": "Military construction for Columbia support facilities; other submarine industrial-base lines.",
+      "caveat": "Full funding and advance procurement for several boats; not a per-boat cost. The R-1 element 0603595N carries the program's former name, 'Ohio Replacement'.",
+      "measure_note": "Procurement and research and development only; one-time and multi-year funding.",
+      "sources": ["DoD P-1 and R-1 exhibits (comptroller.war.gov)"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "sentinel", "name": "Sentinel ICBM (Ground Based Strategic Deterrent)", "kind": "weapon system",
+      "aliases": ["sentinel icbm", "gbsd", "ground based strategic deterrent", "lgm 35"],
+      "components": [
+        {"type": "line", "exhibit": "R-1", "account": "3600F", "line_id": "0605238F"},
+        {"type": "line", "exhibit": "R-1", "account": "3600F", "line_id": "0603851F"},
+        {"type": "line", "exhibit": "P-1", "account": "3020F", "line_id": "MGBSD0"},
+        {"type": "lines_matching", "exhibit": "C-1", "account": "3300F", "title_regex": "^(Sentinel|GBSD)\\b"}
+      ],
+      "excludes": "The Army 'Sentinel' radar (P-1 0125WK5057) is a different program and is excluded by design; ICBM reentry vehicles and fuzes.",
+      "caveat": "Development, early procurement and military construction titled 'Sentinel' or 'GBSD'.",
+      "measure_note": "One-time and multi-year funding.",
+      "sources": ["DoD R-1, P-1 and C-1 exhibits (comptroller.war.gov)"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "golden-dome", "name": "Golden Dome for America", "kind": "weapon system",
+      "aliases": ["golden dome"],
+      "components": [
+        {"type": "lines_matching", "account_title_regex": "^Golden Dome for America Fund$"},
+        {"type": "lines_matching", "title_regex": "Golden Dome", "not_account_title_regex": "^Golden Dome for America Fund$"}
+      ],
+      "excludes": "Related programs not titled 'Golden Dome'.",
+      "caveat": "Mostly proposed mandatory funding in the request year.",
+      "measure_note": "One-time and multi-year funding.",
+      "sources": ["DoD exhibits (comptroller.war.gov)"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "snap", "name": "SNAP (Supplemental Nutrition Assistance Program)", "kind": "benefit program",
+      "aliases": ["snap", "food stamps", "supplemental nutrition assistance program"],
+      "components": [{"type": "account", "federal_account": "012-3505"}],
+      "benefit_only": {"federal_account": "012-3505", "program_activity_regex": "benefit", "cross_check_url": "https://www.fns.usda.gov/pd/supplemental-nutrition-assistance-program-snap"},
+      "excludes": "State spending; the cost of the program to states (administrative matching is federal and is included unless the benefit-only measure is chosen).",
+      "caveat": "The account includes state administrative matching and employment and training, unless the benefit-only measure is chosen.",
+      "measure_note": "Recurring benefit payments.",
+      "sources": ["OMB Public Budget Database", "USAspending.gov program activity (benefit-only)"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "medicaid", "name": "Medicaid (federal share)", "kind": "benefit program",
+      "aliases": ["medicaid"],
+      "components": [{"type": "account", "federal_account": "075-0512"}],
+      "excludes": "CHIP (075-0515); state spending.",
+      "caveat": "The federal share; excludes CHIP.",
+      "measure_note": "Recurring benefit payments.",
+      "sources": ["OMB Public Budget Database"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "pell", "name": "Pell Grants", "kind": "grant program",
+      "aliases": ["pell", "pell grant"],
+      "components": [{"type": "account", "federal_account": "091-0200"}],
+      "benefit_only": {"federal_account": "091-0200", "program_activity_regex": "pell"},
+      "excludes": "Other student aid in the same account, unless the program-activity measure is chosen; Pell's mandatory add-on funding in other accounts.",
+      "caveat": "The account (Student Financial Assistance) also holds other student aid unless the program-activity measure is chosen.",
+      "measure_note": "Recurring grants.",
+      "sources": ["OMB Public Budget Database", "USAspending.gov program activity"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "head-start", "name": "Head Start", "kind": "grant program",
+      "aliases": ["head start"],
+      "components": [{"type": "account", "federal_account": "075-1536"}],
+      "benefit_only": {"federal_account": "075-1536", "program_activity_regex": "head start"},
+      "excludes": "The other programs in the same account, unless the program-activity measure is chosen; state and local contributions.",
+      "caveat": "The account (Children and Families Services Programs) holds many programs unless the program-activity measure is chosen.",
+      "measure_note": "Recurring grants.",
+      "sources": ["OMB Public Budget Database", "USAspending.gov program activity"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "wic", "name": "WIC (Special Supplemental Nutrition Program for Women, Infants, and Children)", "kind": "benefit program",
+      "aliases": ["wic", "women infants and children"],
+      "components": [{"type": "account", "federal_account": "012-3510"}],
+      "excludes": "State and local spending; the WIC farmers' market program in other accounts.", "caveat": "", "measure_note": "Recurring benefit payments.",
+      "sources": ["OMB Public Budget Database"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "nih", "name": "National Institutes of Health", "kind": "agency program",
+      "aliases": ["nih", "national institutes of health"],
+      "components": [
+        {"type": "account", "federal_account": "075-9915"},
+        {"type": "account", "federal_account": "075-5628"}
+      ],
+      "excludes": "The CURES Act transfer 075-0147 (counted again in 075-5628); ARPA-H (075-0837), listed separately.",
+      "caveat": "In OMB's database the institutes appear in the consolidated presentation account 075-9915 and nowhere else, so it is included here. Program level differs from budget authority (Public Health Service evaluation transfer).",
+      "measure_note": "Recurring grants and operations.",
+      "sources": ["OMB Public Budget Database"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "nasa", "name": "NASA (agency total, net)", "kind": "agency program",
+      "aliases": ["nasa"],
+      "components": [{"type": "agency", "agency": "National Aeronautics and Space Administration"}],
+      "excludes": "Nothing within the agency: the total is every NASA account, offsetting receipts netted.", "caveat": "Agency total, net of offsetting receipts.", "measure_note": "Operations, research and procurement.",
+      "sources": ["OMB Public Budget Database"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "social-security", "name": "Social Security (OASDI)", "kind": "benefit program",
+      "aliases": ["social security", "oasdi"],
+      "components": [
+        {"type": "account", "federal_account": "028-8006"},
+        {"type": "account", "federal_account": "028-8007"}
+      ],
+      "excludes": "Supplemental Security Income (a separate program).",
+      "caveat": "Off-budget; benefits and administration.",
+      "measure_note": "Recurring benefit payments.",
+      "sources": ["OMB Public Budget Database"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "medicare", "name": "Medicare (function 570, net)", "kind": "benefit program",
+      "aliases": ["medicare"],
+      "components": [{"type": "function", "code": "570"}],
+      "excludes": "Medicare spending recorded outside function 570 (for example Medicare-eligible retiree health for the military).", "caveat": "Net of premiums and other offsetting receipts.", "measure_note": "Recurring benefit payments.",
+      "sources": ["OMB Public Budget Database"],
+      "reviewed_for_budget_year": 2027
+    },
+    {
+      "id": "net-interest", "name": "Interest on the debt (net interest, function 900)", "kind": "agency program",
+      "aliases": ["interest on the debt", "net interest"],
+      "components": [{"type": "function", "code": "900"}],
+      "excludes": "Interest credited to government accounts (trust funds), which is intragovernmental.", "caveat": "Net interest. Gross interest on Treasury debt securities (subfunction 901) is larger because it includes interest credited to government accounts.",
+      "measure_note": "Recurring interest payments.",
+      "sources": ["OMB Public Budget Database"],
+      "reviewed_for_budget_year": 2027
+    }
+  ]
+}
