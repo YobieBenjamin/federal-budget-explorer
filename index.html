@@ -113,6 +113,34 @@ details.about{border-top:2px solid var(--ink);margin-top:18px;padding-top:8px}
 details.about summary{font-weight:800;font-size:18px;cursor:pointer;min-height:32px}
 footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gq{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin-left:3px;border:1px solid var(--line);border-radius:50%;font-size:11px;font-weight:700;line-height:1;text-decoration:none;color:var(--link);vertical-align:1px;background:var(--bg)}
+.gq:hover{border-color:var(--link)}
+.cmpb{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:3px 8px;cursor:pointer;min-height:32px;margin-top:4px;white-space:nowrap}
+.cmpb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row .v .cmpb{display:block;margin-left:auto}
+.row .v .chip{display:block;white-space:normal;max-width:16em;margin:2px 0 0 auto;text-align:left}
+#tray-items{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 20em}
+.edbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;margin:10px 0 0}
+.edbox select{font-size:14px;padding:4px 8px;min-height:36px;border-width:1px}
+.ednote{font-size:13px;color:var(--mute)}
+.tray{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:2px solid var(--ink);padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.tray b{font-size:14px}
+.tchip{display:inline-flex;align-items:center;gap:2px;font-size:13px;border:1px solid var(--line);padding:0 0 0 8px;max-width:100%;overflow-wrap:anywhere}
+.tchip .tx{font:inherit;font-size:18px;border:0;background:none;color:var(--ink);cursor:pointer;min-width:32px;min-height:32px}
+.tray button.tb{font:inherit;font-size:14px;padding:6px 12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:40px}
+.tray button.tb.alt{background:var(--bg);color:var(--ink);border-width:1px}
+.tray button:disabled{opacity:.45;cursor:not-allowed}
+body.has-tray{padding-bottom:120px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 12px}
+.ctl label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:2px}
+.ctl select{font-size:14px;padding:6px 8px;min-height:40px;border-width:1px}
+.stmt{border-left:3px solid var(--ink);padding:4px 0 4px 12px;margin:10px 0}
+.stmt p{margin:4px 0}
+.cav{font-size:13px;color:var(--mute);margin:4px 0;padding-left:18px}
+.tbtn{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 10px;cursor:pointer;min-height:36px}
+.quote{border-left:3px solid var(--red);padding-left:12px}
+.gindex{columns:2 14em;padding-left:18px}
+.ctab td.l{max-width:22em}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.ag{grid-template-columns:minmax(0,1fr) auto}.ag .bars{grid-column:1/-1;grid-row:2}.spark{display:none}}
 @media(prefers-reduced-motion:no-preference){.track i,.ag .bars i{transition:width .5s ease}}
 @media print{.search,.chips,.seg,.facets,.tools,.more,#agencies-band,.close,.skip{display:none!important}body{font-size:12px}.cols{grid-template-columns:1fr}dialog{position:static;border:0;width:auto;max-height:none}}
@@ -123,7 +151,9 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
 <header class="band"><div class="wrap">
   <h1>Federal Budget Explorer</h1>
   <p class="byline">Yobie Benjamin | yobie AT ieee DOT org | <a href="https://www.linkedin.com/in/yobie" target="_blank" rel="noopener">linkedin.com/in/yobie</a></p>
+  <p class="edbox" id="edbox" hidden><label for="ed">Edition</label><select id="ed"></select><span class="ednote" id="ednote"></span></p>
   <p class="lede">One search box for the U.S. federal budget: every budget account since 2000 with the latest request, every Pentagon program line, contracts and grants, and agency budgets. Figures come from OMB, the Pentagon comptroller, USAspending.gov and the Treasury. This is an independent tool, not an official source: check figures against the linked records.</p>
+  <p class="src"><a href="#glossary/how-to-read" id="glink">How to read a budget number, and a glossary of every term on this page</a></p>
   <p class="headline" id="headline">Loading the latest Treasury figures…</p>
   <p class="src" id="headnote"></p>
   <div class="figs" id="figs"></div>
@@ -156,7 +186,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
           <option value="chg">Change in request ($)</option><option value="chgp">Change in request (%)</option><option value="name">Name A–Z</option></select></label>
         <label for="mode">Defense amounts <select id="mode"><option value="d">Discretionary only</option><option value="a">Incl. mandatory, reconciliation &amp; spend plan</option></select></label>
         <label><input type="checkbox" id="rcpt"> offsetting receipts</label>
-        <label><input type="checkbox" id="inact"> inactive since FY2021</label>
+        <label><input type="checkbox" id="inact"> <span id="inact-l">inactive accounts</span></label>
         <button type="button" id="export">Export CSV</button>
         <button type="button" id="copy">Copy link</button>
       </div>
@@ -179,11 +209,16 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
 <footer class="band"><div class="wrap">
   <details class="about" id="about"><summary>About the data: sources, timing, reconciliation, limits</summary><div id="about-body"><p>Loading…</p></div></details>
   <p>Runs entirely in your browser. Contracts, grants, agency budgets and Treasury figures are fetched live from official APIs. Budget accounts and defense program lines come from an index rebuilt weekly from OMB’s Public Budget Database and the Pentagon comptroller’s budget exhibits (<span id="built">—</span>). U.S. Government data is public domain. Classified programs appear only as top-line totals or not at all.
-  · <a href="results/budget_accounts.csv.gz">all accounts (CSV)</a> · <a href="results/defense_lines.csv.gz">all defense lines (CSV)</a> · <a href="results/SHA256SUMS">checksums</a> · <a href="https://github.com/YobieBenjamin/federal-budget-explorer">source, method &amp; known problems</a></p>
+  · <a id="dl-acc" href="results/budget_accounts.csv.gz">all accounts (CSV)</a> · <a id="dl-def" href="results/defense_lines.csv.gz">all defense lines (CSV)</a> · <a id="dl-sum" href="results/SHA256SUMS">checksums</a> · <a href="results/editions.json">editions</a> · <a href="https://github.com/YobieBenjamin/federal-budget-explorer">source, method &amp; known problems</a></p>
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="dlg-title"><button class="close" id="dlg-x" type="button" aria-label="Close">×</button><div class="dlg" id="dlg-body"></div></dialog>
+<dialog id="cdlg" aria-labelledby="c-title"><button class="close" id="cdlg-x" type="button" aria-label="Close comparison">×</button><div class="dlg" id="cdlg-body"></div></dialog>
+<dialog id="gdlg" aria-labelledby="g-title"><button class="close" id="gdlg-x" type="button" aria-label="Close glossary">×</button><div class="dlg" id="gdlg-body"></div></dialog>
+<div class="tray" id="tray" role="region" aria-label="Items to compare" hidden><b id="tray-n">Compare</b><span id="tray-items"></span>
+  <button type="button" class="tb" id="tray-go">Compare</button><button type="button" class="tb alt" id="tray-clear">Clear</button></div>
 <script src="search.js"></script>
+<script src="compare.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

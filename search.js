@@ -98,7 +98,7 @@
     const all = toks(q);
     let words = all.filter((t) => !STOP.has(t));
     const years = words.filter((t) => /^(19|20)\d\d$/.test(t));
-    if (years.length && years.length < words.length) words = words.filter((t) => !years.includes(t));   // "navy shipbuilding 2027"
+    if (years.length && years.length < words.length) words = words.filter((t) => !years.includes(t));   // "navy shipbuilding <year>"
     if (!words.length && all.length) words = all;                                                        // a query of only stop words
     const alts = words.length ? [{ t: words, syn: false }] : [];
     const joined = " " + all.join(" ") + " ";          // aliases see every word typed ('F-35A' = 'f 35 a', 'a' included)

@@ -32,9 +32,15 @@ const fail = (el, e) => { if (e && e.name === "AbortError") return; el.innerHTML
 
 // ---------------------------------------------------------------- state in the URL (validated)
 const SORTS = ["rel", "size", "req", "chg", "chgp", "name"], FACETS = ["ag", "org", "ex", "ba", "bea", "fn"];
-const state = { q: "", fy: curFY - 1, kind: "contracts", t: "all", s: "rel", m: "d", r: 0, i: 0, id: "", ag: "", org: "", ex: "", ba: "", bea: "", fn: "" };
+const UNITS = ["nominal", "real", "pct_total", "pct_gdp", "per_capita", "per_household"];
+/* a compare reference: account, defense line, registry program, agency total or function total */
+const REF_RE = /^(a:\d{0,3}-?\d{0,4}~[\w-]{0,12}|d:[A-Z0-9-]{2,5}\/[\w-]{1,12}\/[\w.\-]{1,40}|p:[a-z0-9-]{1,40}|g:[^|]{1,120}|f:\d{3})$/;
+const state = { q: "", fy: curFY - 1, kind: "contracts", t: "all", s: "rel", m: "d", r: 0, i: 0, id: "", ag: "", org: "", ex: "", ba: "", bea: "", fn: "",
+  e: 0, c: [], co: 0, cm: "", cy: 0, cu: "nominal", g: "" };
 function readHash() {
-  const h = new URLSearchParams(location.hash.slice(1)), str = (k) => (h.get(k) || "").slice(0, 200);
+  const raw = location.hash.slice(1), gm = /^glossary\/([a-z0-9-]{1,40})$/.exec(raw);
+  if (gm) { state.g = gm[1]; return; }                 // a glossary deep link (#glossary/<id>) keeps the rest of the view
+  const h = new URLSearchParams(raw), str = (k) => (h.get(k) || "").slice(0, 200);
   const fy = parseInt(h.get("fy"), 10);
   state.q = str("q").trim();
   state.fy = fy >= 2008 && fy <= curFY ? fy : curFY - 1;
@@ -43,8 +49,15 @@ function readHash() {
   state.s = SORTS.includes(h.get("s")) ? h.get("s") : "rel";
   state.m = h.get("m") === "a" ? "a" : "d";
   state.r = h.get("r") === "1" ? 1 : 0; state.i = h.get("i") === "1" ? 1 : 0;
-  state.id = /^[ad]\d{1,6}:[\w.\-]{0,40}$/.test(h.get("id") || "") ? h.get("id") : "";
+  state.id = /^([ad]\d{1,6}:[\w.\-]{0,40}|p:[a-z0-9-]{1,40})$/.test(h.get("id") || "") ? h.get("id") : "";
   for (const f of FACETS) state[f] = str(f);           // checked against the facet's options after each search
+  state.e = /^\d{4}$/.test(h.get("e") || "") ? Number(h.get("e")) : 0;
+  state.c = (h.get("c") || "").slice(0, 600).split("|").filter((x) => REF_RE.test(x)).filter((x, i, a) => a.indexOf(x) === i).slice(0, 4);
+  state.co = h.get("co") === "1" && state.c.length > 1 ? 1 : 0;
+  state.cm = ["outlays", "ba"].includes(h.get("cm")) ? h.get("cm") : "";
+  state.cy = /^\d{4}$/.test(h.get("cy") || "") ? Number(h.get("cy")) : 0;
+  state.cu = UNITS.includes(h.get("cu")) ? h.get("cu") : "nominal";
+  state.g = /^[a-z0-9-]{1,40}$/.test(h.get("g") || "") ? h.get("g") : "";
 }
 function writeHash() {
   const h = new URLSearchParams();
@@ -54,26 +67,74 @@ function writeHash() {
   if (state.r) h.set("r", 1); if (state.i) h.set("i", 1);
   for (const f of FACETS) if (state[f]) h.set(f, state[f]);
   if (state.id) h.set("id", state.id);
+  if (state.e) h.set("e", state.e);
+  if (state.c.length) h.set("c", state.c.join("|"));
+  if (state.co) { h.set("co", 1); if (state.cm) h.set("cm", state.cm); if (state.cy) h.set("cy", state.cy); if (state.cu !== "nominal") h.set("cu", state.cu); }
+  if (state.g) h.set("g", state.g);
   const s = "#" + h.toString();
   if (location.hash !== s) history.replaceState(null, "", s);
 }
 
 // ---------------------------------------------------------------- the weekly index
-let IDX = null, ITEMS = [], BYID = new Map(), ENGINE = null, ORGS = {};
+let IDX = null, ITEMS = [], BYID = new Map(), ENGINE = null, ORGS = {}, SYN = null;
+let ED = null, EDN = null, BASE = "results/", GLOSS = new Map(), GL = null, PROGS = [], CC = null;
+/* editions (results/editions.json): one folder per budget year; without a ledger the top-level files are used */
+async function loadEditions() {
+  try { const e = await get("results/editions.json"); ED = e && Array.isArray(e.editions) && e.editions.length ? e : null; } catch (e) { ED = null; }
+}
+function pickEdition() {
+  if (!ED) return { base: "results/", ed: null };
+  const want = state.e || ED.current, ed = ED.editions.find((x) => x.year === want) || ED.editions.find((x) => x.year === ED.current) || ED.editions[0];
+  if (state.e && ed.year !== state.e) state.e = 0;            // an edition from an old link that no longer exists
+  return { base: `results/FY${ed.year}/`, ed };
+}
 async function loadIndex() {
-  const [idx, syn] = await Promise.all([get("results/index.json"), get("synonyms.json").catch(() => ({}))]);
+  const { base, ed } = pickEdition();
+  const [idx, syn, gl] = await Promise.all([get(base + "index.json"), SYN ? Promise.resolve(SYN) : get("synonyms.json").catch(() => ({})),
+    get(base + "glossary.json").catch(() => null)]);
   if (!idx || idx.schema !== 2) throw new Error("index format not recognised");
-  IDX = idx; ORGS = syn.dod_orgs || {};
+  IDX = idx; ORGS = syn.dod_orgs || {}; SYN = syn; BASE = base; EDN = ed;
+  GL = gl && Array.isArray(gl.entries) ? gl : null;
+  GLOSS = new Map((GL ? GL.entries : []).map((x) => [x.id, x]));
+  PROGS = ((IDX.programs || {}).items || []);
   ITEMS = BudgetSearch.buildItems(IDX, ORGS);
-  ITEMS.forEach((it) => BYID.set(it.id, it));
+  BYID = new Map(); ITEMS.forEach((it) => BYID.set(it.id, it));
   ENGINE = BudgetSearch.createEngine(ITEMS, syn);
+  CC = BudgetCompare.context(IDX);
   const o = IDX.omb, d = IDX.dod;
   headNote();
   $("#built").textContent = `index built ${IDX.built_utc} UTC` + (o ? `; OMB FY${o.budget} budget` : "") + (d ? `; DoD FY${d.budget} exhibits${d.stale ? " (stale)" : ""}` : "");
+  for (const [id, f] of [["dl-acc", "budget_accounts.csv.gz"], ["dl-def", "defense_lines.csv.gz"], ["dl-sum", "SHA256SUMS"]]) $("#" + id).href = base + f;
+  if (o) $("#inact-l").textContent = `inactive since FY${o.actual_through - 4}`;
+  renderEditions();
+  drawFigs();
   renderAbout();
+  renderTray();
+}
+function renderEditions() {
+  const sel = $("#ed"), box = $("#edbox");
+  if (!ED) { box.hidden = true; return; }
+  box.hidden = false;
+  sel.innerHTML = ED.editions.map((e) => `<option value="${e.year}"${EDN && e.year === EDN.year ? " selected" : ""}>FY${e.year} edition${e.year === ED.current ? " (current)" : " (archived)"}${e.partial ? ", partial" : ""}</option>`).join("");
+  const n = [];
+  if (EDN && EDN.year !== ED.current) n.push(`You are viewing the archived FY${EDN.year} edition. The current edition is FY${ED.current}.`);
+  if (EDN && EDN.partial) n.push(`Partial edition: OMB’s FY${EDN.omb_budget} budget with the Pentagon’s FY${EDN.dod_budget} exhibits, because the FY${EDN.year} exhibits were not available when it was built.`);
+  if (EDN && EDN.review_items) n.push(`${EDN.review_items} item${EDN.review_items === 1 ? "" : "s"} in this edition await the maintainer’s review (listed in <a href="${esc(BASE)}REVIEW.md">REVIEW.md</a>).`);
+  $("#ednote").innerHTML = n.map((x) => `<span>${x}</span>`).join(" ");
+}
+async function switchEdition(y) {
+  state.e = ED && y === ED.current ? 0 : y; state.id = "";
+  try { await loadIndex(); } catch (e) { say("That edition could not be loaded"); return; }
+  writeHash(); if (state.q) runBudget();
+  say(`Showing the FY${EDN ? EDN.year : ""} edition`);
 }
 
 const O = () => IDX.omb, D = () => IDX.dod;
+/* a "?" link to the glossary entry for a label (docs/COMPARE_METHOD.md, Part 3) */
+const gq = (id) => GLOSS.has(id) ? `<a class="gq" href="#glossary/${id}" data-g="${id}" title="What is this? ${esc(GLOSS.get(id).term)}" aria-label="Glossary: ${esc(GLOSS.get(id).term)}">?</a>` : "";
+/* the compare reference of a search item */
+const refOf = (it) => it.kind === "acct" ? `a:${it.fa || ""}~${it.code || ""}` : `d:${it.ex}/${it.acct}/${it.lineId}`;
+const cmpBtn = (ref, name) => REF_RE.test(ref) ? `<button type="button" class="cmpb" data-ref="${esc(ref)}" aria-pressed="${state.c.includes(ref)}" aria-label="Compare ${esc(name)}">${state.c.includes(ref) ? "✓ comparing" : "+ compare"}</button>` : "";
 const yIdx = (y) => O().years.indexOf(y);
 /* DoD amounts for year slot j (0 actual, 1 enacted, 2 request) in the chosen mode */
 function dodVal(it, j, mode) {
@@ -97,7 +158,29 @@ const FACET_DEF = {
   fn: { label: "Budget function", val: (it) => it.kind === "acct" ? it.fns : ["050"] },
 };
 const facetMatch = (it, f) => { const v = FACET_DEF[f].val(it); return Array.isArray(v) ? v.includes(state[f]) : v === state[f]; };
-let HITS = [], LIST = [], shown = 0;
+let HITS = [], LIST = [], shown = 0, PHITS = [];
+/* registry programs whose name or alias the query names (shown above the search results) */
+function programHits(q) {
+  const n = " " + BudgetSearch.norm(q) + " ";
+  if (n.trim().length < 3) return [];
+  return PROGS.filter((p) => [p.name, p.id.replace(/-/g, " "), ...(p.aliases || [])].some((a) => {
+    const x = BudgetSearch.norm(a); return x && (n.includes(" " + x + " ") || (n.trim().length >= 4 && (" " + x + " ").includes(n)));
+  }));
+}
+function progRow(p) {
+  const o = O(), d = D();
+  const cols = p.basis === "lines" ? (d ? [[d.budget - 2, "actual"], [d.budget - 1, "enacted"], [d.budget, "request"]] : []) : o ? [[o.actual_through, "actual"], [o.budget, "request"]] : [];
+  const trio = cols.map(([y, st]) => {
+    const mm = p.basis === "lines" || st !== "actual" ? "ba" : "outlays", v = (p.measures[mm] || {})[y];
+    if (v === undefined || v === null) return "";
+    const lab = p.basis === "lines" ? `TOA${gq("toa")}` : mm === "outlays" ? `outlays${gq("outlays")}` : `budget authority${gq("budget-authority")}`;
+    return `<span>FY${y} ${st}${gq("status")} ${lab} <b>${K(v)}</b></span>`;
+  }).join("");
+  const missing = p.components.filter((c) => c.status === "missing").length;
+  return `<div class="row click prog" data-prog="${esc(p.id)}"><div><div class="n"><span class="tag def">PROGRAM</span>${p.reviewed ? "" : `<span class="tag warn" title="The registry entry has not been reviewed for this edition">NOT REVIEWED</span>`}${missing ? `<span class="tag warn" title="Some components were not found in this edition">INCOMPLETE</span>` : ""}${esc(p.name)}</div>
+    <div class="m">${esc(p.kind)} · registry total of ${p.components.length} component${p.components.length > 1 ? "s" : ""} (${p.basis === "lines" ? "Pentagon lines" : "OMB accounts"}) · gross${gq("gross-vs-net")}</div>
+    <div class="trio">${trio}</div></div><div>${cmpBtn("p:" + p.id, p.name)}</div></div>`;
+}
 
 function applyFilters(skip) {
   return HITS.filter(({ it }) => (state.t === "all" || it.kind === state.t) && (state.r || it.type !== "receipt") && (state.i || !isInactive(it))
@@ -149,7 +232,7 @@ function runBudget() {
 
 function renderBudget(reset) {
   if (!IDX) { $("#bud").innerHTML = `<p class="empty">The budget index could not be loaded. Contracts and grants still search live.</p>`; return; }
-  if (reset) { renderFacets(); LIST = group(sortList(applyFilters())); shown = 0; }
+  if (reset) { renderFacets(); LIST = group(sortList(applyFilters())); shown = 0; PHITS = programHits(state.q); }
   const start = shown; shown = Math.min(LIST.length, shown + 25);
   const page = LIST.slice(0, shown);
   const hidden = HITS.length - applyFilters().length;
@@ -159,12 +242,14 @@ function renderBudget(reset) {
   const d = D(), o = O();
   $("#banner").innerHTML = (o && d && (o.budget !== d.budget) ? `<p class="banner">Accounts are from OMB’s FY${o.budget} budget; defense lines from the Pentagon’s FY${d.budget} exhibits. Years and amounts are not directly comparable.</p>` : "")
     + (d && d.stale ? `<p class="banner">${esc(d.stale_note || "Defense lines are from an earlier build.")}</p>` : "");
-  $("#bud").innerHTML = LIST.length ? page.map(rowHtml).join("") + (LIST.length > shown ? `<button class="more" id="more" type="button">Show more (${(LIST.length - shown).toLocaleString()} left)</button>` : "")
-    : `<p class="empty">No budget account or program line matches${hidden ? " with these filters" : ""}. Try the formal name (e.g. “Aircraft Procurement”), an account code (057-3010), a program element (0604840F), or a contractor in the awards column.</p>`;
-  document.querySelectorAll("#bud .row[data-id]").forEach((el) => {
+  const progs = state.t === "all" && !FACETS.some((f) => state[f]) ? PHITS.map(progRow).join("") : "";
+  $("#bud").innerHTML = progs + (LIST.length ? page.map(rowHtml).join("") + (LIST.length > shown ? `<button class="more" id="more" type="button">Show more (${(LIST.length - shown).toLocaleString()} left)</button>` : "")
+    : `<p class="empty">No budget account or program line matches${hidden ? " with these filters" : ""}. Try the formal name (e.g. “Aircraft Procurement”), an account code (057-3010), a program element (0604840F), or a contractor in the awards column.</p>`);
+  document.querySelectorAll("#bud .row[data-id], #bud .row[data-prog]").forEach((el) => {
+    const id = el.dataset.id || "p:" + el.dataset.prog;
     el.tabIndex = 0; el.setAttribute("role", "button");
-    el.onclick = (e) => { e.stopPropagation(); openDetail(el.dataset.id); };
-    el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); openDetail(el.dataset.id); } };
+    el.onclick = (e) => { e.stopPropagation(); openDetail(id); };
+    el.onkeydown = (e) => { if (e.target !== el) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); openDetail(id); } };
   });
   const m = $("#more");
   if (m) m.onclick = () => { renderBudget(false); const rows = document.querySelectorAll("#bud > .row"); if (rows[start]) rows[start].focus(); say(`Showing ${shown} of ${LIST.length} results`); };
@@ -178,13 +263,13 @@ function tagsOf(it) {
     const T = { receipt: ["OFFSETTING RECEIPT", "warn", "Money collected or credited, recorded as negative spending; not a program"],
       allowance: ["ALLOWANCE", "warn", "A government-wide placeholder in the budget, not an agency account"],
       proposed: ["PROPOSED", "warn", "No actual spending yet: an account proposed or created in this budget"] }[it.type];
-    t.push(T ? `<span class="tag ${T[1]}" title="${esc(T[2])}">${T[0]}</span>` : `<span class="tag">ACCOUNT</span>`);
-    if (/^\d{3}-4930$/.test(it.fa)) t.push(`<span class="tag">WORKING CAPITAL FUND</span>`);
-    if (it.intragov) t.push(`<span class="tag warn" title="${esc(it.intragov)}">INTRAGOVERNMENTAL</span>`);
+    t.push(T ? `<span class="tag ${T[1]}" title="${esc(T[2])}">${T[0]}</span>${gq({ receipt: "receipt-account", allowance: "presentation-account", proposed: "status" }[it.type])}` : `<span class="tag">ACCOUNT</span>${gq("federal-account")}`);
+    if (/^\d{3}-4930$/.test(it.fa)) t.push(`<span class="tag">WORKING CAPITAL FUND</span>${gq("working-capital-fund")}`);
+    if (it.intragov) t.push(`<span class="tag warn" title="${esc(it.intragov)}">INTRAGOVERNMENTAL</span>${gq("intragovernmental")}`);
     if (isInactive(it)) t.push(`<span class="tag warn">INACTIVE</span>`);
   } else {
-    t.push(`<span class="tag def">${esc(it.ex)}</span>`);
-    if (it.memo) t.push(`<span class="tag warn" title="${esc(it.memo)}">MEMO</span>`);
+    t.push(`<span class="tag def">${esc(it.ex)}</span>${gq("exhibits")}`);
+    if (it.memo) t.push(`<span class="tag warn" title="${esc(it.memo)}">MEMO</span>${gq("memo-line")}`);
   }
   return t.join("");
 }
@@ -193,9 +278,9 @@ function dodTrio(its) {
   const d = D(), sum = (j, p) => { const v = its.map((x) => x.amounts[j][p]); return v.every((x) => x === null || x === undefined) ? null : v.reduce((a, x) => a + (x || 0), 0); };
   const val = (j) => state.m === "a" || sum(j, 1) === null ? sum(j, 0) : sum(j, 1);
   const mand = sum(2, 2), plan = sum(1, 3), mand1 = sum(1, 2);
-  return `<span>${esc(d.columns[0])} (TOA) <b>${K(val(0))}</b></span>`
-    + `<span>${esc(d.columns[1])} <b>${K(val(1))}</b>${state.m === "d" && plan ? `<span class="chip" title="FY${d.budget - 1} part of the P.L. 119-21 reconciliation act's spend plan (OMB scores it in FY${d.budget - 2})">+${K(plan)} P.L.119-21 plan</span>` : ""}${state.m === "d" && mand1 ? `<span class="chip" title="Shown by the exhibit as mandatory enacted">+${K(mand1)} mandatory enacted</span>` : ""}</span>`
-    + `<span>${esc(d.columns[2])} <b>${K(val(2))}</b>${state.m === "d" && mand ? `<span class="chip" title="Requested as mandatory or reconciliation funding: needs new legislation">+${K(mand)} proposed mandatory</span>` : ""}<span class="pill">not enacted</span></span>`;
+  return `<span>${esc(d.columns[0])} (TOA${gq("toa")}) <b>${K(val(0))}</b></span>`
+    + `<span>${esc(d.columns[1])}${gq("status")} <b>${K(val(1))}</b>${state.m === "d" && plan ? `<span class="chip" title="FY${d.budget - 1} part of the P.L. 119-21 reconciliation act's spend plan (OMB scores it in FY${d.budget - 2})">+${K(plan)} P.L.119-21 plan${gq("spend-plan")}</span>` : ""}${state.m === "d" && mand1 ? `<span class="chip" title="Shown by the exhibit as mandatory enacted">+${K(mand1)} mandatory enacted${gq("mandatory")}</span>` : ""}</span>`
+    + `<span>${esc(d.columns[2])}${gq("status")} <b>${K(val(2))}</b>${state.m === "d" && mand ? `<span class="chip" title="Requested as mandatory or reconciliation funding: needs new legislation">+${K(mand)} proposed mandatory${gq("reconciliation")}</span>` : ""}<span class="pill">not enacted</span></span>`;
 }
 
 function rowHtml(e) {
@@ -204,8 +289,8 @@ function rowHtml(e) {
     const o = O(), ai = yIdx(o.actual_through), bi = yIdx(o.budget), mixed = Array.isArray(it.bam);
     return `<div class="row click" data-id="${esc(it.id)}"><div><div class="n">${tagsOf(it)}${esc(it.name)}</div>
       <div class="m">${esc(it.agency)} · ${esc(it.bureau)} · ${esc(faLabel(it))}${it.bea ? " · " + esc(it.bea.replace("|", " & ")) : ""}</div>
-      <div class="trio"><span>FY${o.actual_through} actual outlays <b>${K(it.ol[ai])}</b></span><span>FY${o.budget} request, budget authority <b>${K(it.ba[bi])}</b>${mixed && it.bam[bi] ? `<span class="chip">of which mandatory ${K(it.bam[bi])}</span>` : ""}</span></div></div>
-      <div>${spark(it)}</div></div>`;
+      <div class="trio"><span>FY${o.actual_through} actual${gq("status")} outlays${gq("outlays")} <b>${K(it.ol[ai])}</b></span><span>FY${o.budget} request${gq("status")}, budget authority${gq("budget-authority")} <b>${K(it.ba[bi])}</b>${mixed && it.bam[bi] ? `<span class="chip">of which mandatory${gq("mandatory")} ${K(it.bam[bi])}</span>` : ""}</span></div></div>
+      <div>${spark(it)}${cmpBtn(refOf(it), it.name)}</div></div>`;
   }
   const its = e.members || [it], d = D();
   const head = `<div class="n">${tagsOf(it)}${esc(it.name)}</div>
@@ -217,7 +302,7 @@ function rowHtml(e) {
   const c1mixed = (it.ex === "C-1" && /account level/.test(it.note) && state.m === "d" ? `<span class="chip" title="${esc(it.note)}">incl. mandatory (see account)</span>` : "")
     + (/request moved to/.test(it.note) ? `<span class="chip">${esc(it.note)}</span>` : "");
   return `<div class="row${its.length > 1 ? "" : " click"}" ${its.length > 1 ? "" : `data-id="${esc(it.id)}"`}><div>${head}</div>
-    <div class="v">${K(total)}<small>${esc(d.columns[2])}${state.m === "d" && it.amounts[2][1] !== null ? ", discretionary" : ", total"} (TOA)</small>${c1mixed}</div>${sub}</div>`;
+    <div class="v">${K(total)}<small>${esc(d.columns[2])}${state.m === "d" && it.amounts[2][1] !== null ? ", discretionary" : ", total"} (TOA${gq("toa")})</small>${c1mixed}${cmpBtn(refOf(it), it.name)}</div>${sub}</div>`;
 }
 
 function spark(it) {
@@ -259,11 +344,13 @@ function exportCsv() {
 let lastFocus = null;
 const liveSnap = latest();
 function openDetail(id) {
-  const it = BYID.get(id); if (!it) return;
+  const prog = id.startsWith("p:") ? PROGS.find((p) => "p:" + p.id === id) : null;
+  const it = prog ? null : BYID.get(id); if (!it && !prog) return;
   lastFocus = document.activeElement;
   state.id = id; writeHash();
   const body = $("#dlg-body");
-  body.innerHTML = it.kind === "acct" ? acctDetail(it) : dodDetail(it);
+  body.innerHTML = prog ? progDetail(prog) : it.kind === "acct" ? acctDetail(it) : dodDetail(it);
+  if (prog) { const dlg = $("#dlg"); if (!dlg.open) dlg.showModal(); body.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => openDetail(b.dataset.open))); $("#dlg-title").focus(); return; }
   const dlg = $("#dlg"); if (!dlg.open) dlg.showModal();
   if (it.kind === "acct") {
     const o = O();
@@ -289,18 +376,18 @@ function acctDetail(it) {
     ${it.note ? `<p class="sub">${esc(it.note)}.</p>` : ""}
     ${it.intragov ? `<p class="banner">Intragovernmental: ${esc(it.intragov)}. Adding this account to the receiving fund double counts.</p>` : ""}
     ${it.type === "receipt" ? `<p class="banner">Offsetting receipt account: collections recorded as negative spending. Not a program; no USAspending page.</p>` : ""}
-    <div class="links">${it.linkable ? `<a href="${fedAcctUrl(it.fa)}" target="_blank" rel="noopener">Account ${esc(it.fa)} on USAspending.gov →</a>` : `<span class="sub">No USAspending.gov account page (${it.type !== "expenditure" ? it.type : it.tacSource === "inferred" ? "Treasury code not in OMB’s file" : "presentation or legislative-branch account"})</span>`}
+    <div class="links">${cmpBtn(refOf(it), it.name)}${it.linkable ? `<a href="${fedAcctUrl(it.fa)}" target="_blank" rel="noopener">Account ${esc(it.fa)} on USAspending.gov →</a>` : `<span class="sub">No USAspending.gov account page (${it.type !== "expenditure" ? it.type : it.tacSource === "inferred" ? "Treasury code not in OMB’s file" : "presentation or legislative-branch account"})</span>`}
       <a href="${esc(safeUrl(o.source))}" target="_blank" rel="noopener">OMB Public Budget Database, FY${o.budget} →</a></div>
     <p class="sub" id="snap"></p>${tie}
     <div class="legend"><span><i></i>budget authority</span><span><s></s>outlays</span><span>after FY${o.actual_through}: estimate, request (not enacted) and projections, dashed</span></div>
     <div class="chart" id="ch" role="img" aria-label="Budget authority and outlays by year; the table below has the numbers"></div>
-    <div class="scroll"><table><caption class="sr">Budget authority and outlays by fiscal year</caption><thead><tr><th scope="col">Fiscal year</th><th scope="col">Budget authority</th>${mixed ? `<th scope="col">of which mandatory</th>` : ""}<th scope="col">Outlays</th>${mixed ? `<th scope="col">of which mandatory</th>` : ""}<th scope="col" class="l">Status</th></tr></thead><tbody>
+    <div class="scroll"><table><caption class="sr">Budget authority and outlays by fiscal year</caption><thead><tr><th scope="col">Fiscal year${gq("fiscal-year")}</th><th scope="col">Budget authority${gq("budget-authority")}</th>${mixed ? `<th scope="col">of which mandatory${gq("mandatory")}</th>` : ""}<th scope="col">Outlays${gq("outlays")}</th>${mixed ? `<th scope="col">of which mandatory${gq("mandatory")}</th>` : ""}<th scope="col" class="l">Status${gq("status")}</th></tr></thead><tbody>
     ${ys.map((y, i) => `<tr><td>FY${y}</td><td>${K(it.ba[i])}</td>${mixed ? `<td>${K(it.bam[i])}</td>` : ""}<td>${K(it.ol[i])}</td>${mixed ? `<td>${K(it.olm[i])}</td>` : ""}<td class="l">${status(y)}</td></tr>`).reverse().join("")}
     </tbody></table></div>
-    <h4>Net totals for context (every account, offsetting receipts included)</h4>
-    <div class="scroll"><table><thead><tr><th scope="col" class="l">Group</th><th scope="col">FY${o.actual_through} outlays</th><th scope="col">FY${o.budget} request, outlays</th></tr></thead><tbody>
-    ${agt ? `<tr><td class="l">${esc(it.agency)} (agency)</td><td>${K(agt.outlays[ai])}</td><td>${K(agt.outlays[bi])}</td></tr>` : ""}
-    ${fnt.map(([f, t]) => `<tr><td class="l">${esc(f)} ${esc((o.functions || {})[f] || "")} (function)</td><td>${K(t.outlays[ai])}</td><td>${K(t.outlays[bi])}</td></tr>`).join("")}
+    <h4>Net totals for context (every account, offsetting receipts included)${gq("gross-vs-net")}</h4>
+    <div class="scroll"><table><thead><tr><th scope="col" class="l">Group${gq("budget-function")}</th><th scope="col">FY${o.actual_through} outlays${gq("outlays")}</th><th scope="col">FY${o.budget} request${gq("status")}, outlays</th><th scope="col"><span class="sr">Compare</span></th></tr></thead><tbody>
+    ${agt ? `<tr><td class="l">${esc(it.agency)} (agency)</td><td>${K(agt.outlays[ai])}</td><td>${K(agt.outlays[bi])}</td><td>${cmpBtn("g:" + it.agency, it.agency)}</td></tr>` : ""}
+    ${fnt.map(([f, t]) => `<tr><td class="l">${esc(f)} ${esc((o.functions || {})[f] || "")} (function${gq("budget-function")})</td><td>${K(t.outlays[ai])}</td><td>${K(t.outlays[bi])}</td><td>${cmpBtn("f:" + f, "function " + f)}</td></tr>`).join("")}
     </tbody></table></div>
     <p class="sub" style="margin-top:8px">Subfunctions: ${esc(it.subf.replace(/\|/g, "; "))}. Last year with any amount: FY${esc(it.last ?? "n/a")}. The FY${o.estimate_year} figures are OMB’s estimate from the budget; actuals come from USAspending (live, above) when available.</p>`;
 }
@@ -317,7 +404,7 @@ function liveActuals(it) {
 function dodDetail(it) {
   const d = D(), o = O(), group = ITEMS.filter((x) => x.kind === "dod" && x.group === it.group && x !== it);
   const parent = ITEMS.find((x) => x.kind === "acct" && x.fa === it.fa && (x.type === "expenditure" || x.type === "proposed"));
-  const labels = ["total", "discretionary", "mandatory / reconciliation", "P.L. 119-21 spend plan"];
+  const labels = [`total${gq("toa")}`, `discretionary${gq("discretionary")}`, `mandatory / reconciliation${gq("reconciliation")}`, `P.L. 119-21 spend plan${gq("spend-plan")}`];
   const max = Math.max(1, ...it.amounts.map((r) => Math.abs(r[0] || 0)));
   const yr = (j) => {
     const [t, dsc, mnd, pln] = it.amounts[j];
@@ -331,9 +418,9 @@ function dodDetail(it) {
   return `<h3 id="dlg-title" tabindex="-1">${esc(it.name)}</h3>
     <p class="sub">${tagsOf(it)} ${esc(it.orgName)} · ${esc(it.acctTitle)} (${esc(it.acct)}) · ${esc(it.bact)} · ${esc(it.lineId)}${it.cls ? " · classification " + esc(it.cls) : ""}</p>
     ${it.memo ? `<p class="banner">Memo line: ${esc(it.memo)}.</p>` : ""}${it.note ? `<p class="banner">${esc(it.note)}.</p>` : ""}
-    <div class="links">${it.linkable ? `<a href="${fedAcctUrl(it.fa)}" target="_blank" rel="noopener">Account ${esc(it.fa)} on USAspending.gov →</a>` : ""}
+    <div class="links">${cmpBtn(refOf(it), it.name)}${it.linkable ? `<a href="${fedAcctUrl(it.fa)}" target="_blank" rel="noopener">Account ${esc(it.fa)} on USAspending.gov →</a>` : ""}
       <a href="${esc(safeUrl(d.source))}" target="_blank" rel="noopener">Pentagon budget materials, FY${d.budget} (exhibits and justification books) →</a></div>
-    <div class="scroll"><table><caption class="sr">Amounts by year and type of funding, total obligational authority</caption><thead><tr><th scope="col" class="l">Year (TOA)</th>${labels.map((l) => `<th scope="col">${l}</th>`).join("")}</tr></thead><tbody>${[0, 1, 2].map(yr).join("")}</tbody></table></div>
+    <div class="scroll"><table><caption class="sr">Amounts by year and type of funding, total obligational authority</caption><thead><tr><th scope="col" class="l">Year (TOA${gq("toa")})</th>${labels.map((l) => `<th scope="col">${l}</th>`).join("")}</tr></thead><tbody>${[0, 1, 2].map(yr).join("")}</tbody></table></div>
     <div class="legend" style="margin-top:6px"><span><i></i>discretionary</span><span><s></s>mandatory / reconciliation (hatched red)</span><span>P.L. 119-21 spend plan (hatched grey)</span><span>n/a = not reported in this exhibit; $0 = reported as zero</span></div>
     ${it.qty ? `<p class="sub">Quantities (P-1): ${it.qty.map((q, j) => `${esc(d.columns[j])} ${q === null ? "n/a" : q.toLocaleString()}`).join(" · ")}</p>` : ""}
     ${parent ? `<p class="sub">Parent account (OMB): <button type="button" class="btnlink" data-open="${esc(parent.id)}">${esc(parent.name)} (${esc(parent.fa)})</button> — FY${o.budget} request ${K(parent.request)} budget authority.</p>` : `<p class="sub">Treasury account ${esc(it.fa || "n/a")}.</p>`}
@@ -342,10 +429,32 @@ function dodDetail(it) {
     <p class="sub">FY${d.budget - 1} “enacted” is the exhibit’s total, including any P.L. 119-21 (reconciliation) spend-plan money, which OMB scores in FY${d.budget - 2}. The FY${d.budget} request includes proposed mandatory or reconciliation funding that needs new law. Amounts are totals across the line’s cost types, as in the official exhibit.</p>`;
 }
 
+function progDetail(p) {
+  const o = O(), d = D(), ms = Object.keys(p.measures);
+  const ys = [...new Set(ms.flatMap((m) => Object.keys(p.measures[m])))].map(Number).sort((a, b) => b - a);
+  const st = (y) => p.basis === "lines" ? (y === d.budget ? "request (not enacted)" : y === d.budget - 1 ? "enacted" : "actual")
+    : y <= o.actual_through ? "actual" : y === o.estimate_year ? "estimate" : y === o.budget ? "request (not enacted)" : "projection";
+  const mlab = { ba: p.basis === "lines" ? `TOA${gq("toa")}` : `Budget authority${gq("budget-authority")}`, outlays: `Outlays${gq("outlays")}` };
+  const comp = p.components.map((c) => `<tr><td class="l">${esc(c.label)}</td><td class="l">${esc(c.type)}</td><td class="l">${c.status === "found" ? "found" : `<b>${esc(c.status)}</b>`}</td><td class="l">${(c.refs || []).map(esc).join(", ")}</td></tr>`).join("");
+  const xc = p.cross_check;
+  return `<h3 id="dlg-title" tabindex="-1">${esc(p.name)}</h3>
+    <p class="sub"><span class="tag def">PROGRAM</span>${p.reviewed ? "" : `<span class="tag warn">NOT REVIEWED</span>`} ${esc(p.kind)} · a registry total: the sum of the components below, built from ${p.basis === "lines" ? "the Pentagon’s exhibits (TOA)" : "OMB’s accounts"} · gross${gq("gross-vs-net")}</p>
+    <div class="links">${cmpBtn("p:" + p.id, p.name)}</div>
+    ${p.caveat ? `<p class="banner">${esc(p.caveat)}</p>` : ""}
+    ${p.measure_note ? `<p class="sub">${esc(p.measure_note)}</p>` : ""}
+    <div class="scroll"><table><caption class="sr">Registry total by fiscal year</caption><thead><tr><th scope="col">Fiscal year${gq("fiscal-year")}</th>${ms.map((m) => `<th scope="col">${mlab[m]}</th>`).join("")}<th scope="col" class="l">Status${gq("status")}</th></tr></thead><tbody>
+    ${ys.slice(0, 12).map((y) => `<tr><td>FY${y}</td>${ms.map((m) => `<td>${K(p.measures[m][y])}</td>`).join("")}<td class="l">${st(y)}</td></tr>`).join("")}</tbody></table></div>
+    <h4>Components</h4><div class="scroll"><table><thead><tr><th class="l">Component${gq("exhibits")}</th><th class="l">Type</th><th class="l">In this edition</th><th class="l">Matched</th></tr></thead><tbody>${comp}</tbody></table></div>
+    ${p.excludes ? `<p class="sub"><b>Not included:</b> ${esc(p.excludes)}</p>` : ""}
+    ${p.benefit_only_unavailable ? `<p class="sub">${esc(p.benefit_only_unavailable)}</p>` : ""}
+    ${xc ? `<p class="sub">Cross-check: ${esc(xc.source || "")}${xc.difference_pct !== undefined ? `; difference ${esc(xc.difference_pct)}%` : ""}.</p>` : ""}
+    <p class="sub">Sources: ${esc((p.sources || []).join("; ") || (p.basis === "lines" ? "DoD budget exhibits" : "OMB Public Budget Database"))}. Registry: programs.json, reviewed for FY${esc(p.reviewed_for_budget_year || "n/a")}.</p>`;
+}
+
 /* C-1 has no discretionary/mandatory columns: the account-level split comes from OMB's database */
 function c1Account(fa) {
   const r = (D().c1_accounts || []).find((x) => x.federal_account === fa); if (!r) return "";
-  return `<h4>Account ${esc(fa)} ${esc(r.account)} — OMB budget authority, account level</h4><div class="scroll"><table><thead><tr><th class="l">Year</th><th>Total</th><th>Discretionary</th><th>Mandatory</th></tr></thead><tbody>
+  return `<h4>Account ${esc(fa)} ${esc(r.account)} — OMB budget authority, account level</h4><div class="scroll"><table><thead><tr><th class="l">Year${gq("fiscal-year")}</th><th>Total${gq("budget-authority")}</th><th>Discretionary${gq("discretionary")}</th><th>Mandatory${gq("mandatory")}</th></tr></thead><tbody>
     ${r.years.map((y, j) => `<tr><td class="l">FY${y} (OMB ${["actual", "estimate", "request"][j]})</td><td>${K(r.omb_ba[j])}</td><td>${K(r.omb_ba[j] - r.omb_ba_mandatory[j])}</td><td>${K(r.omb_ba_mandatory[j])}</td></tr>`).join("")}
     </tbody></table></div><p class="sub">Source: OMB Public Budget Database (BEA category by account). The C-1 projects in this account add to ${K(r.c1_lines_request)} for FY${r.years[2]}.</p>`;
 }
@@ -374,6 +483,7 @@ function drawLines(box, ys, series, cut) {
 }
 
 // ---------------------------------------------------------------- about the data
+const notes = (k) => ((IDX && IDX.notes) || {})[k] || [];   // edition-specific prose, from editions/FY<y>/site_notes.json
 function renderAbout() {
   const o = O(), d = D(), s = IDX.sources || {}, rec = (IDX.reconciliation || {}).omb, tie = (IDX.reconciliation || {}).dod_vs_omb || [];
   const intr = ITEMS.filter((x) => x.kind === "acct" && x.intragov);
@@ -382,32 +492,34 @@ function renderAbout() {
     <h3>Sources in this index</h3>
     <ul>${o ? `<li>OMB Public Budget Database, FY${o.budget}: ${esc(ch(s.omb && s.omb.channel))}${s.omb && s.omb.as_of ? `, as of ${esc(s.omb.as_of)}` : ""}. Years through FY${o.actual_through} are actual; FY${o.estimate_year} is OMB’s estimate; FY${o.budget} is the President’s request; later years are projections.</li>` : ""}
     ${d ? `<li>Pentagon FY${d.budget} exhibits: ${Object.entries((s.dod && s.dod.via) || {}).map(([e, v]) => `${esc(e.toUpperCase())} ${esc(ch(v))}${s.dod.as_of && s.dod.as_of[e] ? ` (${esc(s.dod.as_of[e])})` : ""}`).join("; ") || "n/a"}${d.stale ? " — <b>stale</b>: " + esc(d.stale_note || "") : ""}.</li>` : ""}</ul>
-    <h3>Timing: why OMB and the Pentagon differ</h3>
+    <p><button type="button" class="btnlink" data-g="how-to-read">How to read a budget number</button> · <button type="button" class="btnlink" data-g="index">Glossary</button></p>
+    <h3>Timing: why OMB and the Pentagon differ${gq("exhibits")}</h3>
     <p>The Pentagon’s exhibits show FY${d ? d.budget - 1 : ""} “enacted” including the P.L. 119-21 (reconciliation) spend plan; OMB scores that money in FY${d ? d.budget - 2 : ""}. The FY${d ? d.budget : ""} request includes proposed mandatory/reconciliation money that needs new law. The page shows discretionary amounts by default; switch “Defense amounts” to include the rest. Continuing resolutions and supplementals after the budget was printed are not in either source.</p>
     ${d ? `<h3>Defense detail in this build</h3><ul>
       <li>P-1 quantities and cost types (full funding, advance procurement, less prior-year advance procurement): ${d.has_quantities || d.has_cost_types ? "included where the exhibit reports them (blank where it does not)" : "<b>not available in this build</b> — the exhibit files used lacked them; they are populated from the real P-1 when the weekly build downloads it. Blank, never zero, where missing"}.</li>
       ${(d.c1_accounts || []).length ? `<li>Military construction (C-1) has no discretionary/mandatory columns. From OMB at account level: FY${d.budget - 1} budget authority ${K(d.c1_accounts.reduce((a, r) => a + r.omb_ba[1], 0))} (OMB’s FY${d.budget - 1} estimate column); FY${d.budget} request ${K(d.c1_accounts.reduce((a, r) => a + r.omb_ba[2], 0))}, of which mandatory ${K(d.c1_accounts.reduce((a, r) => a + r.omb_ba_mandatory[2], 0))} (family housing). Projects in accounts with no mandatory money count as discretionary.</li>` : ""}
-      ${d.budget === 2027 ? "" : "<!-- RF-1 note applies to the FY2027 exhibit only -->"}<li${d.budget === 2027 ? "" : " hidden"}>RF-1’s FY${d.budget - 1} “Mandatory Enacted” ($2.05B in the FY2027 exhibit) is $2.0B for the National Defense Stockpile, matching P.L. 119-21 §20004(a)(40) exactly, plus $52.4M for Air Force working-capital-fund transportation whose source is not stated in the exhibit.</li></ul>` : ""}
+      ${notes("about_defense").map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     ${rec ? `<h3>FY${rec.estimate_year}: OMB’s estimate vs the Treasury’s actual</h3><div class="scroll"><table><tbody>
-      <tr><td class="l">Total outlays, OMB budget estimate (Public Budget Database)</td><td>${K(rec.outlays_official_total_estimate_year)}</td></tr>
+      <tr><td class="l">Total outlays${gq("outlays")}, OMB budget estimate (Public Budget Database)</td><td>${K(rec.outlays_official_total_estimate_year)}</td></tr>
       <tr><td class="l">Total outlays, actual (Monthly Treasury Statement, September)</td><td>${MTS_FULL && MTS_FULL.fy === rec.estimate_year ? money(MTS_FULL.outlays) : "not available"}</td></tr>
     </tbody></table></div>` : ""}
-    ${rec ? `<h3>Gross vs net (FY${rec.year} outlays)</h3>
+    ${rec ? `<h3>Gross vs net (FY${rec.year} outlays)${gq("gross-vs-net")}</h3>
     <div class="scroll"><table><tbody>
-      <tr><td class="l">Official total (every account, offsetting receipts netted)</td><td>${K(rec.outlays_official_total)}</td></tr>
+      <tr><td class="l">Official total (every account, offsetting receipts netted${gq("offsetting-receipts")})</td><td>${K(rec.outlays_official_total)}</td></tr>
       <tr><td class="l">Sum of spending accounts only (gross)</td><td>${K(rec.outlays_expenditure_rows)}</td></tr>
       <tr><td class="l">Offsetting receipt accounts</td><td>${K(rec.outlays_receipt_rows)}</td></tr>
-      <tr><td class="l">Intragovernmental payment accounts (counted again by the receiving fund)</td><td>${K(rec.outlays_intragovernmental_payment_rows)}</td></tr>
+      <tr><td class="l">Intragovernmental payment accounts (counted again by the receiving fund)${gq("intragovernmental")}</td><td>${K(rec.outlays_intragovernmental_payment_rows)}</td></tr>
     </tbody></table></div><p class="sub">So search results must never be added up: spending accounts alone exceed the official total by ${K(rec.outlays_expenditure_rows - rec.outlays_official_total)}.</p>` : ""}
-    ${tie.length ? `<h3>Pentagon lines vs OMB accounts (differences over 2%)</h3><div class="scroll"><table><thead><tr><th class="l">Account</th><th>Year</th><th>DoD lines</th><th>OMB budget authority</th><th>Difference</th></tr></thead><tbody>
+    ${tie.length ? `<h3>Pentagon lines vs OMB accounts (differences over 2%)${gq("exhibits")}</h3><div class="scroll"><table><thead><tr><th class="l">Account</th><th>Year</th><th>DoD lines</th><th>OMB budget authority</th><th>Difference</th></tr></thead><tbody>
       ${tie.map((r) => `<tr><td class="l">${esc(r.federal_account)} ${esc(r.account)}</td><td>FY${esc(r.year)}</td><td>${K(r.dod_lines)}</td><td>${K(r.omb_budget_authority)}</td><td>${K(r.difference)}</td></tr>`).join("")}
-    </tbody></table></div><p class="sub">The FY2027 releases place about $5.76B of missile defense (THAAD and others) in Army missile procurement (021-2032) in the Pentagon’s P-1 but in Procurement, Defense-wide (097-0300) in OMB’s database. Both are shown as published.</p>` : ""}
-    ${intr.length ? `<h3>Intragovernmental payments</h3><ul>${intr.map((x) => `<li>${esc(x.fa)} ${esc(x.name)}: ${esc(x.intragov)} (FY${o.actual_through} outlays ${K(x.actual)}; FY${o.budget} request ${K(x.request)} budget authority)</li>`).join("")}</ul>` : ""}
+    </tbody></table></div>${notes("about_tie").map((x) => `<p class="sub">${esc(x)}</p>`).join("")}` : ""}
+    ${intr.length ? `<h3>Intragovernmental payments${gq("intragovernmental")}</h3><ul>${intr.map((x) => `<li>${esc(x.fa)} ${esc(x.name)}: ${esc(x.intragov)} (FY${o.actual_through} outlays ${K(x.actual)}; FY${o.budget} request ${K(x.request)} budget authority)</li>`).join("")}</ul>` : ""}
     <p>More, including every known limitation, in the <a href="https://github.com/YobieBenjamin/federal-budget-explorer#known-problems-limitations-and-risks">README</a>.</p>`;
 }
 
 // ---------------------------------------------------------------- Treasury headline
-let MTS_FULL = null;
+let MTS_FULL = null, FIGS = null;
+const drawFigs = () => { if (FIGS) $("#figs").innerHTML = FIGS.map(([v, l, c, g]) => `<div class="fig ${c || ""}"><b>${esc(v)}</b><span>${esc(l)}${gq(g)}</span></div>`).join(""); };
 function headNote() {
   const rec = IDX && IDX.reconciliation && IDX.reconciliation.omb;
   $("#headnote").textContent = MTS_FULL && rec && rec.estimate_year === MTS_FULL.fy
@@ -432,13 +544,13 @@ async function figures() {
     const bal = (v) => { v = Number(v); return { word: v < 0 ? "deficit" : "surplus", abs: Math.abs(v) }; };
     const fb = bal(full.current_month_dfct_sur_amt), cb = bal(cur.current_month_dfct_sur_amt), d = debt.data[0];
     const month = new Date(cur.record_date + "T12:00").toLocaleString("en-US", { month: "long", year: "numeric" });
-    MTS_FULL = { fy: fullFY, outlays: Number(full.current_month_gross_outly_amt) };
+    MTS_FULL = { fy: fullFY, outlays: Number(full.current_month_gross_outly_amt), balance: Number(full.current_month_dfct_sur_amt), debt: Number(d.tot_pub_debt_out_amt) };
     headNote(); if (IDX) renderAbout();
     $("#headline").textContent = `In fiscal ${fullFY} the federal government spent ${money(full.current_month_gross_outly_amt)} and took in ${money(full.current_month_gross_rcpt_amt)}, a ${fb.word} of ${money(fb.abs)}.`;
-    const figs = [[money(full.current_month_gross_outly_amt), `FY${fullFY} outlays`], [money(full.current_month_gross_rcpt_amt), `FY${fullFY} receipts`],
-      [money(fb.abs), `FY${fullFY} ${fb.word}`, fb.word === "deficit" ? "red" : ""], [money(d.tot_pub_debt_out_amt), `debt outstanding, ${d.record_date}`]];
-    if (cur !== full) figs.splice(3, 0, [money(cb.abs), `FY${fy} ${cb.word} through ${month}`, cb.word === "deficit" ? "red" : ""]);
-    $("#figs").innerHTML = figs.map(([v, l, c]) => `<div class="fig ${c || ""}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+    const figs = [[money(full.current_month_gross_outly_amt), `FY${fullFY} outlays`, "", "outlays"], [money(full.current_month_gross_rcpt_amt), `FY${fullFY} receipts`, "", "deficit-vs-debt"],
+      [money(fb.abs), `FY${fullFY} ${fb.word}`, fb.word === "deficit" ? "red" : "", "deficit-vs-debt"], [money(d.tot_pub_debt_out_amt), `debt outstanding, ${d.record_date}`, "", "deficit-vs-debt"]];
+    if (cur !== full) figs.splice(3, 0, [money(cb.abs), `FY${fy} ${cb.word} through ${month}`, cb.word === "deficit" ? "red" : "", "fiscal-year"]);
+    FIGS = figs; drawFigs();
   } catch (e) { $("#headline").textContent = "Treasury figures are unavailable right now."; }
 }
 
@@ -495,6 +607,160 @@ async function drill(code, btn) {
   } catch (e) { if (t.current()) fail(box, e); }
 }
 
+// ---------------------------------------------------------------- glossary (deep-linkable with #glossary/<id>)
+const glossReq = latest();
+/* live figures in glossary examples: Treasury from the headline fetch, USAspending fetched when the entry opens */
+function fillLive(text) {
+  const bal = MTS_FULL ? `${money(Math.abs(MTS_FULL.balance))} ${MTS_FULL.balance < 0 ? "deficit" : "surplus"} in FY${MTS_FULL.fy}` : "not available right now";
+  const map = { "mts.deficit_full_year": bal, "mts.outlays_full_year": MTS_FULL ? `${money(MTS_FULL.outlays)} (FY${MTS_FULL.fy})` : "not available right now",
+    "debt.total": MTS_FULL ? money(MTS_FULL.debt) : "not available right now" };
+  return esc(text).replace(/\{\{live:([\w.]+)(?::(\d{3}-\d{4}))?\}\}/g, (_, k, fa) => k === "usaspending.obligations" && fa
+    ? `<span data-obl="${fa}">(loading from USAspending.gov…)</span>` : esc(map[k] || "not available right now"));
+}
+function glossLinks(ids) { return ids.filter((x) => GLOSS.has(x)).map((x) => `<button type="button" class="btnlink" data-g="${x}">${esc(GLOSS.get(x).term)}</button>`).join(", "); }
+function glossHtml(id) {
+  if (!GL) return `<h3 id="g-title" tabindex="-1">Glossary</h3><p class="status err">The glossary for this edition could not be loaded.</p>`;
+  if (id === "how-to-read") {
+    const h = GL.how_to_read || {}, w = h.worked_example;
+    return `<h3 id="g-title" tabindex="-1">How to read a budget number</h3><p>${esc(h.intro || "")}</p>
+      <ol class="howto">${(h.steps || []).map((x) => `<li><b>${esc(x.q)}</b> ${esc(x.a)} ${x.see && GLOSS.has(x.see) ? `<button type="button" class="btnlink" data-g="${x.see}">${esc(GLOSS.get(x.see).term)}</button>` : ""}</li>`).join("")}</ol>
+      ${w ? `<h4>${esc(w.title)}</h4><ol>${w.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><p class="quote" id="g-sentence">${esc(w.sentence)}</p>
+        <p><button type="button" class="tbtn" data-copy="g-sentence">Copy this sentence</button>${w.program ? ` <button type="button" class="tbtn" data-open-prog="p:${esc(w.program)}">Open the ${esc(w.program.toUpperCase())} registry entry</button>` : ""}</p>` : ""}
+      <p><button type="button" class="btnlink" data-g="index">All glossary terms</button></p>`;
+  }
+  const e = GLOSS.get(id);
+  if (!e) return `<h3 id="g-title" tabindex="-1">Glossary</h3><p><button type="button" class="btnlink" data-g="how-to-read">How to read a budget number</button></p>
+    <ul class="gindex">${GL.entries.map((x) => `<li><button type="button" class="btnlink" data-g="${x.id}">${esc(x.term)}</button></li>`).join("")}</ul>
+    <p class="sub">Examples use figures from the FY${esc(GL.budget_year)} edition.</p>`;
+  return `<h3 id="g-title" tabindex="-1">${esc(e.term)}</h3><p>${esc(e.definition)}</p>
+    <p><b>Why it matters.</b> ${esc(e.why)}</p><p><b>Common mistake.</b> ${esc(e.mistake)}</p>
+    ${e.example ? `<p><b>Example (FY${esc(GL.budget_year)} edition).</b> ${fillLive(e.example)}</p>` : ""}
+    ${(e.see_also || []).length ? `<p class="sub">See also: ${glossLinks(e.see_also)}</p>` : ""}
+    <p class="sub"><button type="button" class="btnlink" data-g="how-to-read">How to read a budget number</button> · <button type="button" class="btnlink" data-g="index">All terms</button></p>`;
+}
+let glossFrom = null;
+function openGloss(id) {
+  const dlg = $("#gdlg"), body = $("#gdlg-body");
+  if (!dlg.open) glossFrom = document.activeElement;
+  body.innerHTML = glossHtml(id);
+  state.g = id; writeHash();
+  if (!dlg.open) dlg.showModal();
+  for (const el of body.querySelectorAll("[data-obl]")) {
+    const t = glossReq(), fa = el.dataset.obl, fy = O() ? O().estimate_year : curFY - 1;
+    get(`${US}/agency/${fa.slice(0, 3)}/federal_account/?fiscal_year=${fy}&limit=100`, t.signal)
+      .then((r) => { if (!t.current()) return; const x = (r.results || []).find((a) => a.code === fa);
+        el.textContent = x ? `${money(x.obligated_amount)} (FY${fy}, live)` : "not available right now"; })
+      .catch(() => { if (t.current()) el.textContent = "not available right now"; });
+  }
+  $("#g-title").focus();
+}
+
+// ---------------------------------------------------------------- compare (docs/COMPARE_METHOD.md, Part 1)
+const UNIT_LABEL = { nominal: "Dollars (nominal)", real: "Dollars, real (constant prices)", pct_total: "% of total federal", pct_gdp: "% of GDP", per_capita: "Per person", per_household: "Per household" };
+const UNIT_GLOSS = { nominal: "nominal-vs-real", real: "nominal-vs-real", pct_total: "gross-vs-net", pct_gdp: "percent-gdp", per_capita: "per-capita", per_household: "per-capita" };
+function toggleCompare(ref, name) {
+  const i = state.c.indexOf(ref);
+  if (i >= 0) state.c.splice(i, 1);
+  else if (state.c.length >= 4) { say("You can compare at most 4 items. Remove one first."); return; }
+  else state.c.push(ref);
+  if (state.c.length < 2) state.co = 0;
+  writeHash(); renderTray();
+  document.querySelectorAll(`.cmpb[data-ref="${CSS.escape(ref)}"]`).forEach((b) => { const on = state.c.includes(ref); b.setAttribute("aria-pressed", on); b.textContent = on ? "✓ comparing" : "+ compare"; });
+  say(i >= 0 ? `Removed ${name || ""} from the comparison` : `Added ${name || ""} to the comparison (${state.c.length} of up to 4)`);
+}
+const cmpItems = () => state.c.map((r) => ({ ref: r, it: CC ? BudgetCompare.item(CC, r) : null }));
+function renderTray() {
+  const tray = $("#tray");
+  document.body.classList.toggle("has-tray", !!(state.c.length && IDX));
+  if (!state.c.length || !IDX) { tray.hidden = true; return; }
+  tray.hidden = false;
+  const its = cmpItems();
+  $("#tray-items").innerHTML = its.map(({ ref, it }) => `<span class="tchip">${esc(it ? it.name : ref + " (not in this edition)")}<button type="button" class="tx" data-ref="${esc(ref)}" aria-label="Remove ${esc(it ? it.name : ref)}">×</button></span>`).join("");
+  $("#tray-go").disabled = state.c.length < 2;
+  $("#tray-n").textContent = `Compare (${state.c.length} of 4)`;
+}
+function compareHtml() {
+  const all = cmpItems(), missing = all.filter((x) => !x.it), refused = all.filter((x) => x.it && x.it.refuse);
+  const items = all.filter((x) => x.it && !x.it.refuse).map((x) => x.it);
+  const parts = [`<h3 id="c-title" tabindex="-1">Compare</h3>`];
+  parts.push(...missing.map((x) => `<p class="banner">${esc(x.ref)} is not in the FY${esc(EDN ? EDN.year : (O() || D()).budget)} edition.</p>`));
+  parts.push(...refused.map((x) => `<p class="banner">${esc(x.it.name)} cannot be compared: it is ${esc(x.it.refuse)}.</p>`));
+  if (items.length < 2) return parts.join("") + `<p class="empty">Choose 2 to 4 items with “+ compare” in the search results or in an item’s details.</p>`;
+  const cm = BudgetCompare.common(CC, items);
+  if (!cm.measure) return parts.join("") + `<p class="banner">No comparison: these items have no measure in common (budget authority or outlays). ${gq("budget-authority")}</p>`;
+  const measure = cm.measures.includes(state.cm) ? state.cm : cm.measure;
+  const years = cm.years[measure].slice().sort((a, b) => b - a);
+  if (!years.length) return parts.join("") + `<p class="banner">No comparison: these items have no fiscal year in common for ${measure === "ba" ? "budget authority" : "outlays"}.</p>`;
+  const year = years.includes(state.cy) ? state.cy : (measure === cm.measure && years.includes(cm.year) ? cm.year : years[0]);
+  const der = IDX.derived || {}, ok = (k) => der[k] && der[k].values && Object.keys(der[k].values).length;
+  const avail = { nominal: true, real: ok("hist10_1"), pct_total: true, pct_gdp: ok("hist10_1"), per_capita: ok("population"), per_household: ok("households") };
+  const unit = avail[state.cu] ? state.cu : "nominal";
+  state.cm = measure; state.cy = year; state.cu = unit;
+  const ml = (m) => m === "ba" ? "Budget authority (TOA for Pentagon lines)" : "Outlays";
+  parts.push(`<div class="ctl"><label>Measure${gq(measure === "ba" ? "budget-authority" : "outlays")}<select id="c-m">${cm.measures.map((m) => `<option value="${m}"${m === measure ? " selected" : ""}>${ml(m)}</option>`).join("")}</select></label>
+    <label>Fiscal year${gq("fiscal-year")}<select id="c-y">${years.map((y) => `<option value="${y}"${y === year ? " selected" : ""}>FY${y}</option>`).join("")}</select></label>
+    <label>Show as${gq(UNIT_GLOSS[unit])}<select id="c-u">${UNITS.map((u) => `<option value="${u}"${u === unit ? " selected" : ""}${avail[u] ? "" : " disabled"}>${UNIT_LABEL[u]}${avail[u] ? "" : " (not available in this edition)"}</option>`).join("")}</select></label></div>`);
+  const ov = BudgetCompare.overlaps(CC, items);
+  if (items.some((x) => x.gross) && items.some((x) => !x.gross)) parts.push(`<p class="banner">Mixing gross amounts (accounts, lines, programs) with net totals (agencies, functions: offsetting receipts subtracted).${gq("gross-vs-net")}</p>`);
+  parts.push(...ov.map((o) => `<p class="banner">${esc(o.text[0].toUpperCase() + o.text.slice(1))}. Adding them double counts, and no ratio is given for this pair.${gq("intragovernmental")}</p>`));
+  const fmt = (r) => r.v === null ? `<span class="sub">${esc(r.why)}</span>` : r.pct ? `${BudgetCompare.sig3(r.v)}%` : r.per ? `$${r.v >= 100 ? Math.round(r.v).toLocaleString("en-US") : r.v.toFixed(2)}` : money(r.v);
+  parts.push(`<div class="scroll"><table class="ctab"><caption class="sr">Compared items</caption><thead><tr><th class="l">Item</th><th class="l">What</th><th class="l">Status${gq("status")}</th><th class="l">Gross / net${gq("gross-vs-net")}</th><th>${esc(UNIT_LABEL[unit])}</th></tr></thead><tbody>
+    ${items.map((it) => `<tr><td class="l">${esc(it.name)}${it.reviewed === false ? ` <span class="tag warn">NOT REVIEWED</span>` : ""}</td><td class="l">${esc(it.what)}</td><td class="l">${esc(it.status(year))}</td><td class="l">${it.gross ? "gross" : "net"}</td><td>${fmt(BudgetCompare.value(CC, it, measure, year, unit, der))}</td></tr>`).join("")}</tbody></table></div>`);
+  if (unit !== "nominal" && unit !== "pct_total") {
+    const src = { real: "hist10_1", pct_gdp: "hist10_1", per_capita: "population", per_household: "households" }[unit], dd = der[src];
+    parts.push(`<p class="sub">${esc(dd.source || src)}${dd.vintage ? `, vintage ${esc(dd.vintage)}` : ""}${dd.stale ? " (stale: kept from an earlier build)" : ""}${unit === "real" ? `; FY${(O() || D()).budget} dollars, chained price index` : ""}.</p>`);
+  }
+  const st = BudgetCompare.statements(CC, items, { measure, year }, money);
+  parts.push(`<h4>Statements</h4>`);
+  st.statements.forEach((x, i) => {
+    if (x.refused) { parts.push(`<p class="banner">${esc(x.refused)}</p>`); return; }
+    parts.push(`<div class="stmt"><div id="stmt-${i}">${x.sentences.map((t) => `<p>${esc(t)}</p>`).join("")}
+      ${x.caveats.length ? `<ul class="cav">${x.caveats.map((c) => `<li>${esc(c.t)}${gq(c.g)}</li>`).join("")}</ul>` : ""}<p class="sub">${esc(x.cite)}</p></div>
+      <button type="button" class="tbtn" data-copy="stmt-${i}">Copy with caveats and sources</button></div>`);
+  });
+  parts.push(`<p class="tools"><button type="button" id="c-csv">Export CSV</button><button type="button" id="c-link">Copy link to this comparison</button></p>`);
+  return parts.join("");
+}
+let compareFrom = null;
+function openCompare() {
+  const dlg = $("#cdlg");
+  if (!dlg.open) compareFrom = document.activeElement;
+  state.co = state.c.length > 1 ? 1 : 0;
+  $("#cdlg-body").innerHTML = compareHtml(); writeHash();
+  if (!dlg.open) dlg.showModal();
+  const re = () => { $("#cdlg-body").innerHTML = compareHtml(); writeHash(); wireCompare(); };
+  const wireCompare = () => {
+    const m = $("#c-m"), y = $("#c-y"), u = $("#c-u");
+    if (m) m.onchange = () => { state.cm = m.value; state.cy = 0; re(); $("#c-m").focus(); };
+    if (y) y.onchange = () => { state.cy = Number(y.value); re(); $("#c-y").focus(); };
+    if (u) u.onchange = () => { state.cu = u.value; re(); $("#c-u").focus(); };
+    const c = $("#c-csv"); if (c) c.onclick = exportCompare;
+    const l = $("#c-link"); if (l) l.onclick = () => copyText(location.href, "Link copied");
+  };
+  wireCompare();
+  $("#c-title").focus();
+}
+const csvCell = (v) => { v = v === null || v === undefined ? "" : String(v); if (/^[=+\-@\t\r]/.test(v) && !/^-?\d/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+function exportCompare() {
+  const items = cmpItems().filter((x) => x.it && !x.it.refuse).map((x) => x.it), der = IDX.derived || {};
+  const { cm: measure, cy: year, cu: unit } = state;
+  const rows = [["item", "reference", "kind", "what", "source", "measure", "fiscal_year", "status", "gross_or_net", "amount_usd", "unit", "value"]];
+  for (const it of items) {
+    const n = BudgetCompare.value(CC, it, measure, year, "nominal", der), u = BudgetCompare.value(CC, it, measure, year, unit, der);
+    rows.push([it.name, it.ref, it.kind, it.what, it.source, measure === "ba" ? (it.toa ? "TOA" : "budget authority") : "outlays", year, it.status(year), it.gross ? "gross" : "net",
+      n.v === null ? "" : Math.round(n.v), unit, u.v === null ? "" : u.v]);
+  }
+  const st = BudgetCompare.statements(CC, items, { measure, year }, money).statements;
+  const notes = st.flatMap((x) => x.refused ? [x.refused] : [...x.sentences, ...x.caveats.map((c) => "Caveat: " + c.t), x.cite]);
+  const head = `# Federal Budget Explorer comparison, FY${EDN ? EDN.year : (O() || D()).budget} edition, exported ${new Date().toISOString().slice(0, 10)}; dollars; blank = not available`;
+  const body = [head, ...rows.map((r) => r.map(csvCell).join(",")), ...notes.map((t) => csvCell("# " + t))].join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + body], { type: "text/csv" }));
+  a.download = `budget-compare-${items.map((x) => x.name).join("-vs-").replace(/[^\w-]+/g, "_").slice(0, 60)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  say(`Exported the comparison of ${items.length} items`);
+}
+const copyText = (t, msg) => (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => say(msg), () => say("Copy is not available; select the text instead"));
+
 // ---------------------------------------------------------------- contracts and grants (live)
 const awardReq = latest();
 function runAwards() {
@@ -539,20 +805,46 @@ $("#mode").onchange = () => { state.m = $("#mode").value === "a" ? "a" : "d"; re
 $("#rcpt").onchange = () => { state.r = $("#rcpt").checked ? 1 : 0; renderBudget(true); };
 $("#inact").onchange = () => { state.i = $("#inact").checked ? 1 : 0; renderBudget(true); };
 $("#export").onclick = exportCsv;
+/* one capture-phase handler for glossary links, compare buttons and copy buttons, wherever they are drawn */
+document.addEventListener("click", (e) => {
+  const g = e.target.closest("a.gq, [data-g]"), c = e.target.closest(".cmpb"), x = e.target.closest(".tx"), cp = e.target.closest("[data-copy]"), op = e.target.closest("[data-open-prog]");
+  if (!g && !c && !x && !cp && !op) return;
+  e.preventDefault(); e.stopPropagation();
+  if (g) openGloss(g.dataset.g);
+  else if (c) toggleCompare(c.dataset.ref, c.getAttribute("aria-label").replace(/^Compare /, ""));
+  else if (x) { toggleCompare(x.dataset.ref, ""); if ($("#cdlg").open) openCompare(); }
+  else if (cp) { const el = document.getElementById(cp.dataset.copy); if (el) copyText(el.innerText.trim(), "Copied"); }
+  else if (op) { $("#gdlg").close(); openDetail(op.dataset.openProg); }
+}, true);
+$("#tray-go").onclick = openCompare;
+$("#tray-clear").onclick = () => { state.c = []; state.co = 0; writeHash(); renderTray(); if (IDX && state.q) renderBudget(true); say("Comparison cleared"); };
+$("#gdlg-x").onclick = () => $("#gdlg").close();
+$("#gdlg").addEventListener("close", () => { state.g = ""; writeHash(); if (glossFrom && document.contains(glossFrom)) glossFrom.focus(); });
+$("#gdlg").addEventListener("click", (e) => { if (e.target.id === "gdlg") $("#gdlg").close(); });
+$("#cdlg-x").onclick = () => $("#cdlg").close();
+$("#cdlg").addEventListener("close", () => { state.co = 0; writeHash(); renderTray(); if (compareFrom && document.contains(compareFrom)) compareFrom.focus(); });
+$("#cdlg").addEventListener("click", (e) => { if (e.target.id === "cdlg") $("#cdlg").close(); });
+$("#ed").onchange = () => switchEdition(Number($("#ed").value));
+$("#glink").onclick = (e) => { e.preventDefault(); openGloss("how-to-read"); };
 $("#copy").onclick = () => { writeHash(); (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => say("Link copied"), () => say("Copy the address bar to share this view")); };
 $("#dlg-x").onclick = () => $("#dlg").close();
 $("#dlg").addEventListener("close", closeDetail);
 $("#dlg").addEventListener("click", (e) => { if (e.target.id === "dlg") $("#dlg").close(); });
-function applyHash() {
+async function applyHash() {
+  const e0 = EDN ? EDN.year : 0;
   readHash();
+  if (IDX && ED && (state.e || ED.current) !== e0) { try { await loadIndex(); } catch (err) { /* keep the loaded edition */ } }
   $("#q").value = state.q; $("#fy").value = String(state.fy); $("#kind").value = state.kind;
   if (state.q) runAll();
-  if (state.id && BYID.has(state.id)) openDetail(state.id); else if ($("#dlg").open) $("#dlg").close();
+  if (state.id && (BYID.has(state.id) || PROGS.some((p) => "p:" + p.id === state.id))) openDetail(state.id); else if ($("#dlg").open) $("#dlg").close();
+  renderTray();
+  if (state.co && IDX) openCompare(); else if ($("#cdlg").open) $("#cdlg").close();
+  if (state.g) openGloss(state.g);
 }
 window.addEventListener("hashchange", applyHash);   // back/forward or an edited address (our own updates use replaceState)
 figures();
 loadAgencies();
 readHash(); $("#q").value = state.q; $("#fy").value = String(state.fy); $("#kind").value = state.kind;
-loadIndex().catch((e) => { IDX = null; $("#about-body").innerHTML = `<p class="status err">The budget index could not be loaded (${esc(e.message)}).</p>`; })
+loadEditions().then(loadIndex).catch((e) => { IDX = null; $("#about-body").innerHTML = `<p class="status err">The budget index could not be loaded (${esc(e.message)}).</p>`; })
   .then(() => applyHash());
 })();
