@@ -475,8 +475,19 @@ recorded data.
 <!-- GENERATED: live figures (budget_pipeline.py --gen-docs); do not edit by hand -->
 #### Worked example with the figures recorded by the last build
 
-No build has recorded the Treasury figures yet (the API was not reachable, or this is an offline build);
-the next build that reaches `api.fiscaldata.treasury.gov` fills in this example.
+Recorded 2026-12-02 04:09 UTC from the Treasury Fiscal Data API (`results/live_snapshot.json`).
+
+**National debt** ([Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/)):
+
+- D0 = $40,906,043,927,527 on 2026-11-30 (`tot_pub_debt_out_amt`); held by the public $33,083,222,601,777, intragovernmental holdings $7,822,821,325,750.
+- D−365 = $38,425,673,178,875 on 2025-12-01 (the record date nearest to 365 days earlier).
+- r = ($40,906,043,927,527 − $38,425,673,178,875) / 31,449,600 s = $78,868 per second ($6,814,205,353 per day).
+- One day after the end of 2026-11-30 the page shows D0 + r × 86,400 s = $40,912,858,132,881.
+
+**Gross interest on the debt** ([Interest Expense on the Debt Outstanding](https://fiscaldata.treasury.gov/datasets/interest-expense-debt-outstanding/)):
+
+- Fiscal-year-to-date through 2026-10-31 (FY2027): $115,461,243,276 = $98,616,179,671 public issues + $16,845,063,606 Government Account Series (`fytd_expense_amt`).
+- Past 12 months (2025-11-30 to 2026-10-31, `month_expense_amt`): $1,371,454,499,553; r = $43,484 per second ($3,756,980,709 per day).
 
 **Social Security** ([2026 Trustees Report summary](https://www.ssa.gov/OACT/TRSUM/index.html)): OASI reserves projected depleted in the fourth quarter of 2032, then 78% of scheduled benefits payable; combined OASDI (hypothetical) third quarter of 2034, 83%. The countdown runs to 2032-10-01 00:00 Eastern time.
 

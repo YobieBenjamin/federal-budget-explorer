@@ -1,0 +1,14 @@
+{
+ "definition": "Gross interest is all interest Treasury pays or credits on its debt; interest on debt held by the public is the part paid outside the government; net interest, as OMB and CBO report it, also subtracts interest the government receives.",
+ "example": "Interest so far this fiscal year (Treasury, through the latest month): (a live figure, shown in the interactive app), of which (a live figure, shown in the interactive app) on debt held by the public; past twelve months: (a live figure, shown in the interactive app).",
+ "id": "interest-on-the-debt",
+ "mistake": "Comparing gross interest from Treasury with net interest from OMB or CBO.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/interest-on-the-debt/",
+ "see_also": [
+  "net-interest",
+  "debt-held-by-public",
+  "intragovernmental-holdings"
+ ],
+ "term": "Interest on the debt (gross, held by the public, net)",
+ "why": "Gross interest includes interest credited to federal trust funds, a payment from one part of the government to another, so it is larger than the cost of borrowing from investors."
+}

@@ -1,5 +1,5 @@
 # Federal Budget Explorer — index build report
-Generated 2026-12-02 03:32 UTC
+Generated 2026-12-02 04:09 UTC
 
 | metric | value |
 |---|---|
@@ -52,12 +52,12 @@ Generated 2026-12-02 03:32 UTC
 | omb source sha256 | 960783918c87054b178091d0abb479d09c58de80d54e417d19808dfe2740b7b9 |
 | omb duplicate source rows | 0 |
 | previous omb sha256 | 960783918c87054b178091d0abb479d09c58de80d54e417d19808dfe2740b7b9 |
-| anchor same source rows changed | 0 |
+| anchor same source rows changed | None |
 | anchor agency year moves | None |
-| anchor same source agency changes | None |
+| anchor same source agency changes | 0 |
 | change accepted by owner | False |
 | change accepted reason |  |
-| index bytes | 3062671 |
+| index bytes | 3068193 |
 | dod enacted discretionary usd | $843.7B |
 | c1 request authorization usd | $38.2B |
 | c1 request appropriation usd | $31.3B |

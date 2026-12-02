@@ -121,6 +121,19 @@ A temporary law that keeps agencies funded, usually at the previous year's rate,
 
 See also: [appropriation](#appropriation), [status](#status)
 
+### Debt held by the public
+<a id="debt-held-by-public"></a>
+
+Treasury debt owned by investors outside the federal government: people, companies, state and local governments, the Federal Reserve and foreign holders.
+
+*Why it matters.* It is the part of the debt the government borrowed in credit markets; economists use it to compare debt with the size of the economy.
+
+*Example.* Debt held by the public: (live figure on the site); total public debt outstanding: (live figure on the site) (Treasury, live).
+
+*Common mistake.* Adding debt held by the public and total public debt: the total already includes it.
+
+See also: [intragovernmental-holdings](#intragovernmental-holdings), [deficit-vs-debt](#deficit-vs-debt), [interest-on-the-debt](#interest-on-the-debt)
+
 ### Deficit vs debt
 <a id="deficit-vs-debt"></a>
 
@@ -186,6 +199,32 @@ Gross figures add up spending accounts; net figures also subtract offsetting rec
 
 See also: [offsetting-receipts](#offsetting-receipts), [intragovernmental](#intragovernmental)
 
+### Interest on the debt (gross, held by the public, net)
+<a id="interest-on-the-debt"></a>
+
+Gross interest is all interest Treasury pays or credits on its debt; interest on debt held by the public is the part paid outside the government; net interest, as OMB and CBO report it, also subtracts interest the government receives.
+
+*Why it matters.* Gross interest includes interest credited to federal trust funds, a payment from one part of the government to another, so it is larger than the cost of borrowing from investors.
+
+*Example.* Interest so far this fiscal year (Treasury, through the latest month): (live figure on the site), of which (live figure on the site) on debt held by the public; past twelve months: (live figure on the site).
+
+*Common mistake.* Comparing gross interest from Treasury with net interest from OMB or CBO.
+
+See also: [net-interest](#net-interest), [debt-held-by-public](#debt-held-by-public), [intragovernmental-holdings](#intragovernmental-holdings)
+
+### Intragovernmental holdings
+<a id="intragovernmental-holdings"></a>
+
+Treasury debt held by federal trust funds and other government accounts, such as the Social Security and Medicare trust funds and federal employee retirement funds.
+
+*Why it matters.* It is money the government owes to its own accounts; the interest on it is paid from one part of the government to another.
+
+*Example.* Intragovernmental holdings: (live figure on the site) (Treasury, live).
+
+*Common mistake.* Treating intragovernmental holdings as borrowing from investors.
+
+See also: [debt-held-by-public](#debt-held-by-public), [trust-fund](#trust-fund), [intragovernmental](#intragovernmental)
+
 ### Intragovernmental transfers
 <a id="intragovernmental"></a>
 
@@ -236,7 +275,7 @@ Interest the government pays on its debt minus interest it receives, mainly the 
 
 *Common mistake.* Quoting gross interest as the cost of the debt.
 
-See also: [deficit-vs-debt](#deficit-vs-debt), [intragovernmental](#intragovernmental)
+See also: [deficit-vs-debt](#deficit-vs-debt), [intragovernmental](#intragovernmental), [interest-on-the-debt](#interest-on-the-debt)
 
 ### Nominal vs real dollars
 <a id="nominal-vs-real"></a>
@@ -454,6 +493,19 @@ A federal account that law dedicates to a purpose and that is credited with spec
 *Common mistake.* Reading a trust-fund balance as money spent.
 
 See also: [intragovernmental](#intragovernmental), [on-off-budget](#on-off-budget)
+
+### Trust fund depletion
+<a id="trust-fund-depletion"></a>
+
+The point at which a trust fund's reserves would be used up; after it, the program can pay benefits from its continuing income alone.
+
+*Why it matters.* Depletion does not mean benefits stop: incoming payroll taxes and other income keep paying a share of scheduled benefits unless the law changes.
+
+*Example.* Social Security (Old-Age and Survivors Insurance): (live figure on the site) (Trustees Report, intermediate projection).
+
+*Common mistake.* Saying benefits stop at depletion, or treating a projection as a fixed date.
+
+See also: [trust-fund](#trust-fund), [mandatory](#mandatory)
 
 ### Working capital fund
 <a id="working-capital-fund"></a>

@@ -1,0 +1,14 @@
+{
+ "definition": "Treasury debt owned by investors outside the federal government: people, companies, state and local governments, the Federal Reserve and foreign holders.",
+ "example": "Debt held by the public: (a live figure, shown in the interactive app); total public debt outstanding: (a live figure, shown in the interactive app) (Treasury, live).",
+ "id": "debt-held-by-public",
+ "mistake": "Adding debt held by the public and total public debt: the total already includes it.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/debt-held-by-public/",
+ "see_also": [
+  "intragovernmental-holdings",
+  "deficit-vs-debt",
+  "interest-on-the-debt"
+ ],
+ "term": "Debt held by the public",
+ "why": "It is the part of the debt the government borrowed in credit markets; economists use it to compare debt with the size of the economy."
+}

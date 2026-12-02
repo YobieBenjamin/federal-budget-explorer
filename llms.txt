@@ -12,6 +12,14 @@
 - Defense request FY2027 (Pentagon exhibit totals, memo lines excluded): $1.45T, of which $347B is proposed mandatory or reconciliation funding that requires new law
 - Accounts with money since FY2015: 1783; agencies: 146; Pentagon program lines with money: 2996
 
+## Debt, interest and Social Security (as recorded at the last build; live in the app)
+
+- Total public debt outstanding was $40.9T on 2026-11-30 (Treasury, Debt to the Penny): $33.1T held by the public and $7.82T in intragovernmental holdings. Over the year to that date it changed by $2.48T, an average of $79K per second ($6.81B per day).
+- Gross interest on the debt in FY2027 through 2026-10-31 (includes interest credited to federal trust funds): $115B (Treasury), of which $98.6B on debt held by the public and $16.8B credited to federal trust funds and other government accounts. Over the 12 months through 2026-10-31: $1.37T (about $43K per second).
+- This is not net interest: OMB's and CBO's net interest subtracts interest credited to trust funds and interest the government receives.
+- The 2026 Social Security Trustees Report (intermediate assumptions) projects the Old-Age and Survivors Insurance trust fund reserves to be depleted in October–December 2032; continuing income would then cover about 78% of scheduled benefits unless Congress changes the law. Combined with the Disability Insurance fund (a hypothetical combination; the funds are legally separate): July–September 2034, about 83%. The Trustees project a quarter, not a date, and the projection changes with each annual report.
+- Page: https://yobiebenjamin.github.io/federal-budget-explorer/budget/live-figures/
+
 ## How to cite
 
 Yobie Benjamin, Federal Budget Explorer, FY2027 edition (data of 2026-12-02), https://yobiebenjamin.github.io/federal-budget-explorer/. Each page carries its own

@@ -1,0 +1,49 @@
+{
+ "debt": {
+  "date": "2026-11-30",
+  "held_by_public": 33083222601776.69,
+  "intragovernmental": 7822821325750.39,
+  "rate_per_second": 78868.11751667575,
+  "total": 40906043927527.08,
+  "year_ago_date": "2025-12-01",
+  "year_ago_total": 38425673178874.63
+ },
+ "interest": {
+  "categories_known": true,
+  "first_month": "2025-11-30",
+  "fiscal_year": 2027,
+  "fytd": 115461243276.48,
+  "intragovernmental": 16845063605.65,
+  "month": "2026-10-31",
+  "past_12_months": 1371454499552.86,
+  "public": 98616179670.83,
+  "rate_per_second": 43483.573017820774
+ },
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/live-figures/",
+ "recorded_utc": "2026-12-02 04:09",
+ "social_security": {
+  "assumptions": "intermediate",
+  "checked": "2026-12-02",
+  "di": {
+   "depletion_year": null,
+   "quote": "is projected to be able to pay 100 percent of total scheduled benefits through at least 2100"
+  },
+  "oasdi_combined": {
+   "depletion_quarter": 3,
+   "depletion_year": 2034,
+   "hypothetical": true,
+   "payable_percent_after": 83,
+   "quote": "would be able to pay 100 percent of total scheduled benefits until the third quarter of 2034 ... continuing combined fund income would be sufficient to pay 83 percent of scheduled benefits"
+  },
+  "oasi": {
+   "depletion_quarter": 4,
+   "depletion_year": 2032,
+   "payable_percent_after": 78,
+   "quote": "will be able to pay 100 percent of total scheduled benefits until the fourth quarter of 2032 ... continuing program income will be sufficient to pay 78 percent of total scheduled benefits"
+  },
+  "report": "The 2026 Annual Report of the Board of Trustees of the Federal Old-Age and Survivors Insurance and Federal Disability Insurance Trust Funds",
+  "report_year": 2026,
+  "review": "Review when a new Trustees Report is published (usually in the spring or summer): update report, report_year, the dates, the percentages and the quotes from https://www.ssa.gov/OACT/TRSUM/index.html.",
+  "source_url": "https://www.ssa.gov/OACT/TRSUM/index.html"
+ }
+}

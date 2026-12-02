@@ -1,0 +1,13 @@
+{
+ "definition": "The point at which a trust fund's reserves would be used up; after it, the program can pay benefits from its continuing income alone.",
+ "example": "Social Security (Old-Age and Survivors Insurance): (a live figure, shown in the interactive app) (Trustees Report, intermediate projection).",
+ "id": "trust-fund-depletion",
+ "mistake": "Saying benefits stop at depletion, or treating a projection as a fixed date.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/trust-fund-depletion/",
+ "see_also": [
+  "trust-fund",
+  "mandatory"
+ ],
+ "term": "Trust fund depletion",
+ "why": "Depletion does not mean benefits stop: incoming payroll taxes and other income keep paying a share of scheduled benefits unless the law changes."
+}

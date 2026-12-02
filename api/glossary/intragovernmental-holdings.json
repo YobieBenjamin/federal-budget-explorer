@@ -1,0 +1,14 @@
+{
+ "definition": "Treasury debt held by federal trust funds and other government accounts, such as the Social Security and Medicare trust funds and federal employee retirement funds.",
+ "example": "Intragovernmental holdings: (a live figure, shown in the interactive app) (Treasury, live).",
+ "id": "intragovernmental-holdings",
+ "mistake": "Treating intragovernmental holdings as borrowing from investors.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/intragovernmental-holdings/",
+ "see_also": [
+  "debt-held-by-public",
+  "trust-fund",
+  "intragovernmental"
+ ],
+ "term": "Intragovernmental holdings",
+ "why": "It is money the government owes to its own accounts; the interest on it is paid from one part of the government to another."
+}
