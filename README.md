@@ -268,8 +268,9 @@ Rules in [`docs/COMPARE_METHOD.md`](docs/COMPARE_METHOD.md), Part 1 and Part 3; 
   receives it get no ratio, with the reason shown. Mixing gross items with net totals is flagged.
 - **Sentences.** Only the templates in `compare.js` are used (“A = N × B”, “A = P% of B”, “A ≈ D days of B”);
   each comes with automatic caveats (one-time vs recurring money, budget authority vs outlays, TOA, proposed vs
-  enacted, mandatory vs discretionary — permanent law, the P.L. 119-21 spend plan, or a proposal needing new
-  law — net vs gross, different statuses, account totals) and its sources, and can be copied or
+  enacted, mandatory vs discretionary — eligibility rules in permanent law, the 2025 reconciliation act, or a
+  proposal needing new law — the different years in which OMB and the Pentagon count P.L. 119-21 money, net vs
+  gross, different statuses, account totals; rules in the spec, 1.2) and its sources, and can be copied or
   exported as CSV. The lint rejects judgment words (“only”, “just”, “massive”, …) in templates and glossary.
 - **Program registry.** `programs.json` lists each program's components by exact identifier (exhibit, account
   and line; Treasury account; agency; function) with what it excludes and a cross-check; every component is
@@ -381,8 +382,8 @@ Every build writes `REPORT.md` and `stats.json` and **fails** (nothing is publis
   files must also pass `gh attestation verify` (files listed in `results/ATTESTATION_BASELINE` are accepted by
   their exact SHA-256 once, for the first build after editions were introduced).
 - The budget year is at most the current fiscal year + 1, and OMB's file ends at the budget year + 4.
-- Defense lines with no OMB account total at most $100M and 0.1% of their exhibit in the request year (smaller ones are review
-  items), and no account-level gap of more than $1B between the Pentagon's lines and OMB appeared since the last
+- Defense lines with no OMB account total at most $100M and 0.1% of their exhibit in each of the three years
+  (smaller ones are review items), and no account-level gap of more than $1B between the Pentagon's lines and OMB appeared since the last
   publish of the same budget year.
 - The glossary passes its lint (no literal dollar amounts in examples, no judgment words, all required terms).
 - Anchors: for the same budget year, the latest actual year's total outlays and budget authority are within 1%

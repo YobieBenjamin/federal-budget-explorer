@@ -76,8 +76,8 @@ deterministically, so rebuilding from the same source spreadsheets gives the sam
   independent checks close this:
   1. *Provenance.* Before building, CI runs `verify_previous.sh`: every file under `results/` must pass
      `gh attestation verify --repo <this repo> --signer-workflow <this repo>/.github/workflows/build.yml
-     --deny-self-hosted-runners`, i.e. it must have been signed by this repository's build workflow on a
-     GitHub-hosted runner. The single exception is `results/ATTESTATION_BASELINE`, which
+     --source-ref refs/heads/main --deny-self-hosted-runners`, i.e. it must have been signed by this
+     repository's build workflow, running on `main`, on a GitHub-hosted runner. The single exception is `results/ATTESTATION_BASELINE`, which
      lists the SHA-256 of the files built outside CI when editions were introduced; a file is accepted only
      with exactly that hash, and only while the baseline is unchanged since the commit that added it. The
      first CI publish deletes the baseline, after which every file carries an attestation.
@@ -91,8 +91,9 @@ deterministically, so rebuilding from the same source spreadsheets gives the sam
   budget year + 4 (the FY2027 file's last year column is 2031). Without this, a fake future edition would
   become the "highest year" and lock out every real one.
 - *Defense crosswalk.* A defense account with no OMB match is a review item only while it is small: lines
-  without an OMB account may total at most $100M and 0.1% of their exhibit in the request year, and an account-level gap of more
-  than $1B between the Pentagon's lines and OMB that the previous publish of the same budget year did not have
+  without an OMB account may total at most $100M and 0.1% of their exhibit in each of the three years (OMB keeps
+  every account's history, so past-year money with no OMB account is an attribution error), and an
+  account-level gap of more than $1B between the Pentagon's lines and OMB that the previous publish of the same budget year did not have
   fails the build. A new budget year's gaps are review items.
 - Test fixtures for the derived measures (`BUDGET_DERIVED_FIXTURES`) are labelled in the index and recorded in
   `stats.json` (`derived_fixture_mode`); the publish step refuses a build with either, wherever the flag sits in
@@ -107,15 +108,27 @@ stops at `verify_previous.sh`. Do not weaken the check. Instead:
 1. Look at the publish commit on `main`: the run that made it, its REPORT.md and REVIEW.md, and that it changed
    only `results/`, `README.md` and `GLOSSARY.md`.
 2. Run the workflow by hand (Actions → Build budget index → Run workflow) with `reattest_sha` set to the full SHA
-   of that commit, which must be the tip of `main`. The `reattest` job runs only for the repository owner,
-   refuses any other SHA, re-checks every `SHA256SUMS`, and signs the files as they are. It builds nothing.
+   of that commit, which must be the tip of `main`. The `reattest` job runs only for the repository owner, in
+   the GitHub environment `owner-reattest`, refuses any other SHA, re-checks every `SHA256SUMS`, and signs the
+   files as they are. It builds nothing.
+   One-time setup: create the environment `owner-reattest` (Settings → Environments) and add yourself as a
+   required reviewer, so the job also waits for an explicit approval. This cannot be set reliably from a
+   script; do it in the web interface.
 3. The next scheduled build verifies them as usual.
 
 **A bogus future budget year was published** (for example before the future-year check existed). The ledger and
-git history would make it the highest year and refuse every real one. Remove `results/FY<year>/` and its entry
-in `results/editions.json`, and commit `data/RETRACT_BUDGET_YEARS.txt` with a line `<year> <reason>`. A listed
-year is ignored as evidence only while it is still impossible (later than the current fiscal year + 1), so the
-file cannot be used to lower the highest real year. Remove the line once that year has passed.
+git history would make it the highest year and refuse every real one. In one commit on `main`:
+1. Delete the bogus edition folder `results/FY<year>/`.
+2. In `results/editions.json`, delete that year's entry and set `current` and `highest_budget_year` back to the
+   real current edition; mark that edition `"status": "current"`.
+3. Copy the real current edition's files back to the top level of `results/` (`index.json`, both CSVs,
+   `REPORT.md`, `stats.json`, `glossary.json`) and regenerate `results/SHA256SUMS`
+   (`cd results && sha256sum index.json budget_accounts.csv.gz defense_lines.csv.gz REPORT.md stats.json glossary.json editions.json > SHA256SUMS`).
+4. Add `data/RETRACT_BUDGET_YEARS.txt` with a line `<year> <reason>`. A listed year is ignored as evidence only
+   while it is still impossible (later than the current fiscal year + 1), so the file cannot be used to lower
+   the highest real year. Remove the line once that year has passed.
+Then re-sign the changed top-level files with the `reattest` procedure above (they no longer match an
+attestation), and let the next build run.
 - Anti-tampering anchors on the OMB source: the SHA-256 of the source files is recorded in every build. An
   unchanged file must reproduce every account and year exactly; a changed file for the same budget year may not
   move any agency's total by more than 0.5% or $1B in any year; duplicated source rows fail. Only the owner can
