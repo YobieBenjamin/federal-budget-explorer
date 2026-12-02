@@ -1,7 +1,32 @@
 {
-  "_about": "Registry totals for the FY2027 edition, thousands of dollars (TOA). Checked by tests/compare.test.js: blocking against the published edition, warnings on a new build.",
-  "programs": [
-    {"id": "thaad", "why": "MDA lines MD07, 0603881C, 0604876C to FY2026; Army 8046C20200, 0605058A from FY2027",
-     "ba": {"2025": 1267936, "2026": 1326221, "2027": 12489188}}
+ "_about": "Registry totals for the FY2027 edition, thousands of dollars (TOA). Checked by tests/compare.test.js: blocking against the published edition, warnings on a new build.",
+ "programs": [
+  {
+   "id": "thaad",
+   "why": "MDA lines MD07, 0603881C, 0604876C to FY2026; Army 8046C20200, 0605058A from FY2027",
+   "ba": {
+    "2025": 1267936,
+    "2026": 1326221,
+    "2027": 12489188
+   }
+  }
+ ],
+ "pl11921_omb": {
+  "_about": "Accounts and programs whose FY2025 mandatory budget authority is P.L. 119-21 money (flagged), and running mandatory programs that must not be flagged. Programs made of Pentagon lines (Golden Dome) get the timing caveat from their exhibit columns instead.",
+  "flagged": [
+   "080-0124",
+   "097-3007",
+   "p:nasa"
+  ],
+  "not_flagged": [
+   "012-3505",
+   "075-0512",
+   "012-3510",
+   "028-8006",
+   "p:snap",
+   "p:medicaid",
+   "p:medicare",
+   "p:social-security"
   ]
+ }
 }

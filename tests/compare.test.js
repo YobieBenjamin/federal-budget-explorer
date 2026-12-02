@@ -58,7 +58,18 @@ for (const p of IDX.programs.items.filter((x) => x.account_only)) {
 
 // the mandatory caveat names the kind of money: permanent law, the P.L. 119-21 spend plan, or a proposal
 const mk = (y) => C.statements(X, [thaad, snap], { measure: "ba", year: y }, money).statements[0].caveats.map((c) => c.t).join(" | ");
-ok("SNAP: 'set by permanent law'", /SNAP[^|]*set by permanent law/.test(mk(cm.year)), mk(cm.year));
+ok("SNAP (benefit program): 'the amount is set by eligibility rules in permanent law'", /SNAP[^|]*mandatory: the amount is set by eligibility rules in permanent law/.test(mk(cm.year)), mk(cm.year));
+ok("THAAD vs SNAP in the actual year: no P.L. 119-21 timing caveat (neither holds that money)", !/P\.L\. 119-21 money enacted/.test(mk(cm.year)), mk(cm.year));
+// the exhibits' reconciliation column is reconciliation-act money, never "permanent law"
+if (X.recYear) {
+  ok(`exhibit column "FY ${X.recYear} Reconciliation" is classed as reconciliation-act money`, X.mandKind("R-1", X.recYear) === "plan" && X.mandKind("R-1", IDX.dod.budget) === "proposed");
+  const gd = it("p:golden-dome"), wic = it("p:wic");
+  if (gd && wic && (gd.parts[X.recYear] || {}).plan > 0) {
+    const t = C.statements(X, [gd, wic], { measure: "ba", year: X.recYear }, money).statements[0].caveats.map((c) => c.t).join(" | ");
+    ok(`Golden Dome FY${X.recYear}: 'provided by the 2025 reconciliation act (P.L. 119-21)', not 'permanent law'`, /Golden Dome[^|]*reconciliation act \(P\.L\. 119-21\)/.test(t) && !/Golden Dome[^|]*permanent law/.test(t), t);
+    ok(`Golden Dome vs WIC: P.L. 119-21 timing caveat`, new RegExp(`P\\.L\\. 119-21 money enacted in FY${X.recYear} is counted by OMB in FY${X.recYear} and by the Pentagon in FY${X.recYear + 1}`).test(t), t);
+  }
+}
 ok("THAAD request year: 'proposed mandatory funding requiring new law'", /THAAD[^|]*proposed mandatory funding requiring new law/.test(mk(IDX.dod.budget)), mk(IDX.dod.budget));
 const DF0 = X.DF, planLine = IDX.dod.rows.find((r) => !r[DF0.memo] && r[DF0.amounts][1][3] > 2 * Math.max(1, r[DF0.amounts][1][1] || 0) && r[DF0.amounts][1][3] > 500000);
 if (planLine) {
@@ -85,7 +96,14 @@ if (nihRow) ok("075-9915 (NIH, consolidated) is not refused", !it(`a:075-9915~${
 const cp = path.join(__dirname, "editions", `FY${IDX.omb.budget}`, "compare_content.json");
 if (fs.existsSync(cp)) {
   console.log(`\nCOMPARE CONTENT, FY${IDX.omb.budget} edition${strict ? " (strict)" : " (warnings only)"}`);
-  for (const t of JSON.parse(fs.readFileSync(cp, "utf8")).programs) {
+  const CC2 = JSON.parse(fs.readFileSync(cp, "utf8"));
+  const acc = (fa) => { const r = IDX.omb.rows.find((x) => x[X.OF.federal_account] === fa); return r && it(`a:${fa}~${r[X.OF.account_code]}`); };
+  for (const [want, list] of [[true, (CC2.pl11921_omb || {}).flagged || []], [false, (CC2.pl11921_omb || {}).not_flagged || []]]) for (const ref of list) {
+    const x = ref.startsWith("p:") ? it(ref) : acc(ref), pass = !!x && x.plOMB === want;
+    if (!pass && !strict) { warns++; console.log(`  [warn] P.L. 119-21 detection ${ref}: ${x && x.plOMB}`); continue; }
+    ok(`P.L. 119-21 money detected in OMB's FY${X.recYear}: ${ref} ${x ? x.name : ""} -> ${want}`, pass);
+  }
+  for (const t of CC2.programs) {
     const p = IDX.programs.items.find((x) => x.id === t.id);
     for (const [y, v] of Object.entries(t.ba || {})) {
       const got = p && p.measures.ba && p.measures.ba[y], pass = got === v;

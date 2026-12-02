@@ -45,6 +45,24 @@ Rules:
 - **Discretionary vs mandatory.** Default is the **total** (disc + mand). The split is always shown under the
   total. Proposed mandatory/reconciliation money is never included in a "request" default without the
   "proposed, needs new law" label.
+- **Which kind of mandatory money** (revised after review). The caveat names the kind that dominates the item's
+  non-discretionary money in the chosen year. For Pentagon lines it follows the exhibit's column names: a
+  "Reconciliation" column in a past year (the FY2025 column on the R-1, P-1 and O-1) and the "PL 119-21 Spend
+  Plan" column are "money provided by the 2025 reconciliation act (P.L. 119-21)"; a "Mandatory Request" or
+  "Reconciliation Request" column in the request year is "proposed mandatory funding requiring new law"; any
+  other mandatory column is permanent law. For OMB accounts it is permanent law, worded "mandatory: the amount
+  is set by eligibility rules in permanent law" for benefit programs (functions 550, 570, 600, 650, 700, and
+  registry benefit programs), which may be funded through annual appropriation acts.
+- **P.L. 119-21 timing.** "P.L. 119-21 money enacted in FY2025 is counted by OMB in FY2025 and by the Pentagon in
+  FY2026" is added when a Pentagon item holds reconciliation or spend-plan money in any year, or when the chosen
+  year is the reconciliation year and an OMB item holds P.L. 119-21 money in it. OMB's database does not label
+  that money, so it is detected: at least $100M of mandatory budget authority in the reconciliation year, the
+  year before between $0 and 10% of it, and the year after at most 50% of it. In the FY2027 edition this flags
+  NASA's Exploration (080-0124) and the Golden Dome for America Fund (097-3007), and not SNAP, Medicaid, WIC,
+  Medicare or Social Security (tested in tests/editions/FY2027/compare_content.json). It can also flag other
+  one-time mandatory money of that year; the caveat then still states a true fact about P.L. 119-21.
+- **Context.** When the measure is budget authority, each item's outlays in the same year are shown beside it
+  (Pentagon lines have none).
 - **Gross vs net.** Accounts and lines are gross (no offsetting receipts); agencies and functions are net.
   A compare mixing a gross item with a net item shows the warning in 1.7.
 

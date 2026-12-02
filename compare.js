@@ -15,8 +15,10 @@
     caveat_mandatory: "{X} is mostly {M}; {Y} is mostly discretionary.",
     caveat_mandatory_both: "{X} is mostly {M}; {Y} is mostly {N}.",
     mand_law: "mandatory (set by permanent law, not annual appropriations)",
+    mand_eligibility: "mandatory: the amount is set by eligibility rules in permanent law",
     mand_plan: "money provided by the 2025 reconciliation act (P.L. 119-21)",
     mand_proposed: "proposed mandatory funding requiring new law",
+    caveat_pl11921: "P.L. 119-21 money enacted in FY{Y} is counted by OMB in FY{Y} and by the Pentagon in FY{Z}.",
     caveat_account_only: "{X} is an account total, not program-only: program-activity figures were not available for this edition.",
     caveat_net: "{X} is net of offsetting receipts; {Y} is gross.",
     caveat_years: "The two amounts are for different fiscal years.",
@@ -44,8 +46,33 @@
     // total outlays / BA by year: every account, offsetting receipts included (the official totals)
     const totals = { outlays: {}, ba: {} };
     if (o) for (const t of Object.values(o.totals_by_agency || {})) for (const m of ["outlays", "ba"]) t[m].forEach((v, i) => { totals[m][ys[i]] = (totals[m][ys[i]] || 0) + v; });
-    return { IDX, o, d, OF, DF, ys, dys, ostatus, dstatus, totals };
+    // what an exhibit's non-discretionary column holds in a year, from the column names: "FY <y> Reconciliation"
+    // and "PL 119-21 Spend Plan" are reconciliation-act money; "Mandatory Request" / "Reconciliation Request" in the
+    // request year is a proposal; anything else ("Mandatory Enacted") is permanent law
+    const cols = (d && d.source_columns) || {};
+    const mandKind = (ex, y) => {
+      if (d && y === d.budget) return "proposed";
+      const c = (cols[ex] || []).filter((x) => x.startsWith(`FY ${y} `) && !/Actual|Total|Discretionary|Spend Plan|Authoriz|Appropriation|Obligation/.test(x));
+      return c.some((x) => /Reconcil|119-21/.test(x)) ? "plan" : "law";
+    };
+    // the year whose "Reconciliation" column holds P.L. 119-21 money in the exhibits
+    const recYear = d ? [d.budget - 2, d.budget - 1].find((y) => Object.values(cols).some((c) => c.includes(`FY ${y} Reconciliation`))) : undefined;
+    return { IDX, o, d, OF, DF, ys, dys, ostatus, dstatus, totals, mandKind, recYear };
   }
+
+  /* OMB records P.L. 119-21 money as mandatory budget authority in the reconciliation year. Detection on OMB rows:
+     at least $100M of mandatory BA in that year, the year before between 0 and 10% of it, and the year after at most
+     50% of it (one-time money, not a running mandatory program such as SNAP or Medicaid). */
+  function plFlag(C, rows) {
+    const y = C.recYear; if (!C.o || !y) return false;
+    const F = C.OF, i = C.ys.indexOf(y); if (i < 1) return false;
+    const m = [i - 1, i, i + 1].map((k) => rows.reduce((a, r) => {
+      if (r[F.account_type] !== "expenditure") return a;
+      const arr = r[F.ba_mandatory]; return a + ((arr ? arr[k] : r[F.bea] === "Mandatory" ? r[F.ba][k] : 0) || 0);
+    }, 0));
+    return m[1] >= 100000 && m[0] >= 0 && m[0] <= 0.1 * m[1] && (m[2] || 0) <= 0.5 * m[1];
+  }
+  const BENEFIT_FN = /^(55|57|60|65|70)/;   // health, Medicare, income security, Social Security, veterans
 
   function accountItem(C, row) {
     const F = C.OF, ba = {}, ol = {}, mand = {};
@@ -60,19 +87,20 @@
       : type === "proposed" ? "a proposed account with no history" : "";
     const parts = {}; C.ys.forEach((y) => { parts[y] = { law: mand[y] || 0, plan: 0, proposed: 0 }; });
     return { ref: `a:${fa}~${code}`, kind: "account", name: row[F.account], what: `account ${fa}`, source: "OMB Public Budget Database",
+      plOMB: plFlag(C, [row]), benefit: String(row[F.subfunctions] || "").split("|").some((x) => BENEFIT_FN.test(x)),
       gross: true, measures: { outlays: ol, ba }, mand, parts, status: C.ostatus, onetime: ONE_TIME.test(row[F.account]),
       keys: { fa: [fa], agency: [row[F.agency]], fn: String(row[F.subfunctions] || "").split("|").map((x) => x.slice(0, 2) + "0") },
       intragov: row[F.intragov] || "", refuse, agency: row[F.agency] };
   }
   /* the three kinds of non-discretionary money a defense line can hold in a year */
-  const dodParts = (C, y, mnd, pln) => ({ law: y === C.d.budget ? 0 : mnd, proposed: y === C.d.budget ? mnd : 0, plan: pln });
+  const dodParts = (C, y, mnd, pln, kind) => { const k = kind || C.mandKind("", y), p = { law: 0, proposed: 0, plan: pln }; p[k] += mnd; return p; };
   function lineItem(C, rows) {
     const F = C.DF, ba = {}, mand = {}, parts = {};
     C.dys.forEach((y, j) => {
       const v = rows.map((r) => r[F.amounts][j][0]); if (v.every((x) => x === null)) return;
       ba[y] = v.reduce((a, x) => a + (x || 0), 0);
       const mnd = rows.reduce((a, r) => a + (r[F.amounts][j][2] || 0), 0), pln = rows.reduce((a, r) => a + (r[F.amounts][j][3] || 0), 0);
-      mand[y] = mnd + pln; parts[y] = dodParts(C, y, mnd, pln);
+      mand[y] = mnd + pln; parts[y] = dodParts(C, y, mnd, pln, C.mandKind(rows[0][F.exhibit], y));
     });
     const r = rows[0];
     return { ref: `d:${r[F.exhibit]}/${r[F.account]}/${r[F.line_id]}`, kind: "line", name: r[F.title],
@@ -87,7 +115,11 @@
     const mand = {}, parts = {};
     if (lines && p.split) {
       for (const k of ["mand", "plan"]) for (const [y, v] of Object.entries(p.split[k] || {})) mand[+y] = (mand[+y] || 0) + v;
-      for (const y of Object.keys(mand).map(Number)) parts[y] = dodParts(C, y, (p.split.mand || {})[y] || 0, (p.split.plan || {})[y] || 0);
+      const exs = [...new Set(p.components.flatMap((c) => (c.refs || []).map((r) => r.split("/")[0])))];
+      for (const y of Object.keys(mand).map(Number)) {
+        const kind = exs.map((e) => C.mandKind(e, y)).sort((a, b) => "plan proposed law".indexOf(a) - "plan proposed law".indexOf(b))[0];
+        parts[y] = dodParts(C, y, (p.split.mand || {})[y] || 0, (p.split.plan || {})[y] || 0, kind);
+      }
     } else if (p.mandatory && p.mandatory.ba) for (const [y, v] of Object.entries(p.mandatory.ba)) { mand[+y] = v; parts[+y] = { law: v, plan: 0, proposed: 0 }; }
     const keys = { fa: [], line: [], agency: [], fn: [] };
     for (const c of p.components) {
@@ -98,8 +130,11 @@
     }
     const net = p.components.some((c) => c.type === "agency" || c.type === "function");
     // a program whose program-only figures are missing is shown as its account, never under the program's name
-    const ao = p.account_only;
-    return { ref: `p:${p.id}`, kind: "program", name: ao ? ao.label : p.name,
+    const ao = p.account_only, F = C.OF;
+    const orows = lines || !C.o ? [] : C.o.rows.filter((r) => p.components.some((c) => (c.type === "account" && (c.refs || []).includes(r[F.federal_account]))
+      || (c.type === "agency" && (c.refs || []).includes(r[F.agency]))
+      || (c.type === "function" && String(r[F.subfunctions] || "").split("|").some((x) => (c.refs || []).includes(x.slice(0, 2) + "0")))));
+    return { ref: `p:${p.id}`, kind: "program", name: ao ? ao.label : p.name, plOMB: plFlag(C, orows), benefit: /benefit/.test(p.kind || ""),
       what: ao ? `account total, not program-only (registry entry: ${p.name})` : `registry program, ${p.components.length} component${p.components.length > 1 ? "s" : ""}`,
       source: lines ? "DoD exhibits" : "OMB Public Budget Database", gross: !net, measures: m, toa: lines, mand, parts,
       status: lines ? C.dstatus : C.ostatus, onetime: p.kind === "weapon system", keys, refuse: "", reviewed: p.reviewed, caveat: p.caveat, accountOnly: !!ao };
@@ -110,7 +145,8 @@
     const ba = {}, ol = {};
     C.ys.forEach((y, i) => { ba[y] = t.ba[i]; ol[y] = t.outlays[i]; });
     const name = kind === "agency" ? key : `Function ${key} ${(C.o.functions || {})[key] || ""}`.trim();
-    return { ref: `${kind === "agency" ? "g" : "f"}:${key}`, kind, name, what: `${kind === "agency" ? "agency" : "budget function"} total, net`,
+    const F = C.OF, rows = C.o.rows.filter((r) => kind === "agency" ? r[F.agency] === key : String(r[F.subfunctions] || "").split("|").some((x) => x.slice(0, 2) + "0" === key));
+    return { ref: `${kind === "agency" ? "g" : "f"}:${key}`, kind, name, what: `${kind === "agency" ? "agency" : "budget function"} total, net`, plOMB: plFlag(C, rows),
       source: "OMB Public Budget Database", gross: false, measures: { outlays: ol, ba }, mand: {}, status: C.ostatus, onetime: false,
       keys: { fa: [], agency: kind === "agency" ? [key] : [], fn: kind === "function" ? [key] : [] }, refuse: "" };
   }
@@ -229,13 +265,18 @@
       const ma = mandShare(A, a), mb = mandShare(B, b);
       // which kind of non-discretionary money dominates: permanent law, the P.L. 119-21 spend plan, or a proposal
       const kindOf = (it) => { const pt = (it.parts || {})[sel.year] || { law: 1, plan: 0, proposed: 0 }; return ["law", "plan", "proposed"].reduce((k, x) => (pt[x] > pt[k] ? x : k), "law"); };
+      const word = (it, k) => TEMPLATES[k === "law" && it.benefit ? "mand_eligibility" : "mand_" + k];
       const gOf = (k) => (k === "law" ? "mandatory" : k === "plan" ? "spend-plan" : "reconciliation");
       if (ma != null && mb != null && (ma >= 0.5) !== (mb >= 0.5)) {
         const [X, Y] = ma >= 0.5 ? [A, B] : [B, A], k = kindOf(X);
-        cav.push({ t: fill(TEMPLATES.caveat_mandatory, { X: X.name, Y: Y.name, M: TEMPLATES["mand_" + k] }), g: gOf(k) });
+        cav.push({ t: fill(TEMPLATES.caveat_mandatory, { X: X.name, Y: Y.name, M: word(X, k) }), g: gOf(k) });
       } else if (ma != null && mb != null && ma >= 0.5 && mb >= 0.5 && kindOf(A) !== kindOf(B)) {
-        cav.push({ t: fill(TEMPLATES.caveat_mandatory_both, { X: A.name, Y: B.name, M: TEMPLATES["mand_" + kindOf(A)], N: TEMPLATES["mand_" + kindOf(B)] }), g: gOf(kindOf(A)) });
+        cav.push({ t: fill(TEMPLATES.caveat_mandatory_both, { X: A.name, Y: B.name, M: word(A, kindOf(A)), N: word(B, kindOf(B)) }), g: gOf(kindOf(A)) });
       }
+      // timing of P.L. 119-21 money: OMB records it in the reconciliation year, the Pentagon's exhibits in the next year
+      const dodPL = (it) => it.toa && Object.values(it.parts || {}).some((pt) => pt.plan > 0);
+      if (C.recYear && ((sel.year === C.recYear && (A.plOMB || B.plOMB)) || dodPL(A) || dodPL(B)))
+        cav.push({ t: fill(TEMPLATES.caveat_pl11921, { Y: C.recYear, Z: C.recYear + 1 }), g: "reconciliation" });
       for (const it of [A, B]) if (it.accountOnly) cav.push({ t: fill(TEMPLATES.caveat_account_only, { X: it.name }), g: "federal-account" });
       if (A.gross !== B.gross) { const [X, Y] = A.gross ? [B, A] : [A, B]; cav.push({ t: fill(TEMPLATES.caveat_net, { X: X.name, Y: Y.name }), g: "gross-vs-net" }); }
       const cite = `Sources: ${[...new Set([A.source, B.source])].join("; ")}; Federal Budget Explorer, FY${C.o ? C.o.budget : C.d.budget} edition.`;
