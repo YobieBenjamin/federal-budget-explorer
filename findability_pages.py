@@ -43,30 +43,31 @@ TEMPLATES = {
     "line_plan": " The FY{y} amount includes {v} of P.L. 119-21 spend-plan money (2025 law).",
     "line_rec": " The FY{y} amount includes {v} provided by the 2025 reconciliation act (P.L. 119-21).",
     "line_moved": "FY{y} funding for line {line} is in {acct} ({acct_title}): {v}.",
-    "c1_line": "{title} is a C-1 military construction project ({line}) in {acct_title}, {org}. The C-1 exhibit lists the FY{y2} request alone: {a2} (proposed).",
+    "c1_line": "{title} is a C-1 military construction project ({line}) in {acct_title}{org}. The C-1 exhibit lists the FY{y2} request alone: {a2} (proposed).",
     "pl11921": "This {what} received one-time mandatory money in FY{y} (largely from the 2025 reconciliation act, P.L. 119-21). OMB counts such money in FY{y}; the Pentagon counts its P.L. 119-21 money in FY{z}.",
-    "negative_ba": "Budget authority is negative in {n} year(s) ({years}): downward re-estimates of loan subsidies and offsetting collections can make budget authority negative.",
+    "pl11921_other": "This {what} received one-time mandatory money in FY{y} (largely from the 2025 reconciliation act, P.L. 119-21). OMB counts such money in FY{y}. The money is available for several years.",
+    "negative_ba": "Budget authority is negative in {n} {n?year:years} ({years}): downward re-estimates of loan subsidies and offsetting collections can make budget authority negative.",
     "gross_interest": "This account records gross interest; net interest (function 900), the figure to quote for the cost of the debt, was {net} in FY{actual}, against {gross} of gross interest on Treasury debt securities (subfunction 901).",
     "account": "{name} ({code}) is a {bea} account of the {agency}. It had {ol} in outlays and {ba} in budget authority in FY{actual} (actual); the President's FY{budget} budget requests {rba} in budget authority (proposed).",
     "account_no_request": "{name} ({code}) is a {bea} account of the {agency}. It had {ol} in outlays and {ba} in budget authority in FY{actual} (actual).",
-    "line": "{title} is a {exhibit} line ({line}) in {acct_title}, {org}. Its total obligation authority was {a0} in FY{y0} (actual) and {a1} in FY{y1} (enacted); the FY{y2} request is {a2} (proposed).",
-    "program": "{name} is a registry program made of {n} component(s) from {basis}. Its total is {v} ({when}).",
+    "line": "{title} is a {exhibit} line ({line}) in {acct_title}{org}. Its total obligation authority was {a0} in FY{y0} (actual) and {a1} in FY{y1} (enacted); the FY{y2} request is {a2} (proposed).",
+    "program": "{name} is a registry program made of {n} {n?component:components} from {basis}. Its total is {v} ({when}).",
     "program_account": "{label} is an account total; program-only figures were not available for this edition. The account had {v} ({when}).",
     "glossary": "{term}: {definition}",
     "howto": "Eight questions to ask of any budget figure before quoting it, with a worked example from the current edition.",
-    "account_index": "Federal budget accounts with money since FY{since}, listed by agency: {n} accounts in {m} agencies.",
-    "defense_index": "Pentagon program lines with money in the FY{budget} exhibits, by exhibit: {n} lines.",
-    "exhibit": "The {exhibit} exhibit lists {n} program lines with money; their FY{budget} request totals {total} (total obligation authority, memo lines excluded).",
+    "account_index": "Federal budget accounts with money since FY{since}, listed by agency: {n} {n?account:accounts} in {m} {m?agency:agencies}.",
+    "defense_index": "Pentagon program lines with money in the FY{budget} exhibits, by exhibit: {n} {n?line:lines}.",
+    "exhibit": "The {exhibit} exhibit lists {n} program {n?line:lines} with money; {n?its:their} FY{budget} request totals {total} (total obligation authority, memo lines excluded).",
     "function_index": "The {n} budget functions and {m} subfunctions of the federal budget, with net outlays for FY{actual}.",
-    "agency_index": "{n} federal agencies with money since FY{since}, with net outlays for FY{actual}.",
-    "program_index": "{n} programs defined in the registry: each is the sum of named lines or accounts, with what it leaves out.",
-    "glossary_index": "{n} budget terms, each with a definition, why it matters, a common mistake and an example from the data.",
-    "edition_index": "{n} edition(s) of the database, one per President's budget year.",
+    "agency_index": "{n} federal {n?agency:agencies} with money since FY{since}, with net outlays for FY{actual}.",
+    "program_index": "{n} {n?program:programs} defined in the registry: each is the sum of named lines or accounts, with what it leaves out.",
+    "glossary_index": "{n} budget {n?term:terms}, each with a definition, why it matters, a common mistake and an example from the data.",
+    "edition_index": "{n} {n?edition:editions} of the database, one per President's budget year.",
 }
 
 
 def T(key, **kw):
-    return TEMPLATES[key].format(**kw)
+    return F.tfmt(TEMPLATES[key], **kw)
 
 
 def years_cols(o, y):
@@ -114,7 +115,10 @@ def build(root: Path):
         return m[i] - base >= 100000 and m[i] - base >= 2 * base and m[i + 1] <= 0.5 * m[i]
 
     def pl_note(what, rws):
-        return [T("pl11921", what=what, y=rec_year, z=rec_year + 1)] if pl_flag(rws) else []
+        if not pl_flag(rws):
+            return []
+        dod = any(r[OF["agency"]] == "Department of Defense--Military Programs" for r in rws)
+        return [T("pl11921" if dod else "pl11921_other", what=what, y=rec_year, z=rec_year + 1)]
 
     def neg_note(ba):
         neg = [y for y, v in zip(o["years"], ba) if (v or 0) < 0 and y <= b]
@@ -208,7 +212,7 @@ def build(root: Path):
     line_path = lambda k: f"budget/defense/{F.slug(k[0])}/{F.slug(k[1] + '-' + k[2])}/"  # noqa: E731
     for r in rows:
         name, fa = r[OF["account"]], r[OF["federal_account"]]
-        code = (f"≈ {fa}, Treasury code inferred; not in OMB's file" if fa and r[OF["tac_source"]] == "inferred" else fa) \
+        code = (f"≈ {fa}; OMB's file gives no Treasury code, so it is inferred" if fa and r[OF["tac_source"]] == "inferred" else fa) \
             or f"OMB {r[OF['agency_code']]}-{r[OF['bureau_code']]}-{r[OF['account_code']]}"
         bea = (r[OF["bea"]] or "").replace("Discretionary|Mandatory", "discretionary and mandatory").lower() or "federal"
         path = acct_path[id(r)]
@@ -276,7 +280,7 @@ def build(root: Path):
         ag_pages.append((ag, path, t))
         pages.append({
             "path": path, "title": f"{ag}: federal budget, outlays and accounts", "h1": ag,
-            "description": f"{ag} in the federal budget: net outlays FY{a} {K(t['outlays'][ai])}, FY{b} request {K(t['ba'][bi])} budget authority, and its {len(accts)} accounts.",
+            "description": f"{ag} in the federal budget: net outlays FY{a} {K(t['outlays'][ai])}, FY{b} request {K(t['ba'][bi])} budget authority, and its " + F.tfmt("{n} {n?account:accounts}.", n=len(accts)),
             "summary": T("agency", name=ag, ol=K(t["outlays"][ai]), ba=K(t["ba"][bi]), actual=a, budget=b, mand=mand_txt(mand_series(rows_by_agency_all.get(ag, []))[bi], t["ba"][bi])),
             "paragraphs": ([dod_split] if ag == "Department of Defense--Military Programs" and dod_split else []) + pl_note("agency", rows_by_agency_all.get(ag, [])) + neg_note(t["ba"]),
             "updated": updated, "breadcrumbs": [("Budget", "budget/"), ("Agencies", "budget/agency/")],
@@ -358,6 +362,11 @@ def build(root: Path):
         for r in rows:
             acct_by_fa.setdefault(r[OF["federal_account"]], r)
         cols = d["columns"]
+
+        def full_title(dr):
+            """The account's full name from OMB's file (by Treasury code); the exhibit's own, often abbreviated, title otherwise."""
+            ob = acct_by_fa.get(dr[DF["federal_account"]]) if dr[DF["federal_account"]] else None
+            return ob[OF["account"]] if ob else dr[DF["account_title"]]
         y0, y1, y2 = d["budget"] - 2, d["budget"] - 1, d["budget"]
         gamt = {k: [sum((x[DF["amounts"]][j][0] or 0) for x in rs) for j in range(3)] for k, rs in groups.items()}
         by_lid = {}
@@ -365,9 +374,11 @@ def build(root: Path):
             by_lid.setdefault((k[0], k[2]), []).append(k)
 
         def line_summary(k, r0, amt, title, org):
+            at = full_title(r0)
+            org = "" if at.rstrip(" .").endswith(org) else ", " + org      # "Shipbuilding and Conversion, Navy" already names the Navy
             if k[0] == "C-1":
-                return T("c1_line", title=title, line=k[2], acct_title=r0[DF["account_title"]], org=org, y2=y2, a2=K(amt[2][0]))
-            out = T("line", title=title, exhibit=k[0], line=k[2], acct_title=r0[DF["account_title"]], org=org,
+                return T("c1_line", title=title, line=k[2], acct_title=at, org=org, y2=y2, a2=K(amt[2][0]))
+            out = T("line", title=title, exhibit=k[0], line=k[2], acct_title=at, org=org,
                     a0=K(amt[0][0]), a1=K(amt[1][0]), a2=K(amt[2][0]), y0=y0, y1=y1, y2=y2)
             if amt[2][2]:
                 out += T("line_prop", y=y2, v=K(amt[2][2]))
@@ -385,7 +396,7 @@ def build(root: Path):
                     continue
                 for k2 in by_lid.get((k[0], k[2]), []):
                     if k2 != k and gamt[k2][j]:
-                        out.append(T("line_moved", y=y, line=k[2], acct=k2[1], acct_title=groups[k2][0][DF["account_title"]], v=K(gamt[k2][j])))
+                        out.append(T("line_moved", y=y, line=k[2], acct=k2[1], acct_title=full_title(groups[k2][0]), v=K(gamt[k2][j])))
             return out
         orgs = {"A": "Army", "N": "Navy", "F": "Air Force", "M": "Marine Corps", "S": "Space Force"}
         for k, rs in sorted(groups.items()):
@@ -419,7 +430,7 @@ def build(root: Path):
                 "sources": [dod_src] + ([("Account " + r0[DF["federal_account"]] + " on USAspending.gov", f"https://www.usaspending.gov/federal_account/{r0[DF['federal_account']]}")] if r0[DF["linkable"]] else []),
                 "related": rel_, "citation": cite(f"{title} ({k[0]} {k[2]})", path), "app": "index.html#q=" + k[2],
                 "api": f"api/defense/{F.slug(k[0])}/{F.slug(k[1] + '-' + k[2])}.json",
-                "api_data": {"exhibit": k[0], "account": k[1], "line_id": k[2], "title": title, "account_title": r0[DF["account_title"]],
+                "api_data": {"exhibit": k[0], "account": k[1], "line_id": k[2], "title": title, "account_title": full_title(r0), "account_title_exhibit": r0[DF["account_title"]],
                              "organization": org, "federal_account": r0[DF["federal_account"]], "budget_activities": bas, "units": "dollars, total obligation authority",
                              "years": {str(y): {"status": ["actual", "enacted", "request (proposed)"][j], **{n: (None if v is None else v * 1000) for n, v in zip(["total", "discretionary", "mandatory_or_reconciliation", "pl119_21_spend_plan"], amt[j])}}
                                        for j, y in enumerate((y0, y1, y2))},
@@ -470,7 +481,7 @@ def build(root: Path):
                     rel_ += [(f"{x[OF['account']]} ({ref})", acct_path[id(x)]) for x in rr]
         pages.append({
             "path": path, "title": f"{p['name']}: budget by year (registry total)", "h1": ao["label"] if ao else p["name"],
-            "description": f"{p['name']} in the federal budget: registry total of its {len(p['components'])} component(s), {v} ({when}); what it includes and leaves out.",
+            "description": f"{p['name']} in the federal budget: registry total of its {F.tfmt('{n} {n?component:components}', n=len(p['components']))}, {v} ({when}); what it includes and leaves out.",
             "summary": summ, "paragraphs": [x for x in (p.get("caveat"), p.get("measure_note"), ("Not included: " + p["excludes"]) if p.get("excludes") else "") if x]
             + (pl_note("program", prow) if prow else []),
             "updated": updated, "breadcrumbs": [("Budget", "budget/"), ("Programs", "budget/program/")],
@@ -559,7 +570,7 @@ def build(root: Path):
     pages.append({"path": "budget/account/", "title": "Federal budget accounts by agency", "h1": "Budget accounts",
                   "description": f"Federal budget accounts with money since FY{ACTIVE_SINCE}, by agency; each has figures by year, a chart and sources.",
                   "summary": T("account_index", since=ACTIVE_SINCE, n=len(rows), m=len(by_agency)), "updated": updated, "breadcrumbs": [("Budget", "budget/")],
-                  "lists": [{"title": "Agencies", "items": [(ag, agency_path[ag], f"{len(by_agency[ag])} accounts") for ag in sorted(by_agency) if ag in agency_path]}],
+                  "lists": [{"title": "Agencies", "items": [(ag, agency_path[ag], F.tfmt("{n} {n?account:accounts}", n=len(by_agency[ag]))) for ag in sorted(by_agency) if ag in agency_path]}],
                   "citation": cite("Budget accounts", "budget/account/"), "app": "index.html"})
     pages.append({"path": "budget/program/", "title": "Federal programs: registry totals across accounts and Pentagon lines", "h1": "Programs",
                   "description": "Programs such as THAAD, F-35, SNAP and Medicaid as the sum of their named lines or accounts, with what each total leaves out.",
@@ -582,11 +593,11 @@ def build(root: Path):
             tot = sum(x[2][2][0] or 0 for x in v)
             v = sorted(v, key=lambda x: -abs(x[2][2][0] or x[2][1][0] or 0))
             pages.append({"path": f"budget/defense/{F.slug(ex)}/", "title": f"{ex} exhibit: Pentagon program lines FY{d['budget']}", "h1": f"{ex} program lines",
-                          "description": f"All {len(v)} program lines with money in the Pentagon's FY{d['budget']} {ex} exhibit, largest request first; request total {K(tot)}.",
+                          "description": F.tfmt("All {n} program {n?line:lines}", n=len(v)) + f" with money in the Pentagon's FY{d['budget']} {ex} exhibit, largest request first; request total {K(tot)}.",
                           "summary": T("exhibit", exhibit=ex, n=len(v), budget=d["budget"], total=K(tot)), "updated": updated,
                           "breadcrumbs": [("Budget", "budget/"), ("Defense lines", "budget/defense/")],
                           "tables": [{"title": "Lines, largest request first", "columns": ["Line", "Account", f"FY{d['budget']} request", f"FY{d['budget'] - 1} enacted"],
-                                      "rows": [[(f"{r0[DF['title']]} ({k[2]})", pth), r0[DF["account_title"]], K(amt[2][0]), K(amt[1][0])] for k, r0, amt, pth in v]}],
+                                      "rows": [[(f"{r0[DF['title']]} ({k[2]})", pth), full_title(r0), K(amt[2][0]), K(amt[1][0])] for k, r0, amt, pth in v]}],
                           "sources": [dod_src], "citation": cite(f"{ex} program lines", f"budget/defense/{F.slug(ex)}/"), "app": "index.html"})
     rec = (idx.get("reconciliation") or {}).get("omb") or {}
     top_ag = agencies_sorted[:12]

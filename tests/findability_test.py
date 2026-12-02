@@ -97,6 +97,13 @@ ok("IndexNow: changed pages are listed", len(F.changed_urls(old, new, base)) <= 
 size = sum((tmp / f).stat().st_size for f in man)
 print(f"  generated: {len(pages)} pages, {len(api)} JSON files, {len(man)} files, {size / 1e6:.1f} MB")
 ok("generated files well under GitHub Pages' 1 GB", size < 300e6)
+# number agreement in generated sentences ("1 year", "1 is currently funded")
+ok("number agreement helper", F.tfmt("{n} {n?year:years}; {m} {m?is:are}", n="1", m="3") == "1 year; 3 are")
+import random
+smp = pages
+txt = " ".join(re.sub(r"<[^>]+>", " ", (tmp / f).read_text()) for f in smp)
+plur = sorted(set(re.findall(r"(?<![\d.,$\u2212-])\b1 (?:are|years|components|editions|records|projects|accounts|lines|agencies|partners)\b(?! \()", txt)))
+ok(f"number agreement on {len(smp)} pages: no '1 are' / '1 years'", not plur, plur)
 if not keep:
     shutil.rmtree(tmp)
 print(f"\nFINDABILITY TESTS {'FAILED (' + str(fails) + ')' if fails else 'PASSED'}")
