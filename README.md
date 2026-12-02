@@ -16,6 +16,11 @@ One search box for the U.S. federal budget. Type a program, agency, account, cod
 - **Agencies**: every agency's budget authority and outlays, and for each one its budget functions and largest
   accounts, live from USAspending.gov.
 
+- **Compare**: put 2–4 accounts, defense lines, registry programs, agencies or functions side by side on one
+  measure and year, with plain sentences that carry their caveats and sources.
+- **Glossary**: a “?” next to every labelled number explains the term, with an example from the current data,
+  and “How to read a budget number” walks through a real line step by step ([GLOSSARY.md](GLOSSARY.md)).
+
 **This is an independent research tool, not an official source.** Every row links to the official record it
 came from where one exists; check figures there before relying on them. See
 [Known problems, limitations and risks](#known-problems-limitations-and-risks) before using a number in print.
@@ -25,15 +30,18 @@ came from where one exists; check figures there before relying on them. See
 ## Contents
 
 1. [Using the site](#using-the-site)
-2. [Sources](#sources)
-3. [How it works](#how-it-works)
-4. [The index: every field](#the-index-every-field)
-5. [The CSV downloads: every column](#the-csv-downloads-every-column)
-6. [Validation and data-integrity checks](#validation-and-data-integrity-checks)
-7. [Running it yourself](#running-it-yourself)
-8. [Known problems, limitations and risks](#known-problems-limitations-and-risks)
-9. [Security](#security)
-10. [Licence and citation](#licence-and-citation)
+2. [Figures for the current edition](#figures-for-the-current-edition)
+3. [Sources](#sources)
+4. [How it works](#how-it-works)
+5. [Editions and the fiscal-year rollover](#editions-and-the-fiscal-year-rollover)
+6. [Compare, programs and the glossary](#compare-programs-and-the-glossary)
+7. [The index: every field](#the-index-every-field)
+8. [The CSV downloads: every column](#the-csv-downloads-every-column)
+9. [Validation and data-integrity checks](#validation-and-data-integrity-checks)
+10. [Running it yourself](#running-it-yourself)
+11. [Known problems, limitations and risks](#known-problems-limitations-and-risks)
+12. [Security](#security)
+13. [Licence and citation](#licence-and-citation)
 
 ---
 
@@ -45,7 +53,7 @@ bureaus, budget activities and budget functions. It understands:
 - *Codes*: federal accounts with or without the dash (`057-3010`, `0573010`), program elements (`0604840F`),
   budget line items (`ATA000`), account symbols (`3010F`). An exact code match ranks first.
 - *Spellings*: `F-35` = `F35` = `f 35`; plurals match singulars (`submarines` finds “Submarine”); common words
-  (“the”, “of”, “and”…) and years (“navy shipbuilding 2027”) are ignored for matching.
+  (“the”, “of”, “and”…) and years (“navy shipbuilding &lt;year&gt;”) are ignored for matching.
 - *Aliases* (in [`synonyms.json`](synonyms.json)): an alias **adds** phrases to the search, and the words you
   typed are always searched too. For example `ICBM` also searches “Ground Based Strategic Deterrent” and
   “Intercontinental Ballistic Missile”; `JSF` also searches “F-35” and “Joint Strike Fighter”; `DHP` and
@@ -61,14 +69,14 @@ its bureau outranks a $3B account that merely has the word in its name. **Size**
 an account's outlays in the latest actual year (budget authority if it has no outlays), a defense line's
 largest total of its three years (actual, enacted, request). Offsetting receipts never rank by size, and defense
 lines with no money in any year rank below funded lines. Among exact matches (the query is the code or the
-whole name) the larger request comes first. Lines whose request moved to another account carry a note (THAAD:
-MDA's line MD07 in Procurement, Defense-Wide has $0 requested for FY2027 after $955M and $823M; the request is
-in Missile Procurement, Army, line 8046C20200, $11.44B). F-35A/CTOL, F-35B/STOVL and F-35C are exact aliases:
+whole name) the larger request comes first. Lines whose request moved to another account carry a note (an
+example is in the [edition notes](editions/)). F-35A/CTOL, F-35B/STOVL and F-35C are exact aliases:
 they return only the Air Force, STOVL or carrier-variant lines.
 
 **Filters.** All / Budget accounts / Defense program lines; agency; DoD organization; exhibit; budget
 activity; discretionary / mandatory / both; budget function. Each filter shows how many results it would
-leave. Offsetting-receipt accounts and accounts inactive since FY2021 are hidden unless you tick them.
+leave. Offsetting-receipt accounts and accounts with no money in the last five actual years are hidden unless you
+tick them.
 
 **Sort.** Relevance, size, request, change in request (dollars or percent: the request vs the year before),
 name.
@@ -85,8 +93,19 @@ spares”) are shown as one program with a sub-row per activity.
 where an account mixes both; defense lines: a year-by-year split with status labels), its parent account,
 net agency and budget-function totals for context, and links to the official records.
 
+**Programs.** A query that names a program in the registry ([`programs.json`](programs.json): THAAD, F-35,
+Columbia, Sentinel, Golden Dome, SNAP, Medicaid, Pell, Head Start, WIC, NIH, NASA, Social Security, Medicare, net
+interest) shows a PROGRAM row first: the registry's total of the program's lines or accounts, with its components,
+what it leaves out, and a cross-check where one exists.
+
+**Compare.** “+ compare” on any row or detail adds it to the tray at the bottom (2–4 items); see
+[Compare, programs and the glossary](#compare-programs-and-the-glossary).
+
+**Editions.** The selector at the top switches between budget-year editions; older ones stay as published.
+
 **Share and export.** The address bar holds the whole view (query, award year and type, filters, sort,
-amount mode, open detail): copy it, or use “Copy link”. “Export CSV” downloads every result of the current
+amount mode, open detail, edition, compared items and their measure, year and unit, open glossary entry):
+copy it, or use “Copy link”. “Export CSV” downloads every result of the current
 view (not just the visible page), in dollars, with blank cells for amounts that are not reported.
 
 **About the data.** The panel at the bottom of the page lists where each source came from this week (live
@@ -98,6 +117,35 @@ gross-vs-net reconciliation, every account where the Pentagon's lines and OMB's 
 example the C-1 exhibit lists only the request year). Negative values are shown with a minus sign and charted
 below a labelled zero line.
 
+## Figures for the current edition
+
+<!-- GENERATED: edition figures (budget_pipeline.py --gen-docs); do not edit by hand -->
+### Figures for the current edition (FY2027)
+
+| figure | value |
+|---|---|
+| Edition | FY2027 budget (OMB database FY2027, Pentagon exhibits FY2027) |
+| Total outlays FY2025 (official, net) | $7.01T |
+| Spending accounts only FY2025 (gross) | $8.83T |
+| Offsetting receipts FY2025 | −$1.82T |
+| Total outlays FY2026 (OMB estimate) | $7.54T |
+| Defense request FY2027 (exhibit totals, memo lines excluded) | $1.45T |
+|   of which discretionary (C-1 split from OMB at account level) | $1.10T |
+|   of which mandatory or reconciliation (proposed) | $350B |
+|   discretionary excluding military construction | $1.07T |
+| P.L. 119-21 spend plan in the FY2026 column | $145B |
+| Military construction (C-1) request; mandatory part per OMB | $31.3B; $2.68B |
+| Accounts in the index / combined rows / inferred Treasury codes | 3194 / 37 / 92 |
+| Defense lines / memo / all-zero dropped | 3080 / 15 / 132 |
+
+Accounts where the Pentagon's lines and OMB's budget authority differ by more than 2% (FY2027 request):
+
+- 021-2032 Missile Procurement, Army: Pentagon $36.6B, OMB $30.9B, difference $5.76B
+- 097-0300 Procurement, Defense-wide: Pentagon $49.7B, OMB $55.5B, difference −$5.76B
+
+Edition-specific notes: [editions/FY2027/NOTES.md](editions/FY2027/NOTES.md).
+<!-- END GENERATED -->
+
 ## Sources
 
 | source | what | how the site gets it |
@@ -106,10 +154,11 @@ below a labelled zero line.
 | [Under Secretary of Defense (Comptroller) budget materials](https://comptroller.war.gov/Budget-Materials/) (`r1/p1/o1/m1/c1/rf1_display.xlsx`) | Pentagon program lines | weekly build: comptroller site (both domains), else the latest Internet Archive copy, else committed seed copies |
 | [USAspending.gov API](https://api.usaspending.gov/) | contracts, grants, agency budgets, account obligations and outlays | live, from the visitor's browser |
 | [Treasury Fiscal Data API](https://fiscaldata.treasury.gov/api-documentation/) | Monthly Treasury Statement (Table 1), Debt to the Penny | live, from the visitor's browser |
+| OMB Historical Tables, Table 10.1 (GDP and the chained price index); Census population estimates and projections; Census households (Table HH-1); USAspending program activities | the derived units in Compare (real dollars, % of GDP, per person, per household) and benefit-only amounts | weekly build ([`derived_sources.json`](derived_sources.json)); when a source cannot be reached the last published values are kept and marked stale |
 
 ## How it works
 
-The site is static: `index.html`, `app.js`, `search.js`, `synonyms.json` and `results/`. It runs entirely in
+The site is static: `index.html`, `app.js`, `search.js`, `compare.js`, `synonyms.json` and `results/`. It runs entirely in
 the visitor's browser and talks only to its own origin, `api.usaspending.gov` and
 `api.fiscaldata.treasury.gov` (enforced by a Content-Security-Policy). There is no server, no tracking, no
 cookies and no third-party code or fonts.
@@ -117,11 +166,14 @@ cookies and no third-party code or fonts.
 OMB's database and the Pentagon's exhibits are spreadsheets with no search API, so a GitHub Actions job
 ([`.github/workflows/build.yml`](.github/workflows/build.yml)) runs every Monday:
 
-1. **build** (read-only token): installs hash-pinned dependencies, runs the offline self-test, downloads the
-   sources (`budget_pipeline.py`), builds `output/index.json` and the CSVs, validates them (the build fails on
-   any failed check), and runs the golden search queries on the new index.
-2. **publish** (write token): copies a validated build into `results/` (`publish.sh`), writes `SHA256SUMS`
-   over every published file, commits, and signs a build-provenance attestation for each file.
+1. **build** (read-only token): verifies the attestations of the previously published files
+   (`verify_previous.sh`), installs hash-pinned dependencies, runs the offline self-test and the lint,
+   downloads the sources (`budget_pipeline.py`), builds `output/index.json` and the CSVs, validates them (the build fails on any failed check), runs the
+   structural search tests (blocking) and the edition's golden queries (warnings), and simulates the next
+   fiscal-year rollover.
+2. **publish** (write token): publishes a validated build as an edition (`publish.sh`: `results/FY<year>/`,
+   `results/editions.json`, the regenerated README figures and GLOSSARY.md), writes `SHA256SUMS`, commits,
+   signs a build-provenance attestation for each file, and opens or updates one review issue for the edition.
 
 `budget_pipeline.py` in outline:
 
@@ -132,8 +184,8 @@ OMB's database and the Pentagon's exhibits are spreadsheets with no search API, 
   published.
 - **Accounts.** Rows are combined per account (OMB agency, account code and name): an account OMB lists under
   more than one bureau after a reorganisation (075-0321 MIECHV, 075-8175 Vaccine Injury, 075-0946 WTC Health,
-  014-1700 BSEE, 014-1917 BOEM …) becomes one row with a continuous history and a note; 37 rows in the FY2027
-  index are combined this way (absorbing 33 other rows with money since FY2000). Rows are combined only when their Treasury codes are equal or one is blank: the
+  014-1700 BSEE, 014-1917 BOEM …) becomes one row with a continuous history and a note (the count is in the
+  [generated figures](#figures-for-the-current-edition)). Rows are combined only when their Treasury codes are equal or one is blank: the
   same code and name can be two different accounts (the Congressional Budget Office's and the Tax Court's
   “Salaries and Expenses”, 008-0100 and 023-0100). Accounts that moved to a successor code are combined only when
   listed with the reason in `MERGE_SUCCESSORS` (three USAID credit accounts transferred to the Development Finance
@@ -150,11 +202,11 @@ OMB's database and the Pentagon's exhibits are spreadsheets with no search API, 
 - **Defense lines.** Non-add rows are dropped; P-1 cost types (full funding, advance procurement, less
   prior-year advance procurement) are summed into one line, as the official totals are, and kept separately in
   the CSV with quantities — when the exhibit file carries them (blank, never zero, when it does not).
-  Column spellings are normalised (`PL119-21` → `PL 119-21`; P-1's `FY 2027 Mandatory` → `FY 2027 Mandatory
+  Column spellings are normalised (`PL119-21` → `PL 119-21`; P-1's `FY <year> Mandatory` → `FY <year> Mandatory
   Request`). M-1 lines titled only with a service or personnel-account name (“Navy”) get a descriptive title
   (“Medicare-Eligible Retiree Health Fund Contribution, Navy — Health care contribution - Enlisted”); the CSV keeps
   the source title. The C-1 exhibit has no discretionary/mandatory columns: a project is discretionary where OMB
-  shows no mandatory money in its account that year; where OMB does (FY2027 family housing, $2.68B), the split is
+  shows no mandatory money in its account that year; where OMB does (family housing), the split is
   published at account level from OMB and the projects' parts stay null. Each year's source columns are classified as total, discretionary, mandatory or
   reconciliation, or P.L. 119-21 spend plan, and checked to add up. Lines with zero in every year are dropped
   from the index (kept, flagged, in the CSV). R-1 copies of research activities that O-1 or P-1 already carry
@@ -163,17 +215,78 @@ OMB's database and the Pentagon's exhibits are spreadsheets with no search API, 
   (A→021, N/M→017, F/S→057, D→097) with an explicit crosswalk for accounts Treasury holds defense-wide
   (4930 working capital funds, 0516 BRAC, 0810 environmental restoration → 097).
 
+## Editions and the fiscal-year rollover
+
+Each budget year is published as an **edition** and never rewritten once a newer one exists
+([`docs/COMPARE_METHOD.md`](docs/COMPARE_METHOD.md), Part 2):
+
+```
+results/editions.json     {"current": <year>, "highest_budget_year": <year>, "editions": [{year, path, omb_budget,
+                           dod_budget, partial, dod_stale, built_utc, omb_as_of, dod_as_of, review_items, status}]}
+results/FY<year>/         index.json, both CSVs, REPORT.md, stats.json, glossary.json, programs.json, REVIEW.md, SHA256SUMS
+results/index.json, …     copies of the current edition, so links made before editions keep working
+```
+
+- **Rollover.** When OMB publishes a new budget the build produces a new edition; the previous one becomes
+  *archived* and is still selectable on the site (`#e=<year>`). If the Pentagon's exhibits for the new year are
+  not out yet, the edition is **partial** (OMB's new year with the latest exhibits, labelled on the site).
+- **Block vs warn.** A build is refused only when the data is wrong or unverifiable (the checks under
+  [Validation](#validation-and-data-integrity-checks)). Things a new year legitimately changes are warnings
+  collected in the edition's `REVIEW.md`: a defense account with no OMB match, an account renamed or new, a
+  program component not found, a golden query whose expected result moved, a derived source that could not be
+  fetched. The publish job opens (or updates) **one GitHub issue per edition**, “Review FY&lt;year&gt; edition”,
+  with that list; nothing waits on it.
+- **Never backwards.** An edition older than the highest budget year ever published (from `editions.json`, the
+  edition folders and the git history of the ledger and the index) is refused, both by the build (the previous
+  publish it compares against may not be older) and by the publish step.
+- **Tests.** Structural search tests (ranking rules, codes, filters) block a build; each edition's content tests
+  ([`tests/editions/FY<year>/golden_content.json`](tests/editions/)) only warn.
+  `tests/rollover.py` builds a fake next-year OMB database from the current one (years shifted by one, one
+  account renamed, one added) and checks that it publishes as a partial edition with warnings and leaves the
+  current edition's files byte-identical. Edition-specific prose lives in `editions/FY<year>/` (NOTES.md for
+  readers, site_notes.json for the site), never in the code.
+
+## Compare, programs and the glossary
+
+Rules in [`docs/COMPARE_METHOD.md`](docs/COMPARE_METHOD.md), Part 1 and Part 3; implementation in
+[`compare.js`](compare.js), [`programs.py`](programs.py), [`glossary.py`](glossary.py).
+
+- **What can be compared.** Accounts, defense lines (all budget activities of the line), registry programs, agency
+  totals and function totals; 2 to 4 at a time. Offsetting-receipt accounts, allowances, presentation accounts
+  and proposed accounts with no history are refused with the reason.
+- **One measure, one year.** Outlays in the latest actual year when every item has outlays; otherwise budget
+  authority (TOA for Pentagon lines) in the latest year all items share, the enacted year when a defense line is
+  included. The measure, year and unit (dollars, real dollars, % of total, % of GDP, per person, per household)
+  can be changed; units whose data is missing are disabled.
+- **Overlaps are refused.** A line inside its account, an account inside its agency or function, a program and
+  its own components, two programs sharing a component, and an intragovernmental payment and the fund that
+  receives it get no ratio, with the reason shown. Mixing gross items with net totals is flagged.
+- **Sentences.** Only the templates in `compare.js` are used (“A = N × B”, “A = P% of B”, “A ≈ D days of B”);
+  each comes with automatic caveats (one-time vs recurring money, budget authority vs outlays, TOA, proposed vs
+  enacted, mandatory vs discretionary, net vs gross, different statuses) and its sources, and can be copied or
+  exported as CSV. The lint rejects judgment words (“only”, “just”, “massive”, …) in templates and glossary.
+- **Program registry.** `programs.json` lists each program's components by exact identifier (exhibit, account
+  and line; Treasury account; agency; function) with what it excludes and a cross-check; every component is
+  resolved at build time and one that is missing becomes a review item, never a guess.
+- **Glossary.** `glossary.json` has the definition, why it matters, the common mistake and an example for each
+  term; examples are tokens filled from the edition's data at build time (an example whose data is missing is
+  dropped with a warning), and the lint rejects literal dollar amounts in them. `GLOSSARY.md` is generated.
+
 ## The index: every field
 
 `results/index.json` (about 2.8 MB, 0.4 MB compressed). Amounts are **thousands of dollars**. Rows are arrays;
 each block's `fields` list gives the positions.
 
-Top level: `schema` (2), `built_utc`, `omb`, `dod`, `sources`, `reconciliation`.
+Top level: `schema` (2), `built_utc`, `omb`, `dod`, `sources`, `reconciliation`, `derived` (GDP, price index,
+population, households, program activities: `{status, values, source, vintage, fetched, stale}` each),
+`programs` (the resolved registry: `items` with components, measures by year, split, contributors, caveats),
+`notes` (edition-specific text for the site, from `editions/FY<year>/site_notes.json`).
 
 `omb`: `budget` (request year), `years` (FY2000 to the last projection year), `actual_through`,
 `estimate_year`, `units`, `source`, `functions` (code → budget function name), `totals_by_agency` and
-`totals_by_function` (net of every row in the database, offsetting receipts included: `{ba: [...], outlays:
-[...]}` aligned with `years`), and `rows` with these fields:
+`totals_by_function`, `totals_by_subfunction`, `totals_by_on_off_budget`, `totals_by_bea`,
+`totals_by_subfunction_bea` (net of every row in the database, offsetting receipts included: `{ba: [...],
+outlays: [...]}` aligned with `years`), `gross_by_agency` (spending accounts only), and `rows` with these fields:
 
 | field | meaning |
 |---|---|
@@ -236,9 +349,8 @@ account, account_title, organization, budget_activity, subactivity, line_number,
 source), display_title, classification, federal_account, memo, all_zero, cost_type_parts`, then every source amount column in its
 normalised spelling (blank where the exhibit has no such column), the P-1 cost-type totals per year (`full
 funding`, `advance procurement`, `less prior-year advance procurement`), and the P-1 quantity columns. Cost-type
-and quantity cells are blank (never 0) when the exhibit file lacks them; the index published on 2026-12-01 was
-rebuilt from an earlier CSV without them, and they are populated from the real P-1 by the weekly build. Units:
-thousands of dollars.
+and quantity cells are blank (never 0) when the exhibit file lacks them (see the edition notes for whether the
+current edition has them). Units: thousands of dollars.
 
 Both files are written deterministically (no timestamp inside the gzip), so unchanged data gives identical
 bytes and the same checksum.
@@ -255,10 +367,14 @@ Every build writes `REPORT.md` and `stats.json` and **fails** (nothing is publis
 - The defense request total is between $300B and $2T, and every exhibit has a non-zero request.
 - On every defense line, discretionary + mandatory/reconciliation + spend plan = the exhibit's total.
 - Where an exhibit file carries a “Total of Displayed Rows” line, its numbers match the lines.
-- Every defense account maps to an OMB account (or an exception listed, with its reason, in
-  `DOD_FA_EXCEPTIONS`).
 - No all-zero accounts in the index; index under 8 MB.
-- Neither the account rows nor the defense rows dropped more than 10% since the last publish.
+- Neither the account rows nor the defense rows dropped more than 10% since the last publish of the same
+  budget year.
+- **Never backwards.** The previous publish is not older than the highest budget year ever published
+  (`editions.json`, edition folders, git history), and neither is this build. In CI the previously published
+  files must also pass `gh attestation verify` (files listed in `results/ATTESTATION_BASELINE` are accepted by
+  their exact SHA-256 once, for the first build after editions were introduced).
+- The glossary passes its lint (no literal dollar amounts in examples, no judgment words, all required terms).
 - Anchors: for the same budget year, the latest actual year's total outlays and budget authority are within 1%
   of the last published build, and OMB's source row count did not drop more than 2%; the actual year's outlays
   are within 1% of the Treasury's Monthly Treasury Statement (checked when the Treasury API is reachable; a
@@ -282,31 +398,37 @@ Every build writes `REPORT.md` and `stats.json` and **fails** (nothing is publis
   records the acceptance and the reason in REPORT.md. Remove the file once the change has been published.
 - Each exhibit's request total is within 1% of OMB's budget authority for the accounts it covers (accounts
   shared between exhibits left out), which catches a mis-summed exhibit such as P-1 cost types counted twice.
-  On the FY2027 data every exhibit is within 0.06%.
 
-Warnings (published in the report, not fatal): sources taken from a seed, cache or Internet Archive copy;
-missing exhibits; Treasury codes that had to be inferred.
+Warnings (published in the report and in the edition's `REVIEW.md`, not fatal): sources taken from a seed,
+cache or Internet Archive copy; missing exhibits; Treasury codes that had to be inferred; defense accounts with
+no OMB match; Pentagon lines and OMB accounts differing by more than 2%; program components not found or a
+program total moving by more than half; derived sources that could not be fetched; glossary examples dropped;
+rename and intragovernmental candidates for curation.
 
-Tests: `./run.sh --selftest` runs the pipeline on synthetic spreadsheets with the real column layouts (65
-checks, including the source-file anchors, the owner's acceptance file, duplicated rows, the fail-closed check of the previous publish, the stale-defense fallback and the failure when nothing was published), the search-engine
-unit tests, and the golden queries in [`tests/golden.json`](tests/golden.json) against the published index.
-The build job also runs the golden queries against each new index before publishing.
+Tests: `./run.sh --selftest` runs the pipeline on synthetic spreadsheets with the real column layouts
+(including the source-file anchors, the owner's acceptance file, duplicated rows, the fail-closed check of the
+previous publish, the never-backwards check, the stale-defense fallback, editions and the failure when nothing
+was published), the lint (`tests/lint.py`), the search-engine and compare unit tests, the structural search
+tests, the derived-source parsers on recorded fixtures (`tests/fixtures/derived/`, synthetic values), the
+rollover simulation (`tests/rollover.py`), and the current edition's golden queries (warnings).
 
 ## Running it yourself
 
 ```bash
 ./run.sh              # download the sources, build into output/, validate (exit 1 if any check fails)
 ./run.sh --offline    # rebuild from the files already in data/raw
-./run.sh --selftest   # offline tests (pipeline, search engine, golden queries)
-./run.sh --publish    # build, then copy into results/, commit and push
+./run.sh --selftest   # offline tests (pipeline, lint, search, compare, derived fixtures, rollover, golden queries)
+./run.sh --publish    # build, then publish as an edition (results/FY<year>/), commit and push
 node tests/search.test.js output/index.json   # golden queries against a fresh build
 python3 -m http.server 8000                    # then open http://localhost:8000/
 ```
 
 Requirements: Python 3.10+, and Node.js for the search tests. `requirements.txt` pins exact versions;
 `requirements-ci.txt` pins them with hashes for the CI build. Environment variables: `BUDGET_DATA_DIR`,
-`BUDGET_OUTPUT_DIR`, `BUDGET_PREVIOUS_INDEX` (the published index the build compares against; default
-`results/index.json`), `BUDGET_NO_PUSH=1` (publish.sh commits without pushing).
+`BUDGET_OUTPUT_DIR`, `BUDGET_RESULTS_DIR` (default `results/`), `BUDGET_PREVIOUS_INDEX` (the published index the
+build compares against; default: the same budget year's edition, else the current edition),
+`BUDGET_DERIVED_FIXTURES` (tests only: read derived sources from a fixture folder), `BUDGET_NO_PUSH=1`
+(publish.sh commits without pushing).
 
 `setup_on_mac.sh` creates the GitHub repository, saves seed copies of the source spreadsheets from a normal
 connection (the Pentagon's site often refuses cloud servers), turns on GitHub Pages and starts the first build.
@@ -321,12 +443,11 @@ USAspending.gov or Treasury record before it is published or used for a decision
 
 **Search results must never be added up.**
 - Accounts contain program lines: an account and its own defense lines both appear.
-- Gross vs net: spending accounts alone add to about **$8.83T** of FY2025 outlays against the official
-  **$7.01T**; the difference is offsetting receipts (recorded as negative spending, hidden by default) and
-  intragovernmental payments.
+- Gross vs net: spending accounts alone add to more than the official total of outlays (figures for the current
+  edition in the [edition notes](editions/)); the difference is offsetting receipts (recorded as
+  negative spending, hidden by default) and intragovernmental payments.
 - Intragovernmental payments are counted twice if added to the funds that receive them: 075-0580 Payments to
-  the Medicare trust funds; 097-0040 and 097-0041 payments to the Military Retirement Fund (097-0041:
-  **$22.59B in FY2025, $31.55B requested for FY2027**); 097-0850 and the 14 Medicare-eligible retiree health
+  the Medicare trust funds; 097-0040 and 097-0041 payments to the Military Retirement Fund; 097-0850 and the 14 Medicare-eligible retiree health
   fund contribution accounts (Army, Navy, Marine Corps, Air Force, Space Force, reserve and guard components,
   Coast Guard, NOAA, HHS) paying into 097-5472; 028-0404 Social Security trust funds; 024-0200 Civil Service
   Retirement; 024-0206 annuitants' health benefits; Foreign Service, Railroad, judiciary and DC pension and
@@ -341,61 +462,35 @@ USAspending.gov or Treasury record before it is published or used for a decision
   quote; budget authority by agency on the live agency chart (USAspending) includes trust funds and offsetting
   collections and sums to more than total outlays.
 
-**OMB and the Pentagon disagree, and the reasons are timing and classification, not error.**
-- *Reconciliation timing.* The Pentagon's “FY2026 enacted” column includes **$144.6B** of P.L. 119-21
-  (reconciliation act) spend-plan money; OMB scores that money in FY2025. Prior-year columns of the two sources
-  therefore differ by roughly that amount in opposite directions. The site shows the spend plan as a separate
-  part and labels the column accordingly.
-- *Proposed mandatory money.* The FY2027 defense request totals **$1.450T** in the exhibits. Excluding
-  military construction, **$1.072T** is discretionary and **$347.3B** proposed mandatory or reconciliation
-  funding that requires new legislation. Military construction (C-1, **$31.3B**) has no split in the exhibit;
-  OMB's database puts **$2.68B** of it (family housing) in mandatory. Counting C-1 that way, the request is
-  **$1.100T** discretionary and **$350.0B** mandatory (counting all of C-1 as discretionary would give $1.103T).
-  For FY2026, OMB shows **$19.7B** of military-construction budget authority in the same accounts (OMB's
-  FY2026 estimate column; the C-1 exhibit has no FY2026 amounts). The site shows discretionary by default.
-- *RF-1 FY2026 “Mandatory Enacted”.* The RF-1 exhibit shows $2.05B of FY2026 mandatory enacted money:
-  $2.0B for the National Defense Stockpile, which matches P.L. 119-21 §20004(a)(40) (“$2,000,000,000 … through
-  the National Defense Stockpile Transaction Fund”) exactly, and $52.4M for Air Force working-capital-fund
-  transportation, whose legal source the exhibit does not state. It is shown as mandatory, not as spend plan.
-- *Account placement.* In the FY2027 releases about **$5.76B** of missile defense (THAAD and others) sits in
-  Army missile procurement (021-2032) in the Pentagon's P-1 but in Procurement, Defense-wide (097-0300) in
-  OMB's database (+$5.76B / −$5.76B). Both are shown as published; the About panel lists every account where
-  the two differ by more than 2%. A full line-by-line OMB↔DoD reconciliation is not attempted.
-- *Defense Health Program.* In FY2027 account 0130D is titled “Combat and Operational Medicine Program”, and
-  Private Sector Care ($22.2B requested) moves to a proposed new account 097-0146; the 0130D O-1 line for
-  Private Sector Care shows $0 in the request. Search for “defense health” or “DHP” finds both.
-- *Unresolved: Columbia-class and F-35 totals.* The P-1 COLUMBIA Class Submarine line (Shipbuilding and
-  Conversion, Navy) shows **$15.20B** for FY2027 (exhibit total) against **$16.04B** in CRS reporting; the
-  Columbia program also appears in the National Sea-Based Deterrence Fund, and the F-35 appears in several
-  lines, services and budget activities (and as “Joint Strike Fighter CV” / “JSF STOVL” in the Navy). The gap
-  is most likely the cost-type basis (full funding vs advance procurement vs prior-year advance procurement,
-  shown separately in the CSV) and which accounts are counted; it has not been reconciled. Do not quote a
-  program total from a single line.
+**OMB and the Pentagon disagree, and the reasons are timing and classification, not error.** The Pentagon's
+“enacted” column can include reconciliation spend-plan money that OMB scores in an earlier year; the request
+can include proposed mandatory money that needs new law; the two sources can place the same money in different
+accounts; and a program's total is rarely one line. The current edition's cases, with figures, are in the
+[edition notes](editions/); the About panel lists every account where the two differ by more than
+2%. Do not quote a program total from a single line: use the registry program, and read its components.
 
 **What is not in the data.**
 - Continuing resolutions, appropriations acts, rescissions and supplementals enacted after the budget was
-  printed are in neither source until the next budget. The “FY2026 enacted” column is what the Pentagon's
-  exhibit calls enacted when the budget was printed.
-- OMB's FY2026 figures are the budget's **estimate**, not actuals; FY2026 actuals arrive with the next OMB
-  database. The headline and the About panel show the Treasury's actual FY2026 total outlays (September
-  Monthly Treasury Statement) beside OMB's estimate. For linkable accounts the detail view shows live
-  USAspending.gov obligations and outlays for FY2026 (a closed year) when available (best effort; not shown when
+  printed are in neither source until the next budget. The Pentagon's “enacted” column is what its exhibit
+  calls enacted when the budget was printed.
+- OMB's figures for the year before the request are the budget's **estimate**, not actuals; those actuals
+  arrive with the next OMB database. The headline and the About panel show the Treasury's actual total outlays
+  (September Monthly Treasury Statement) beside OMB's estimate. For linkable accounts the detail view shows live
+  USAspending.gov obligations and outlays for that year when available (best effort; not shown when
   USAspending does not return the account).
 - P-1 quantities and cost types are carried when the exhibit file has them (blank, never zero, when it does
-  not; the index published on 2026-12-01 has none, see above). Unit costs are not computed: quantities and
-  amounts often cover different things (advance procurement, modifications, spares).
-- Interest: gross interest on Treasury debt securities (subfunction 901) was **$1,215.6B** in FY2025 =
-  020-0550 Interest on Treasury Debt Securities (gross) **$983.3B** + 020-0555 **$187.4B** + 020-0556 **$22.1B**
-  + 020-0557 **$22.8B**. The three 055x accounts credit interest to government accounts (trust funds and
-  others), which comes back to them as receipts; net interest (function 900) was **$970.1B** and is the figure
-  to quote. The “interest on the debt” search returns 020-0550 first.
+  not). Unit costs are not computed: quantities and amounts often cover different things (advance procurement,
+  modifications, spares).
+- Interest: gross interest on Treasury debt securities (subfunction 901) includes interest credited to government
+  accounts, which comes back to them as receipts; net interest (function 900) is the figure to quote (the
+  registry program “net interest”). The “interest on the debt” search returns 020-0550 first.
 - Classified programs appear only as top-line totals (“Classified Programs”) or not at all.
 - The 1976 transition quarter (TQ) is not in the CSV.
-- 92 accounts in the index have no Treasury agency code in OMB's file; their code is inferred from the agency
-  (shown with ≈, not linked; listed in REPORT.md). A few more have none at all, where the agency mixes codes or
+- Some accounts have no Treasury agency code in OMB's file (the count is in the generated figures); their code is
+  inferred from the agency (shown with ≈, not linked; listed in REPORT.md). A few more have none at all, where the agency mixes codes or
   the inferred code would belong to another account.
-- Accounts dormant since FY2000 are in the CSV only. Accounts with nothing since FY2021 are hidden in search
-  unless “inactive” is ticked.
+- Accounts dormant since FY2000 are in the CSV only. Accounts with nothing in the last five actual years are
+  hidden in search unless “inactive” is ticked.
 
 **Sources and freshness.**
 - The Pentagon's site often refuses automated downloads from cloud servers. The build then uses the latest
@@ -415,6 +510,12 @@ USAspending.gov or Treasury record before it is published or used for a decision
   the account is a real Treasury spending account, but this is not checked against USAspending at build time.
 - Contract and grant search needs at least 3 characters and searches USAspending's keyword index (award
   descriptions, recipients), not the budget.
+
+**Compare and the registry.** Program totals are the registry's sum of named lines or accounts, not an official
+program total; each says what it excludes (usually operation and support, personnel, construction). The derived
+units depend on OMB's and the Census Bureau's files being reachable at build time; when they are not, the
+previous values are kept and marked stale, or the unit is disabled. The download addresses and parsers for these
+sources have been tested only on recorded fixtures, not against the live files.
 
 **Search.** Aliases are hand-maintained and cover common acronyms only; an acronym or nickname that is not in
 `synonyms.json` and not in any official title will not be found (add it, and a golden query). Matching is by
