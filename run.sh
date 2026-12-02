@@ -31,6 +31,7 @@ if [[ $SELFTEST == 1 ]]; then
     node tests/search.test.js "${T[@]}"
     node tests/compare.test.js "${T[@]}"
     node tests/treasury.test.js
+    node tests/counters.test.js
   else
     echo "node not found: search and compare tests skipped (install Node.js to run them)"
   fi

@@ -557,6 +557,85 @@ async function figures() {
   } catch (e) { $("#headline").textContent = "Treasury figures are unavailable right now."; }
 }
 
+// ---------------------------------------------------------------- live figures: national debt, interest, Social Security
+/* counters.js computes; this draws. The digits update once a second (once a minute with reduced motion); screen
+   readers get a static summary instead of the ticking digits. When the Treasury API cannot be reached, the
+   figures recorded at the last build (results/live_snapshot.json, else index.json) are shown, official figures
+   only, marked as not live. */
+const C = window.BudgetCounters;
+let CTR = null, idxReady = Promise.resolve();
+const DTP = `${TR}/v2/accounting/od/debt_to_penny`, IEX = `${TR}/v2/accounting/od/interest_expense`;
+const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+async function liveRows() {
+  const latest = (await get(`${DTP}?sort=-record_date&page[size]=1`)).data[0];
+  const t = Date.parse(latest.record_date + "T12:00:00Z");
+  const ago = (await get(`${DTP}?filter=record_date:gte:${isoDay(t - 372 * 864e5)},record_date:lte:${isoDay(t - 358 * 864e5)}&sort=-record_date&page[size]=30`)).data;
+  const interest = (await get(`${IEX}?sort=-record_date&page[size]=1000&fields=record_date,expense_catg_desc,month_expense_amt,fytd_expense_amt`)).data;
+  return { debt_latest: latest, debt_year_ago: ago, interest };
+}
+function ctrCard(id, html) { const el = $(id); if (el) el.innerHTML = html; }
+const ctrSrc = (pairs) => `<p>Sources: ${pairs.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("; ")}.</p>`;
+function drawCounters() {
+  if (!CTR) return;
+  const t = Date.now(), { snap, proj, stale } = CTR;
+  const parts = [];
+  if (snap) {
+    const dm = C.debtModel(snap.debt_latest, snap.debt_year_ago, t);
+    if (stale) dm.ticking = false;
+    const im = C.interestModel(snap.interest, t);
+    if (stale && im.ok) im.ticking = false;
+    CTR.dm = dm.ok ? dm : null; CTR.im = im.ok ? im : null;
+    if (dm.ok) {
+      const x = C.debtTexts(dm, t);
+      ctrCard("#ctr-debt", `<p class="ctr-l">${esc(x.label)} ${gq("deficit-vs-debt")}</p><p class="ctr-v" data-ctr="debt" aria-hidden="true">${esc(x.value)}</p>
+        <p class="sr">National debt: ${esc(x.note)}</p><p class="ctr-n">${esc(x.note)}</p>
+        ${x.held ? `<p class="ctr-n">${esc(x.held)} ${gq("debt-held-by-public")}</p>` : ""}
+        <details><summary>How this is calculated</summary>${x.how ? `<p>${esc(x.how)}</p>` : ""}
+        ${ctrSrc([["Debt to the Penny, U.S. Treasury Fiscal Data", "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"]])}</details>`);
+    } else ctrCard("#ctr-debt", `<p class="ctr-l">National debt</p><p class="status err">Treasury figures are unavailable right now.</p>`);
+    if (im.ok) {
+      const x = C.interestTexts(im, t);
+      ctrCard("#ctr-int", `<p class="ctr-l">${esc(x.label)} ${gq("interest-on-the-debt")}</p><p class="ctr-v" data-ctr="int" aria-hidden="true">${esc(x.value)}</p>
+        <p class="sr">${esc(x.label)}. ${esc(x.split)} ${esc(x.note)} ${esc(x.notNet)}</p><p class="ctr-n">${esc(x.note)}</p><p class="ctr-n">${esc(x.split)}</p><p class="ctr-n">${esc(x.notNet)}</p>
+        <details><summary>How this is calculated</summary><p>${esc(x.how)}</p>
+        <p>Net interest, as OMB and CBO report it, is a different measure: see the glossary ${gq("net-interest")}</p>
+        ${ctrSrc([["Interest Expense on the Debt Outstanding, U.S. Treasury Fiscal Data", "https://fiscaldata.treasury.gov/datasets/interest-expense-debt-outstanding/"]])}</details>`);
+    } else ctrCard("#ctr-int", `<p class="ctr-l">Interest on the debt</p><p class="status err">Treasury interest figures are unavailable right now.</p>`);
+  } else {
+    ctrCard("#ctr-debt", `<p class="ctr-l">National debt</p><p class="status err">Treasury figures are unavailable right now.</p>`);
+    ctrCard("#ctr-int", `<p class="ctr-l">Interest on the debt</p><p class="status err">Treasury figures are unavailable right now.</p>`);
+  }
+  if (proj) {
+    const x = C.ssTexts(proj, t);
+    ctrCard("#ctr-ss", `<p class="ctr-l">${esc(x.label)} ${gq("trust-fund-depletion")}</p><p class="ctr-v" data-ctr="ss" aria-hidden="true">${esc(x.value)}</p>
+      <p class="sr">${esc(x.label)} ${esc(x.quarterNote)} ${esc(x.after)}</p><p class="ctr-n">${esc(x.quarterNote)}</p><p class="ctr-n">${esc(x.after)}</p><p class="ctr-n">${esc(x.combined)}</p><p class="ctr-n">${esc(x.projection)}</p>
+      <details><summary>How this is calculated</summary><p>${esc(x.how)}</p>
+      ${ctrSrc([[`${proj.report_year} Social Security Trustees Report (summary)`, proj.source_url]])}</details>`);
+  } else ctrCard("#ctr-ss", `<p class="ctr-l">Social Security trust fund</p><p class="status err">The Trustees projection could not be loaded.</p>`);
+  const st = $("#ctr-stale");
+  st.hidden = !(stale && snap); st.textContent = stale && snap ? C.fill(C.TEMPLATES.stale, { built: snap.fetched_utc + " UTC" }) : "";
+}
+function tickCounters() {
+  if (!CTR) return;
+  const t = Date.now();
+  const set = (k, v) => { const el = document.querySelector(`[data-ctr="${k}"]`); if (el) el.textContent = v; };
+  if (CTR.dm && CTR.dm.ticking) set("debt", C.debtTexts(CTR.dm, t).value);
+  if (CTR.im && CTR.im.ticking) set("int", C.interestTexts(CTR.im, t).value);
+  if (CTR.proj) set("ss", C.ssTexts(CTR.proj, t).value);
+}
+async function liveCounters() {
+  const proj = await get("data/projections.json").then((p) => p.social_security).catch(() => null);
+  let snap = null, stale = false;
+  try { snap = await liveRows(); } catch (e) {
+    stale = true;
+    snap = await get("results/live_snapshot.json").catch(() => null);
+    if (!snap) { await idxReady; snap = (IDX && IDX.live_snapshot) || null; }
+  }
+  CTR = { snap, proj, stale };
+  drawCounters();
+  setInterval(tickCounters, reduceMotion ? 60000 : 1000);
+}
+
 // ---------------------------------------------------------------- agencies
 let agencies = [], reportFY = curFY - 1, allAgencies = false;
 const drillReq = latest();
@@ -615,8 +694,15 @@ const glossReq = latest();
 /* live figures in glossary examples: Treasury from the headline fetch, USAspending fetched when the entry opens */
 function fillLive(text) {
   const bal = MTS_FULL && MTS_FULL.balance != null ? `${money(Math.abs(MTS_FULL.balance))} ${MTS_FULL.balance < 0 ? "deficit" : "surplus"} in FY${MTS_FULL.fy}` : "not available right now";
-  const map = { "mts.deficit_full_year": bal, "mts.outlays_full_year": MTS_FULL ? `${money(MTS_FULL.outlays)} (FY${MTS_FULL.fy})` : "not available right now",
-    "debt.total": MTS_FULL ? money(MTS_FULL.debt) : "not available right now" };
+  const na = "not available right now", dm = CTR && CTR.dm, im = CTR && CTR.im;
+  const map = { "mts.deficit_full_year": bal, "mts.outlays_full_year": MTS_FULL ? `${money(MTS_FULL.outlays)} (FY${MTS_FULL.fy})` : na,
+    "debt.total": MTS_FULL ? money(MTS_FULL.debt) : na,
+    "debt.held_public": dm && isFinite(dm.held) ? `${money(dm.held)} (${dm.date})` : na,
+    "debt.intragov": dm && isFinite(dm.intra) ? `${money(dm.intra)} (${dm.date})` : na,
+    "interest.fytd": im ? `${money(im.fytd)} (FY${im.fy} through ${im.month})` : na,
+    "interest.public": im ? money(im.public) : na,
+    "interest.per_year": im && im.sum12 ? money(im.sum12) : na,
+    "ss.oasi": CTR && CTR.proj ? C.ssTexts(CTR.proj, Date.now()).label.replace(/^Time to the start of the projected quarter /, "").replace(/\.$/, "") : na };
   return esc(text).replace(/\{\{live:([\w.]+)(?::(\d{3}-\d{4}))?\}\}/g, (_, k, fa) => k === "usaspending.obligations" && fa
     ? `<span data-obl="${fa}">(loading from USAspending.gov…)</span>` : esc(map[k] || "not available right now"));
 }
@@ -848,8 +934,9 @@ async function applyHash() {
 }
 window.addEventListener("hashchange", applyHash);   // back/forward or an edited address (our own updates use replaceState)
 figures();
+liveCounters();
 loadAgencies();
 readHash(); $("#q").value = state.q; $("#fy").value = String(state.fy); $("#kind").value = state.kind;
-loadEditions().then(loadIndex).catch((e) => { IDX = null; $("#about-body").innerHTML = `<p class="status err">The budget index could not be loaded (${esc(e.message)}).</p>`; })
-  .then(() => applyHash());
+idxReady = loadEditions().then(loadIndex).catch((e) => { IDX = null; $("#about-body").innerHTML = `<p class="status err">The budget index could not be loaded (${esc(e.message)}).</p>`; })
+  .then(() => { applyHash(); drawCounters(); });   // the glossary links of the counters need the edition's glossary
 })();

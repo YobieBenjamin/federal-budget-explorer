@@ -13,6 +13,10 @@ One search box for the U.S. federal budget. Type a program, agency, account, cod
   requested amounts, split into discretionary, mandatory/reconciliation and P.L. 119-21 spend-plan money.
 - **Contracts and grants**: the largest matching awards for any fiscal year, live from USAspending.gov.
 - **Government totals**: receipts, outlays, deficit or surplus and debt, live from the Treasury.
+- **Three live figures**: the national debt and the interest on the debt (official Treasury figures, then an
+  estimate at the past twelve months' average rate, updated each second), and a countdown to the start of the quarter
+  in which the Social Security Trustees project the retirement trust fund reserves to be depleted (`counters.js`;
+  the Trustees' figures are in `data/projections.json`, reviewed with each new report).
 - **Agencies**: every agency's budget authority and outlays, and for each one its budget functions and largest
   accounts, live from USAspending.gov.
 
@@ -154,7 +158,8 @@ Edition-specific notes: [editions/FY2027/NOTES.md](editions/FY2027/NOTES.md).
 | [OMB Public Budget Database](https://www.govinfo.gov/app/collection/budget) (govinfo.gov, `BUDGET-<year>-DB-1.xlsx` budget authority and `-2.xlsx` outlays) | every account, BA since 1976 and outlays since 1962, by year through the projection years, with BEA category, on/off-budget status and subfunction | weekly build |
 | [Under Secretary of Defense (Comptroller) budget materials](https://comptroller.war.gov/Budget-Materials/) (`r1/p1/o1/m1/c1/rf1_display.xlsx`) | Pentagon program lines | weekly build: comptroller site (both domains), else the latest Internet Archive copy, else committed seed copies |
 | [USAspending.gov API](https://api.usaspending.gov/) | contracts, grants, agency budgets, account obligations and outlays | live, from the visitor's browser |
-| [Treasury Fiscal Data API](https://fiscaldata.treasury.gov/api-documentation/) | Monthly Treasury Statement (Table 1), Debt to the Penny | live, from the visitor's browser |
+| [Treasury Fiscal Data API](https://fiscaldata.treasury.gov/api-documentation/) | Monthly Treasury Statement (Table 1), Debt to the Penny, Interest Expense on the Debt Outstanding | live, from the visitor's browser; the build records the rows in `results/live_snapshot.json` for when the API is down |
+| [Social Security Trustees Report](https://www.ssa.gov/OACT/TRSUM/index.html) | trust fund depletion projections (intermediate assumptions) | `data/projections.json`, by hand each year; the build warns when the report is more than 15 months old |
 | OMB Historical Tables, Table 10.1 (GDP and the chained price index); Census population estimates and projections; Census households (Table HH-1); USAspending program activities | the derived units in Compare (real dollars, % of GDP, per person, per household) and benefit-only amounts | weekly build ([`derived_sources.json`](derived_sources.json)); when a source cannot be reached the last published values are kept and marked stale |
 
 ## How it works

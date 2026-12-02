@@ -49,6 +49,12 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;font-
 .fig b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.1;font-variant-numeric:tabular-nums}
 .fig span{font-size:13px;color:var(--mute)}
 .fig.red b{color:var(--red)}
+.counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr));gap:0 24px;margin-top:18px;border-top:2px solid var(--ink)}
+.ctr{padding:12px 0 10px;border-bottom:1px solid var(--rule);min-width:0}
+.ctr-l{font-size:14px;font-weight:700;margin:0 0 4px}
+.ctr-v{font-size:clamp(20px,2.6vw,30px);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ctr-n{font-size:13px;color:var(--mute);margin:6px 0 0}
+.ctr details{font-size:13px;margin-top:6px}.ctr details summary{cursor:pointer;min-height:24px}.ctr details p{margin:6px 0}
 .src{font-size:13px;color:var(--mute);margin:8px 0 0}
 .search{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .search input{flex:1 1 300px;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
@@ -173,6 +179,13 @@ body.has-tray{padding-bottom:120px}
   <p class="src" id="headnote"></p>
   <div class="figs" id="figs"></div>
   <p class="src">Source: <a href="https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/" target="_blank" rel="noopener">Monthly Treasury Statement</a> and <a href="https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/" target="_blank" rel="noopener">Debt to the Penny</a>, U.S. Treasury Fiscal Data API, live.</p>
+  <section class="counters" id="counters" aria-labelledby="ctr-h" aria-live="off">
+    <h2 class="sr" id="ctr-h">National debt, interest on the debt and the Social Security trust fund projection</h2>
+    <div class="ctr" id="ctr-debt"><p class="ctr-l">National debt</p><p class="status">Loading Treasury figures…</p></div>
+    <div class="ctr" id="ctr-int"><p class="ctr-l">Interest on the debt</p><p class="status">Loading Treasury figures…</p></div>
+    <div class="ctr" id="ctr-ss"><p class="ctr-l">Social Security trust fund</p><p class="status">Loading the Trustees projection…</p></div>
+  </section>
+  <p class="src" id="ctr-stale" hidden></p>
 </div></header>
 
 <main>
@@ -235,6 +248,7 @@ body.has-tray{padding-bottom:120px}
   <button type="button" class="tb" id="tray-go">Compare</button><button type="button" class="tb alt" id="tray-clear">Clear</button></div>
 <script src="search.js?v=d7a8ddfe"></script>
 <script src="compare.js?v=c508f8a6"></script>
-<script src="app.js?v=00829b44"></script>
+<script src="counters.js?v=36cb9f3c"></script>
+<script src="app.js?v=e796a9ca"></script>
 </body>
 </html>

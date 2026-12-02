@@ -159,7 +159,10 @@ def publish(out: Path, results: Path):
     for n in TOP_FILES:
         if (folder / n).exists():
             shutil.copy(folder / n, results / n)
-    write_sums(results, TOP_FILES + ["editions.json"])
+    # the snapshot of the live figures (live_figures.py) is refreshed at every publish, data change or not
+    if (out / "live_snapshot.json").exists():
+        shutil.copy(out / "live_snapshot.json", results / "live_snapshot.json")
+    write_sums(results, TOP_FILES + ["editions.json"] + (["live_snapshot.json"] if (results / "live_snapshot.json").exists() else []))
     return year, changed
 
 
@@ -175,8 +178,9 @@ def _has_fixture(o):
 def _same(a: Path, b: Path, name):
     if name == "index.json":
         x, y = json.loads(a.read_text()), json.loads(b.read_text())
-        x.pop("built_utc", None)
-        y.pop("built_utc", None)
+        for k in ("built_utc", "live_snapshot"):     # the live-figures snapshot changes every build; it alone is no new data
+            x.pop(k, None)
+            y.pop(k, None)
         return x == y
     return a.read_bytes() == b.read_bytes()
 

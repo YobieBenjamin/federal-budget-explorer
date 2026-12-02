@@ -1,0 +1,20 @@
+{
+  "_about": "Projections shown on the site that come from reports, not from data the build downloads. Review each item when a new report is published: the build warns when report_year is more than 15 months old (counted from July 1 of the report year), and the edition's review issue lists every item.",
+  "social_security": {
+    "report": "The 2026 Annual Report of the Board of Trustees of the Federal Old-Age and Survivors Insurance and Federal Disability Insurance Trust Funds",
+    "report_year": 2026,
+    "assumptions": "intermediate",
+    "source_url": "https://www.ssa.gov/OACT/TRSUM/index.html",
+    "oasi": {
+      "depletion_year": 2032, "depletion_quarter": 4, "payable_percent_after": 78,
+      "quote": "will be able to pay 100 percent of total scheduled benefits until the fourth quarter of 2032 ... continuing program income will be sufficient to pay 78 percent of total scheduled benefits"
+    },
+    "oasdi_combined": {
+      "depletion_year": 2034, "depletion_quarter": 3, "payable_percent_after": 83, "hypothetical": true,
+      "quote": "would be able to pay 100 percent of total scheduled benefits until the third quarter of 2034 ... continuing combined fund income would be sufficient to pay 83 percent of scheduled benefits"
+    },
+    "di": {"depletion_year": null, "quote": "is projected to be able to pay 100 percent of total scheduled benefits through at least 2100"},
+    "checked": "2026-12-02",
+    "review": "Review when a new Trustees Report is published (usually in the spring or summer): update report, report_year, the dates, the percentages and the quotes from https://www.ssa.gov/OACT/TRSUM/index.html."
+  }
+}

@@ -2,6 +2,7 @@
 data/*
 !data/ACCEPT_CHANGE.txt
 !data/RETRACT_BUDGET_YEARS.txt
+!data/projections.json
 output/
 __pycache__/
 .DS_Store

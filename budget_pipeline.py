@@ -43,6 +43,7 @@ sys.path.insert(0, str(ROOT))
 import derived as derived_mod  # noqa: E402
 import editions  # noqa: E402
 import glossary as glossary_mod  # noqa: E402
+import live_figures  # noqa: E402
 import programs as programs_mod  # noqa: E402
 DATA = Path(os.environ.get("BUDGET_DATA_DIR") or (ROOT / "data"))
 RAW = DATA / "raw"
@@ -1053,7 +1054,12 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
         npath = ROOT / "editions" / f"FY{omb_year or dod_year}" / "site_notes.json"
         if npath.exists():
             idx["notes"] = json.loads(npath.read_text())
+    # the Treasury rows behind the three live figures at the top of the page, as of this build (live_figures.py);
+    # the page shows them, marked as not live, when the API cannot be reached
+    idx["live_snapshot"] = live_figures.fetch(session, offline=OFFLINE)
     (OUT / "index.json").write_text(json.dumps(idx, separators=(",", ":")))
+    if idx["live_snapshot"]:
+        (OUT / "live_snapshot.json").write_text(json.dumps(idx["live_snapshot"], separators=(",", ":")))
 
     gz_csv(OUT / "budget_accounts.csv.gz",
            ["agency", "agency_code", "bureau", "bureau_code", "account", "account_code", "treasury_agency_code",
@@ -1504,6 +1510,9 @@ def write_report(stats, checks):
         warn.append(f"- Agency totals moved since the last build: {stats.get('anchor_agency_year_examples', '')}")
     if not stats.get("treasury_mts_outlays_actual_year_usd"):
         warn.append("- Treasury's Monthly Treasury Statement not reachable (or offline build): the outlays anchor was not checked")
+    if not (json.loads((OUT / "index.json").read_text()).get("live_snapshot") if (OUT / "index.json").exists() else None):
+        warn.append("- Treasury Fiscal Data API not reachable (or offline build): no snapshot of the live figures (debt, interest) in index.json")
+    warn += [f"- {w}" for w in live_figures.projections_warnings()]
     if stats.get("omb_treasury_code_inferred"):
         warn.append(f"- Treasury agency code inferred (blank in OMB's file): {stats['omb_treasury_code_inferred']}")
     if warn:
@@ -1672,6 +1681,7 @@ def review_markdown(year, review, stats):
         lines.append("")
     if not review:
         lines.append("No review items.")
+    lines += ["", "## Every year: projections from reports (data/projections.json)", ""] + [f"- [ ] {t}" for t in live_figures.review_items()]
     return "\n".join(lines) + "\n"
 
 

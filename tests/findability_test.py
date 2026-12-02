@@ -37,6 +37,17 @@ tmp.mkdir(parents=True)
 for f in ("index.html", "site.config.json"):
     shutil.copy(ROOT / f, tmp / f)
 shutil.copytree(ROOT / "results", tmp / "results")
+# a recorded snapshot of the live figures (real-shaped rows), as the build writes it
+SNAP = {"fetched_utc": "2026-12-02 06:00",
+        "debt_latest": {"record_date": "2026-11-27", "tot_pub_debt_out_amt": "38400000000000.00", "debt_held_public_amt": "31000000000000.00",
+                        "intragov_hold_amt": "7400000000000.00"},
+        "debt_year_ago": [{"record_date": "2025-11-28", "tot_pub_debt_out_amt": "36200000000000.00", "debt_held_public_amt": "29000000000000.00",
+                           "intragov_hold_amt": "7200000000000.00"}],
+        "interest": [{"record_date": f"{y}-{m:02d}-28", "expense_catg_desc": c, "month_expense_amt": f"{v:.2f}",
+                      "fytd_expense_amt": f"{v * (((m - 10) % 12) + 1):.2f}"}
+                     for y, m in [(2025, 12)] + [(2026, k) for k in range(1, 12)] for c, v in
+                     (("INTEREST EXPENSE ON PUBLIC ISSUES", 85e9), ("INTEREST EXPENSE ON GOVT ACCOUNT SERIES", 15e9))]}
+(tmp / "results" / "live_snapshot.json").write_text(json.dumps(SNAP))
 print(f"FINDABILITY TESTS (scratch: {tmp})")
 gen = [sys.executable, str(ROOT / "findability_pages.py"), "--root", str(tmp)]
 r = subprocess.run(gen, capture_output=True, text=True)
@@ -109,6 +120,13 @@ _t = re.search(r"<title>([^<]*)</title>", idx1).group(1)
 _d = re.search(r'<meta name="description" content="([^"]*)"', idx1).group(1)
 ok("home title and description: no 'every'/'all', a computed count in the title",
    not re.search(r"\b(every|all)\b", _t + " " + _d, re.I) and re.search(r"\b\d[\d,]*\b", _t), f"{_t} | {_d}")
+
+lf = (tmp / "budget" / "live-figures" / "index.html").read_text()
+ok("live-figures page: debt, interest and the Trustees projection from the recorded snapshot",
+   "Total public debt outstanding was $38.4T on 2026-11-27" in lf and "Gross interest on the debt in FY2027 through 2026-11-28 (includes interest credited to federal trust funds): $200B" in lf
+   and "This is not net interest" in lf and "legally separate" in lf
+   and "October–December 2032" in lf and "about 78% of scheduled benefits" in lf, re.sub(r"<[^>]+>", " ", lf)[:600])
+ok("llms.txt: a section for the three figures", "## Debt, interest and Social Security" in (tmp / "llms.txt").read_text())
 
 if not keep:
     shutil.rmtree(tmp)

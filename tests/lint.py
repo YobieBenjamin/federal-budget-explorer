@@ -27,20 +27,21 @@ problems += [f"glossary: {p}" for p in glossary.lint(G)]
 
 # 2. compare templates
 banned = [w.lower() for w in G.get("banned_words", [])]
-js = (ROOT / "compare.js").read_text()
-m = re.search(r"const TEMPLATES = \{(.*?)\n  \};", js, re.S)
-if not m:
-    problems.append("compare.js: TEMPLATES block not found")
-else:
+for jsf in ("compare.js", "counters.js"):
+    js = (ROOT / jsf).read_text()
+    m = re.search(r"const TEMPLATES = \{(.*?)\n  \};", js, re.S)
+    if not m:
+        problems.append(f"{jsf}: TEMPLATES block not found")
+        continue
     for key, text in re.findall(r'(\w+): "((?:[^"\\]|\\.)*)"', m.group(1)):
         low = re.sub(r"\{\w+\}", " ", text).lower()
-        for w in banned:
+        for w in banned + ["compounding", "skyrocket", "exploding", "crisis"]:
             if re.search(rf"(?<!-)\b{re.escape(w)}\b", low):     # "program-only" is a measure name
-                problems.append(f"compare.js template {key}: judgment word '{w}'")
+                problems.append(f"{jsf} template {key}: judgment word '{w}'")
 
 # 3. fiscal years typed into code or README prose
 YEAR = re.compile(r"\bFY ?20[2-9]\d\b|(?<![\d.\-/])20[2-9]\d(?![\d])")
-for f in ("app.js", "index.html", "compare.js", "search.js"):
+for f in ("app.js", "index.html", "compare.js", "search.js", "counters.js"):
     src = (ROOT / f).read_text()
     # the generated head block of index.html (findability_pages.py) carries the data's dates by design
     src = re.sub(r"<!-- GENERATED: head.*?<!-- END GENERATED: head -->", "", src, flags=re.S)

@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import findability as F  # noqa: E402
+import live_figures  # noqa: E402
 
 DEFAULTS = {
     "base_url": "https://yobiebenjamin.github.io/federal-budget-explorer/",
@@ -54,6 +55,12 @@ TEMPLATES = {
     "program": "{name} is a registry program made of {n} {n?component:components} from {basis}. Its total is {v} ({when}).",
     "program_account": "{label} is an account total; program-only figures were not available for this edition. The account had {v} ({when}).",
     "glossary": "{term}: {definition}",
+    "live": "National debt, interest on the debt and the Social Security trust fund projection, as recorded when the site was last built ({fetched} UTC). The interactive app shows them live from the Treasury, with estimates between official figures.",
+    "live_debt": "Total public debt outstanding was {total} on {date} (Treasury, Debt to the Penny): {held} held by the public and {intra} in intragovernmental holdings. Over the year to that date it changed by {change}, an average of {per_sec} per second ({per_day} per day).",
+    "live_interest": "Gross interest on the debt in FY{fy} through {month} (includes interest credited to federal trust funds): {fytd} (Treasury), of which {public} on debt held by the public and {gas} credited to federal trust funds and other government accounts. Over the 12 months through {month}: {year} (about {per_sec} per second).",
+    "live_interest_note": "This is not net interest: OMB's and CBO's net interest subtracts interest credited to trust funds and interest the government receives.",
+    "live_ss": "The {year} Social Security Trustees Report (intermediate assumptions) projects the Old-Age and Survivors Insurance trust fund reserves to be depleted in {quarter}; continuing income would then cover about {pct}% of scheduled benefits unless Congress changes the law. Combined with the Disability Insurance fund (a hypothetical combination; the funds are legally separate): {quarter2}, about {pct2}%. The Trustees project a quarter, not a date, and the projection changes with each annual report.",
+    "live_none": "The Treasury figures could not be recorded at the last build; the interactive app shows them live.",
     "howto": "Eight questions to ask of any budget figure before quoting it, with a worked example from the current edition.",
     "account_index": "Federal budget accounts with money since FY{since}, listed by agency: {n} {n?account:accounts} in {m} {m?agency:agencies}.",
     "defense_index": "Pentagon program lines with money in the FY{budget} exhibits, by exhibit: {n} {n?line:lines}.",
@@ -526,6 +533,9 @@ def build(root: Path):
         "citation": cite("How to read a budget number", "budget/how-to-read/"), "app": "index.html#glossary/how-to-read",
         "api": "api/glossary/how-to-read.json", "api_data": {**h, "page": site["base_url"] + "budget/how-to-read/"},
     })
+    # ---------------------------------------------------------------- live figures (debt, interest, Social Security), as of the build
+    live_page, live_lines = live_figures_page(root, idx, site, updated, cite, {x["id"] for x in gl["entries"]})
+    pages.append(live_page)
     # ---------------------------------------------------------------- editions
     for en in led["editions"]:
         y = en["year"]
@@ -619,13 +629,63 @@ def build(root: Path):
                                                 ("Budget accounts", "budget/account/", f"{len(rows)}"), ("Programs", "budget/program/", f"{len(progs)}"),
                                                 ("Defense program lines", "budget/defense/", f"{sum(len(v) for v in ex_lines.values())}"),
                                                 ("Glossary", "budget/glossary/", f"{len(ents)} terms"), ("How to read a budget number", "budget/how-to-read/", ""),
+                                                ("Debt, interest and Social Security", "budget/live-figures/", ""),
                                                 ("Editions", "budget/edition/", "")]}],
         "sources": [omb_src] + ([dod_src] if dod_src else []), "citation": cite("Federal budget database", "budget/"), "app": "index.html",
         "api": "api/index.json", "api_data": {"edition": cur, "data_date": updated, "base_url": site["base_url"],
                                               "patterns": API_PATTERNS, "sections": {"agencies": len(ag_pages), "accounts": len(rows), "programs": len(progs)}},
         "dataset": ds(["Budget authority", "Outlays", "Total obligation authority"]),
     })
-    return site, pages, idx, stats, rec, (a, e, b, cur, updated), len(rows), len(ag_pages), ex_lines
+    return site, pages, idx, stats, rec, (a, e, b, cur, updated), len(rows), len(ag_pages), ex_lines, live_lines
+
+
+QUARTERS = {1: "January–March", 2: "April–June", 3: "July–September", 4: "October–December"}
+
+
+def live_figures_page(root, idx, site, updated, cite, gloss_ids=()):
+    """budget/live-figures/: the three figures at the top of the app as recorded at the last build -> (page, llms lines)."""
+    snap = None
+    for src in (root / "results" / "live_snapshot.json",):
+        if src.exists():
+            snap = json.loads(src.read_text())
+    snap = snap or idx.get("live_snapshot")
+    sm = live_figures.summarize(snap)
+    p = live_figures.projections()["social_security"]
+    o, c = p["oasi"], p["oasdi_combined"]
+    paras, lines, data = [], [], {"social_security": p}
+    if sm:
+        dbt, it = sm["debt"], sm.get("interest")
+        if dbt.get("rate_per_second") is not None:
+            paras.append(T("live_debt", total=F.money(dbt["total"]), date=dbt["date"], held=F.money(dbt["held_by_public"]),
+                           intra=F.money(dbt["intragovernmental"]), change=F.money(dbt["total"] - dbt["year_ago_total"]),
+                           per_sec=F.money(dbt["rate_per_second"]), per_day=F.money(dbt["rate_per_second"] * 86400)))
+        if it and it.get("rate_per_second") is not None and it["categories_known"]:
+            paras.append(T("live_interest", fy=it["fiscal_year"], month=it["month"], fytd=F.money(it["fytd"]), public=F.money(it["public"]),
+                           gas=F.money(it["intragovernmental"]), year=F.money(it["past_12_months"]), per_sec=F.money(it["rate_per_second"])))
+            paras.append(T("live_interest_note"))
+        data.update({"debt": dbt, "interest": it, "recorded_utc": sm["fetched_utc"]})
+    else:
+        paras.append(T("live_none"))
+    paras.append(T("live_ss", year=p["report_year"], quarter=f"{QUARTERS[o['depletion_quarter']]} {o['depletion_year']}", pct=o["payable_percent_after"],
+                   quarter2=f"{QUARTERS[c['depletion_quarter']]} {c['depletion_year']}", pct2=c["payable_percent_after"]))
+    lines = [f"- {x}" for x in paras]
+    page = {
+        "path": "budget/live-figures/", "title": "U.S. national debt, interest on the debt and Social Security trust fund projection",
+        "h1": "National debt, interest on the debt and the Social Security trust fund",
+        "description": "Total public debt, debt held by the public, interest on the debt and the Social Security Trustees' trust fund projection, with sources and how the app's live estimates are calculated.",
+        "summary": T("live", fetched=(sm or {}).get("fetched_utc") or "n/a"), "paragraphs": paras, "updated": updated,
+        "breadcrumbs": [("Budget", "budget/")],
+        "sources": [("Debt to the Penny (U.S. Treasury)", "https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/"),
+                    ("Interest Expense on the Debt Outstanding (U.S. Treasury)", "https://fiscaldata.treasury.gov/datasets/interest-expense-debt-outstanding/"),
+                    (f"{p['report_year']} Social Security Trustees Report", p["source_url"])],
+        # glossary pages come from the edition's glossary: entries added since it was built are linked from the next one
+        "related": [(f"Glossary: {t}", f"budget/glossary/{g}/") for t, g in (("debt held by the public", "debt-held-by-public"),
+                    ("interest on the debt", "interest-on-the-debt"), ("trust fund depletion", "trust-fund-depletion"), ("net interest", "net-interest"),
+                    ("deficit vs debt", "deficit-vs-debt")) if g in gloss_ids],
+        "citation": cite("National debt, interest on the debt and the Social Security trust fund", "budget/live-figures/"), "app": "index.html",
+        "api": "api/live-figures.json", "api_data": {**data, "page": site["base_url"] + "budget/live-figures/"},
+    }
+    return page, lines
 
 
 API_PATTERNS = {
@@ -648,7 +708,7 @@ def _dod_prop(idx):
     return sum((r[DF["amounts"]][2][2] or 0) for r in d["rows"] if not r[DF["memo"]])
 
 
-def llms_texts(site, idx, stats, rec, meta, n_accts, n_ag, ex_lines, pages):
+def llms_texts(site, idx, stats, rec, meta, n_accts, n_ag, ex_lines, pages, live_lines=()):
     a, e, b, cur, updated = meta
     base = site["base_url"]
     K = lambda v: F.money(None if v is None else v * 1000)  # noqa: E731
@@ -667,6 +727,11 @@ def llms_texts(site, idx, stats, rec, meta, n_accts, n_ag, ex_lines, pages):
 ## Key figures (FY{cur} edition, generated from the data)
 
 {chr(10).join(key)}
+
+## Debt, interest and Social Security (as recorded at the last build; live in the app)
+
+{chr(10).join(live_lines)}
+- Page: {base}budget/live-figures/
 
 ## How to cite
 
@@ -698,12 +763,12 @@ def main():
     ap.add_argument("--root", default=str(ROOT))
     args = ap.parse_args()
     root = Path(args.root)
-    site, pages, idx, stats, rec, meta, n_accts, n_ag, ex_lines = build(root)
+    site, pages, idx, stats, rec, meta, n_accts, n_ag, ex_lines, live_lines = build(root)
     for k, t in TEMPLATES.items():
         bad = F.lint(re.sub(r"\{\w+\}", " ", t))
         if bad:
             raise SystemExit(f"template {k}: judgment word(s) {bad}")
-    head, full = llms_texts(site, idx, stats, rec, meta, n_accts, n_ag, ex_lines, pages)
+    head, full = llms_texts(site, idx, stats, rec, meta, n_accts, n_ag, ex_lines, pages, live_lines)
     a, e, b, cur, updated = meta
     hub = next(p for p in pages if p["path"] == "budget/")
     F.update_marked(root / "index.html", "<!-- GENERATED: head (findability_pages.py) -->", "<!-- END GENERATED: head -->",

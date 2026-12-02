@@ -47,6 +47,7 @@ jobs:
           BUDGET_SEARCH_REVIEW=output/SEARCH_REVIEW.md node tests/search.test.js output/index.json
           node tests/compare.test.js output/index.json
           node tests/treasury.test.js
+          node tests/counters.test.js
       - name: Fiscal-year rollover simulation (fake next-year OMB database; must publish with warnings)
         run: .venv/bin/python tests/rollover.py --data data
       - name: Static pages for search engines and AI assistants (structural tests block)
