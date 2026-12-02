@@ -535,15 +535,24 @@ async function figures() {
     }
     const fullFY = Number(full.record_fiscal_year);
     if (!full || full.record_date !== `${fullFY}-09-30`) throw new Error("no full-year statement");
-    const bal = (v) => { v = Number(v); return { word: v < 0 ? "deficit" : "surplus", abs: Math.abs(v) }; };
-    const fb = bal(full.current_month_dfct_sur_amt), cb = bal(cur.current_month_dfct_sur_amt), d = debt.data[0];
+    /* The sign of Treasury's deficit/surplus field is not trusted: the balance is receipts minus outlays from
+       the same row, and the field's size must agree with it (within 0.5%) before any deficit/surplus is shown. */
+    const bal = (row) => {
+      const v = Number(row.current_month_gross_rcpt_amt) - Number(row.current_month_gross_outly_amt);
+      const api = Math.abs(Number(row.current_month_dfct_sur_amt));
+      const ok = Number.isFinite(v) && v !== 0 && Number.isFinite(api) && Math.abs(Math.abs(v) - api) <= 0.005 * Math.abs(v);
+      return { word: v < 0 ? "deficit" : "surplus", abs: Math.abs(v), v, ok };
+    };
+    const fb = bal(full), cb = bal(cur), d = debt.data[0];
     const month = new Date(cur.record_date + "T12:00").toLocaleString("en-US", { month: "long", year: "numeric" });
-    MTS_FULL = { fy: fullFY, outlays: Number(full.current_month_gross_outly_amt), balance: Number(full.current_month_dfct_sur_amt), debt: Number(d.tot_pub_debt_out_amt) };
+    MTS_FULL = { fy: fullFY, outlays: Number(full.current_month_gross_outly_amt), balance: fb.ok ? fb.v : null, debt: Number(d.tot_pub_debt_out_amt) };
     headNote(); if (IDX) renderAbout();
-    $("#headline").textContent = `In fiscal ${fullFY} the federal government spent ${money(full.current_month_gross_outly_amt)} and took in ${money(full.current_month_gross_rcpt_amt)}, a ${fb.word} of ${money(fb.abs)}.`;
-    const figs = [[money(full.current_month_gross_outly_amt), `FY${fullFY} outlays`, "", "outlays"], [money(full.current_month_gross_rcpt_amt), `FY${fullFY} receipts`, "", "deficit-vs-debt"],
-      [money(fb.abs), `FY${fullFY} ${fb.word}`, fb.word === "deficit" ? "red" : "", "deficit-vs-debt"], [money(d.tot_pub_debt_out_amt), `debt outstanding, ${d.record_date}`, "", "deficit-vs-debt"]];
-    if (cur !== full) figs.splice(3, 0, [money(cb.abs), `FY${fy} ${cb.word} through ${month}`, cb.word === "deficit" ? "red" : "", "fiscal-year"]);
+    $("#headline").textContent = `In fiscal ${fullFY} the federal government spent ${money(full.current_month_gross_outly_amt)} and took in ${money(full.current_month_gross_rcpt_amt)}`
+      + (fb.ok ? `, a ${fb.word} of ${money(fb.abs)}.` : ".");
+    const figs = [[money(full.current_month_gross_outly_amt), `FY${fullFY} outlays`, "", "outlays"], [money(full.current_month_gross_rcpt_amt), `FY${fullFY} receipts`, "", "deficit-vs-debt"]];
+    if (fb.ok) figs.push([money(fb.abs), `FY${fullFY} ${fb.word}`, fb.word === "deficit" ? "red" : "", "deficit-vs-debt"]);
+    if (cur !== full && cb.ok) figs.push([money(cb.abs), `FY${fy} ${cb.word} through ${month}`, cb.word === "deficit" ? "red" : "", "fiscal-year"]);
+    figs.push([money(d.tot_pub_debt_out_amt), `debt outstanding, ${d.record_date}`, "", "deficit-vs-debt"]);
     FIGS = figs; drawFigs();
   } catch (e) { $("#headline").textContent = "Treasury figures are unavailable right now."; }
 }
@@ -605,7 +614,7 @@ async function drill(code, btn) {
 const glossReq = latest();
 /* live figures in glossary examples: Treasury from the headline fetch, USAspending fetched when the entry opens */
 function fillLive(text) {
-  const bal = MTS_FULL ? `${money(Math.abs(MTS_FULL.balance))} ${MTS_FULL.balance < 0 ? "deficit" : "surplus"} in FY${MTS_FULL.fy}` : "not available right now";
+  const bal = MTS_FULL && MTS_FULL.balance != null ? `${money(Math.abs(MTS_FULL.balance))} ${MTS_FULL.balance < 0 ? "deficit" : "surplus"} in FY${MTS_FULL.fy}` : "not available right now";
   const map = { "mts.deficit_full_year": bal, "mts.outlays_full_year": MTS_FULL ? `${money(MTS_FULL.outlays)} (FY${MTS_FULL.fy})` : "not available right now",
     "debt.total": MTS_FULL ? money(MTS_FULL.debt) : "not available right now" };
   return esc(text).replace(/\{\{live:([\w.]+)(?::(\d{3}-\d{4}))?\}\}/g, (_, k, fa) => k === "usaspending.obligations" && fa
