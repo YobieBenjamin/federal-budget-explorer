@@ -707,9 +707,10 @@ def main():
     a, e, b, cur, updated = meta
     hub = next(p for p in pages if p["path"] == "budget/")
     F.update_marked(root / "index.html", "<!-- GENERATED: head (findability_pages.py) -->", "<!-- END GENERATED: head -->",
-                    F.home_head(site, "Federal Budget Explorer: U.S. federal budget database, every account and Pentagon program line",
-                                "Free, open database of the U.S. federal budget: every budget account and agency since 2000, every Pentagon program line, "
-                                "programs, a glossary, and live contracts and grants. Every number links to its official source.",
+                    # the counts come from the data, as on the hub (no "every account" claim)
+                    F.home_head(site, "Federal Budget Explorer: " + hub["title"].split(": ", 1)[-1].replace("active accounts", "active federal budget accounts"),
+                                hub["description"].rstrip(".") + "; programs, a glossary and live contracts and grants. "
+                                "Each figure links to its official source.",
                                 {**hub, "path": ""}))
     sums = F.write_site(root, site, pages, head, full)
     kinds = {}

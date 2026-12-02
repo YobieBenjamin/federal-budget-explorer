@@ -104,6 +104,12 @@ smp = pages
 txt = " ".join(re.sub(r"<[^>]+>", " ", (tmp / f).read_text()) for f in smp)
 plur = sorted(set(re.findall(r"(?<![\d.,$\u2212-])\b1 (?:are|years|components|editions|records|projects|accounts|lines|agencies|partners)\b(?! \()", txt)))
 ok(f"number agreement on {len(smp)} pages: no '1 are' / '1 years'", not plur, plur)
+# the app's home title and description give computed counts, not "every"/"all" claims
+_t = re.search(r"<title>([^<]*)</title>", idx1).group(1)
+_d = re.search(r'<meta name="description" content="([^"]*)"', idx1).group(1)
+ok("home title and description: no 'every'/'all', a computed count in the title",
+   not re.search(r"\b(every|all)\b", _t + " " + _d, re.I) and re.search(r"\b\d[\d,]*\b", _t), f"{_t} | {_d}")
+
 if not keep:
     shutil.rmtree(tmp)
 print(f"\nFINDABILITY TESTS {'FAILED (' + str(fails) + ')' if fails else 'PASSED'}")
