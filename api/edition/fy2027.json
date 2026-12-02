@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-02 03:13",
+ "built_utc": "2026-12-02 03:32",
  "dod_as_of": {
   "c1": "2026-11-22",
   "m1": "2026-10-01",
@@ -21,7 +21,7 @@
   "anchor_same_source_agency_changes": null,
   "anchor_same_source_rows_changed": 0,
   "budget_year_ok": true,
-  "built_utc": "2026-12-02 03:13",
+  "built_utc": "2026-12-02 03:32",
   "c1_fy_estimate_omb_budget_authority_usd": 19736000000,
   "c1_request_appropriation_usd": 31250315000,
   "c1_request_authorization_usd": 38183658000,
