@@ -92,6 +92,17 @@ try {
 const nihRow = IDX.omb.rows.find((r) => r[X.OF.federal_account] === "075-9915");
 if (nihRow) ok("075-9915 (NIH, consolidated) is not refused", !it(`a:075-9915~${nihRow[X.OF.account_code]}`).refuse);
 
+// an OMB-side detection is hedged ("largely"), never attributed to P.L. 119-21 outright
+if (X.recYear) {
+  const F2 = X.OF, row = IDX.omb.rows.find((r) => r[F2.account_type] === "expenditure" && it(`a:${r[F2.federal_account]}~${r[F2.account_code]}`).plOMB);
+  if (row) {
+    const t = C.statements(X, [it(`a:${row[F2.federal_account]}~${row[F2.account_code]}`), it("p:wic")], { measure: "ba", year: X.recYear }, money).statements[0];
+    const c = (t.caveats || []).map((x) => x.t).join(" | ");
+    ok(`OMB-side detection (${row[F2.federal_account]}): hedged wording, not 'P.L. 119-21 money enacted'`,
+      /received one-time mandatory money in FY\d{4} \(largely from the 2025 reconciliation act, P\.L\. 119-21\)\. OMB counts such money in FY\d{4}; the Pentagon counts its P\.L\. 119-21 money in FY\d{4}\./.test(c) && !/P\.L\. 119-21 money enacted/.test(c), c);
+  }
+}
+
 // edition content (tests/editions/FY<year>/compare_content.json): blocking with --strict-content, else warnings
 const cp = path.join(__dirname, "editions", `FY${IDX.omb.budget}`, "compare_content.json");
 if (fs.existsSync(cp)) {

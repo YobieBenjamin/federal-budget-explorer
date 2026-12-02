@@ -54,13 +54,16 @@ Rules:
   is set by eligibility rules in permanent law" for benefit programs (functions 550, 570, 600, 650, 700, and
   registry benefit programs), which may be funded through annual appropriation acts.
 - **P.L. 119-21 timing.** "P.L. 119-21 money enacted in FY2025 is counted by OMB in FY2025 and by the Pentagon in
-  FY2026" is added when a Pentagon item holds reconciliation or spend-plan money in any year, or when the chosen
-  year is the reconciliation year and an OMB item holds P.L. 119-21 money in it. OMB's database does not label
-  that money, so it is detected: at least $100M of mandatory budget authority in the reconciliation year, the
-  year before between $0 and 10% of it, and the year after at most 50% of it. In the FY2027 edition this flags
-  NASA's Exploration (080-0124) and the Golden Dome for America Fund (097-3007), and not SNAP, Medicaid, WIC,
-  Medicare or Social Security (tested in tests/editions/FY2027/compare_content.json). It can also flag other
-  one-time mandatory money of that year; the caveat then still states a true fact about P.L. 119-21.
+  FY2026" is added when a Pentagon item holds money from an exhibit column that names it (the past-year
+  "Reconciliation" column or the "PL 119-21 Spend Plan" column). OMB's database does not label that money, so on
+  the OMB side it is detected, and the caveat is hedged: "This account received one-time mandatory money in FY2025
+  (largely from the 2025 reconciliation act, P.L. 119-21). OMB counts such money in FY2025; the Pentagon counts its
+  P.L. 119-21 money in FY2026." Detection (revised after review), on the jump over the year before: FY2025
+  mandatory budget authority minus FY2024's is at least $100M and at least twice FY2024's, and FY2026's is at most
+  50% of FY2025's. In the FY2027 edition this flags 86 OMB account rows, among them NASA's Exploration (080-0124),
+  the Golden Dome for America Fund (097-3007) and DHS Operations and Support (070-0530: $1.92B, $10.04B, $2.71B),
+  and not SNAP, Medicaid, WIC, Medicare or Social Security (tested in tests/editions/FY2027/compare_content.json).
+  Some flagged accounts were funded by other laws of that year, hence "largely".
 - **Context.** When the measure is budget authority, each item's outlays in the same year are shown beside it
   (Pentagon lines have none).
 - **Gross vs net.** Accounts and lines are gross (no offsetting receipts); agencies and functions are net.

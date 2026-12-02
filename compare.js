@@ -19,6 +19,7 @@
     mand_plan: "money provided by the 2025 reconciliation act (P.L. 119-21)",
     mand_proposed: "proposed mandatory funding requiring new law",
     caveat_pl11921: "P.L. 119-21 money enacted in FY{Y} is counted by OMB in FY{Y} and by the Pentagon in FY{Z}.",
+    caveat_onetime_omb: "{X} received one-time mandatory money in FY{Y} (largely from the 2025 reconciliation act, P.L. 119-21). OMB counts such money in FY{Y}; the Pentagon counts its P.L. 119-21 money in FY{Z}.",
     caveat_account_only: "{X} is an account total, not program-only: program-activity figures were not available for this edition.",
     caveat_net: "{X} is net of offsetting receipts; {Y} is gross.",
     caveat_years: "The two amounts are for different fiscal years.",
@@ -60,9 +61,11 @@
     return { IDX, o, d, OF, DF, ys, dys, ostatus, dstatus, totals, mandKind, recYear };
   }
 
-  /* OMB records P.L. 119-21 money as mandatory budget authority in the reconciliation year. Detection on OMB rows:
-     at least $100M of mandatory BA in that year, the year before between 0 and 10% of it, and the year after at most
-     50% of it (one-time money, not a running mandatory program such as SNAP or Medicaid). */
+  /* OMB records P.L. 119-21 money as mandatory budget authority in the reconciliation year, unlabelled. Detection on
+     OMB rows, on the jump over the year before: mandatory BA in that year minus the year before at least $100M and at
+     least twice the year before, and the year after at most 50% of it (one-time money, not a running mandatory
+     program such as SNAP or Medicaid). Other laws of that year can also cause such a jump, so the caveat says
+     "largely" and does not attribute the money to P.L. 119-21 alone. */
   function plFlag(C, rows) {
     const y = C.recYear; if (!C.o || !y) return false;
     const F = C.OF, i = C.ys.indexOf(y); if (i < 1) return false;
@@ -70,7 +73,8 @@
       if (r[F.account_type] !== "expenditure") return a;
       const arr = r[F.ba_mandatory]; return a + ((arr ? arr[k] : r[F.bea] === "Mandatory" ? r[F.ba][k] : 0) || 0);
     }, 0));
-    return m[1] >= 100000 && m[0] >= 0 && m[0] <= 0.1 * m[1] && (m[2] || 0) <= 0.5 * m[1];
+    const base = Math.max(0, m[0]), jump = m[1] - base;
+    return jump >= 100000 && jump >= 2 * base && (m[2] || 0) <= 0.5 * m[1];
   }
   const BENEFIT_FN = /^(55|57|60|65|70)/;   // health, Medicare, income security, Social Security, veterans
 
@@ -274,9 +278,12 @@
         cav.push({ t: fill(TEMPLATES.caveat_mandatory_both, { X: A.name, Y: B.name, M: word(A, kindOf(A)), N: word(B, kindOf(B)) }), g: gOf(kindOf(A)) });
       }
       // timing of P.L. 119-21 money: OMB records it in the reconciliation year, the Pentagon's exhibits in the next year
+      // the exact P.L. 119-21 wording only where the Pentagon's exhibit columns name it; OMB-side detections are hedged
       const dodPL = (it) => it.toa && Object.values(it.parts || {}).some((pt) => pt.plan > 0);
-      if (C.recYear && ((sel.year === C.recYear && (A.plOMB || B.plOMB)) || dodPL(A) || dodPL(B)))
+      if (C.recYear && (dodPL(A) || dodPL(B)))
         cav.push({ t: fill(TEMPLATES.caveat_pl11921, { Y: C.recYear, Z: C.recYear + 1 }), g: "reconciliation" });
+      if (C.recYear && sel.year === C.recYear) for (const it of [A, B]) if (it.plOMB)
+        cav.push({ t: fill(TEMPLATES.caveat_onetime_omb, { X: it.name, Y: C.recYear, Z: C.recYear + 1 }), g: "reconciliation" });
       for (const it of [A, B]) if (it.accountOnly) cav.push({ t: fill(TEMPLATES.caveat_account_only, { X: it.name }), g: "federal-account" });
       if (A.gross !== B.gross) { const [X, Y] = A.gross ? [B, A] : [A, B]; cav.push({ t: fill(TEMPLATES.caveat_net, { X: X.name, Y: Y.name }), g: "gross-vs-net" }); }
       const cite = `Sources: ${[...new Set([A.source, B.source])].join("; ")}; Federal Budget Explorer, FY${C.o ? C.o.budget : C.d.budget} edition.`;

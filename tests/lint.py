@@ -42,7 +42,7 @@ else:
 YEAR = re.compile(r"\bFY ?20[2-9]\d\b|(?<![\d.\-/])20[2-9]\d(?![\d])")
 for f in ("app.js", "index.html", "compare.js", "search.js"):
     for n, line in enumerate((ROOT / f).read_text().splitlines(), 1):
-        if YEAR.search(re.sub(r"\b20\d\d reconciliation act \(P\.L\. \d+-\d+\)", "", line)):   # a law's name, not a fiscal year
+        if YEAR.search(re.sub(r"\b20\d\d reconciliation act,? \(?P\.L\. \d+-\d+\)?", "", line)):   # a law's name, not a fiscal year
             problems.append(f"{f}:{n}: fiscal year typed into the code (derive it from the index): {line.strip()[:100]}")
 readme = (ROOT / "README.md").read_text()
 gen = re.compile(r"<!-- GENERATED: edition figures.*?<!-- END GENERATED -->", re.S)
