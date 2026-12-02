@@ -23,7 +23,7 @@ Run these questions on any figure before quoting it.
 4. Split: $907.2M discretionary + $10.5B proposed mandatory that requires a reconciliation law.
 5. Nominal dollars.
 6. Classification: the Pentagon's P-1 places it in account 021-2032; OMB's database shows a difference of $5.76B for that account, matched by −$5.76B in Procurement, Defense-wide (097-0300).
-7. Overlap: the line is part of the Pentagon's account 2032A ($36.6B FY2027 request); do not add both. THAAD also has an R-1 development line ($1.05B) and, before FY2027, an MDA procurement line (MD07); the registry total for FY2027 is $12.5B.
+7. Overlap: the line is part of the Pentagon's account 2032A ($36.6B FY2027 request); do not add both. THAAD also has an Army R-1 development line ($1.05B) and, before FY2027, MDA procurement (MD07) and development lines (0603881C, 0604876C); the registry total for FY2027 is $12.5B.
 8. Multi-year: procurement funding for interceptors delivered over several years.
 
 > THAAD, FY2027 request (proposed; $10.5B of it mandatory, requiring new law): $11.4B in Army procurement TOA plus $1.05B in development, $12.5B total. Source: DoD FY2027 P-1, R-1.
@@ -63,7 +63,7 @@ An authorization law sets up a program or allows it to be funded; an appropriati
 
 *Why it matters.* Authorized amounts are ceilings or plans; appropriations are what let agencies spend.
 
-*Example.* The military construction exhibit (C-1) for FY2027 lists $38.1B of authorization and $31.3B of appropriation requested.
+*Example.* The military construction exhibit (C-1) for FY2027 lists $38.2B of authorization and $31.3B of appropriation requested.
 
 *Common mistake.* Quoting an authorized amount as money provided.
 
@@ -206,7 +206,7 @@ Spending set by permanent laws rather than annual appropriations, such as benefi
 
 *Why it matters.* It changes when eligibility rules, the economy or the law change, not through the yearly appropriation process.
 
-*Example.* Supplemental Nutrition Assistance Program (012-3505): $101B of its $101B FY2027 budget authority is mandatory.
+*Example.* Many accounts mix both. Student Financial Assistance (091-0200) had $34.0B of budget authority in FY2025: $24.6B discretionary (set in the appropriation act) and $9.37B mandatory (set by permanent law).
 
 *Common mistake.* Assuming mandatory spending cannot change: Congress can change the laws behind it.
 
@@ -339,13 +339,13 @@ See also: [nominal-vs-real](#nominal-vs-real), [per-capita](#per-capita)
 ### Presentation account
 <a id="presentation-account"></a>
 
-An account OMB uses to present a group of accounts together; it has no USAspending.gov page.
+A consolidated account in OMB's database that stands for several Treasury accounts. In OMB's data the consolidated account carries the money, and the accounts it stands for do not appear separately; USAspending.gov lists those accounts separately and has no page for the consolidated code.
 
-*Why it matters.* Its amounts can overlap the accounts it presents.
+*Why it matters.* To find the spending on USAspending.gov, look up the separate accounts, not the consolidated code.
 
-*Example.* National Institutes of Health (075-9915) is one; it held $45.6B of budget authority in FY2025.
+*Example.* National Institutes of Health (075-9915) carries NIH's institutes in OMB's data, $45.6B of budget authority in FY2025; USAspending.gov lists each institute as its own account.
 
-*Common mistake.* Adding a presentation account to the accounts it presents.
+*Common mistake.* Adding USAspending.gov's separate accounts to the consolidated OMB figure, which already includes them.
 
 See also: [federal-account](#federal-account)
 

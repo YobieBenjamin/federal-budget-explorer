@@ -64,3 +64,11 @@ Military Retirement Fund payments, 097-0041: $22.59B in FY2025, $31.55B requeste
   cost types; they are populated from the real P-1 by the weekly build.
 - On the FY2027 data every exhibit is within 0.06% of OMB's budget authority for the accounts it covers.
 - 92 accounts have no Treasury agency code in OMB's file (inferred, shown with ≈).
+
+## THAAD in the program registry
+
+The registry total for THAAD adds MDA's development and test program elements 0603881C and 0604876C ("BMD
+Terminal Defense Segment", $287M and $25M in FY2025, $465M and $38M in FY2026, $0 in FY2027) to MDA's
+procurement line MD07 and the Army's lines 8046C20200 and 0605058A, which take over in FY2027. Totals: FY2025
+$1.27B, FY2026 $1.33B, FY2027 $12.5B (CRS R49023: $12.49B). The two MDA elements are to be confirmed against
+MDA's budget justification on the run with the real exhibits (listed in REVIEW.md).

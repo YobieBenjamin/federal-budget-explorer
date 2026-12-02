@@ -254,16 +254,22 @@ Rules in [`docs/COMPARE_METHOD.md`](docs/COMPARE_METHOD.md), Part 1 and Part 3; 
 - **What can be compared.** Accounts, defense lines (all budget activities of the line), registry programs, agency
   totals and function totals; 2 to 4 at a time. Offsetting-receipt accounts, allowances, presentation accounts
   and proposed accounts with no history are refused with the reason.
-- **One measure, one year.** Outlays in the latest actual year when every item has outlays; otherwise budget
-  authority (TOA for Pentagon lines) in the latest year all items share, the enacted year when a defense line is
-  included. The measure, year and unit (dollars, real dollars, % of total, % of GDP, per person, per household)
-  can be changed; units whose data is missing are disabled.
+- **One measure, one year.** Outlays when every item has outlays, otherwise budget authority (TOA for Pentagon
+  lines). The default year is the latest year that is *actual* for every item in both sources; enacted,
+  estimate and request years can be chosen and are labelled with their status everywhere. The unit (dollars,
+  real dollars, % of total, % of GDP, per person, per household) can be changed; units whose data is missing
+  are disabled.
+- **Programs without program-only figures.** When the program-activity figures that isolate a program inside
+  its account (Pell, Head Start, SNAP benefits) are not available, the item is named and compared as the
+  account ("Children and Families Services Programs (075-1536, which includes Head Start)") with an "account
+  total, not program-only" caveat; no sentence gives the program's own amount.
 - **Overlaps are refused.** A line inside its account, an account inside its agency or function, a program and
   its own components, two programs sharing a component, and an intragovernmental payment and the fund that
   receives it get no ratio, with the reason shown. Mixing gross items with net totals is flagged.
 - **Sentences.** Only the templates in `compare.js` are used (“A = N × B”, “A = P% of B”, “A ≈ D days of B”);
   each comes with automatic caveats (one-time vs recurring money, budget authority vs outlays, TOA, proposed vs
-  enacted, mandatory vs discretionary, net vs gross, different statuses) and its sources, and can be copied or
+  enacted, mandatory vs discretionary — permanent law, the P.L. 119-21 spend plan, or a proposal needing new
+  law — net vs gross, different statuses, account totals) and its sources, and can be copied or
   exported as CSV. The lint rejects judgment words (“only”, “just”, “massive”, …) in templates and glossary.
 - **Program registry.** `programs.json` lists each program's components by exact identifier (exhibit, account
   and line; Treasury account; agency; function) with what it excludes and a cross-check; every component is
@@ -374,6 +380,10 @@ Every build writes `REPORT.md` and `stats.json` and **fails** (nothing is publis
   (`editions.json`, edition folders, git history), and neither is this build. In CI the previously published
   files must also pass `gh attestation verify` (files listed in `results/ATTESTATION_BASELINE` are accepted by
   their exact SHA-256 once, for the first build after editions were introduced).
+- The budget year is at most the current fiscal year + 1, and OMB's file ends at the budget year + 4.
+- Defense lines with no OMB account total at most $100M and 0.1% of their exhibit in the request year (smaller ones are review
+  items), and no account-level gap of more than $1B between the Pentagon's lines and OMB appeared since the last
+  publish of the same budget year.
 - The glossary passes its lint (no literal dollar amounts in examples, no judgment words, all required terms).
 - Anchors: for the same budget year, the latest actual year's total outlays and budget authority are within 1%
   of the last published build, and OMB's source row count did not drop more than 2%; the actual year's outlays
@@ -400,8 +410,8 @@ Every build writes `REPORT.md` and `stats.json` and **fails** (nothing is publis
   shared between exhibits left out), which catches a mis-summed exhibit such as P-1 cost types counted twice.
 
 Warnings (published in the report and in the edition's `REVIEW.md`, not fatal): sources taken from a seed,
-cache or Internet Archive copy; missing exhibits; Treasury codes that had to be inferred; defense accounts with
-no OMB match; Pentagon lines and OMB accounts differing by more than 2%; program components not found or a
+cache or Internet Archive copy; missing exhibits; Treasury codes that had to be inferred; small defense accounts
+with no OMB match; Pentagon lines and OMB accounts differing by more than 2%; program components not found or a
 program total moving by more than half; derived sources that could not be fetched; glossary examples dropped;
 rename and intragovernmental candidates for curation.
 
