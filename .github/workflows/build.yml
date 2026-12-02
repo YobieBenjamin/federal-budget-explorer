@@ -1,13 +1,15 @@
-# Rebuilds the budget index weekly (and when the pipeline or seed files change) and publishes it to results/.
+# Rebuilds the budget index weekly (and when the pipeline or seed files change) and publishes it as an edition.
 # Two jobs: "build" runs untrusted downloads with a read-only token; only "publish" can write to the
-# repository and sign build-provenance attestations for the published files.
+# repository, sign build-provenance attestations for the published files and open the edition's review issue.
 # Actions are pinned to commit SHAs (the tag each SHA was resolved from is in the comment).
+# Never set BUDGET_FIRST_BUILD or BUDGET_DERIVED_FIXTURES here (tests/lint.py fails if this file does).
 name: Build budget index
 on:
   schedule: [{ cron: "23 10 * * 1" }]
   push:
     branches: [main]
-    paths: ["budget_pipeline.py", "requirements*.txt", "seed/**", "synonyms.json", "search.js", "tests/**", ".github/workflows/build.yml"]
+    paths: ["*.py", "*.js", "*.json", "requirements*.txt", "seed/**", "editions/**", "tests/**", "publish.sh", "run.sh",
+            "verify_previous.sh", ".github/workflows/build.yml"]
   workflow_dispatch: {}
 permissions: { contents: read }
 concurrency: { group: build, cancel-in-progress: false }
@@ -15,23 +17,30 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    permissions: { contents: read }
+    permissions: { contents: read, attestations: read }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
-        with: { persist-credentials: false }
+        with: { persist-credentials: false, fetch-depth: 0 }   # full history: the highest budget year ever published
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with: { python-version: "3.12" }
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with: { node-version: "20" }
+      - name: Verify the provenance of the previously published files (fails on any unattested change)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: ./verify_previous.sh
       - name: Install pinned, hash-checked dependencies
         run: python -m venv .venv && .venv/bin/pip install --require-hashes -r requirements-ci.txt
-      - name: Self-test (offline pipeline + search engine)
+      - name: Self-test (pipeline, lint, derived parsers, search and compare engines, current edition)
         run: ./run.sh --selftest
       - name: Build (self-validating; keeps the published defense lines if the Pentagon download fails)
         run: ./run.sh 2>&1 | tee build.log
         shell: bash
-      - name: Golden search queries on the new index
-        run: node tests/search.test.js output/index.json
+      - name: Search (structural tests block; the edition's content tests warn) and compare tests on the new index
+        run: |
+          BUDGET_SEARCH_REVIEW=output/SEARCH_REVIEW.md node tests/search.test.js output/index.json
+          node tests/compare.test.js output/index.json
+      - name: Fiscal-year rollover simulation (fake next-year OMB database; must publish with warnings)
+        run: .venv/bin/python tests/rollover.py --data data
       - name: Hand the build to the publish job
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
@@ -40,20 +49,27 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions: { contents: write, id-token: write, attestations: write }
+    permissions: { contents: write, id-token: write, attestations: write, issues: write }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4
         with: { name: build-output, path: dl }
-      - name: Publish (validated builds only)
+      - name: Publish the edition (validated builds only)
         run: BUDGET_OUTPUT_DIR=dl/output ./publish.sh
       - name: Attest build provenance of the published files
         uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be  # v2
         with:
           subject-path: |
-            results/index.json
-            results/budget_accounts.csv.gz
-            results/defense_lines.csv.gz
-            results/REPORT.md
-            results/stats.json
+            results/*.json
+            results/*.csv.gz
+            results/*.md
             results/SHA256SUMS
+            results/FY*/*
+      - name: Open or update the edition's review issue (one per edition)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          year="$(python3 -c 'import json; print(json.load(open("results/editions.json"))["current"])')"
+          title="Review FY${year} edition"
+          { cat "results/FY${year}/REVIEW.md"; if [[ -s dl/output/SEARCH_REVIEW.md ]]; then echo; echo "## search (from the build's tests)"; echo; cat dl/output/SEARCH_REVIEW.md; fi; } > review_body.md
+          num="$(gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title == \"${title}\") | .number" | head -n1)"
+          if [[ -n "$num" ]]; then gh issue edit "$num" --body-file review_body.md; else gh issue create --title "$title" --body-file review_body.md; fi

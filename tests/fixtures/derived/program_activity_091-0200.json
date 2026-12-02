@@ -1,0 +1,13 @@
+{
+ "results": [
+  {
+   "name": "Pell grants",
+   "obligated_amount": 30000000000
+  },
+  {
+   "name": "Federal Work-Study",
+   "obligated_amount": 1200000000
+  }
+ ],
+ "_fixture": "TEST FIXTURE (synthetic values)"
+}

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Tests for search.js.  node tests/search.test.js [index.json]
    1. unit tests on a small synthetic index (always)
-   2. golden queries (tests/golden.json) against a real index: the path given, else results/index.json.
+   2. structural tests (blocking) and the edition's content tests (warnings, tests/editions/FY<year>/golden_content.json)
+      against a real index: the path given, else results/index.json.
       Skipped with a notice when no index with the current schema exists. Exit code 1 on any failure. */
 "use strict";
 const fs = require("fs"), path = require("path");
@@ -50,25 +51,53 @@ ok("receipts never rank by size (FSMI receipt not first)", !top("medicare")[0].i
 ok("code search: 0573010 and 057-3010 find the account", top("0573010")[0].startsWith("057-3010") && top("057-3010")[0].startsWith("057-3010"));
 ok("nonsense returns nothing", E.search("xyzzy").length === 0);
 
-// ---- golden queries against the real index
-const idxPath = process.argv[2] || path.join(__dirname, "..", "results", "index.json");
+// ---- tests against a real index
+//   structural (block): hold for any edition — every code finds its own row first, every alias still finds something
+//   content (warn): the edition's golden queries, tests/editions/FY<year>/golden_content.json (names and
+//   rankings that a new budget year may legitimately change); --strict-content makes them blocking
+const args = process.argv.slice(2), strict = args.includes("--strict-content");
+const idxPath = args.find((a) => !a.startsWith("--")) || path.join(__dirname, "..", "results", "index.json");
 let REAL = null;
 try { REAL = JSON.parse(fs.readFileSync(idxPath, "utf8")); } catch (e) { /* none */ }
+const review = [];
 if (!REAL || REAL.schema !== 2) {
-  console.log(`\nGOLDEN QUERIES skipped: no schema-2 index at ${idxPath} (build one with ./run.sh, then: node tests/search.test.js output/index.json)`);
+  console.log(`\nREAL-INDEX TESTS skipped: no schema-2 index at ${idxPath} (build one with ./run.sh, then: node tests/search.test.js output/index.json)`);
 } else {
-  const G = JSON.parse(fs.readFileSync(path.join(__dirname, "golden.json"), "utf8")).queries;
-  const RE = S.createEngine(S.buildItems(REAL, syn.dod_orgs), syn);
-  console.log(`\nGOLDEN QUERIES (${G.length}) against ${idxPath}`);
-  for (const g of G) {
-    const res = RE.search(g.q), labels = res.slice(0, g.top).map((x) => label(x.it));
-    const miss = g.expect.filter((rx) => !labels.some((l) => new RegExp(rx).test(l)));
-    const bad = (g.none || []).filter((rx) => labels.some((l) => new RegExp(rx).test(l)));
-    const countOk = (g.min_results == null || res.length >= g.min_results) && (g.max_results == null || res.length <= g.max_results);
-    const pass = !miss.length && !bad.length && countOk;
-    if (!pass && g.soft) { warns++; console.log(`  [warn] "${g.q}" — missing ${JSON.stringify(miss)}; top: ${labels.join(" | ")}`); continue; }
-    ok(`"${g.q}" (${res.length} results)`, pass, `missing ${JSON.stringify(miss)} unwanted ${JSON.stringify(bad)} count ${res.length}; top: ${labels.join(" | ")}`);
+  const RI = S.buildItems(REAL, syn.dod_orgs), RE = S.createEngine(RI, syn);
+  console.log(`\nSTRUCTURAL TESTS against ${idxPath}`);
+  // every 37th linkable account and every 97th defense line: its own code finds it in the top 3
+  const accts = RI.filter((x) => x.kind === "acct" && x.linkable && x.type === "expenditure").filter((x, i) => i % 37 === 0);
+  const badA = accts.filter((x) => !RE.search(x.fa).slice(0, 3).some((h) => h.it.fa === x.fa));
+  ok(`account codes find their account (${accts.length} sampled)`, accts.length > 10 && !badA.length, badA.slice(0, 5).map(label).join("; "));
+  const lines = RI.filter((x) => x.kind === "dod" && /^\d{7}[A-Z]{1,3}$/.test(x.lineId)).filter((x, i) => i % 97 === 0);
+  const badL = lines.filter((x) => !RE.search(x.lineId).slice(0, 3).some((h) => h.it.lineId === x.lineId));
+  ok(`program elements find their line (${lines.length} sampled)`, lines.length > 3 && !badL.length, badL.slice(0, 5).map(label).join("; "));
+  ok("a query never returns duplicates", ["defense", "medicare", "army"].every((q) => { const r = RE.search(q); return new Set(r.map((h) => h.it.id)).size === r.length; }));
+  ok("results are ordered by quality", ["shipbuilding", "health"].every((q) => RE.search(q).every((h, i, a) => !i || a[i - 1].quality >= h.quality)));
+  ok("receipts are typed and never first for a word query", !["medicare", "social security"].some((q) => (RE.search(q)[0] || {}).it?.type === "receipt"));
+  // dead aliases (warn): an alias whose phrases find nothing in this edition
+  for (const [k, v] of Object.entries(syn.aliases || {})) {
+    if (k.startsWith("_")) continue;
+    if (!RE.search(k).length) { warns++; review.push(`alias "${k}" finds nothing in this edition (phrases: ${[].concat(v).join("; ")})`); console.log(`  [warn] dead alias "${k}"`); }
   }
+  const year = (REAL.omb || REAL.dod).budget, gp = path.join(__dirname, "editions", `FY${year}`, "golden_content.json");
+  if (!fs.existsSync(gp)) {
+    warns++; review.push(`no content tests for FY${year} (tests/editions/FY${year}/golden_content.json): copy the previous edition's and review it`);
+    console.log(`\nCONTENT TESTS: none for FY${year} (warning)`);
+  } else {
+    const G = JSON.parse(fs.readFileSync(gp, "utf8")).queries;
+    console.log(`\nCONTENT TESTS, FY${year} edition (${G.length}${strict ? ", strict" : ", warnings only"})`);
+    for (const g of G) {
+      const res = RE.search(g.q), labels = res.slice(0, g.top).map((x) => label(x.it));
+      const miss = g.expect.filter((rx) => !labels.some((l) => new RegExp(rx).test(l)));
+      const bad = (g.none || []).filter((rx) => labels.some((l) => new RegExp(rx).test(l)));
+      const countOk = (g.min_results == null || res.length >= g.min_results) && (g.max_results == null || res.length <= g.max_results);
+      const pass = !miss.length && !bad.length && countOk;
+      if (!pass && !strict) { warns++; review.push(`golden query "${g.q}": missing ${JSON.stringify(miss)} unwanted ${JSON.stringify(bad)}; top: ${labels.join(" | ")}`); console.log(`  [warn] "${g.q}" — missing ${JSON.stringify(miss)}; top: ${labels.join(" | ")}`); continue; }
+      ok(`"${g.q}" (${res.length} results)`, pass, `missing ${JSON.stringify(miss)} unwanted ${JSON.stringify(bad)} count ${res.length}; top: ${labels.join(" | ")}`);
+    }
+  }
+  if (process.env.BUDGET_SEARCH_REVIEW) fs.writeFileSync(process.env.BUDGET_SEARCH_REVIEW, review.map((x) => `- search: ${x}\n`).join(""));
 }
 console.log(fails ? `\nSEARCH TESTS FAILED (${fails})` : `\nSEARCH TESTS PASSED${warns ? ` (${warns} warnings)` : ""}`);
 process.exit(fails ? 1 : 0);

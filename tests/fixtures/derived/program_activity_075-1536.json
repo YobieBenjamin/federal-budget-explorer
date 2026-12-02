@@ -1,0 +1,13 @@
+{
+ "results": [
+  {
+   "name": "Head Start",
+   "obligated_amount": 12000000000
+  },
+  {
+   "name": "Child care",
+   "obligated_amount": 9000000000
+  }
+ ],
+ "_fixture": "TEST FIXTURE (synthetic values)"
+}

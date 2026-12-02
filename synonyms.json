@@ -1,5 +1,5 @@
 {
-  "_about": "Search aliases. Each key (an acronym or common name) ADDS the listed phrases to a search; the words typed are always searched too. Keys and phrases are matched after normalisation (lower case, punctuation removed, letters and digits split: 'F-35' = 'f 35'). Every phrase must match whole words. tests/golden.json checks the important ones against the real index.",
+  "_about": "Search aliases. Each key (an acronym or common name) ADDS the listed phrases to a search; the words typed are always searched too. Keys and phrases are matched after normalisation (lower case, punctuation removed, letters and digits split: 'F-35' = 'f 35'). Every phrase must match whole words. tests/editions/FY<year>/golden_content.json checks the important ones against each edition.",
   "aliases": {
     "icbm": [
       "ground based strategic deterrent",

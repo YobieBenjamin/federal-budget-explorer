@@ -1,0 +1,17 @@
+{
+ "results": [
+  {
+   "name": "Benefits",
+   "obligated_amount": 99000000000
+  },
+  {
+   "name": "State administrative expenses",
+   "obligated_amount": 6000000000
+  },
+  {
+   "name": "Employment and training",
+   "obligated_amount": 600000000
+  }
+ ],
+ "_fixture": "TEST FIXTURE (synthetic values)"
+}
