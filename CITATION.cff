@@ -12,3 +12,13 @@ repository-code: "https://github.com/YobieBenjamin/federal-budget-explorer"
 url: "https://yobiebenjamin.github.io/federal-budget-explorer/"
 license: MIT
 keywords: [federal budget, defense budget, USAspending, OMB, open data]
+preferred-citation:
+  type: data
+  title: "Federal Budget Explorer: U.S. federal budget database (accounts, agencies, Pentagon program lines)"
+  authors:
+    - family-names: Benjamin
+      given-names: Yobie
+  url: "https://yobiebenjamin.github.io/federal-budget-explorer/"
+  repository-code: "https://github.com/YobieBenjamin/federal-budget-explorer"
+  notes: "Built from the OMB Public Budget Database and the Department of Defense budget exhibits; cite the edition (budget year) and the date of the data shown on each page."
+

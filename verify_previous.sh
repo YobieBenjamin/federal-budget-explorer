@@ -26,5 +26,13 @@ while IFS= read -r f; do
   if [[ $use_baseline == 1 ]] && grep -qxF "$h  $f" "$baseline"; then base=$((base + 1)); echo "baseline: $f"; continue; fi
   echo "NOT VERIFIED: $f (no attestation from $repo, and not in $baseline with this SHA-256)" >&2; fail=1
 done < <(find results -type f ! -name README.md ! -name ATTESTATION_BASELINE | sort)
+# the generated pages: one attested manifest (findability-manifest.txt) lists the SHA-256 of every generated file
+if [[ -f findability-manifest.txt ]]; then
+  if gh attestation verify findability-manifest.txt --repo "$repo" --signer-workflow "$repo/.github/workflows/build.yml" \
+       --source-ref refs/heads/main --deny-self-hosted-runners >/dev/null 2>&1; then
+    if sha256sum --quiet -c findability-manifest.txt; then echo "generated pages: manifest attested, every file matches"
+    else echo "NOT VERIFIED: a generated page differs from findability-manifest.txt" >&2; fail=1; fi
+  else echo "NOT VERIFIED: findability-manifest.txt has no attestation from $repo" >&2; fail=1; fi
+fi
 echo "previous publish: $att file(s) with attestations, $base accepted from the baseline"
 exit $fail

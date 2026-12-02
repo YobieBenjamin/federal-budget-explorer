@@ -5,3 +5,5 @@ data/*
 output/
 __pycache__/
 .DS_Store
+findability-manifest.prev
+indexnow-urls.txt

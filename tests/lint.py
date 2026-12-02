@@ -41,7 +41,10 @@ else:
 # 3. fiscal years typed into code or README prose
 YEAR = re.compile(r"\bFY ?20[2-9]\d\b|(?<![\d.\-/])20[2-9]\d(?![\d])")
 for f in ("app.js", "index.html", "compare.js", "search.js"):
-    for n, line in enumerate((ROOT / f).read_text().splitlines(), 1):
+    src = (ROOT / f).read_text()
+    # the generated head block of index.html (findability_pages.py) carries the data's dates by design
+    src = re.sub(r"<!-- GENERATED: head.*?<!-- END GENERATED: head -->", "", src, flags=re.S)
+    for n, line in enumerate(src.splitlines(), 1):
         if YEAR.search(re.sub(r"\b20\d\d reconciliation act,? \(?P\.L\. \d+-\d+\)?", "", line)):   # a law's name, not a fiscal year
             problems.append(f"{f}:{n}: fiscal year typed into the code (derive it from the index): {line.strip()[:100]}")
 readme = (ROOT / "README.md").read_text()
@@ -51,6 +54,13 @@ if not gen.search(readme):
 for n, line in enumerate(gen.sub("", readme).splitlines(), 1):
     if re.search(r"\bFY ?20[2-9]\d\b", line):
         problems.append(f"README.md (outside the generated block): fiscal year in prose, move it to editions/FY<year>/NOTES.md: {line.strip()[:100]}")
+
+# 3b. the findability page templates (findability_pages.py) carry no judgment words
+import findability_pages  # noqa: E402
+for key, text in findability_pages.TEMPLATES.items():
+    bad = [w for w in banned if re.search(rf"(?<![-\w]){re.escape(w)}(?![-\w])", re.sub(r"\{\w+\}", " ", text).lower())]
+    if bad:
+        problems.append(f"findability_pages.py template {key}: judgment word(s) {bad}")
 
 # 4. program registry
 R = json.loads((ROOT / "programs.json").read_text())

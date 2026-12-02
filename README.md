@@ -35,13 +35,14 @@ came from where one exists; check figures there before relying on them. See
 4. [How it works](#how-it-works)
 5. [Editions and the fiscal-year rollover](#editions-and-the-fiscal-year-rollover)
 6. [Compare, programs and the glossary](#compare-programs-and-the-glossary)
-7. [The index: every field](#the-index-every-field)
-8. [The CSV downloads: every column](#the-csv-downloads-every-column)
-9. [Validation and data-integrity checks](#validation-and-data-integrity-checks)
-10. [Running it yourself](#running-it-yourself)
-11. [Known problems, limitations and risks](#known-problems-limitations-and-risks)
-12. [Security](#security)
-13. [Licence and citation](#licence-and-citation)
+7. [Search engines and AI assistants: static pages and JSON](#search-engines-and-ai-assistants-static-pages-and-json)
+8. [The index: every field](#the-index-every-field)
+9. [The CSV downloads: every column](#the-csv-downloads-every-column)
+10. [Validation and data-integrity checks](#validation-and-data-integrity-checks)
+11. [Running it yourself](#running-it-yourself)
+12. [Known problems, limitations and risks](#known-problems-limitations-and-risks)
+13. [Security](#security)
+14. [Licence and citation](#licence-and-citation)
 
 ---
 
@@ -278,6 +279,55 @@ Rules in [`docs/COMPARE_METHOD.md`](docs/COMPARE_METHOD.md), Part 1 and Part 3; 
 - **Glossary.** `glossary.json` has the definition, why it matters, the common mistake and an example for each
   term; examples are tokens filled from the edition's data at build time (an example whose data is missing is
   dropped with a warning), and the lint rejects literal dollar amounts in them. `GLOSSARY.md` is generated.
+
+## Search engines and AI assistants: static pages and JSON
+
+The interactive app is a JavaScript page, which crawlers and AI assistants read poorly. So every publish also
+generates, from the validated edition, a static layer that needs no JavaScript ([`findability_pages.py`](findability_pages.py),
+renderer in [`findability.py`](findability.py)); nothing in it is written by hand:
+
+| pages | URL | JSON |
+|---|---|---|
+| hub with key figures | `budget/` | `api/index.json` |
+| account (money since FY2015; receipts and allowances excluded) | `budget/account/<federal-account>/` | `api/account/<federal-account>.json` |
+| agency (net totals and all its accounts) | `budget/agency/<agency>/` | `api/agency/<agency>.json` |
+| budget function and subfunction | `budget/function/<code>/`, `budget/subfunction/<code>/` | `api/function/<code>.json`, `api/subfunction/<code>.json` |
+| registry program | `budget/program/<id>/` | `api/program/<id>.json` |
+| Pentagon program line with money (budget activities grouped) | `budget/defense/<exhibit>/<account>-<line>/` | `api/defense/<exhibit>/<account>-<line>.json` |
+| glossary term, how to read a budget number | `budget/glossary/<id>/`, `budget/how-to-read/` | `api/glossary/<id>.json` |
+| edition | `budget/edition/fy<year>/` | `api/edition/fy<year>.json` |
+
+Each page has one H1, a summary sentence from neutral templates (the lint rejects judgment words), a figures
+table with measure, year and status, an inline SVG chart, sources, related pages, the date of the data, a citation
+line and a deep link into the app. The head carries a unique title and description, a canonical URL, Open Graph
+and Twitter tags with one generated share image, and JSON-LD: `BreadcrumbList` everywhere and schema.org
+`Dataset` on the data pages and the app's home (creator, licence, CSV/JSON distributions, temporal and spatial
+coverage, measured variables, the official sources it is based on, date modified, citation) for Google Dataset
+Search. JSON-LD is data, not script, so the strict Content-Security-Policy is unchanged; the static pages have
+no script at all.
+
+Crawl files: `sitemap.xml` (an index of sitemaps of at most 50,000 URLs, `lastmod` = date of the data),
+`robots.txt` (every crawler allowed, AI crawlers named), `llms.txt` and `llms-full.txt` (what the database is, key
+figures of the current edition, how to cite, URL patterns), `CITATION.cff` (GitHub's "Cite this repository").
+`findability-manifest.txt` lists the SHA-256 of every generated file; the publish job signs it with the other
+published files, and the next build checks every generated file against it.
+
+- **Base URL.** One place: `base_url` in [`site.config.json`](site.config.json). For a custom domain, set it
+  there; canonical URLs, sitemaps and llms.txt follow, and a `CNAME` file is written, on the next build.
+- **IndexNow.** After a successful publish the workflow sends the URLs of changed pages to `api.indexnow.org`
+  (Bing, and through it DuckDuckGo, Yandex and others). The key is public by design (`<key>.txt`). A failed ping
+  only warns.
+- **Google and Bing.** The owner's public verification tokens are in `site.config.json`: the generator writes
+  `google4b4aac9a83330270.html` and `BingSiteAuth.xml` at the site root and the `google-site-verification` and
+  `msvalidate.01` meta tags on the home page (copies of the two files are committed, so they are served before the
+  first generated publish; a test checks that they match). Once they are live, click Verify in Google Search
+  Console (URL-prefix property for the base URL) and in Bing Webmaster Tools, then submit `sitemap.xml` in both.
+- **Host root.** Crawlers read `robots.txt` and `llms.txt` at the root of the host. On a GitHub Pages project
+  site the host root belongs to the owner's `<user>.github.io` repository: everything is allowed there by
+  default, and the sitemap is submitted directly. With a custom domain the generated files are at the root.
+
+Run locally: `python3 findability_pages.py` (writes into this folder), `python3 findability.py check .`,
+`python3 tests/findability_test.py` (scratch copy; part of `./run.sh --selftest`).
 
 ## The index: every field
 

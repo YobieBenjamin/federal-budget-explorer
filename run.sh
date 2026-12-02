@@ -21,6 +21,7 @@ if [[ ! -x .venv/bin/python ]]; then python3 -m venv .venv; fi
 if [[ $SELFTEST == 1 ]]; then
   .venv/bin/python tests/lint.py
   .venv/bin/python tests/derived_test.py
+  .venv/bin/python tests/findability_test.py
   if command -v node >/dev/null 2>&1; then
     # the published edition's content tests block here (its numbers must not change); on another index they only warn
     if [[ -n "${BUDGET_GOLDEN_INDEX:-}" ]]; then T=("$BUDGET_GOLDEN_INDEX"); else T=(results/index.json --strict-content); fi
