@@ -86,6 +86,9 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.reattest_sha != '' && github.actor == github.repository_owner }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # the owner adds a required reviewer to this environment (Settings → Environments → owner-reattest), so the job
+    # waits for an explicit approval even when dispatched; see SECURITY.md
+    environment: owner-reattest
     permissions: { contents: read, id-token: write, attestations: write }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4

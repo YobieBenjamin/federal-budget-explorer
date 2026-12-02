@@ -1377,13 +1377,15 @@ OMB_PROJECTION_YEARS = 4       # OMB's database runs to the budget year + 4 (FY2
 
 
 def unmapped_and_gaps(live, fa_omb, idx, prev, dod_year):
-    """Size (request year) of the defense lines that map to no OMB account, and account-level DoD-vs-OMB gaps over $1B that the
+    """Size (largest of the three years) of the defense lines that map to no OMB account, and account-level DoD-vs-OMB gaps over $1B that the
     previous publish of the same budget year did not have. A small unmapped account is a review item; money of
     this size moving out of the crosswalk, or a large new gap, is a data problem and fails the build."""
     if not live:
         return {"dod_unmapped_lines_usd": 0, "dod_unmapped_max_exhibit_share": 0.0, "dod_new_gaps_over_1b": ""}
     unm = [l for l in live if not l["memo"] and l["federal_account"] not in fa_omb and l["federal_account"] not in DOD_FA_EXCEPTIONS]
-    size = lambda l: abs(l["split"][2][0] or 0)  # noqa: E731   (request year, as the exhibit totals and tie-outs)
+    # largest of the three years: OMB keeps every account's history, so money in a past year that maps to no OMB
+    # account is an attribution error, not a new account
+    size = lambda l: max(abs(l["split"][j][0] or 0) for j in range(3))  # noqa: E731
     by_ex = defaultdict(float)
     for l in live:
         if not l["memo"]:
@@ -1442,7 +1444,7 @@ def validate(stats, selftest=False):
             stats.get("highest_year_ok", True),
         "budget year is at most the current fiscal year + 1, and OMB's last year column is the budget year + 4":
             stats.get("budget_year_ok", True),
-        "defense lines with no OMB account total at most $100M and 0.1% of their exhibit in the request year (smaller ones are review items)":
+        "defense lines with no OMB account total at most $100M and 0.1% of their exhibit in each of the three years (smaller ones are review items)":
             stats.get("dod_unmapped_lines_usd", 0) <= UNMAPPED_MAX_USD and stats.get("dod_unmapped_max_exhibit_share", 0) <= 0.001,
         "no new account-level DoD-vs-OMB gap over $1B since the last publish of the same budget year":
             not stats.get("dod_new_gaps_over_1b"),
@@ -2104,8 +2106,10 @@ def selftest():
     small = unmapped_and_gaps([L("057-3010", 900_000_000), L("057-5555", 50_000)], fa_ok, {}, None, 2027)     # $50M of $900B
     big = unmapped_and_gaps([L("057-3010", 900_000_000), L("057-5555", 5_000_000)], fa_ok, {}, None, 2027)    # $5B
     share = unmapped_and_gaps([L("057-3010", 9_000_000), L("057-5555", 50_000)], fa_ok, {}, None, 2027)       # $50M of $9B
-    tests["unmapped defense lines: $50M of $900B is a review item; $5B, or more than 0.1% of the exhibit, fails"] = \
-        lim(small) and not lim(big) and not lim(share)
+    prior = {"memo": "", "federal_account": "057-5555", "exhibit": "P-1", "split": [[240_000, 240_000, 0, None], [240_000, 240_000, 0, None], [0, 0, 0, None]]}
+    past = unmapped_and_gaps([L("057-3010", 900_000_000), prior], fa_ok, {}, None, 2027)                      # $240M in past years only
+    tests["unmapped defense lines: $50M of $900B is a review item; $5B, more than 0.1% of the exhibit, or $240M in past years only, fails"] = \
+        lim(small) and not lim(big) and not lim(share) and not lim(past)
     gap = {"reconciliation": {"dod_vs_omb": [{"federal_account": "057-3010", "difference": -5_000_000}]}}
     prev_same = {"dod": {"budget": 2027}, "reconciliation": {"dod_vs_omb": []}}
     prev_had = {"dod": {"budget": 2027}, "reconciliation": {"dod_vs_omb": gap["reconciliation"]["dod_vs_omb"]}}
