@@ -1,0 +1,12 @@
+{
+ "definition": "By law, Social Security's trust funds and the Postal Service are off-budget; everything else is on-budget. The total federal budget includes both.",
+ "example": "FY2025 outlays: on-budget $5.58T, off-budget $1.43T.",
+ "id": "on-off-budget",
+ "mistake": "Quoting an on-budget total as total federal spending.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/on-off-budget/",
+ "see_also": [
+  "trust-fund"
+ ],
+ "term": "On-budget / off-budget",
+ "why": "Some totals quoted in the news leave out the off-budget part."
+}

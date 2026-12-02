@@ -1,0 +1,209 @@
+{
+ "account_type": "expenditure",
+ "agency": "International Assistance Programs",
+ "bea_category": "Discretionary|Mandatory",
+ "bureau": "Overseas Private Investment Corporation",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "071-4184",
+ "name": "Overseas Private Investment Corporation Noncredit Account",
+ "omb_account_code": "4184",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/071-4184/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "151 International development and humanitarian assistance",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": -95000000,
+   "budget_authority_mandatory": 0,
+   "outlays": -55000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": -255000000,
+   "budget_authority_mandatory": -3000000,
+   "outlays": -262000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": -268000000,
+   "budget_authority_mandatory": 0,
+   "outlays": -259000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": -287000000,
+   "budget_authority_mandatory": 0,
+   "outlays": -270000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": -229000000,
+   "budget_authority_mandatory": 8000000,
+   "outlays": -136000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": -201000000,
+   "budget_authority_mandatory": 4000000,
+   "outlays": -267000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": -153000000,
+   "budget_authority_mandatory": 1000000,
+   "outlays": -277000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": -185000000,
+   "budget_authority_mandatory": 14000000,
+   "outlays": -240000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": -208000000,
+   "budget_authority_mandatory": 0,
+   "outlays": -246000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": -59000000,
+   "budget_authority_mandatory": 126000000,
+   "outlays": -223000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": -60000000,
+   "budget_authority_mandatory": 127000000,
+   "outlays": -218000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": -49000000,
+   "budget_authority_mandatory": 122000000,
+   "outlays": -179000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": -58000000,
+   "budget_authority_mandatory": 140000000,
+   "outlays": -194000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": -58000000,
+   "budget_authority_mandatory": 117000000,
+   "outlays": -168000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": -65000000,
+   "budget_authority_mandatory": 97000000,
+   "outlays": -167000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": -63000000,
+   "budget_authority_mandatory": 107000000,
+   "outlays": -157000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": -58000000,
+   "budget_authority_mandatory": 53000000,
+   "outlays": -107000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": -62000000,
+   "budget_authority_mandatory": 0,
+   "outlays": -118000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": -68000000,
+   "budget_authority_mandatory": 69000000,
+   "outlays": -132000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": -66000000,
+   "budget_authority_mandatory": 66000000,
+   "outlays": -97000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": -6000000,
+   "budget_authority_mandatory": -6000000,
+   "outlays": -119000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 0,
+   "budget_authority_mandatory": 0,
+   "outlays": 1000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 0,
+   "budget_authority_mandatory": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 0,
+   "budget_authority_mandatory": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 0,
+   "budget_authority_mandatory": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 0,
+   "budget_authority_mandatory": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 0,
+   "budget_authority_mandatory": 0,
+   "outlays": 0,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 0,
+   "budget_authority_mandatory": 0,
+   "outlays": 0,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 0,
+   "budget_authority_mandatory": 0,
+   "outlays": 0,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 0,
+   "budget_authority_mandatory": 0,
+   "outlays": 0,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 0,
+   "budget_authority_mandatory": 0,
+   "outlays": 0,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 0,
+   "budget_authority_mandatory": 0,
+   "outlays": 0,
+   "status": "projection"
+  }
+ }
+}

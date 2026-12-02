@@ -1,0 +1,40 @@
+{
+ "account": "1105N",
+ "account_title": "Military Personnel, Marine Corps",
+ "account_title_exhibit": "Military Personnel, Marine Corps",
+ "budget_activities": [
+  "Pay and allowances of enlisted personnel"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1105",
+ "line_id": "080",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1105n-080/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Basic Allowance for Housing",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 2049105000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 2049105000
+  },
+  "2026": {
+   "discretionary": 2096045000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 296000000,
+   "status": "enacted",
+   "total": 2392045000
+  },
+  "2027": {
+   "discretionary": 2268702000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2268702000
+  }
+ }
+}

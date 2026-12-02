@@ -1,0 +1,40 @@
+{
+ "account": "3410F",
+ "account_title": "Operation and Maintenance, Space Force",
+ "account_title_exhibit": "Operation and Maintenance, Space Force",
+ "budget_activities": [
+  "OPERATING FORCES"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "057-3410",
+ "line_id": "013W",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/3410f-013w/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Contractor Logistics and System Support",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1337074000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1337074000
+  },
+  "2026": {
+   "discretionary": 1480242000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 1480242000
+  },
+  "2027": {
+   "discretionary": 2096381000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2096381000
+  }
+ }
+}

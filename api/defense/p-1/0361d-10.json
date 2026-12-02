@@ -1,0 +1,40 @@
+{
+ "account": "0361D",
+ "account_title": "Defense Production Act Program Account",
+ "account_title_exhibit": "Defense Production Act Program Account",
+ "budget_activities": [
+  "DIRECT LOAN SUBSIDY"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "097-0361",
+ "line_id": "10",
+ "organization": "OSD",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/0361d-10/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Direct Loan Subsidy",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 3983000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 3983000
+  },
+  "2026": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 0
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "definition": "Money the government collects from the public or from its own accounts that is recorded as negative spending, not as revenue.",
+ "example": "Premiums Collected for the Aged, FSMI Fund (075-800450) recorded −$133B in FY2025.",
+ "id": "offsetting-receipts",
+ "mistake": "Leaving offsetting receipts out of a total.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/offsetting-receipts/",
+ "see_also": [
+  "gross-vs-net",
+  "receipt-account"
+ ],
+ "term": "Offsetting receipts",
+ "why": "Totals are net of these receipts; leaving them out makes spending look larger than the official total."
+}

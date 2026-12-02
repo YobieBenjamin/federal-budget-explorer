@@ -1,0 +1,40 @@
+{
+ "account": "2080A",
+ "account_title": "Operation and Maintenance, Army Reserve",
+ "account_title_exhibit": "Operation and Maintenance, Army Reserve",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "021-2080",
+ "line_id": "113",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/2080a-113/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Echelons Above Brigade",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 705376000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 705376000
+  },
+  "2026": {
+   "discretionary": 694375000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 694375000
+  },
+  "2027": {
+   "discretionary": 674766000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 674766000
+  }
+ }
+}

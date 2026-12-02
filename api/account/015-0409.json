@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Justice",
+ "bea_category": "Discretionary",
+ "bureau": "State, Local, and Tribal Justice Assistance",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "015-0409",
+ "name": "Violence against Women Prevention and Prosecution Programs",
+ "omb_account_code": "0409",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0409/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "754 Criminal justice assistance",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 370000000,
+   "outlays": 40000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 382000000,
+   "outlays": 233000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 382000000,
+   "outlays": 370000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 383000000,
+   "outlays": 384000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 385000000,
+   "outlays": 367000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 613000000,
+   "outlays": 332000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 408000000,
+   "outlays": 395000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 407000000,
+   "outlays": 452000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 398000000,
+   "outlays": 405000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 376000000,
+   "outlays": 404000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 402000000,
+   "outlays": 396000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 411000000,
+   "outlays": 407000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 460000000,
+   "outlays": 393000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 469000000,
+   "outlays": 414000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 473000000,
+   "outlays": 424000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 485000000,
+   "outlays": 459000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 500000000,
+   "outlays": 445000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 511000000,
+   "outlays": 409000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 557000000,
+   "outlays": 433000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 682000000,
+   "outlays": 477000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 705000000,
+   "outlays": 512000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 675000000,
+   "outlays": 598000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 680000000,
+   "outlays": 729000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 517000000,
+   "outlays": 745000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 537000000,
+   "outlays": 724000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 537000000,
+   "outlays": 598000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 537000000,
+   "outlays": 562000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 537000000,
+   "outlays": 537000000,
+   "status": "projection"
+  }
+ }
+}

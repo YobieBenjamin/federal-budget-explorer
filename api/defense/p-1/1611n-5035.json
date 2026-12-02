@@ -1,0 +1,40 @@
+{
+ "account": "1611N",
+ "account_title": "Shipbuilding and Conversion, Navy",
+ "account_title_exhibit": "Shipbuilding and Conversion, Navy",
+ "budget_activities": [
+  "Auxiliaries, craft, and prior-year program costs"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1611",
+ "line_id": "5035",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1611n-5035/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Towing, Salvage, and Rescue Ship (ATS)",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 82587000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 82587000
+  },
+  "2026": {
+   "discretionary": 141500000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 500000000,
+   "status": "enacted",
+   "total": 641500000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

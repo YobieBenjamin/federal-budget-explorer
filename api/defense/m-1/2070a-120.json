@@ -1,0 +1,40 @@
+{
+ "account": "2070A",
+ "account_title": "Reserve Personnel, Army",
+ "account_title_exhibit": "Reserve Personnel, Army",
+ "budget_activities": [
+  "Reserve component training and support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "021-2070",
+ "line_id": "120",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/2070a-120/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Health Profession Scholarship",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 83729000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 83729000
+  },
+  "2026": {
+   "discretionary": 78617000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 78617000
+  },
+  "2027": {
+   "discretionary": 84372000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 84372000
+  }
+ }
+}

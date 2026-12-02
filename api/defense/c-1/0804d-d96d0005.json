@@ -1,0 +1,40 @@
+{
+ "account": "0804D",
+ "account_title": "North Atlantic Treaty Organization Security Investment Program",
+ "account_title_exhibit": "North Atlantic Treaty Organization Security Investment Program",
+ "budget_activities": [
+  "NATO infrastructure"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "097-0804",
+ "line_id": "D96D0005",
+ "organization": "DEFW",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/0804d-d96d0005/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Nato Security Investment Program — Nato Security Investment Program — Worldwide Unspecified",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": 604270000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 604270000
+  }
+ }
+}

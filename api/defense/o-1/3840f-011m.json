@@ -1,0 +1,40 @@
+{
+ "account": "3840F",
+ "account_title": "Operation and Maintenance, Air National Guard",
+ "account_title_exhibit": "Operation and Maintenance, Air National Guard",
+ "budget_activities": [
+  "Operating Forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "057-3840",
+ "line_id": "011M",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/3840f-011m/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Depot Purchase Equipment Maintenance",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 900498000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 900498000
+  },
+  "2026": {
+   "discretionary": 1003171000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 28275000,
+   "status": "enacted",
+   "total": 1031446000
+  },
+  "2027": {
+   "discretionary": 1210460000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1210460000
+  }
+ }
+}

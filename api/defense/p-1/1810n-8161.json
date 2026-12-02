@@ -1,0 +1,40 @@
+{
+ "account": "1810N",
+ "account_title": "Other Procurement, Navy",
+ "account_title_exhibit": "Other Procurement, Navy",
+ "budget_activities": [
+  "Personnel and command support equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1810",
+ "line_id": "8161",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1810n-8161/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Enterprise Information Technology",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 42026000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 42026000
+  },
+  "2026": {
+   "discretionary": 42363000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 42363000
+  },
+  "2027": {
+   "discretionary": 40490000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 40490000
+  }
+ }
+}

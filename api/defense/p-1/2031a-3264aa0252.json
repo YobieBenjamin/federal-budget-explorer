@@ -1,0 +1,40 @@
+{
+ "account": "2031A",
+ "account_title": "Aircraft Procurement, Army",
+ "account_title_exhibit": "Aircraft Procurement, Army",
+ "budget_activities": [
+  "Modification of aircraft"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2031",
+ "line_id": "3264AA0252",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2031a-3264aa0252/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "CH-47 Cargo Helicopter Mods (MYP)",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 38925000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 38925000
+  },
+  "2026": {
+   "discretionary": 17709000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 17709000
+  },
+  "2027": {
+   "discretionary": 108408000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 108408000
+  }
+ }
+}

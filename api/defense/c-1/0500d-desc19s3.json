@@ -1,0 +1,40 @@
+{
+ "account": "0500D",
+ "account_title": "Military Construction, Defense-wide",
+ "account_title_exhibit": "Military Construction, Defense-Wide",
+ "budget_activities": [
+  "Major construction"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "097-0500",
+ "line_id": "DESC19S3",
+ "organization": "DLA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/0500d-desc19s3/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Vehicle Fueling Facility — Ramstein AB — Germany",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 20500000
+  }
+ }
+}

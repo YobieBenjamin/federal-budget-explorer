@@ -1,0 +1,40 @@
+{
+ "account": "0350D",
+ "account_title": "National Guard and Reserve Equipment",
+ "account_title_exhibit": "National Guard and Reserve Equipment",
+ "budget_activities": [
+  "Reserve equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "097-0350",
+ "line_id": "013005",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/0350d-013005/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Misc Equipment - Army Reserve",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 131750000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 131750000
+  },
+  "2026": {
+   "discretionary": 115000000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 115000000
+  },
+  "2027": {
+   "discretionary": 155000000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 155000000
+  }
+ }
+}

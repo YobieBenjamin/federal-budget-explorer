@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Health and Human Services",
+ "bea_category": "Mandatory",
+ "bureau": "Centers for Medicare and Medicaid Services",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "075-0580",
+ "name": "Payments to Health Care Trust Funds",
+ "omb_account_code": "0580",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0580/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "571 Medicare",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 78213000000,
+   "outlays": 75071000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 75382000000,
+   "outlays": 75447000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 93467000000,
+   "outlays": 90450000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 89905000000,
+   "outlays": 89860000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 106411000000,
+   "outlays": 104306000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 126638000000,
+   "outlays": 124938000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 201386000000,
+   "outlays": 173728000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 199309000000,
+   "outlays": 190743000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 205321000000,
+   "outlays": 193008000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 213023000000,
+   "outlays": 209270000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 230497000000,
+   "outlays": 228878000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 245971000000,
+   "outlays": 242274000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 250944000000,
+   "outlays": 231367000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 249300000000,
+   "outlays": 242406000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 273772000000,
+   "outlays": 265637000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 288636000000,
+   "outlays": 284814000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 333197000000,
+   "outlays": 319732000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 338236000000,
+   "outlays": 332900000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 352289000000,
+   "outlays": 343981000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 402347000000,
+   "outlays": 358880000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 438608000000,
+   "outlays": 388523000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 481369000000,
+   "outlays": 439673000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 530954000000,
+   "outlays": 469024000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 593014000000,
+   "outlays": 480201000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 548372000000,
+   "outlays": 519482000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 630205000000,
+   "outlays": 592025000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 700497000000,
+   "outlays": 700325000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 739340000000,
+   "outlays": 739340000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 775852000000,
+   "outlays": 775852000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 870070000000,
+   "outlays": 870070000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 914362000000,
+   "outlays": 914362000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 982239000000,
+   "outlays": 982239000000,
+   "status": "projection"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "2065A",
+ "account_title": "Operation and Maintenance, Army National Guard",
+ "account_title_exhibit": "Operation and Maintenance, Army National Guard",
+ "budget_activities": [
+  "Administration and service-wide activities"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "021-2065",
+ "line_id": "434",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/2065a-434/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Other Personnel Support",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 285112000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 285112000
+  },
+  "2026": {
+   "discretionary": 261622000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 261622000
+  },
+  "2027": {
+   "discretionary": 239142000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 239142000
+  }
+ }
+}

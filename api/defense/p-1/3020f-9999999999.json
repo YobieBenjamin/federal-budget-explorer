@@ -1,0 +1,40 @@
+{
+ "account": "3020F",
+ "account_title": "Missile Procurement, Air Force",
+ "account_title_exhibit": "Missile Procurement, Air Force",
+ "budget_activities": [
+  ""
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3020",
+ "line_id": "9999999999",
+ "organization": "Department of Defense",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3020f-9999999999/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Classified Programs",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 687204000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 687204000
+  },
+  "2026": {
+   "discretionary": 638275000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 638275000
+  },
+  "2027": {
+   "discretionary": 622814000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 622814000
+  }
+ }
+}

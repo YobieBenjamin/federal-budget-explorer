@@ -1,0 +1,40 @@
+{
+ "account": "0400D",
+ "account_title": "Research, Development, Test and Evaluation, Defense-wide",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Defense-Wide",
+ "budget_activities": [
+  "Management support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "097-0400",
+ "line_id": "0804768J",
+ "organization": "TJS",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/0400d-0804768j/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "COCOM Exercise Engagement and Training Transformation (CE2T2) - non-MHA",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 128160000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 128160000
+  },
+  "2026": {
+   "discretionary": 98303000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 98303000
+  },
+  "2027": {
+   "discretionary": 90424000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 90424000
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "account": "0400D",
+ "account_title": "Research, Development, Test and Evaluation, Defense-wide",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Defense-Wide",
+ "budget_activities": [
+  "Management support",
+  "System development and demonstration"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "097-0400",
+ "line_id": "0604122D8Z",
+ "organization": "OSD",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/0400d-0604122d8z/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "JADC2 Development and Experimentation Activities",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 413203000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 413203000
+  },
+  "2026": {
+   "discretionary": 293597000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 275000000,
+   "status": "enacted",
+   "total": 568597000
+  },
+  "2027": {
+   "discretionary": 2109895000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2109895000
+  }
+ }
+}

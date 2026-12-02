@@ -1,0 +1,40 @@
+{
+ "account": "3020F",
+ "account_title": "Missile Procurement, Air Force",
+ "account_title_exhibit": "Missile Procurement, Air Force",
+ "budget_activities": [
+  "Modification of inservice missiles"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3020",
+ "line_id": "MALCBG",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3020f-malcbg/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Air Launch Cruise Missile (ALCM)",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 34019000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 34019000
+  },
+  "2026": {
+   "discretionary": 41393000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 41393000
+  },
+  "2027": {
+   "discretionary": 30407000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 30407000
+  }
+ }
+}

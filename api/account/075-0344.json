@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Health and Human Services",
+ "bea_category": "Discretionary",
+ "bureau": "Indian Health Service",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "075-0344",
+ "name": "Contract Support Costs",
+ "omb_account_code": "0344",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0344/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "551 Health care services",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 670000000,
+   "outlays": 630000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 712000000,
+   "outlays": 716000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 763000000,
+   "outlays": 754000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 799000000,
+   "outlays": 830000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 909000000,
+   "outlays": 839000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 1182000000,
+   "outlays": 1033000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 837000000,
+   "outlays": 960000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 900000000,
+   "outlays": 1080000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 962000000,
+   "outlays": 1036000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 1151000000,
+   "outlays": 1243000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 1708000000,
+   "outlays": 1082000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 1958000000,
+   "outlays": 1838000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 1958000000,
+   "outlays": 1958000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 1958000000,
+   "outlays": 1958000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 1958000000,
+   "outlays": 1958000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 1958000000,
+   "outlays": 1958000000,
+   "status": "projection"
+  }
+ }
+}

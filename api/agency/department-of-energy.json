@@ -1,0 +1,482 @@
+{
+ "accounts": [
+  {
+   "federal_account": "089-0240",
+   "name": "Weapons Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0240/"
+  },
+  {
+   "federal_account": "089-0222",
+   "name": "Science",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0222/"
+  },
+  {
+   "federal_account": "089-0251",
+   "name": "Defense Environmental Cleanup",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0251/"
+  },
+  {
+   "federal_account": "089-0321",
+   "name": "Energy Efficiency and Renewable Energy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0321/"
+  },
+  {
+   "federal_account": "089-0309",
+   "name": "Defense Nuclear Nonproliferation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0309/"
+  },
+  {
+   "federal_account": "089-0314",
+   "name": "Naval Reactors",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0314/"
+  },
+  {
+   "federal_account": "089-0233",
+   "name": "SPR Petroleum Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0233/"
+  },
+  {
+   "federal_account": "089-0319",
+   "name": "Nuclear Energy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0319/"
+  },
+  {
+   "federal_account": "089-0243",
+   "name": "Other Defense Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0243/"
+  },
+  {
+   "federal_account": "089-0213",
+   "name": "Fossil Energy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0213/"
+  },
+  {
+   "federal_account": "089-5231",
+   "name": "Uranium Enrichment Decontamination and Decommissioning Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-5231/"
+  },
+  {
+   "federal_account": "089-4045",
+   "name": "Bonneville Power Administration Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-4045/"
+  },
+  {
+   "federal_account": "089-2297",
+   "name": "Office of Clean Energy Demonstrations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2297/"
+  },
+  {
+   "federal_account": "089-0318",
+   "name": "Electricity",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0318/"
+  },
+  {
+   "federal_account": "089-0313",
+   "name": "Federal Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0313/"
+  },
+  {
+   "federal_account": "089-0337",
+   "name": "Advanced Research Projects Agency--Energy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0337/"
+  },
+  {
+   "federal_account": "089-0315",
+   "name": "Non-defense Environmental Cleanup",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0315/"
+  },
+  {
+   "federal_account": "089-0228",
+   "name": "Departmental Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0228/"
+  },
+  {
+   "federal_account": "089-2250",
+   "name": "Cybersecurity, Energy Security, and Emergency Response",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2250/"
+  },
+  {
+   "federal_account": "089-0218",
+   "name": "Strategic Petroleum Reserve",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0218/"
+  },
+  {
+   "federal_account": "089-5068",
+   "name": "Construction, Rehabilitation, Operation and Maintenance, Western Area Power Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-5068/"
+  },
+  {
+   "federal_account": "089-0208",
+   "name": "Title 17 Innovative Technology Loan Guarantee Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0208/"
+  },
+  {
+   "federal_account": "089-5615",
+   "name": "Energy Security and Infrastructure Modernization Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-5615/"
+  },
+  {
+   "federal_account": "089-0216",
+   "name": "Energy Information Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0216/"
+  },
+  {
+   "federal_account": "089-0236",
+   "name": "Office of the Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0236/"
+  },
+  {
+   "federal_account": "089-0322",
+   "name": "Advanced Technology Vehicles Manufacturing Loan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0322/"
+  },
+  {
+   "federal_account": "089-0342",
+   "name": "Office of Indian Energy Policy and Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0342/"
+  },
+  {
+   "federal_account": "089-2305",
+   "name": "Energy Projects",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2305/"
+  },
+  {
+   "federal_account": "089-0346",
+   "name": "Technology Commercialization",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0346/"
+  },
+  {
+   "federal_account": "089-2301",
+   "name": "Grid Deployment",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2301/"
+  },
+  {
+   "federal_account": "089-4180",
+   "name": "Isotope Production and Distribution Program Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-4180/"
+  },
+  {
+   "federal_account": "089-5227",
+   "name": "Nuclear Waste Disposal",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-5227/"
+  },
+  {
+   "federal_account": "089-0360",
+   "name": "Defense Production Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0360/"
+  },
+  {
+   "federal_account": "089-2304",
+   "name": "Environmental Reviews",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2304/"
+  },
+  {
+   "federal_account": "089-0212",
+   "name": "Federal Energy Regulatory Commission",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0212/"
+  },
+  {
+   "federal_account": "089-0219",
+   "name": "Naval Petroleum and Oil Shale Reserves",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0219/"
+  },
+  {
+   "federal_account": "089-4452",
+   "name": "Colorado River Basins Power Marketing Fund, Western Area Power Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-4452/"
+  },
+  {
+   "federal_account": "089-4563",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-4563/"
+  },
+  {
+   "federal_account": "089-0303",
+   "name": "Operation and Maintenance, Southwestern Power Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0303/"
+  },
+  {
+   "federal_account": "089-0350",
+   "name": "Tribal Energy Loan Guarantee Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0350/"
+  },
+  {
+   "federal_account": "089-5369",
+   "name": "Northeast Home Heating Oil Reserve",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-5369/"
+  },
+  {
+   "federal_account": "089-5105",
+   "name": "Payments to States under Federal Power Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-5105/"
+  },
+  {
+   "federal_account": "089-5178",
+   "name": "Falcon and Amistad Operating and Maintenance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-5178/"
+  },
+  {
+   "federal_account": "089-2298",
+   "name": "National Energy Technology Laboratory Research and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2298/"
+  },
+  {
+   "federal_account": "089-4404",
+   "name": "Western Area Power Administration, Borrowing Authority, Recovery Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-4404/"
+  },
+  {
+   "federal_account": "089-2300",
+   "name": "Carbon Dioxide Transportation Infrastructure Finance and Innovation Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2300/"
+  },
+  {
+   "federal_account": "089-4397",
+   "name": "American Energy Independence Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-4397/"
+  },
+  {
+   "federal_account": "089-0302",
+   "name": "Operation and Maintenance, Southeastern Power Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0302/"
+  },
+  {
+   "federal_account": "089-4380",
+   "name": "Transmission Facilitation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-4380/"
+  },
+  {
+   "federal_account": "089-0244",
+   "name": "Defense Nuclear Waste Disposal",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0244/"
+  },
+  {
+   "federal_account": "089-0224",
+   "name": "Energy Supply and Conservation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0224/"
+  },
+  {
+   "federal_account": "089-0235",
+   "name": "Clean Coal Technology",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0235/"
+  },
+  {
+   "federal_account": "089-0336",
+   "name": "Energy Transformation Acceleration Fund, Recovery Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0336/"
+  },
+  {
+   "federal_account": "089-2306",
+   "name": "Strategy and Technology Roadmaps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2306/"
+  },
+  {
+   "federal_account": "089-2308",
+   "name": "Fusion",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2308/"
+  },
+  {
+   "federal_account": "089-2309",
+   "name": "Artificial Intelligence and Quantum",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2309/"
+  },
+  {
+   "federal_account": "089-2310",
+   "name": "Baseload Power",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2310/"
+  },
+  {
+   "federal_account": "089-2311",
+   "name": "Critical Minerals and Energy Innovation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2311/"
+  },
+  {
+   "federal_account": "089-2312",
+   "name": "Hydrocarbons and Geothermal Energy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-2312/"
+  },
+  {
+   "federal_account": "089-5428",
+   "name": "Elk Hills School Lands Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-5428/"
+  },
+  {
+   "federal_account": "089-5523",
+   "name": "Ultra-deepwater and Unconventional Natural Gas and Other Petroleum Research Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-5523/"
+  },
+  {
+   "federal_account": "089-5530",
+   "name": "Uranium Sales and Remediation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-5530/"
+  }
+ ],
+ "agency": "Department of Energy",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-energy/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 15291000000,
+   "outlays": 14971000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 17666000000,
+   "outlays": 16319000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 18447000000,
+   "outlays": 17669000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 20552000000,
+   "outlays": 19379000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 21988000000,
+   "outlays": 19892000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 21093000000,
+   "outlays": 21271000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 21085000000,
+   "outlays": 19649000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 21686000000,
+   "outlays": 20116000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 22739000000,
+   "outlays": 21400000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 68557000000,
+   "outlays": 23683000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 23026000000,
+   "outlays": 30778000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 22648000000,
+   "outlays": 31371000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 22721000000,
+   "outlays": 32484000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 21221000000,
+   "outlays": 24731000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 22174000000,
+   "outlays": 23638000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 25393000000,
+   "outlays": 25427000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 27335000000,
+   "outlays": 25862000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 27501000000,
+   "outlays": 25800000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 31454000000,
+   "outlays": 26482000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 32295000000,
+   "outlays": 28941000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 35891000000,
+   "outlays": 32047000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 36626000000,
+   "outlays": 33702000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 91689000000,
+   "outlays": 22442000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 48631000000,
+   "outlays": 34419000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 57937000000,
+   "outlays": 49312000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 51725000000,
+   "outlays": 52292000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 56443000000,
+   "outlays": 59641000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 34698000000,
+   "outlays": 64782000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 51216000000,
+   "outlays": 63131000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 52182000000,
+   "outlays": 62655000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 52924000000,
+   "outlays": 60030000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 53853000000,
+   "outlays": 58637000000,
+   "status": "projection"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "0360D",
+ "account_title": "Defense Production Act Purchases",
+ "account_title_exhibit": "Defense Production Act Purchases",
+ "budget_activities": [
+  "Defense Production Act Purchases"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "097-0360",
+ "line_id": "TITLE3",
+ "organization": "OSD",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/0360d-title3/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Defense Production Act Purchases",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 495829000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 495829000
+  },
+  "2026": {
+   "discretionary": 321923000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 1000000000,
+   "status": "enacted",
+   "total": 1321923000
+  },
+  "2027": {
+   "discretionary": 477287000,
+   "mandatory_or_reconciliation": 29954138000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 30431425000
+  }
+ }
+}

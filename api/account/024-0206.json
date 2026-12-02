@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Office of Personnel Management",
+ "bea_category": "Mandatory",
+ "bureau": "Office of Personnel Management",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "024-0206",
+ "name": "Government Payment for Annuitants, Employees Health Benefits",
+ "omb_account_code": "0206",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/024-0206/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "551 Health care services",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 5049000000,
+   "outlays": 5003000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 5530000000,
+   "outlays": 5417000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 6071000000,
+   "outlays": 6015000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 6674000000,
+   "outlays": 6604000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 7326000000,
+   "outlays": 7242000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 7889000000,
+   "outlays": 7823000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 8360000000,
+   "outlays": 8339000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 8581000000,
+   "outlays": 8558000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 8734000000,
+   "outlays": 8711000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 9114000000,
+   "outlays": 9062000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 9642000000,
+   "outlays": 9515000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 10260000000,
+   "outlays": 10156000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 10683000000,
+   "outlays": 10759000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 10964000000,
+   "outlays": 10931000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 11359000000,
+   "outlays": 11282000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 11695000000,
+   "outlays": 11632000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 12195000000,
+   "outlays": 12117000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 12654000000,
+   "outlays": 12616000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 12904000000,
+   "outlays": 12849000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 13131000000,
+   "outlays": 13110000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 13186000000,
+   "outlays": 13140000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 13595000000,
+   "outlays": 13523000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 13835000000,
+   "outlays": 13785000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 14495000000,
+   "outlays": 14448000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 15101000000,
+   "outlays": 15031000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 16750000000,
+   "outlays": 16199000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 17540000000,
+   "outlays": 17417000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 18677000000,
+   "outlays": 18590000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 19653000000,
+   "outlays": 19571000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 20603000000,
+   "outlays": 20521000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 21583000000,
+   "outlays": 21497000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 22642000000,
+   "outlays": 22548000000,
+   "status": "projection"
+  }
+ }
+}

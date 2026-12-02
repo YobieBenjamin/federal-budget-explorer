@@ -1,0 +1,40 @@
+{
+ "account": "1507N",
+ "account_title": "Weapons Procurement, Navy",
+ "account_title_exhibit": "Weapons Procurement, Navy",
+ "budget_activities": [
+  "Other weapons"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1507",
+ "line_id": "4205",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1507n-4205/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "CIWS Mods",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 5118000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 5118000
+  },
+  "2026": {
+   "discretionary": 8122000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 8122000
+  },
+  "2027": {
+   "discretionary": 7939000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 7939000
+  }
+ }
+}

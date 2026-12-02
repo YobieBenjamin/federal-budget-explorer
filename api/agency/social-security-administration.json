@@ -1,0 +1,227 @@
+{
+ "accounts": [
+  {
+   "federal_account": "028-8006",
+   "name": "Federal Old-age and Survivors Insurance Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-8006/"
+  },
+  {
+   "federal_account": "028-8007",
+   "name": "Federal Disability Insurance Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-8007/"
+  },
+  {
+   "federal_account": "028-0406",
+   "name": "Supplemental Security Income Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-0406/"
+  },
+  {
+   "federal_account": "028-0404",
+   "name": "Payments to Social Security Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-0404/"
+  },
+  {
+   "federal_account": "028-8704",
+   "name": "Limitation on Administrative Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-8704/"
+  },
+  {
+   "federal_account": "028-5419",
+   "name": "State Supplemental Fees",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-5419/"
+  },
+  {
+   "federal_account": "028-0400",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-0400/"
+  },
+  {
+   "federal_account": "028-0401",
+   "name": "Special Benefits for Certain World War II Veterans",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-0401/"
+  },
+  {
+   "federal_account": "028-0415",
+   "name": "Administrative Costs, The Medicare Improvements for Patients and Providers Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-0415/"
+  },
+  {
+   "federal_account": "028-0417",
+   "name": "Administrative Expenses, Recovery Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-0417/"
+  },
+  {
+   "federal_account": "028-0419",
+   "name": "Payment to Limitation on Administrative Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-0419/"
+  }
+ ],
+ "agency": "Social Security Administration",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/social-security-administration/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 443882000000,
+   "outlays": 441290000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 471929000000,
+   "outlays": 461264000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 491864000000,
+   "outlays": 487826000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 509436000000,
+   "outlays": 507733000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 531638000000,
+   "outlays": 530208000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 569907000000,
+   "outlays": 561335000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 589519000000,
+   "outlays": 585743000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 626290000000,
+   "outlays": 621763000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 660326000000,
+   "outlays": 657799000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 733205000000,
+   "outlays": 727549000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 754106000000,
+   "outlays": 754178000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 784535000000,
+   "outlays": 784194000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 826000000000,
+   "outlays": 821144000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 869589000000,
+   "outlays": 867391000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 912164000000,
+   "outlays": 905771000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 950407000000,
+   "outlays": 944122000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 982952000000,
+   "outlays": 976785000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 1001502000000,
+   "outlays": 1000813000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 1040151000000,
+   "outlays": 1039902000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 1104984000000,
+   "outlays": 1101831000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 1157946000000,
+   "outlays": 1153915000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 1195102000000,
+   "outlays": 1192454000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 1296773000000,
+   "outlays": 1282054000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 1434006000000,
+   "outlays": 1416327000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 1530251000000,
+   "outlays": 1519732000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 1656997000000,
+   "outlays": 1646513000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 1753823000000,
+   "outlays": 1745811000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 1850893000000,
+   "outlays": 1842413000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 1950954000000,
+   "outlays": 1943126000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 2035928000000,
+   "outlays": 2028069000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 2137869000000,
+   "outlays": 2129824000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 2239707000000,
+   "outlays": 2231105000000,
+   "status": "projection"
+  }
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "General Services Administration",
+ "bea_category": "Mandatory",
+ "bureau": "General Activities",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "047-5381",
+ "name": "Acquisition Workforce Training Fund",
+ "omb_account_code": "5381",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-5381/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "804 General property and records management",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 5000000,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 17000000,
+   "outlays": 4000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 8000000,
+   "outlays": 9000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 10000000,
+   "outlays": 11000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 11000000,
+   "outlays": 9000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 11000000,
+   "outlays": 11000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 8000000,
+   "outlays": 8000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 9000000,
+   "outlays": 6000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 11000000,
+   "outlays": 6000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 8000000,
+   "outlays": 7000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 9000000,
+   "outlays": 9000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 10000000,
+   "outlays": 11000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 8000000,
+   "outlays": 8000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 9000000,
+   "outlays": 13000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 9000000,
+   "outlays": 8000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 14000000,
+   "outlays": 8000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 11000000,
+   "outlays": 10000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 10000000,
+   "outlays": 10000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 20000000,
+   "outlays": 12000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 0,
+   "outlays": 11000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 35000000,
+   "outlays": 15000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 23000000,
+   "outlays": 17000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 17000000,
+   "outlays": 21000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 17000000,
+   "outlays": 19000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 17000000,
+   "outlays": 17000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 17000000,
+   "outlays": 17000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 17000000,
+   "outlays": 17000000,
+   "status": "projection"
+  }
+ }
+}

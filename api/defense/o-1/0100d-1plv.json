@@ -1,0 +1,40 @@
+{
+ "account": "0100D",
+ "account_title": "Operation and Maintenance, Defense-wide",
+ "account_title_exhibit": "Operation and Maintenance, Defense-Wide",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0100",
+ "line_id": "1PLV",
+ "organization": "SOCOM",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0100d-1plv/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Special Operations Command Operational Support",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1434368000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1434368000
+  },
+  "2026": {
+   "discretionary": 1449942000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 196603000,
+   "status": "enacted",
+   "total": 1646545000
+  },
+  "2027": {
+   "discretionary": 1796851000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1796851000
+  }
+ }
+}

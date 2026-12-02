@@ -1,0 +1,40 @@
+{
+ "account": "1109N",
+ "account_title": "Procurement, Marine Corps",
+ "account_title_exhibit": "Procurement, Marine Corps",
+ "budget_activities": [
+  "Guided missiles and equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1109",
+ "line_id": "3006",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1109n-3006/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Ground Based Air Defense",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 411151000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 411151000
+  },
+  "2026": {
+   "discretionary": 620220000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 620220000
+  },
+  "2027": {
+   "discretionary": 1274446000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1274446000
+  }
+ }
+}

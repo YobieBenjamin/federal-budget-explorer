@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Defense--Military Programs",
+ "bea_category": "Discretionary",
+ "bureau": "Military Construction",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "021-2085",
+ "name": "Military Construction, Army National Guard",
+ "omb_account_code": "2085",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2085/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "051 Department of Defense-Military",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 230000000,
+   "outlays": 138000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 285000000,
+   "outlays": 155000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 401000000,
+   "outlays": 216000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 241000000,
+   "outlays": 273000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 312000000,
+   "outlays": 320000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 447000000,
+   "outlays": 364000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 1102000000,
+   "outlays": 442000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 471000000,
+   "outlays": 505000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 562000000,
+   "outlays": 648000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 932000000,
+   "outlays": 666000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 549000000,
+   "outlays": 664000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 872000000,
+   "outlays": 638000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 774000000,
+   "outlays": 644000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 598000000,
+   "outlays": 706000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 315000000,
+   "outlays": 616000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 134000000,
+   "outlays": 500000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 249000000,
+   "outlays": 328000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 312000000,
+   "outlays": 280000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 853000000,
+   "outlays": 235000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 245000000,
+   "outlays": 271000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 432000000,
+   "outlays": 351000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 399000000,
+   "outlays": 238000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 505000000,
+   "outlays": 234000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 599000000,
+   "outlays": 298000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 687000000,
+   "outlays": 516000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 419000000,
+   "outlays": 581000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 289000000,
+   "outlays": 489000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 359000000,
+   "outlays": 434000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 261000000,
+   "outlays": 459000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 315000000,
+   "outlays": 403000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 289000000,
+   "outlays": 387000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 266000000,
+   "outlays": 308000000,
+   "status": "projection"
+  }
+ }
+}

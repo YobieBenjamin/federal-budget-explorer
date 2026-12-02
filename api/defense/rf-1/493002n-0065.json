@@ -1,0 +1,40 @@
+{
+ "account": "493002N",
+ "account_title": "Working Capital Fund, Defense Commissary Agency",
+ "account_title_exhibit": "Working Capital Fund, Navy",
+ "budget_activities": [
+  "Research and Development Activities"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "RF-1",
+ "federal_account": "097-4930",
+ "line_id": "0065",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/rf-1/493002n-0065/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Naval Surface Warfare Centers",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 30000000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "actual",
+   "total": 30000000
+  },
+  "2026": {
+   "discretionary": 381600000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": 381600000
+  },
+  "2027": {
+   "discretionary": 266212000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 266212000
+  }
+ }
+}

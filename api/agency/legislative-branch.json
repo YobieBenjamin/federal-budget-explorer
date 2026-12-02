@@ -1,0 +1,567 @@
+{
+ "accounts": [
+  {
+   "federal_account": "000-0400",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0400/"
+  },
+  {
+   "federal_account": "005-0107",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/005-0107/"
+  },
+  {
+   "federal_account": "003-0101",
+   "name": "Salaries and Expenses, Library of Congress",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/003-0101/"
+  },
+  {
+   "federal_account": "002-0477",
+   "name": "Salaries",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/002-0477/"
+  },
+  {
+   "federal_account": "000-0130",
+   "name": "Senators' Official Personnel and Office Expense Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0130/"
+  },
+  {
+   "federal_account": "000-0110",
+   "name": "Salaries, Officers and Employees",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0110/"
+  },
+  {
+   "federal_account": "002-0476",
+   "name": "General Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/002-0476/"
+  },
+  {
+   "federal_account": "001-0171",
+   "name": "Capitol Police Buildings, Grounds, and Security",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-0171/"
+  },
+  {
+   "federal_account": "000-0127",
+   "name": "Sergeant at Arms and Doorkeeper of the Senate",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0127/"
+  },
+  {
+   "federal_account": "000-0128",
+   "name": "Inquiries and Investigations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0128/"
+  },
+  {
+   "federal_account": "001-0100",
+   "name": "Capitol Construction and Operations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-0100/"
+  },
+  {
+   "federal_account": "001-0127",
+   "name": "House Office Buildings",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-0127/"
+  },
+  {
+   "federal_account": "003-0127",
+   "name": "Congressional Research Service, Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/003-0127/"
+  },
+  {
+   "federal_account": "001-0123",
+   "name": "Senate Office Buildings",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-0123/"
+  },
+  {
+   "federal_account": "001-0133",
+   "name": "Capitol Power Plant",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-0133/"
+  },
+  {
+   "federal_account": "000-0200",
+   "name": "Compensation of Members and Related Administrative Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0200/"
+  },
+  {
+   "federal_account": "001-0155",
+   "name": "Library Buildings and Grounds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-0155/"
+  },
+  {
+   "federal_account": "008-0100",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/008-0100/"
+  },
+  {
+   "federal_account": "004-4505",
+   "name": "Government Publishing Office Business Operations Revolving Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/004-4505/"
+  },
+  {
+   "federal_account": "023-0100",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/023-0100/"
+  },
+  {
+   "federal_account": "004-0203",
+   "name": "Congressional Publishing",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/004-0203/"
+  },
+  {
+   "federal_account": "003-0141",
+   "name": "National Library Service For The Blind And Print Disabled",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/003-0141/"
+  },
+  {
+   "federal_account": "003-0102",
+   "name": "Copyright Office, Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/003-0102/"
+  },
+  {
+   "federal_account": "001-0105",
+   "name": "Capitol Building",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-0105/"
+  },
+  {
+   "federal_account": "003-9971",
+   "name": "Gift and Trust Fund Accounts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/003-9971/"
+  },
+  {
+   "federal_account": "004-0201",
+   "name": "Public Information Programs of the Superintendent of Documents, Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/004-0201/"
+  },
+  {
+   "federal_account": "000-0123",
+   "name": "Miscellaneous Items",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0123/"
+  },
+  {
+   "federal_account": "001-0161",
+   "name": "Capitol Visitor Center",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-0161/"
+  },
+  {
+   "federal_account": "009-0200",
+   "name": "Botanic Garden",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/009-0200/"
+  },
+  {
+   "federal_account": "000-0100",
+   "name": "Compensation of Members, Senate",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0100/"
+  },
+  {
+   "federal_account": "000-0126",
+   "name": "Secretary of the Senate",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0126/"
+  },
+  {
+   "federal_account": "001-0108",
+   "name": "Capitol Grounds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-0108/"
+  },
+  {
+   "federal_account": "048-2780",
+   "name": "United States Semiquincentennial Commission",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/048-2780/"
+  },
+  {
+   "federal_account": "000-0460",
+   "name": "Joint Committee on Taxation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0460/"
+  },
+  {
+   "federal_account": "000-0488",
+   "name": "Congressional Use of Foreign Currency, House of Representatives",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0488/"
+  },
+  {
+   "federal_account": "001-4518",
+   "name": "Judiciary Office Building Development and Operations Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-4518/"
+  },
+  {
+   "federal_account": "000-0188",
+   "name": "Congressional Use of Foreign Currency, Senate",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0188/"
+  },
+  {
+   "federal_account": "002-0478",
+   "name": "United States Capitol Police Mutual Aid Reimbursements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/002-0478/"
+  },
+  {
+   "federal_account": "009-1801",
+   "name": "Medicaid and CHIP Payment and Access Commission",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/009-1801/"
+  },
+  {
+   "federal_account": "000-0185",
+   "name": "Office of the Legislative Counsel of the Senate",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0185/"
+  },
+  {
+   "federal_account": "003-4543",
+   "name": "Fedlink Program and Federal Research Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/003-4543/"
+  },
+  {
+   "federal_account": "009-0145",
+   "name": "Payment to the International Leadership Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/009-0145/"
+  },
+  {
+   "federal_account": "009-1600",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/009-1600/"
+  },
+  {
+   "federal_account": "000-0425",
+   "name": "Office of the Attending Physician",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0425/"
+  },
+  {
+   "federal_account": "009-8148",
+   "name": "International Leadership Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/009-8148/"
+  },
+  {
+   "federal_account": "001-4296",
+   "name": "Capitol Visitor Center Revolving Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-4296/"
+  },
+  {
+   "federal_account": "000-0181",
+   "name": "Joint Economic Committee",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0181/"
+  },
+  {
+   "federal_account": "048-2973",
+   "name": "United States-China Economic and Security Review Commission",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/048-2973/"
+  },
+  {
+   "federal_account": "048-2975",
+   "name": "United States Commission on International Religious Freedom",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/048-2975/"
+  },
+  {
+   "federal_account": "000-0186",
+   "name": "Joint Congressional Committee on Inaugural Ceremonies of 2025",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0186/"
+  },
+  {
+   "federal_account": "000-0175",
+   "name": "Sergeant at Arms Business Continuity and Disaster Recovery Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0175/"
+  },
+  {
+   "federal_account": "009-0110",
+   "name": "Commission on Security and Cooperation in Europe: Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/009-0110/"
+  },
+  {
+   "federal_account": "095-2930",
+   "name": "Congressional Executive Commission on the People's Republic of China",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-2930/"
+  },
+  {
+   "federal_account": "009-8275",
+   "name": "John C. Stennis Center for Public Service Training and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/009-8275/"
+  },
+  {
+   "federal_account": "003-0103",
+   "name": "Library of Congress National Collection Stewardship Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/003-0103/"
+  },
+  {
+   "federal_account": "000-0171",
+   "name": "Office of Senate Legal Counsel",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0171/"
+  },
+  {
+   "federal_account": "000-9911",
+   "name": "Senate Items",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-9911/"
+  },
+  {
+   "federal_account": "000-0190",
+   "name": "Office of Congressional Accessibility Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0190/"
+  },
+  {
+   "federal_account": "001-1833",
+   "name": "House Historic Buildings Revitalization Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-1833/"
+  },
+  {
+   "federal_account": "003-5175",
+   "name": "Payments to Copyright Owners",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/003-5175/"
+  },
+  {
+   "federal_account": "023-8115",
+   "name": "Tax Court Judges Survivors Annuity Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/023-8115/"
+  },
+  {
+   "federal_account": "048-1550",
+   "name": "Medicare Payment Advisory Commission",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/048-1550/"
+  },
+  {
+   "federal_account": "000-9931",
+   "name": "House Revolving Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-9931/"
+  },
+  {
+   "federal_account": "000-5509",
+   "name": "Senate Preservation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-5509/"
+  },
+  {
+   "federal_account": "023-5633",
+   "name": "U.S. Tax Court Fees",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/023-5633/"
+  },
+  {
+   "federal_account": "009-8300",
+   "name": "U.S. Capitol Preservation Commission",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/009-8300/"
+  },
+  {
+   "federal_account": "000-0176",
+   "name": "Sergeant at Arms Fellowships Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-0176/"
+  },
+  {
+   "federal_account": "009-1450",
+   "name": "Awards and Settlements Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/009-1450/"
+  },
+  {
+   "federal_account": "001-0137",
+   "name": "House Office Buildings Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/001-0137/"
+  },
+  {
+   "federal_account": "095-2851",
+   "name": "Salaries and Expenses, House Democracy Partnership",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-2851/"
+  },
+  {
+   "federal_account": "048-2989",
+   "name": "Dwight D. Eisenhower Memorial Commission",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/048-2989/"
+  },
+  {
+   "federal_account": "048-2990",
+   "name": "Capital Construction, Dwight D. Eisenhower Memorial Commission",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/048-2990/"
+  },
+  {
+   "federal_account": "048-2997",
+   "name": "Commission on the State of U.S. Olympics and Paralympics",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/048-2997/"
+  },
+  {
+   "federal_account": "048-5549",
+   "name": "Dwight D. Eisenhower Memorial Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/048-5549/"
+  },
+  {
+   "federal_account": "048-5589",
+   "name": "World War I Centennial Commission",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/048-5589/"
+  },
+  {
+   "federal_account": "009-9911",
+   "name": "Other Legislative Branch Boards and Commissions",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/009-9911/"
+  },
+  {
+   "federal_account": "000-9932",
+   "name": "Senate Revolving Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/000-9932/"
+  },
+  {
+   "federal_account": "003-4325",
+   "name": "Cooperative Acquisitions Program Revolving Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/003-4325/"
+  },
+  {
+   "federal_account": "003-4346",
+   "name": "Gift Shop, Decimal Classification, Photo Duplication, and Related Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/003-4346/"
+  }
+ ],
+ "agency": "Legislative Branch",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/legislative-branch/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 2800000000,
+   "outlays": 2871000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 3149000000,
+   "outlays": 2959000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 3613000000,
+   "outlays": 3187000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 3830000000,
+   "outlays": 3396000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 3937000000,
+   "outlays": 3890000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 4036000000,
+   "outlays": 3984000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 4219000000,
+   "outlays": 4101000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 4286000000,
+   "outlays": 4294000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 4447000000,
+   "outlays": 4408000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 4977000000,
+   "outlays": 4704000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 4893000000,
+   "outlays": 5839000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 4737000000,
+   "outlays": 4582000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 4542000000,
+   "outlays": 4440000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 4258000000,
+   "outlays": 4316000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 4462000000,
+   "outlays": 4164000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 4506000000,
+   "outlays": 4321000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 4570000000,
+   "outlays": 4347000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 4687000000,
+   "outlays": 4500000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 4981000000,
+   "outlays": 4675000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 5061000000,
+   "outlays": 4961000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 5376000000,
+   "outlays": 5369000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 6062000000,
+   "outlays": 5271000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 6315000000,
+   "outlays": 5750000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 7155000000,
+   "outlays": 6512000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 7020000000,
+   "outlays": 6829000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 7024000000,
+   "outlays": 7233000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 7477000000,
+   "outlays": 8499000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 8763000000,
+   "outlays": 7908000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 8126000000,
+   "outlays": 8120000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 8123000000,
+   "outlays": 8202000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 8119000000,
+   "outlays": 8205000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 8118000000,
+   "outlays": 8152000000,
+   "status": "projection"
+  }
+ }
+}

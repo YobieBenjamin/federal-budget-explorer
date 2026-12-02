@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Office of Personnel Management",
+ "bea_category": "Mandatory",
+ "bureau": "Office of Personnel Management",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "024-0200",
+ "name": "Payment to Civil Service Retirement and Disability Fund",
+ "omb_account_code": "0200",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/024-0200/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "805 Central personnel management",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 21557000000,
+   "outlays": 21557000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 21639000000,
+   "outlays": 21639000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 22108000000,
+   "outlays": 22108000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 21878000000,
+   "outlays": 21878000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 25921000000,
+   "outlays": 25921000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 25618000000,
+   "outlays": 25618000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 28151000000,
+   "outlays": 28151000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 30996000000,
+   "outlays": 30996000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 30938000000,
+   "outlays": 30938000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 31422000000,
+   "outlays": 31422000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 33176000000,
+   "outlays": 33176000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 31281000000,
+   "outlays": 31281000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 33023000000,
+   "outlays": 33023000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 32995000000,
+   "outlays": 32995000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 34988000000,
+   "outlays": 34988000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 36115000000,
+   "outlays": 36115000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 36664000000,
+   "outlays": 36664000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 40636000000,
+   "outlays": 40636000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 42856000000,
+   "outlays": 42856000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 43644000000,
+   "outlays": 43644000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 45837000000,
+   "outlays": 45837000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 45975000000,
+   "outlays": 45975000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 46380000000,
+   "outlays": 46380000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 49889000000,
+   "outlays": 49889000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 53255000000,
+   "outlays": 53255000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 51630000000,
+   "outlays": 51630000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 53524000000,
+   "outlays": 53524000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 53924000000,
+   "outlays": 53924000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 54224000000,
+   "outlays": 54224000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 54424000000,
+   "outlays": 54424000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 54524000000,
+   "outlays": 54524000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 54524000000,
+   "outlays": 54524000000,
+   "status": "projection"
+  }
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Energy",
+ "bea_category": "Discretionary",
+ "bureau": "National Nuclear Security Administration",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "089-0314",
+ "name": "Naval Reactors",
+ "omb_account_code": "0314",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/089-0314/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "053 Atomic energy defense activities",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 689000000,
+   "outlays": 683000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 688000000,
+   "outlays": 694000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 702000000,
+   "outlays": 690000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 762000000,
+   "outlays": 727000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 801000000,
+   "outlays": 750000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 782000000,
+   "outlays": 835000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 782000000,
+   "outlays": 816000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 775000000,
+   "outlays": 792000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 828000000,
+   "outlays": 819000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 945000000,
+   "outlays": 928000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 973000000,
+   "outlays": 931000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 1080000000,
+   "outlays": 1027000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 994000000,
+   "outlays": 1018000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 1102000000,
+   "outlays": 1049000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 1234000000,
+   "outlays": 1112000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 1375000000,
+   "outlays": 1299000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 1345000000,
+   "outlays": 1267000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 1534000000,
+   "outlays": 1365000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 1703000000,
+   "outlays": 1487000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 1559000000,
+   "outlays": 1482000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 1593000000,
+   "outlays": 1469000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 1819000000,
+   "outlays": 1464000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 1981000000,
+   "outlays": 1569000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 1853000000,
+   "outlays": 1869000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 1853000000,
+   "outlays": 1973000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 2037000000,
+   "outlays": 1943000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 2394000000,
+   "outlays": 2122000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 2446000000,
+   "outlays": 2254000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 2498000000,
+   "outlays": 2354000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 2550000000,
+   "outlays": 2481000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 2601000000,
+   "outlays": 2547000000,
+   "status": "projection"
+  }
+ }
+}

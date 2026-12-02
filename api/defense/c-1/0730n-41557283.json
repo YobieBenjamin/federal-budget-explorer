@@ -1,0 +1,40 @@
+{
+ "account": "0730N",
+ "account_title": "Family Housing Construction, Navy and Marine Corps",
+ "account_title_exhibit": "Family Housing Construction, Navy and Marine Corps",
+ "budget_activities": [
+  "New Construction"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "017-0730",
+ "line_id": "41557283",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/0730n-41557283/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "CTC: Replace Andersen Housing PH V (74 UNITS) — Joint Region Marianas — Guam",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 25876000
+  }
+ }
+}

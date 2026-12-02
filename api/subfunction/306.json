@@ -1,0 +1,171 @@
+{
+ "basis": "net",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "name": "Other natural resources",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/subfunction/306/",
+ "subfunction": "306",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 3397000000,
+   "outlays": 3228000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 4067000000,
+   "outlays": 3373000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 4401000000,
+   "outlays": 3722000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 4505000000,
+   "outlays": 3392000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 4853000000,
+   "outlays": 3948000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 5158000000,
+   "outlays": 4976000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 5382000000,
+   "outlays": 5575000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 5619000000,
+   "outlays": 5605000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 5758000000,
+   "outlays": 5741000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 7071000000,
+   "outlays": 5872000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 6629000000,
+   "outlays": 6470000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 6186000000,
+   "outlays": 6794000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 6392000000,
+   "outlays": 6787000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 6989000000,
+   "outlays": 6617000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 6877000000,
+   "outlays": 6556000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 7420000000,
+   "outlays": 7013000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 7387000000,
+   "outlays": 7091000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 7405000000,
+   "outlays": 6162000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 7933000000,
+   "outlays": 7708000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 7464000000,
+   "outlays": 6861000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 7507000000,
+   "outlays": 7075000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 7530000000,
+   "outlays": 7110000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 13756000000,
+   "outlays": 7145000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 10144000000,
+   "outlays": 7650000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 9633000000,
+   "outlays": 8593000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 9820000000,
+   "outlays": 11293000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 8807000000,
+   "outlays": 10288000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 6307000000,
+   "outlays": 11237000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 6371000000,
+   "outlays": 7616000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 6370000000,
+   "outlays": 7123000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 6371000000,
+   "outlays": 6799000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 6371000000,
+   "outlays": 6431000000,
+   "status": "projection"
+  }
+ }
+}

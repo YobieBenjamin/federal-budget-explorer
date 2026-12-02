@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Housing and Urban Development",
+ "bea_category": "Discretionary",
+ "bureau": "Housing Programs",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "086-0320",
+ "name": "Housing for the Elderly",
+ "omb_account_code": "0320",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0320/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "604 Housing assistance",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 911000000,
+   "outlays": 720000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 994000000,
+   "outlays": 774000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 1024000000,
+   "outlays": 895000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 1027000000,
+   "outlays": 992000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 773000000,
+   "outlays": 1096000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 741000000,
+   "outlays": 902000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 726000000,
+   "outlays": 922000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 735000000,
+   "outlays": 978000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 721000000,
+   "outlays": 1008000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 763000000,
+   "outlays": 979000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 817000000,
+   "outlays": 960000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 395000000,
+   "outlays": 934000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 375000000,
+   "outlays": 862000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 355000000,
+   "outlays": 855000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 384000000,
+   "outlays": 889000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 420000000,
+   "outlays": 773000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 433000000,
+   "outlays": 721000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 502000000,
+   "outlays": 703000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 678000000,
+   "outlays": 728000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 678000000,
+   "outlays": 735000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 843000000,
+   "outlays": 758000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 855000000,
+   "outlays": 783000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 1025000000,
+   "outlays": 794000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 1048000000,
+   "outlays": 880000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 887000000,
+   "outlays": 896000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 908000000,
+   "outlays": 964000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 995000000,
+   "outlays": 1007000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 929000000,
+   "outlays": 1222000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 929000000,
+   "outlays": 1024000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 929000000,
+   "outlays": 974000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 929000000,
+   "outlays": 967000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 929000000,
+   "outlays": 925000000,
+   "status": "projection"
+  }
+ }
+}

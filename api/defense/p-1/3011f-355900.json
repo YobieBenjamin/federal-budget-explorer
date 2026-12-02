@@ -1,0 +1,40 @@
+{
+ "account": "3011F",
+ "account_title": "Procurement of Ammunition, Air Force",
+ "account_title_exhibit": "Procurement of Ammunition, Air Force",
+ "budget_activities": [
+  "Ammunition"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3011",
+ "line_id": "355900",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3011f-355900/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Spares And Repair Parts",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 740000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 740000
+  },
+  "2026": {
+   "discretionary": 636000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 636000
+  },
+  "2027": {
+   "discretionary": 626000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 626000
+  }
+ }
+}

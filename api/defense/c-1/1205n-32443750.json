@@ -1,0 +1,40 @@
+{
+ "account": "1205N",
+ "account_title": "Military Construction, Navy and Marine Corps",
+ "account_title_exhibit": "Military Construction, Navy and Marine Corps",
+ "budget_activities": [
+  "Major construction"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "017-1205",
+ "line_id": "32443750",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/1205n-32443750/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Child Development Center — Norfolk — Virginia",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": 93040000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 93040000
+  }
+ }
+}

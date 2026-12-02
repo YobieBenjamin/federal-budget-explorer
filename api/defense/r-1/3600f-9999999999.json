@@ -1,0 +1,40 @@
+{
+ "account": "3600F",
+ "account_title": "Research, Development, Test and Evaluation, Air Force",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Air Force",
+ "budget_activities": [
+  "Operational system development"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "057-3600",
+ "line_id": "9999999999",
+ "organization": "Department of Defense",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/3600f-9999999999/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Classified Programs",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 18258364000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 18258364000
+  },
+  "2026": {
+   "discretionary": 18003033000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 1378393000,
+   "status": "enacted",
+   "total": 19381426000
+  },
+  "2027": {
+   "discretionary": 29113107000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 29113107000
+  }
+ }
+}

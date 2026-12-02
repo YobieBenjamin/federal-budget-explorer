@@ -1,0 +1,171 @@
+{
+ "basis": "net",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "name": "Other advancement of commerce",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/subfunction/376/",
+ "subfunction": "376",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 10617000000,
+   "outlays": 7466000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 6194000000,
+   "outlays": 6069000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 7874000000,
+   "outlays": 7427000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 9731000000,
+   "outlays": 11917000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 12000000000,
+   "outlays": 8652000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 12721000000,
+   "outlays": 11022000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 9896000000,
+   "outlays": 8887000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 11612000000,
+   "outlays": 10126000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 14402000000,
+   "outlays": 12167000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 225560000000,
+   "outlays": 170180000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": -87556000000,
+   "outlays": -85405000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": -43664000000,
+   "outlays": -18934000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 38104000000,
+   "outlays": 39380000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 1834000000,
+   "outlays": 2203000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 8269000000,
+   "outlays": 5715000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 20298000000,
+   "outlays": 12175000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 15805000000,
+   "outlays": 14961000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 17075000000,
+   "outlays": 17732000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 24095000000,
+   "outlays": 15219000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 26410000000,
+   "outlays": 26912000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 1244805000000,
+   "outlays": 608149000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": -214620000000,
+   "outlays": 351309000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 68332000000,
+   "outlays": 33200000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 44356000000,
+   "outlays": 25891000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 8679000000,
+   "outlays": 28460000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 17568000000,
+   "outlays": 39571000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 28918000000,
+   "outlays": 34216000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 19721000000,
+   "outlays": 32494000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 23975000000,
+   "outlays": 34829000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 23598000000,
+   "outlays": 27008000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 21006000000,
+   "outlays": 23929000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 19620000000,
+   "outlays": 22335000000,
+   "status": "projection"
+  }
+ }
+}

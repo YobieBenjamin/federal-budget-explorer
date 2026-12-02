@@ -1,0 +1,77 @@
+{
+ "account_only": null,
+ "basis": "lines",
+ "components": [
+  {
+   "amounts": {
+    "actual": 1942400,
+    "enacted": 4805352,
+    "request": 4521370
+   },
+   "label": "R-1 3600F 0605238F",
+   "refs": [
+    "R-1/3600F/0605238F"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 106040,
+    "enacted": 117120,
+    "request": 72112
+   },
+   "label": "R-1 3600F 0603851F",
+   "refs": [
+    "R-1/3600F/0603851F"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 0,
+    "enacted": 176000,
+    "request": 107602
+   },
+   "label": "P-1 3020F MGBSD0",
+   "refs": [
+    "P-1/3020F/MGBSD0"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 0,
+    "enacted": 0,
+    "request": 1002658
+   },
+   "label": "lines matching C-1 3300F ^(Sentinel|GBSD)\\b",
+   "refs": [
+    "C-1/3300F/GHLN244125",
+    "C-1/3300F/GHLN274779",
+    "C-1/3300F/NZAS220028",
+    "C-1/3300F/NZAS233014",
+    "C-1/3300F/QJVF012003",
+    "C-1/3300F/QJVF063102"
+   ],
+   "status": "found",
+   "type": "lines_matching"
+  }
+ ],
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "excludes": "The Army 'Sentinel' radar (P-1 0125WK5057) is a different program and is excluded by design; ICBM reentry vehicles and fuzes.",
+ "id": "sentinel",
+ "measures": {
+  "ba": {
+   "2025": 2048440000,
+   "2026": 5098472000,
+   "2027": 5703742000
+  }
+ },
+ "name": "Sentinel ICBM (Ground Based Strategic Deterrent)",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/program/sentinel/",
+ "units": "dollars"
+}

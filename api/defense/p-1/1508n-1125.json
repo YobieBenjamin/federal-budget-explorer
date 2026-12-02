@@ -1,0 +1,40 @@
+{
+ "account": "1508N",
+ "account_title": "Procurement of Ammunition, Navy and Marine Corps",
+ "account_title_exhibit": "Procurement of Ammunition, Navy and Marine Corps",
+ "budget_activities": [
+  "Ammunition, Marine Corps"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1508",
+ "line_id": "1125",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1508n-1125/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Direct Support Munitions",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 33221000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 33221000
+  },
+  "2026": {
+   "discretionary": 26729000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 26729000
+  },
+  "2027": {
+   "discretionary": 29715000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 29715000
+  }
+ }
+}

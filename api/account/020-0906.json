@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of the Treasury",
+ "bea_category": "Mandatory",
+ "bureau": "Internal Revenue Service",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "020-0906",
+ "name": "Payment Where Earned Income Credit Exceeds Liability for Tax",
+ "omb_account_code": "0906",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0906/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "609 Other income security",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 26099000000,
+   "outlays": 26099000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 26123000000,
+   "outlays": 26123000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 27826000000,
+   "outlays": 27826000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 31961000000,
+   "outlays": 31961000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 33134000000,
+   "outlays": 33134000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 34559000000,
+   "outlays": 34559000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 36166000000,
+   "outlays": 36166000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 38274000000,
+   "outlays": 38274000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 40600000000,
+   "outlays": 40600000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 42418000000,
+   "outlays": 42418000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 54712000000,
+   "outlays": 54712000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 55652000000,
+   "outlays": 55652000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 54890000000,
+   "outlays": 54890000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 57513000000,
+   "outlays": 57513000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 60087000000,
+   "outlays": 60087000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 60084000000,
+   "outlays": 60084000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 60580000000,
+   "outlays": 60580000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 59749000000,
+   "outlays": 59749000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 58640000000,
+   "outlays": 58640000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 59209000000,
+   "outlays": 59209000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 57577000000,
+   "outlays": 57577000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 60757000000,
+   "outlays": 60757000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 64282000000,
+   "outlays": 64282000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 55468000000,
+   "outlays": 55468000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 60011000000,
+   "outlays": 60011000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 66007000000,
+   "outlays": 66007000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 67352000000,
+   "outlays": 67352000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 69178000000,
+   "outlays": 69178000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 70324000000,
+   "outlays": 70324000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 71323000000,
+   "outlays": 71323000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 72471000000,
+   "outlays": 72471000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 73568000000,
+   "outlays": 73568000000,
+   "status": "projection"
+  }
+ }
+}

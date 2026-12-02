@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of the Treasury",
+ "bea_category": "Net interest",
+ "bureau": "Interest on the Public Debt",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "020-0550",
+ "name": "Interest on Treasury Debt Securities (gross)",
+ "omb_account_code": "0550",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0550/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "901 Interest on Treasury debt securities (gross)",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 361945000000,
+   "outlays": 361945000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 359477000000,
+   "outlays": 359477000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 332537000000,
+   "outlays": 332537000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 318149000000,
+   "outlays": 318149000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 158279000000,
+   "outlays": 158279000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 181317000000,
+   "outlays": 181317000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 221594000000,
+   "outlays": 221594000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 239200000000,
+   "outlays": 239200000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 242112000000,
+   "outlays": 242112000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 189390000000,
+   "outlays": 189390000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 215211000000,
+   "outlays": 215211000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 250776000000,
+   "outlays": 250776000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 245038000000,
+   "outlays": 245038000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 247749000000,
+   "outlays": 247749000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 258749000000,
+   "outlays": 258749000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 250608000000,
+   "outlays": 250608000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 270373000000,
+   "outlays": 270373000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 294909000000,
+   "outlays": 294909000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 356002000000,
+   "outlays": 356002000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 402188000000,
+   "outlays": 402188000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 370680000000,
+   "outlays": 370680000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 392283000000,
+   "outlays": 392283000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 495725000000,
+   "outlays": 495725000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 675145000000,
+   "outlays": 675145000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 909742000000,
+   "outlays": 909742000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 983285000000,
+   "outlays": 983285000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 1051382000000,
+   "outlays": 1051382000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 1109574000000,
+   "outlays": 1109574000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 1198489000000,
+   "outlays": 1198489000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 1276766000000,
+   "outlays": 1276766000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 1341840000000,
+   "outlays": 1341840000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 1405491000000,
+   "outlays": 1405491000000,
+   "status": "projection"
+  }
+ }
+}

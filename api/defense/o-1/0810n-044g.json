@@ -1,0 +1,40 @@
+{
+ "account": "0810N",
+ "account_title": "The Department of Defense Environmental Restoration Accounts",
+ "account_title_exhibit": "Environmental Restoration, Navy",
+ "budget_activities": [
+  "Department of the Navy"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0810",
+ "line_id": "044G",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0810n-044g/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Environmental Restoration, Navy",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 0
+  },
+  "2026": {
+   "discretionary": 368949000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 368949000
+  },
+  "2027": {
+   "discretionary": 305246000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 305246000
+  }
+ }
+}

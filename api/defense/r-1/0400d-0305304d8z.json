@@ -1,0 +1,40 @@
+{
+ "account": "0400D",
+ "account_title": "Research, Development, Test and Evaluation, Defense-wide",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Defense-Wide",
+ "budget_activities": [
+  "System development and demonstration"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "097-0400",
+ "line_id": "0305304D8Z",
+ "organization": "OSD",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/0400d-0305304d8z/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Real Property Analytics",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 6890000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 6890000
+  },
+  "2026": {
+   "discretionary": 6382000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 3000000,
+   "status": "enacted",
+   "total": 9382000
+  },
+  "2027": {
+   "discretionary": 2573000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2573000
+  }
+ }
+}

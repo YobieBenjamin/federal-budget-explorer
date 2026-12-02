@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Defense--Military Programs",
+ "bea_category": "Discretionary",
+ "bureau": "Procurement",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "097-0390",
+ "name": "Chemical Agents and Munitions Destruction, Defense",
+ "omb_account_code": "0390",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0390/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "051 Department of Defense-Military",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 1022000000,
+   "outlays": 1100000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 977000000,
+   "outlays": 1134000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 1114000000,
+   "outlays": 1162000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 1449000000,
+   "outlays": 1191000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 1500000000,
+   "outlays": 1328000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 1372000000,
+   "outlays": 1319000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 1387000000,
+   "outlays": 1388000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 1272000000,
+   "outlays": 1405000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 1513000000,
+   "outlays": 1374000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 1506000000,
+   "outlays": 1382000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 1561000000,
+   "outlays": 1393000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 1467000000,
+   "outlays": 1490000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 1455000000,
+   "outlays": 1419000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 1240000000,
+   "outlays": 1110000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 914000000,
+   "outlays": 1227000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 787000000,
+   "outlays": 988000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 694000000,
+   "outlays": 787000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 651000000,
+   "outlays": 665000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 962000000,
+   "outlays": 751000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 743000000,
+   "outlays": 903000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 992000000,
+   "outlays": 1147000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 1048000000,
+   "outlays": 978000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 1093000000,
+   "outlays": 1089000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 1060000000,
+   "outlays": 1024000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 1090000000,
+   "outlays": 1092000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 772000000,
+   "outlays": 641000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 213000000,
+   "outlays": 408000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 56000000,
+   "outlays": 212000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 21000000,
+   "outlays": 126000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 0,
+   "outlays": 66000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 0,
+   "outlays": 33000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 0,
+   "outlays": 8000000,
+   "status": "projection"
+  }
+ }
+}

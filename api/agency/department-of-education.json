@@ -1,0 +1,347 @@
+{
+ "accounts": [
+  {
+   "federal_account": "091-0243",
+   "name": "Federal Direct Student Loan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0243/"
+  },
+  {
+   "federal_account": "091-0200",
+   "name": "Student Financial Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0200/"
+  },
+  {
+   "federal_account": "091-0900",
+   "name": "Education for the Disadvantaged",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0900/"
+  },
+  {
+   "federal_account": "091-0300",
+   "name": "Special Education",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0300/"
+  },
+  {
+   "federal_account": "091-0251",
+   "name": "Education Stabilization Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0251/"
+  },
+  {
+   "federal_account": "091-1000",
+   "name": "School Improvement Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-1000/"
+  },
+  {
+   "federal_account": "091-0301",
+   "name": "Rehabilitation Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0301/"
+  },
+  {
+   "federal_account": "091-0400",
+   "name": "Career, Technical and Adult Education",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0400/"
+  },
+  {
+   "federal_account": "091-0201",
+   "name": "Higher Education",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0201/"
+  },
+  {
+   "federal_account": "091-0231",
+   "name": "Federal Family Education Loan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0231/"
+  },
+  {
+   "federal_account": "091-0202",
+   "name": "Student Aid Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0202/"
+  },
+  {
+   "federal_account": "091-0102",
+   "name": "Impact Aid",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0102/"
+  },
+  {
+   "federal_account": "091-0204",
+   "name": "Innovation and Improvement",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0204/"
+  },
+  {
+   "federal_account": "091-1300",
+   "name": "English Language Acquisition",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-1300/"
+  },
+  {
+   "federal_account": "091-0203",
+   "name": "Safe Schools and Citizenship Education",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0203/"
+  },
+  {
+   "federal_account": "091-1100",
+   "name": "Institute of Education Sciences",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-1100/"
+  },
+  {
+   "federal_account": "091-0800",
+   "name": "Program Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0800/"
+  },
+  {
+   "federal_account": "091-0603",
+   "name": "Howard University",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0603/"
+  },
+  {
+   "federal_account": "091-0101",
+   "name": "Indian Education",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0101/"
+  },
+  {
+   "federal_account": "091-0602",
+   "name": "Gallaudet University",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0602/"
+  },
+  {
+   "federal_account": "091-0700",
+   "name": "Office for Civil Rights",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0700/"
+  },
+  {
+   "federal_account": "091-4257",
+   "name": "Federal Student Loan Reserve Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-4257/"
+  },
+  {
+   "federal_account": "091-0013",
+   "name": "Disaster Education Recovery",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0013/"
+  },
+  {
+   "federal_account": "091-0249",
+   "name": "Department of Education Nonrecurring Expenses Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0249/"
+  },
+  {
+   "federal_account": "091-0601",
+   "name": "National Technical Institute for the Deaf",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0601/"
+  },
+  {
+   "federal_account": "091-1400",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-1400/"
+  },
+  {
+   "federal_account": "091-0600",
+   "name": "American Printing House for the Blind",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0600/"
+  },
+  {
+   "federal_account": "091-0230",
+   "name": "Federal Family Education Loan Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0230/"
+  },
+  {
+   "federal_account": "091-0206",
+   "name": "TEACH Grant Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0206/"
+  },
+  {
+   "federal_account": "091-0241",
+   "name": "College Housing and Academic Facilities Loans Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0241/"
+  },
+  {
+   "federal_account": "091-4299",
+   "name": "Health Education Assistance Loans Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-4299/"
+  },
+  {
+   "federal_account": "091-0242",
+   "name": "College Housing and Academic Facilities Loans Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0242/"
+  },
+  {
+   "federal_account": "091-5557",
+   "name": "Student Financial Assistance Debt Collection",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-5557/"
+  },
+  {
+   "federal_account": "091-1909",
+   "name": "State Fiscal Stabilization Fund, Recovery Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-1909/"
+  },
+  {
+   "federal_account": "091-0247",
+   "name": "Health Education Assistance Loans Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0247/"
+  }
+ ],
+ "agency": "Department of Education",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-education/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 31816000000,
+   "outlays": 33476000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 39734000000,
+   "outlays": 35523000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 55838000000,
+   "outlays": 46373000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 63001000000,
+   "outlays": 57145000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 67161000000,
+   "outlays": 62780000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 74476000000,
+   "outlays": 72858000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 100019000000,
+   "outlays": 93368000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 68265000000,
+   "outlays": 66372000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 65399000000,
+   "outlays": 65963000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 131891000000,
+   "outlays": 53389000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 62911000000,
+   "outlays": 93743000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 43628000000,
+   "outlays": 65484000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 57458000000,
+   "outlays": 57249000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 39495000000,
+   "outlays": 40910000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 55200000000,
+   "outlays": 59610000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 87258000000,
+   "outlays": 90029000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 76977000000,
+   "outlays": 76978000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 114844000000,
+   "outlays": 111702000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 72114000000,
+   "outlays": 63709000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 106293000000,
+   "outlays": 104366000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 230750000000,
+   "outlays": 204416000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 469465000000,
+   "outlays": 260449000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 565388000000,
+   "outlays": 639365000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": -100326000000,
+   "outlays": -41105000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 212732000000,
+   "outlays": 267920000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 10087000000,
+   "outlays": 34713000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 67776000000,
+   "outlays": 62188000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 111415000000,
+   "outlays": 119336000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 108682000000,
+   "outlays": 112636000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 106738000000,
+   "outlays": 106921000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 105000000000,
+   "outlays": 104143000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 103514000000,
+   "outlays": 102475000000,
+   "status": "projection"
+  }
+ }
+}

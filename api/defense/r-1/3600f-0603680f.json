@@ -1,0 +1,40 @@
+{
+ "account": "3600F",
+ "account_title": "Research, Development, Test and Evaluation, Air Force",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Air Force",
+ "budget_activities": [
+  "Advanced technology development"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "057-3600",
+ "line_id": "0603680F",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/3600f-0603680f/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Manufacturing Technology Program",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 118087000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 118087000
+  },
+  "2026": {
+   "discretionary": 342507000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 342507000
+  },
+  "2027": {
+   "discretionary": 99908000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 99908000
+  }
+ }
+}

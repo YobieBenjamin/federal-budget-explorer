@@ -1,0 +1,40 @@
+{
+ "account": "1108N",
+ "account_title": "Reserve Personnel, Marine Corps",
+ "account_title_exhibit": "Reserve Personnel, Marine Corps",
+ "budget_activities": [
+  "Reserve component training and support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1108",
+ "line_id": "020",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1108n-020/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Pay Group B Training  (Backfill For Active Duty)",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 51436000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 51436000
+  },
+  "2026": {
+   "discretionary": 48619000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 48619000
+  },
+  "2027": {
+   "discretionary": 58285000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 58285000
+  }
+ }
+}

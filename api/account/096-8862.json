@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Corps of Engineers--Civil Works",
+ "bea_category": "Mandatory",
+ "bureau": "Corps of Engineers--Civil Works",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "096-8862",
+ "name": "Rivers and Harbors Contributed Funds",
+ "omb_account_code": "8862",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-8862/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "301 Water resources",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 315000000,
+   "outlays": 313000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 331000000,
+   "outlays": 326000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 394000000,
+   "outlays": 330000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 466000000,
+   "outlays": 441000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 414000000,
+   "outlays": 394000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 410000000,
+   "outlays": 350000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 366000000,
+   "outlays": 329000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 396000000,
+   "outlays": 338000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 517000000,
+   "outlays": 300000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 452000000,
+   "outlays": 381000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 530000000,
+   "outlays": 425000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 504000000,
+   "outlays": 392000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 400000000,
+   "outlays": 488000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 485000000,
+   "outlays": 371000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 353000000,
+   "outlays": 369000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 607000000,
+   "outlays": 440000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 451000000,
+   "outlays": 440000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 459000000,
+   "outlays": 446000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 696000000,
+   "outlays": 381000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 650000000,
+   "outlays": 387000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 606000000,
+   "outlays": 550000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 740000000,
+   "outlays": 467000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 737000000,
+   "outlays": 474000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 822000000,
+   "outlays": 428000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 747000000,
+   "outlays": 649000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 606000000,
+   "outlays": 668000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 709000000,
+   "outlays": 358000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 708000000,
+   "outlays": 382000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 708000000,
+   "outlays": 428000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 708000000,
+   "outlays": 413000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 708000000,
+   "outlays": 449000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 708000000,
+   "outlays": 378000000,
+   "status": "projection"
+  }
+ }
+}

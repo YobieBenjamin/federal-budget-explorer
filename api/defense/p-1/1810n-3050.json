@@ -1,0 +1,40 @@
+{
+ "account": "1810N",
+ "account_title": "Other Procurement, Navy",
+ "account_title_exhibit": "Other Procurement, Navy",
+ "budget_activities": [
+  "Communications and electronics equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1810",
+ "line_id": "3050",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1810n-3050/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Ship Communications Automation",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 103546000,
+   "mandatory_or_reconciliation": 23775000,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 127321000
+  },
+  "2026": {
+   "discretionary": 162075000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 162075000
+  },
+  "2027": {
+   "discretionary": 156605000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 156605000
+  }
+ }
+}

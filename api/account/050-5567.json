@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Securities and Exchange Commission",
+ "bea_category": "Mandatory",
+ "bureau": "Securities and Exchange Commission",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "050-5567",
+ "name": "Investor Protection Fund",
+ "omb_account_code": "5567",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/050-5567/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "376 Other advancement of commerce",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 452000000,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": -1000000,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 1000000,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": -3000000,
+   "outlays": 15000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": -1000000,
+   "outlays": 2000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": -2000000,
+   "outlays": 38000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 1000000,
+   "outlays": 35000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 4000000,
+   "outlays": 49000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 173000000,
+   "outlays": 94000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 165000000,
+   "outlays": 142000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 31000000,
+   "outlays": 96000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 449000000,
+   "outlays": 466000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 394000000,
+   "outlays": 287000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 645000000,
+   "outlays": 322000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 285000000,
+   "outlays": 575000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 22000000,
+   "outlays": 170000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 295000000,
+   "outlays": 307000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 214000000,
+   "outlays": 213000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 197000000,
+   "outlays": 197000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 241000000,
+   "outlays": 241000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 218000000,
+   "outlays": 218000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 218000000,
+   "outlays": 218000000,
+   "status": "projection"
+  }
+ }
+}

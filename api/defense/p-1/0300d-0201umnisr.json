@@ -1,0 +1,40 @@
+{
+ "account": "0300D",
+ "account_title": "Procurement, Defense-wide",
+ "account_title_exhibit": "Procurement, Defense-Wide",
+ "budget_activities": [
+  "Special Operations Command"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "097-0300",
+ "line_id": "0201UMNISR",
+ "organization": "SOCOM",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/0300d-0201umnisr/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Unmanned ISR",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 33917000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 33917000
+  },
+  "2026": {
+   "discretionary": 9358000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 9358000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

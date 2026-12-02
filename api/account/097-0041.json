@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Defense--Military Programs",
+ "bea_category": "Mandatory",
+ "bureau": "Military Personnel",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "097-0041",
+ "name": "Concurrent Receipt Accrual Payments to the Military Retirement Fund",
+ "omb_account_code": "0041",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0041/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "051 Department of Defense-Military",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 1539000000,
+   "outlays": 1539000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 2344000000,
+   "outlays": 2344000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 2452000000,
+   "outlays": 2452000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 2776000000,
+   "outlays": 2776000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 3745000000,
+   "outlays": 3745000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 4516000000,
+   "outlays": 4516000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 4950000000,
+   "outlays": 4950000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 5376000000,
+   "outlays": 5376000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 6791000000,
+   "outlays": 6791000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 6337000000,
+   "outlays": 6337000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 6197000000,
+   "outlays": 6197000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 6870000000,
+   "outlays": 6870000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 6769000000,
+   "outlays": 6769000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 6837000000,
+   "outlays": 6837000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 7909000000,
+   "outlays": 7909000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 8505000000,
+   "outlays": 8505000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 9845000000,
+   "outlays": 9845000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 10569000000,
+   "outlays": 10569000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 10612000000,
+   "outlays": 10612000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 19874000000,
+   "outlays": 19874000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 22588000000,
+   "outlays": 22588000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 24340000000,
+   "outlays": 24340000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 31551000000,
+   "outlays": 31551000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 32258000000,
+   "outlays": 32258000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 32806000000,
+   "outlays": 32806000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 33570000000,
+   "outlays": 33570000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 34290000000,
+   "outlays": 34290000000,
+   "status": "projection"
+  }
+ }
+}

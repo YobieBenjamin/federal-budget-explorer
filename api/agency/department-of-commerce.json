@@ -1,0 +1,487 @@
+{
+ "accounts": [
+  {
+   "federal_account": "013-0520",
+   "name": "Creating Helpful Incentives to Produce Semiconductors (CHIPS) for America Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0520/"
+  },
+  {
+   "federal_account": "013-1450",
+   "name": "Operations, Research, and Facilities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-1450/"
+  },
+  {
+   "federal_account": "013-1460",
+   "name": "Procurement, Acquisition and Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-1460/"
+  },
+  {
+   "federal_account": "013-2050",
+   "name": "Economic Development Assistance Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-2050/"
+  },
+  {
+   "federal_account": "013-0500",
+   "name": "Scientific and Technical Research and Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0500/"
+  },
+  {
+   "federal_account": "013-0450",
+   "name": "Periodic Censuses and Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0450/"
+  },
+  {
+   "federal_account": "013-1250",
+   "name": "Operations and Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-1250/"
+  },
+  {
+   "federal_account": "013-0560",
+   "name": "Broadband Connectivity Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0560/"
+  },
+  {
+   "federal_account": "013-0401",
+   "name": "Current Surveys and Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0401/"
+  },
+  {
+   "federal_account": "013-2055",
+   "name": "Fisheries Disaster Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-2055/"
+  },
+  {
+   "federal_account": "013-4421",
+   "name": "First Responder Network Authority",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-4421/"
+  },
+  {
+   "federal_account": "013-0525",
+   "name": "Industrial Technology Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0525/"
+  },
+  {
+   "federal_account": "013-0562",
+   "name": "Broadband Equity, Access, and Deployment Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0562/"
+  },
+  {
+   "federal_account": "013-0515",
+   "name": "Construction of Research Facilities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0515/"
+  },
+  {
+   "federal_account": "013-0300",
+   "name": "Operations and Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0300/"
+  },
+  {
+   "federal_account": "013-1006",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-1006/"
+  },
+  {
+   "federal_account": "013-0564",
+   "name": "Middle Mile Deployment",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0564/"
+  },
+  {
+   "federal_account": "013-0565",
+   "name": "Public Wireless Supply Chain Innovation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0565/"
+  },
+  {
+   "federal_account": "013-1500",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-1500/"
+  },
+  {
+   "federal_account": "013-1451",
+   "name": "Pacific Coastal Salmon Recovery",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-1451/"
+  },
+  {
+   "federal_account": "013-0561",
+   "name": "Connecting Minority Communities Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0561/"
+  },
+  {
+   "federal_account": "013-0120",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0120/"
+  },
+  {
+   "federal_account": "013-0201",
+   "name": "Minority Business Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0201/"
+  },
+  {
+   "federal_account": "013-0550",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0550/"
+  },
+  {
+   "federal_account": "013-0125",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0125/"
+  },
+  {
+   "federal_account": "013-0133",
+   "name": "Nonrecurring Expenses Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0133/"
+  },
+  {
+   "federal_account": "013-4316",
+   "name": "Damage Assessment and Restoration Revolving Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-4316/"
+  },
+  {
+   "federal_account": "013-0126",
+   "name": "Office of the Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0126/"
+  },
+  {
+   "federal_account": "013-0563",
+   "name": "Digital Equity",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0563/"
+  },
+  {
+   "federal_account": "013-4512",
+   "name": "Census Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-4512/"
+  },
+  {
+   "federal_account": "013-4650",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-4650/"
+  },
+  {
+   "federal_account": "013-5284",
+   "name": "Limited Access System Administration Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-5284/"
+  },
+  {
+   "federal_account": "013-5139",
+   "name": "Promote and Develop Fishery Products and Research Pertaining to American Fisheries",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-5139/"
+  },
+  {
+   "federal_account": "013-5362",
+   "name": "Environmental Improvement and Restoration Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-5362/"
+  },
+  {
+   "federal_account": "013-1455",
+   "name": "Gulf Coast Ecosystem Restoration Science, Observation, Monitoring, and Technology",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-1455/"
+  },
+  {
+   "federal_account": "013-5598",
+   "name": "North Pacific Fishery Observer Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-5598/"
+  },
+  {
+   "federal_account": "013-4358",
+   "name": "Network Construction Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-4358/"
+  },
+  {
+   "federal_account": "013-4511",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-4511/"
+  },
+  {
+   "federal_account": "013-8470",
+   "name": "Seafood Inspection Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-8470/"
+  },
+  {
+   "federal_account": "013-5583",
+   "name": "Fisheries Enforcement Asset Forfeiture Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-5583/"
+  },
+  {
+   "federal_account": "013-4295",
+   "name": "NTIS Revolving Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-4295/"
+  },
+  {
+   "federal_account": "013-0513",
+   "name": "Public Safety Communications Research Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0513/"
+  },
+  {
+   "federal_account": "013-0123",
+   "name": "HCHB Renovation and Modernization",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0123/"
+  },
+  {
+   "federal_account": "013-1465",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, NOAA",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-1465/"
+  },
+  {
+   "federal_account": "013-2047",
+   "name": "IT System Modernization and Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-2047/"
+  },
+  {
+   "federal_account": "013-2056",
+   "name": "Facilities Management and Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-2056/"
+  },
+  {
+   "federal_account": "013-1008",
+   "name": "Patent and Trademark Fee Reserve Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-1008/"
+  },
+  {
+   "federal_account": "013-0726",
+   "name": "Office of Space Commerce",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0726/"
+  },
+  {
+   "federal_account": "013-4564",
+   "name": "Franchise Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-4564/"
+  },
+  {
+   "federal_account": "013-8501",
+   "name": "Gifts and Bequests",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-8501/"
+  },
+  {
+   "federal_account": "013-4406",
+   "name": "Economic Development Revolving Fund Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-4406/"
+  },
+  {
+   "federal_account": "013-0800",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0800/"
+  },
+  {
+   "federal_account": "013-5521",
+   "name": "Grants to Manufacturers of Worsted Wool Fabrics",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-5521/"
+  },
+  {
+   "federal_account": "013-1456",
+   "name": "Fisheries Finance Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-1456/"
+  },
+  {
+   "federal_account": "013-4313",
+   "name": "Coastal Zone Management Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-4313/"
+  },
+  {
+   "federal_account": "013-4417",
+   "name": "Federal Ship Financing Fund Fishing Vessels Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-4417/"
+  },
+  {
+   "federal_account": "013-5584",
+   "name": "Sanctuaries Enforcement Asset Forfeiture Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-5584/"
+  },
+  {
+   "federal_account": "013-0516",
+   "name": "State and Local Implementation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0516/"
+  },
+  {
+   "federal_account": "013-0554",
+   "name": "Broadband Technology Opportunities Program, Recovery Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0554/"
+  },
+  {
+   "federal_account": "013-5396",
+   "name": "Digital Television Transition and Public Safety Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-5396/"
+  },
+  {
+   "federal_account": "013-8233",
+   "name": "Public Safety Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-8233/"
+  },
+  {
+   "federal_account": "013-2045",
+   "name": "Recreational Quota Entity Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-2045/"
+  },
+  {
+   "federal_account": "013-0521",
+   "name": "Creating Helpful Incentives to Produce Semiconductors (CHIPS) Loan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/013-0521/"
+  }
+ ],
+ "agency": "Department of Commerce",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-commerce/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 8733000000,
+   "outlays": 7788000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 5167000000,
+   "outlays": 5003000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 5545000000,
+   "outlays": 5312000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 5800000000,
+   "outlays": 5665000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 5877000000,
+   "outlays": 5829000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 6476000000,
+   "outlays": 6147000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 6638000000,
+   "outlays": 6372000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 7766000000,
+   "outlays": 6475000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 9585000000,
+   "outlays": 7721000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 25713000000,
+   "outlays": 10718000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 13679000000,
+   "outlays": 13236000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 5704000000,
+   "outlays": 9930000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 7978000000,
+   "outlays": 10267000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 7959000000,
+   "outlays": 9140000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 10113000000,
+   "outlays": 7895000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 13817000000,
+   "outlays": 8956000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 10351000000,
+   "outlays": 9165000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 9486000000,
+   "outlays": 10310000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 18269000000,
+   "outlays": 8565000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 12520000000,
+   "outlays": 11323000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 17388000000,
+   "outlays": 15916000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 14297000000,
+   "outlays": 13135000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 84861000000,
+   "outlays": 11733000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 44970000000,
+   "outlays": 12047000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 6316000000,
+   "outlays": 14830000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 9924000000,
+   "outlays": 29713000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 18651000000,
+   "outlays": 21170000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 7430000000,
+   "outlays": 23568000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 10229000000,
+   "outlays": 22151000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 10238000000,
+   "outlays": 14697000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 10246000000,
+   "outlays": 13864000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 10252000000,
+   "outlays": 13159000000,
+   "status": "projection"
+  }
+ }
+}

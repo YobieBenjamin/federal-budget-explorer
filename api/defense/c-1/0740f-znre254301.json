@@ -1,0 +1,40 @@
+{
+ "account": "0740F",
+ "account_title": "Family Housing Construction, Air Force",
+ "account_title_exhibit": "Family Housing Construction, Air Force",
+ "budget_activities": [
+  "Construction Improvements"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "057-0740",
+ "line_id": "ZNRE254301",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/0740f-znre254301/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Yokota East Tower 4300 (70 Units) — Yokota AB — Japan",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 76000000
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "intro": "Run these questions on any figure before quoting it.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/how-to-read/",
+ "steps": [
+  {
+   "a": "Budget authority, outlays, obligations or TOA.",
+   "q": "Which measure?",
+   "see": "budget-authority"
+  },
+  {
+   "a": "Fiscal year; request, enacted, actual, estimate or projection.",
+   "q": "Which year and status?",
+   "see": "status"
+  },
+  {
+   "a": "Is it an account or line (gross), or an agency or function total (net)?",
+   "q": "Gross or net?",
+   "see": "gross-vs-net"
+  },
+  {
+   "a": "And for a request: is any part proposed mandatory that needs a new law?",
+   "q": "Discretionary or mandatory?",
+   "see": "mandatory"
+  },
+  {
+   "a": "If real, which deflator and base year.",
+   "q": "Nominal or real?",
+   "see": "nominal-vs-real"
+  },
+  {
+   "a": "OMB's database or the Pentagon's exhibits: they can place the same money in different accounts or years.",
+   "q": "Whose classification?",
+   "see": "exhibits"
+  },
+  {
+   "a": "Line inside account, account inside agency or function, payment to a trust fund plus the trust fund's spending.",
+   "q": "Does it overlap with something else I am adding?",
+   "see": "intragovernmental"
+  },
+  {
+   "a": "Procurement and construction are funded up front for work spread over years.",
+   "q": "One year or multi-year money?",
+   "see": "advance-procurement"
+  }
+ ],
+ "worked_example": {
+  "program": "thaad",
+  "sentence": "THAAD, FY2027 request (proposed; $10.5B of it mandatory, requiring new law): $11.4B in Army procurement TOA plus $1.05B in development, $12.5B total. Source: DoD FY2027 P-1, R-1.",
+  "steps": [
+   "Measure: TOA in the P-1 (Army, Missile Procurement, Army, line 8046C20200), close to budget authority; not outlays.",
+   "Year and status: FY2027 request, not enacted.",
+   "Gross: one line, no offsetting receipts involved.",
+   "Split: $907.2M discretionary + $10.5B proposed mandatory that requires a reconciliation law.",
+   "Nominal dollars.",
+   "Classification: the Pentagon's P-1 places it in account 021-2032; OMB's database shows a difference of $5.76B for that account, matched by −$5.76B in Procurement, Defense-wide (097-0300).",
+   "Overlap: the line is part of the Pentagon's account 2032A ($36.6B FY2027 request); do not add both. THAAD also has an Army R-1 development line ($1.05B) and, before FY2027, MDA procurement (MD07) and development lines (0603881C, 0604876C); the registry total for FY2027 is $12.5B.",
+   "Multi-year: procurement funding for interceptors delivered over several years."
+  ],
+  "title": "Worked example: the THAAD line, $11.4B"
+ }
+}

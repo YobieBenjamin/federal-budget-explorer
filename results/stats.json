@@ -1,9 +1,9 @@
 {
-  "built_utc": "2026-12-02 00:30",
+  "built_utc": "2026-12-02 02:50",
   "sources_missing_this_run": "none",
   "omb_budget_year": 2027,
-  "omb_channel": "seed",
-  "omb_as_of": "2026-12-01",
+  "omb_channel": "live",
+  "omb_as_of": "2026-04-02",
   "omb_accounts": 4427,
   "omb_accounts_in_index": 3194,
   "omb_index_by_type": {
@@ -20,7 +20,7 @@
   "total_outlays_fy2027_requested_usd": 8092860000000,
   "dod_budget_year": 2027,
   "dod_stale": false,
-  "dod_channels": "r1: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host), p1: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host), o1: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host), m1: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host), c1: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host), rf1: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)",
+  "dod_channels": "r1: archive, p1: archive, o1: archive, m1: archive, c1: archive, rf1: archive",
   "dod_lines": 3080,
   "dod_lines_all_zero_dropped": 132,
   "dod_lines_memo": 15,
@@ -63,7 +63,7 @@
   "omb_raw_rows": 10888,
   "omb_index_share_cgac_or_inferred": 0.0004,
   "omb_index_without_treasury_code_in_file": 118,
-  "treasury_mts_outlays_actual_year_usd": null,
+  "treasury_mts_outlays_actual_year_usd": 7009973667049,
   "omb_index_rows_without_any_amount": 0,
   "previous_omb_rows": 3194,
   "previous_dod_rows": 3080,
@@ -75,12 +75,12 @@
   "omb_source_sha256": "960783918c87054b178091d0abb479d09c58de80d54e417d19808dfe2740b7b9",
   "omb_duplicate_source_rows": 0,
   "previous_omb_sha256": "960783918c87054b178091d0abb479d09c58de80d54e417d19808dfe2740b7b9",
-  "anchor_same_source_rows_changed": null,
+  "anchor_same_source_rows_changed": 0,
   "anchor_agency_year_moves": null,
-  "anchor_same_source_agency_changes": 0,
+  "anchor_same_source_agency_changes": null,
   "change_accepted_by_owner": false,
   "change_accepted_reason": "",
-  "index_bytes": 3058420,
+  "index_bytes": 3062671,
   "dod_enacted_discretionary_usd": 843722741000,
   "c1_request_authorization_usd": 38183658000,
   "c1_request_appropriation_usd": 31250315000,
@@ -100,5 +100,5 @@
   "budget_year_ok": true,
   "derived_fixture_mode": false,
   "glossary_lint_problems": "",
-  "review_item_count": 21
+  "review_item_count": 14
 }

@@ -1,0 +1,14 @@
+{
+ "definition": "A law that provides budget authority for specific purposes, usually for one fiscal year.",
+ "example": "The Pentagon's exhibits show $844B of discretionary money enacted for FY2026 (program lines, memo lines excluded).",
+ "id": "appropriation",
+ "mistake": "Assuming the President's request is what was appropriated.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/appropriation/",
+ "see_also": [
+  "discretionary",
+  "authorization-vs-appropriation",
+  "status"
+ ],
+ "term": "Appropriation",
+ "why": "Discretionary programs get their money through the annual appropriation acts."
+}

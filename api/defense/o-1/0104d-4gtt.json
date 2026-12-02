@@ -1,0 +1,40 @@
+{
+ "account": "0104D",
+ "account_title": "United States Court of Appeals for the Armed Forces",
+ "account_title_exhibit": "United States Court of Appeals for the Armed Forces",
+ "budget_activities": [
+  "Administration and associated activities"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0104",
+ "line_id": "4GTT",
+ "organization": "CAAF",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0104d-4gtt/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Us Court of Appeals for the Armed Forces, Defense",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 19202000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 19202000
+  },
+  "2026": {
+   "discretionary": 21243000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 21243000
+  },
+  "2027": {
+   "discretionary": 21698000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 21698000
+  }
+ }
+}

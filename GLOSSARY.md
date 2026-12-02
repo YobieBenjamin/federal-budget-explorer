@@ -37,7 +37,7 @@ Money provided before the main purchase year for long-lead parts of ships, subma
 
 *Why it matters.* A procurement line total can combine this year's purchase with advance money for later ones.
 
-*Example.* Cost-type detail (full funding, advance procurement) is not available in this edition.
+*Example.* Procurement lines in this edition show full funding and advance procurement separately in the defense CSV.
 
 *Common mistake.* Reading a procurement line total as one year's purchases.
 
@@ -320,6 +320,8 @@ See also: [pe-bli](#pe-bli), [toa](#toa), [memo-line](#memo-line)
 An amount divided by the resident population (or by the number of households) of the same year.
 
 *Why it matters.* It shows scale in terms people can relate to; it is not what each person paid or received.
+
+*Example.* Supplemental Nutrition Assistance Program outlays in FY2025: $315 per resident (Census Bureau July population).
 
 *Common mistake.* Reading a per-person figure as each person's benefit or tax.
 

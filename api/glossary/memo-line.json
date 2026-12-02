@@ -1,0 +1,12 @@
+{
+ "definition": "A line shown in one exhibit for information that is already counted in another exhibit.",
+ "example": "This edition flags 15 lines as memo entries.",
+ "id": "memo-line",
+ "mistake": "Adding memo lines to exhibit totals.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/memo-line/",
+ "see_also": [
+  "exhibits"
+ ],
+ "term": "Memo line",
+ "why": "Adding memo lines counts the same money twice."
+}

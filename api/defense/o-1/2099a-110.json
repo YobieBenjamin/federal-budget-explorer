@@ -1,0 +1,40 @@
+{
+ "account": "2099A",
+ "account_title": "Counter-Islamic State of Iraq and Syria Train and Equip Fund",
+ "account_title_exhibit": "Counter-Islamic State of Iraq and Syria Train and Equip",
+ "budget_activities": [
+  "Counter-ISIL Train and Equip Fund (CTEF)"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "021-2099",
+ "line_id": "110",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/2099a-110/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "IRAQ",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 380758000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 380758000
+  },
+  "2026": {
+   "discretionary": 212516000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 212516000
+  },
+  "2027": {
+   "discretionary": 118899000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 118899000
+  }
+ }
+}

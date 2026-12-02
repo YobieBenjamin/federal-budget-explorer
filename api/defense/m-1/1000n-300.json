@@ -1,0 +1,41 @@
+{
+ "account": "1000N",
+ "account_title": "Medicare-Eligible Retiree Health Fund Contribution, Navy",
+ "account_title_exhibit": "Medicare-Eligible Retiree Health Fund Contribution, Navy",
+ "budget_activities": [
+  "Health care contribution - Enlisted",
+  "Health care contribution - Officers"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1000",
+ "line_id": "300",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1000n-300/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Medicare-Eligible Retiree Health Fund Contribution, Navy — Health care contribution - Officers",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 2263510000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 2263510000
+  },
+  "2026": {
+   "discretionary": 2680787000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 2680787000
+  },
+  "2027": {
+   "discretionary": 3022776000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 3022776000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "2010A",
+ "account_title": "Military Personnel, Army",
+ "account_title_exhibit": "Military Personnel, Army",
+ "budget_activities": [
+  "Permanent change of station travel"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "021-2010",
+ "line_id": "145",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/2010a-145/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Separation Travel",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 229281000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 229281000
+  },
+  "2026": {
+   "discretionary": 237225000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 237225000
+  },
+  "2027": {
+   "discretionary": 258703000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 258703000
+  }
+ }
+}

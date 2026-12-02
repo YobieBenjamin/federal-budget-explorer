@@ -1,0 +1,13 @@
+{
+ "definition": "The Treasury's code for an account: an agency code, a dash and a main account number.",
+ "example": "057-3010 is agency 057 (Air Force) plus main account 3010: Aircraft Procurement, Air Force.",
+ "id": "federal-account",
+ "mistake": "Confusing the Treasury code with OMB's own account code.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/federal-account/",
+ "see_also": [
+  "budget-function",
+  "pe-bli"
+ ],
+ "term": "Federal account (Treasury account symbol)",
+ "why": "It is the key that links OMB's database, USAspending.gov and the Pentagon's exhibits."
+}

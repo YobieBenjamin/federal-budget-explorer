@@ -1,0 +1,407 @@
+{
+ "accounts": [
+  {
+   "federal_account": "036-0153",
+   "name": "Compensation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0153/"
+  },
+  {
+   "federal_account": "036-0160",
+   "name": "Medical Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0160/"
+  },
+  {
+   "federal_account": "036-1126",
+   "name": "Cost of War Toxic Exposures Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-1126/"
+  },
+  {
+   "federal_account": "036-0140",
+   "name": "Medical Community Care",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0140/"
+  },
+  {
+   "federal_account": "036-0137",
+   "name": "Readjustment Benefits",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0137/"
+  },
+  {
+   "federal_account": "036-0152",
+   "name": "Medical Support and Compliance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0152/"
+  },
+  {
+   "federal_account": "036-0162",
+   "name": "Medical Facilities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0162/"
+  },
+  {
+   "federal_account": "036-0167",
+   "name": "Information Technology Systems",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0167/"
+  },
+  {
+   "federal_account": "036-1119",
+   "name": "Veterans Housing Benefit Program Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-1119/"
+  },
+  {
+   "federal_account": "036-0154",
+   "name": "Pensions benefits",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0154/"
+  },
+  {
+   "federal_account": "036-1123",
+   "name": "Veterans Electronic Health Care Record",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-1123/"
+  },
+  {
+   "federal_account": "036-0161",
+   "name": "Medical and Prosthetic Research",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0161/"
+  },
+  {
+   "federal_account": "036-0169",
+   "name": "Joint Department of Defense-Department of Veterans Affairs Medical Facility Demonstration Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0169/"
+  },
+  {
+   "federal_account": "036-0111",
+   "name": "Construction, Minor Projects",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0111/"
+  },
+  {
+   "federal_account": "036-0110",
+   "name": "Construction, Major Projects",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0110/"
+  },
+  {
+   "federal_account": "036-4009",
+   "name": "Servicemembers' Group Life Insurance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-4009/"
+  },
+  {
+   "federal_account": "036-0129",
+   "name": "National Cemetery Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0129/"
+  },
+  {
+   "federal_account": "036-0142",
+   "name": "General Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0142/"
+  },
+  {
+   "federal_account": "036-0139",
+   "name": "Burial benefits",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0139/"
+  },
+  {
+   "federal_account": "036-0151",
+   "name": "General Operating Expenses, Veterans Benefits Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0151/"
+  },
+  {
+   "federal_account": "036-0181",
+   "name": "Grants for Construction of State Extended Care Facilities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0181/"
+  },
+  {
+   "federal_account": "036-0170",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0170/"
+  },
+  {
+   "federal_account": "036-1122",
+   "name": "Board of Veterans Appeals",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-1122/"
+  },
+  {
+   "federal_account": "036-0173",
+   "name": "Veterans Medical Care and Health Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0173/"
+  },
+  {
+   "federal_account": "036-1124",
+   "name": "Recurring Expenses Transformational Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-1124/"
+  },
+  {
+   "federal_account": "036-8132",
+   "name": "National Service Life Insurance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-8132/"
+  },
+  {
+   "federal_account": "036-0120",
+   "name": "Veterans Insurance and Indemnities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0120/"
+  },
+  {
+   "federal_account": "036-8455",
+   "name": "Veterans Special Life Insurance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-8455/"
+  },
+  {
+   "federal_account": "036-4537",
+   "name": "Supply Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-4537/"
+  },
+  {
+   "federal_account": "036-4379",
+   "name": "Veterans Affairs Life Insurance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-4379/"
+  },
+  {
+   "federal_account": "036-0183",
+   "name": "Grants for Construction of Veterans Cemeteries",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0183/"
+  },
+  {
+   "federal_account": "036-0165",
+   "name": "DOD-VA Health Care Sharing Incentive Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0165/"
+  },
+  {
+   "federal_account": "036-8180",
+   "name": "General Post Fund, National Homes",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-8180/"
+  },
+  {
+   "federal_account": "036-4539",
+   "name": "Franchise Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-4539/"
+  },
+  {
+   "federal_account": "036-4012",
+   "name": "Service-disabled Veterans Insurance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-4012/"
+  },
+  {
+   "federal_account": "036-1120",
+   "name": "Native American Veteran Housing Loan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-1120/"
+  },
+  {
+   "federal_account": "036-4014",
+   "name": "Canteen Service Revolving Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-4014/"
+  },
+  {
+   "federal_account": "036-4010",
+   "name": "Veterans Reopened Insurance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-4010/"
+  },
+  {
+   "federal_account": "036-4025",
+   "name": "Housing Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-4025/"
+  },
+  {
+   "federal_account": "036-8133",
+   "name": "Post-Vietnam Era Veterans Education Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-8133/"
+  },
+  {
+   "federal_account": "036-0131",
+   "name": "Emergency Department of Veterans Affairs Employee Leave Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0131/"
+  },
+  {
+   "federal_account": "036-0172",
+   "name": "Veterans Choice Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-0172/"
+  },
+  {
+   "federal_account": "036-1127",
+   "name": "Direct Care",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-1127/"
+  },
+  {
+   "federal_account": "036-1128",
+   "name": "Community Care",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-1128/"
+  },
+  {
+   "federal_account": "036-5287",
+   "name": "Medical Care Collections Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-5287/"
+  },
+  {
+   "federal_account": "036-8150",
+   "name": "United States Government Life Insurance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-8150/"
+  },
+  {
+   "federal_account": "036-1130",
+   "name": "Asset Infrastructure Review Commission",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/036-1130/"
+  }
+ ],
+ "agency": "Department of Veterans Affairs",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-veterans-affairs/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 45462000000,
+   "outlays": 47044000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 47410000000,
+   "outlays": 45012000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 51894000000,
+   "outlays": 50868000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 58964000000,
+   "outlays": 56921000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 60279000000,
+   "outlays": 59554000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 68889000000,
+   "outlays": 69815000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 70937000000,
+   "outlays": 69777000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 79547000000,
+   "outlays": 72792000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 88401000000,
+   "outlays": 84749000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 96929000000,
+   "outlays": 95457000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 124305000000,
+   "outlays": 108274000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 122798000000,
+   "outlays": 126918000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 124030000000,
+   "outlays": 124124000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 135984000000,
+   "outlays": 138464000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 165657000000,
+   "outlays": 149074000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 160466000000,
+   "outlays": 159216000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 163330000000,
+   "outlays": 174019000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 178777000000,
+   "outlays": 176050000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 191825000000,
+   "outlays": 178513000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 194204000000,
+   "outlays": 199580000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 233259000000,
+   "outlays": 218394000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 255439000000,
+   "outlays": 233784000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 269507000000,
+   "outlays": 273863000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 303145000000,
+   "outlays": 301020000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 325313000000,
+   "outlays": 325017000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 391476000000,
+   "outlays": 376593000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 447056000000,
+   "outlays": 439752000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 482505000000,
+   "outlays": 475118000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 525288000000,
+   "outlays": 544948000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 528562000000,
+   "outlays": 526223000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 579478000000,
+   "outlays": 575016000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 606302000000,
+   "outlays": 601340000000,
+   "status": "projection"
+  }
+ }
+}

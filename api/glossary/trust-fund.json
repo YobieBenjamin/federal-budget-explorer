@@ -1,0 +1,13 @@
+{
+ "definition": "A federal account that law dedicates to a purpose and that is credited with specific receipts, such as payroll taxes for Social Security.",
+ "example": "The Federal Old-age and Survivors Insurance Trust Fund (028-8006) spent $1.42T in FY2025.",
+ "id": "trust-fund",
+ "mistake": "Reading a trust-fund balance as money spent.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/trust-fund/",
+ "see_also": [
+  "intragovernmental",
+  "on-off-budget"
+ ],
+ "term": "Trust fund",
+ "why": "Trust funds hold some of the largest programs; their balances are not spending."
+}

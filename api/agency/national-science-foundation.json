@@ -1,0 +1,212 @@
+{
+ "accounts": [
+  {
+   "federal_account": "049-0100",
+   "name": "Research and Related Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/049-0100/"
+  },
+  {
+   "federal_account": "049-0106",
+   "name": "STEM Education",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/049-0106/"
+  },
+  {
+   "federal_account": "049-0180",
+   "name": "Agency Operations and Award Management",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/049-0180/"
+  },
+  {
+   "federal_account": "049-0551",
+   "name": "Major Research Equipment and Facilities Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/049-0551/"
+  },
+  {
+   "federal_account": "049-0300",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/049-0300/"
+  },
+  {
+   "federal_account": "049-8960",
+   "name": "Donations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/049-8960/"
+  },
+  {
+   "federal_account": "049-0108",
+   "name": "Creating Helpful Incentives to Produce Semiconductors (CHIPS) for America Workforce and Education Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/049-0108/"
+  },
+  {
+   "federal_account": "049-0350",
+   "name": "Office of the National Science Board",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/049-0350/"
+  }
+ ],
+ "agency": "National Science Foundation",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/national-science-foundation/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 3961000000,
+   "outlays": 3448000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 4519000000,
+   "outlays": 3662000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 4884000000,
+   "outlays": 4155000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 5384000000,
+   "outlays": 4690000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 5589000000,
+   "outlays": 5092000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 5565000000,
+   "outlays": 5403000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 5690000000,
+   "outlays": 5510000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 6028000000,
+   "outlays": 5488000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 6197000000,
+   "outlays": 5785000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 9579000000,
+   "outlays": 5958000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 6963000000,
+   "outlays": 6719000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 6910000000,
+   "outlays": 7146000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 7159000000,
+   "outlays": 7255000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 6997000000,
+   "outlays": 7417000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 7296000000,
+   "outlays": 7053000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 7485000000,
+   "outlays": 6837000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 7597000000,
+   "outlays": 6902000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 7609000000,
+   "outlays": 7219000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 7939000000,
+   "outlays": 7169000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 8230000000,
+   "outlays": 7261000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 8522000000,
+   "outlays": 7300000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 9260000000,
+   "outlays": 7377000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 9045000000,
+   "outlays": 8133000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 10035000000,
+   "outlays": 8950000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 9227000000,
+   "outlays": 9392000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 9058000000,
+   "outlays": 9951000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 8946000000,
+   "outlays": 10473000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 5058000000,
+   "outlays": 8881000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 4118000000,
+   "outlays": 7024000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 4120000000,
+   "outlays": 5611000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 4123000000,
+   "outlays": 4675000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 4125000000,
+   "outlays": 4507000000,
+   "status": "projection"
+  }
+ }
+}

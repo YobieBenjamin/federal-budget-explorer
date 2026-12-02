@@ -1,0 +1,40 @@
+{
+ "account": "2040A",
+ "account_title": "Research, Development, Test and Evaluation, Army",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Army",
+ "budget_activities": [
+  "Management support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "021-2040",
+ "line_id": "0604759A",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/2040a-0604759a/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Major T&E Investment",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 100235000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 100235000
+  },
+  "2026": {
+   "discretionary": 129527000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 184200000,
+   "status": "enacted",
+   "total": 313727000
+  },
+  "2027": {
+   "discretionary": 106140000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 106140000
+  }
+ }
+}

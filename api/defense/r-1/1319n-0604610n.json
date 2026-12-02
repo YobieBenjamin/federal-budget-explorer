@@ -1,0 +1,40 @@
+{
+ "account": "1319N",
+ "account_title": "Research, Development, Test and Evaluation, Navy",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Navy",
+ "budget_activities": [
+  "System development and demonstration"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "017-1319",
+ "line_id": "0604610N",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/1319n-0604610n/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Lightweight Torpedo Development",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 92266000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 92266000
+  },
+  "2026": {
+   "discretionary": 5065000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 88179000,
+   "status": "enacted",
+   "total": 93244000
+  },
+  "2027": {
+   "discretionary": 102159000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 102159000
+  }
+ }
+}

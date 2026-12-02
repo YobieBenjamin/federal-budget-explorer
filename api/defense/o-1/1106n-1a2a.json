@@ -1,0 +1,40 @@
+{
+ "account": "1106N",
+ "account_title": "Operation and Maintenance, Marine Corps",
+ "account_title_exhibit": "Operation and Maintenance, Marine Corps",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "017-1106",
+ "line_id": "1A2A",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/1106n-1a2a/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Field Logistics",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1938608000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1938608000
+  },
+  "2026": {
+   "discretionary": 1935840000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 20000000,
+   "status": "enacted",
+   "total": 1955840000
+  },
+  "2027": {
+   "discretionary": 2807429000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2807429000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "3510F",
+ "account_title": "Military Personnel, Space Force",
+ "account_title_exhibit": "Military Personnel, Space Force",
+ "budget_activities": [
+  "Pay and allowances of enlisted personnel"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "057-3510",
+ "line_id": "085",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/3510f-085/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Incentive Pays",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 25000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 25000
+  },
+  "2026": {
+   "discretionary": 16000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 16000
+  },
+  "2027": {
+   "discretionary": 25000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 25000
+  }
+ }
+}

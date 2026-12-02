@@ -1,0 +1,40 @@
+{
+ "account": "0400D",
+ "account_title": "Research, Development, Test and Evaluation, Defense-wide",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Defense-Wide",
+ "budget_activities": [
+  "Advanced component development and prototypes"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "097-0400",
+ "line_id": "0603914C",
+ "organization": "MDA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/0400d-0603914c/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Ballistic Missile Defense Test",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 355503000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 355503000
+  },
+  "2026": {
+   "discretionary": 459074000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 530000000,
+   "status": "enacted",
+   "total": 989074000
+  },
+  "2027": {
+   "discretionary": 1065474000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1065474000
+  }
+ }
+}

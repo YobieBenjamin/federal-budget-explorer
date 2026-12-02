@@ -1,0 +1,41 @@
+{
+ "account": "3010F",
+ "account_title": "Aircraft Procurement, Air Force",
+ "account_title_exhibit": "Aircraft Procurement, Air Force",
+ "budget_activities": [
+  "Aircraft spares and repair parts",
+  "Combat aircraft"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3010",
+ "line_id": "ATA000",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3010f-ata000/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "F-35",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 4972514000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 4972514000
+  },
+  "2026": {
+   "discretionary": 4444718000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 1000000000,
+   "status": "enacted",
+   "total": 5444718000
+  },
+  "2027": {
+   "discretionary": 3131826000,
+   "mandatory_or_reconciliation": 2338058000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 5469884000
+  }
+ }
+}

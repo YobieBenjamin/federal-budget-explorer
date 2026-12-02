@@ -1,0 +1,40 @@
+{
+ "account": "2065A",
+ "account_title": "Operation and Maintenance, Army National Guard",
+ "account_title_exhibit": "Operation and Maintenance, Army National Guard",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "021-2065",
+ "line_id": "115",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/2065a-115/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Land Forces Operations Support",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 334809000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 334809000
+  },
+  "2026": {
+   "discretionary": 345261000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 13548000,
+   "status": "enacted",
+   "total": 358809000
+  },
+  "2027": {
+   "discretionary": 344161000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 344161000
+  }
+ }
+}

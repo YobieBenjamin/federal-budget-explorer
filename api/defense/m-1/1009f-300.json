@@ -1,0 +1,40 @@
+{
+ "account": "1009F",
+ "account_title": "Medicare-Eligible Retiree Health Fund Contribution, National Guard Personnel, Air Force",
+ "account_title_exhibit": "Medicare-Eligible Retiree Health Fund Contribution, Guard Pers., AF",
+ "budget_activities": [
+  "Health care contribution - Reserve component"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "057-1009",
+ "line_id": "300",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1009f-300/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Medicare-Eligible Retiree Health Fund Contribution, Guard Pers., AF — Health care contribution - Reserve component",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 384233000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 384233000
+  },
+  "2026": {
+   "discretionary": 430500000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 430500000
+  },
+  "2027": {
+   "discretionary": 465097000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 465097000
+  }
+ }
+}

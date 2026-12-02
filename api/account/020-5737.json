@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of the Treasury",
+ "bea_category": "Mandatory",
+ "bureau": "Alcohol and Tobacco Tax and Trade Bureau",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "020-5737",
+ "name": "Internal Revenue Collections for Puerto Rico",
+ "omb_account_code": "5737",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5737/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "806 General purpose fiscal assistance",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 297000000,
+   "outlays": 297000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 334000000,
+   "outlays": 334000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 341000000,
+   "outlays": 341000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 357000000,
+   "outlays": 357000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 336000000,
+   "outlays": 336000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 421000000,
+   "outlays": 421000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 360000000,
+   "outlays": 360000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 462000000,
+   "outlays": 462000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 373000000,
+   "outlays": 373000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 473000000,
+   "outlays": 473000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 378000000,
+   "outlays": 378000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 452000000,
+   "outlays": 452000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 376000000,
+   "outlays": 376000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 349000000,
+   "outlays": 349000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 303000000,
+   "outlays": 303000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 343000000,
+   "outlays": 343000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 417000000,
+   "outlays": 417000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 365000000,
+   "outlays": 365000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 446000000,
+   "outlays": 446000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 445000000,
+   "outlays": 445000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 471000000,
+   "outlays": 471000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 520000000,
+   "outlays": 520000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 414000000,
+   "outlays": 414000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 362000000,
+   "outlays": 362000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 394000000,
+   "outlays": 394000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 395000000,
+   "outlays": 395000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 482000000,
+   "outlays": 482000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 523000000,
+   "outlays": 523000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 540000000,
+   "outlays": 540000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 559000000,
+   "outlays": 559000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 578000000,
+   "outlays": 578000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 598000000,
+   "outlays": 598000000,
+   "status": "projection"
+  }
+ }
+}

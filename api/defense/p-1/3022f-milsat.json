@@ -1,0 +1,40 @@
+{
+ "account": "3022F",
+ "account_title": "Procurement, Space Force",
+ "account_title_exhibit": "Procurement, Space Force",
+ "budget_activities": [
+  "SPACE PROCUREMENT, SF"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3022",
+ "line_id": "MILSAT",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3022f-milsat/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "MILSATCOM",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 37684000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 37684000
+  },
+  "2026": {
+   "discretionary": 36447000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 36447000
+  },
+  "2027": {
+   "discretionary": 38067000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 38067000
+  }
+ }
+}

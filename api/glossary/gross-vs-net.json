@@ -1,0 +1,13 @@
+{
+ "definition": "Gross figures add up spending accounts; net figures also subtract offsetting receipts.",
+ "example": "FY2025 outlays: spending accounts add to $8.83T; the official net total is $7.01T. Department of Education: $188B gross, $34.7B net.",
+ "id": "gross-vs-net",
+ "mistake": "Adding up search results to get a total.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/gross-vs-net/",
+ "see_also": [
+  "offsetting-receipts",
+  "intragovernmental"
+ ],
+ "term": "Gross vs net",
+ "why": "Agency, function and government-wide totals are net; individual accounts and lines are gross."
+}

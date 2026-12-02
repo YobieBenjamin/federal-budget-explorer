@@ -1,0 +1,40 @@
+{
+ "account": "3500F",
+ "account_title": "Military Personnel, Air Force",
+ "account_title_exhibit": "Military Personnel, Air Force",
+ "budget_activities": [
+  "Other Military Personnel Costs"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "057-3500",
+ "line_id": "180",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/3500f-180/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Death Gratuities",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 20100000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 20100000
+  },
+  "2026": {
+   "discretionary": 20300000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 20300000
+  },
+  "2027": {
+   "discretionary": 20700000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 20700000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "051602N",
+ "account_title": "Department of Defense Base Closure Account",
+ "account_title_exhibit": "Department of Defense Base Closure Account - Navy",
+ "budget_activities": [
+  "DOD BRAC"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "097-0516",
+ "line_id": "PB000016",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/051602n-pb000016/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Base Realignment & Closure — Unspecified Worldwide Locations — Worldwide Unspecified",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": 108325000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 108325000
+  }
+ }
+}

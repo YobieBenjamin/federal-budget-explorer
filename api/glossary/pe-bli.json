@@ -1,0 +1,13 @@
+{
+ "definition": "The Pentagon's line codes: program elements (PE) in research and development, budget line items (BLI) in procurement.",
+ "example": "R-1 program element 0605238F (Ground Based Strategic Deterrent EMD) requests $4.52B for FY2027; P-1 budget line ATA000 (F-35, Air Force) requests $5.47B.",
+ "id": "pe-bli",
+ "mistake": "Taking one line for the whole program.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/pe-bli/",
+ "see_also": [
+  "exhibits",
+  "toa"
+ ],
+ "term": "Program element / budget line item",
+ "why": "They are the most detailed level in the exhibits; a weapon program usually spans several lines."
+}

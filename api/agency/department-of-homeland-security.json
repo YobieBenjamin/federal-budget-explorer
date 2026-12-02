@@ -1,0 +1,652 @@
+{
+ "accounts": [
+  {
+   "federal_account": "070-0702",
+   "name": "Disaster Relief Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0702/"
+  },
+  {
+   "federal_account": "070-0530",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0530/"
+  },
+  {
+   "federal_account": "070-0540",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0540/"
+  },
+  {
+   "federal_account": "070-0610",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0610/"
+  },
+  {
+   "federal_account": "070-0550",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0550/"
+  },
+  {
+   "federal_account": "070-5088",
+   "name": "Immigration Examinations Fee",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5088/"
+  },
+  {
+   "federal_account": "070-5701",
+   "name": "National Flood Insurance Reserve Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5701/"
+  },
+  {
+   "federal_account": "070-0413",
+   "name": "Federal Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0413/"
+  },
+  {
+   "federal_account": "070-4236",
+   "name": "National Flood Insurance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-4236/"
+  },
+  {
+   "federal_account": "070-0400",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0400/"
+  },
+  {
+   "federal_account": "070-0566",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0566/"
+  },
+  {
+   "federal_account": "070-1912",
+   "name": "Hermit's Peak/Calf Canyon Fire Assistance Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-1912/"
+  },
+  {
+   "federal_account": "070-0112",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0112/"
+  },
+  {
+   "federal_account": "070-0613",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0613/"
+  },
+  {
+   "federal_account": "070-0700",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0700/"
+  },
+  {
+   "federal_account": "070-0602",
+   "name": "Retired Pay",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0602/"
+  },
+  {
+   "federal_account": "070-0532",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0532/"
+  },
+  {
+   "federal_account": "070-0412",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0412/"
+  },
+  {
+   "federal_account": "070-0410",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0410/"
+  },
+  {
+   "federal_account": "070-0803",
+   "name": "Research and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0803/"
+  },
+  {
+   "federal_account": "070-0800",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0800/"
+  },
+  {
+   "federal_account": "070-0509",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0509/"
+  },
+  {
+   "federal_account": "070-0115",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0115/"
+  },
+  {
+   "federal_account": "070-0616",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, Homeland Security",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0616/"
+  },
+  {
+   "federal_account": "070-0405",
+   "name": "Contribution for Annuity Benefits, United States Secret Service",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0405/"
+  },
+  {
+   "federal_account": "070-0300",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0300/"
+  },
+  {
+   "federal_account": "070-5543",
+   "name": "International Registered Traveler",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5543/"
+  },
+  {
+   "federal_account": "070-5687",
+   "name": "Refunds, Transfers, and Expenses of Operation, Puerto Rico",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5687/"
+  },
+  {
+   "federal_account": "070-0200",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0200/"
+  },
+  {
+   "federal_account": "070-0406",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0406/"
+  },
+  {
+   "federal_account": "070-0100",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0100/"
+  },
+  {
+   "federal_account": "070-0861",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0861/"
+  },
+  {
+   "federal_account": "070-0411",
+   "name": "Federal Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0411/"
+  },
+  {
+   "federal_account": "070-8149",
+   "name": "Boat Safety",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-8149/"
+  },
+  {
+   "federal_account": "070-0542",
+   "name": "Federal Protective Service",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0542/"
+  },
+  {
+   "federal_account": "070-0414",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0414/"
+  },
+  {
+   "federal_account": "070-8349",
+   "name": "Maritime Oil Spill Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-8349/"
+  },
+  {
+   "federal_account": "070-0401",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0401/"
+  },
+  {
+   "federal_account": "070-0703",
+   "name": "Disaster Assistance Direct Loan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0703/"
+  },
+  {
+   "federal_account": "070-5389",
+   "name": "H-1B and L Fraud Prevention and Detection Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5389/"
+  },
+  {
+   "federal_account": "070-0545",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0545/"
+  },
+  {
+   "federal_account": "070-0862",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0862/"
+  },
+  {
+   "federal_account": "070-0860",
+   "name": "Research and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0860/"
+  },
+  {
+   "federal_account": "070-8314",
+   "name": "Trust Fund Share of Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-8314/"
+  },
+  {
+   "federal_account": "070-5595",
+   "name": "Electronic System for Travel Authorization",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5595/"
+  },
+  {
+   "federal_account": "070-0510",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0510/"
+  },
+  {
+   "federal_account": "070-5106",
+   "name": "H-1B Nonimmigrant Petitioner Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5106/"
+  },
+  {
+   "federal_account": "070-0415",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0415/"
+  },
+  {
+   "federal_account": "070-1914",
+   "name": "Department of Homeland Security Nonrecurring Expenses Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-1914/"
+  },
+  {
+   "federal_account": "070-0802",
+   "name": "Research and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0802/"
+  },
+  {
+   "federal_account": "070-4535",
+   "name": "Supply Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-4535/"
+  },
+  {
+   "federal_account": "070-5702",
+   "name": "9-11 Response and Biometric Exit Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5702/"
+  },
+  {
+   "federal_account": "070-1917",
+   "name": "DHS Border Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-1917/"
+  },
+  {
+   "federal_account": "070-1913",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-1913/"
+  },
+  {
+   "federal_account": "070-5710",
+   "name": "Coast Guard Housing Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5710/"
+  },
+  {
+   "federal_account": "070-0408",
+   "name": "Federal Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0408/"
+  },
+  {
+   "federal_account": "070-0615",
+   "name": "Research and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0615/"
+  },
+  {
+   "federal_account": "070-0805",
+   "name": "Research and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0805/"
+  },
+  {
+   "federal_account": "070-0715",
+   "name": "Radiological Emergency Preparedness Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0715/"
+  },
+  {
+   "federal_account": "070-0716",
+   "name": "National Pre-disaster Mitigation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0716/"
+  },
+  {
+   "federal_account": "070-8533",
+   "name": "General Gift Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-8533/"
+  },
+  {
+   "federal_account": "070-4363",
+   "name": "Enhanced Inspectional Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-4363/"
+  },
+  {
+   "federal_account": "070-0804",
+   "name": "Research and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0804/"
+  },
+  {
+   "federal_account": "070-0533",
+   "name": "Border Security Fencing, Infrastructure, and Technology",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0533/"
+  },
+  {
+   "federal_account": "070-4743",
+   "name": "Yard Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-4743/"
+  },
+  {
+   "federal_account": "070-0557",
+   "name": "Intelligence and Vetting",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0557/"
+  },
+  {
+   "federal_account": "070-5569",
+   "name": "APEC Business Travel Card",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5569/"
+  },
+  {
+   "federal_account": "070-5705",
+   "name": "EB-5 Integrity Fund, Citizenship and Immigration Service",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5705/"
+  },
+  {
+   "federal_account": "070-8789",
+   "name": "U.S. Customs Refunds, Transfers and Expenses, Unclaimed and Abandoned Goods",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-8789/"
+  },
+  {
+   "federal_account": "070-0521",
+   "name": "Office of Biometric Identity Management",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0521/"
+  },
+  {
+   "federal_account": "070-0500",
+   "name": "Flood Hazard Mapping and Risk Analysis Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0500/"
+  },
+  {
+   "federal_account": "070-0722",
+   "name": "State Border Security Reinforcement Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0722/"
+  },
+  {
+   "federal_account": "070-1911",
+   "name": "Cybersecurity Response and Recovery Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-1911/"
+  },
+  {
+   "federal_account": "070-0102",
+   "name": "Office of the Chief Information Officer",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0102/"
+  },
+  {
+   "federal_account": "",
+   "name": "Analysis and Operations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/omb-024-10-0115/"
+  },
+  {
+   "federal_account": "070-4640",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-4640/"
+  },
+  {
+   "federal_account": "070-8244",
+   "name": "Gifts and Donations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-8244/"
+  },
+  {
+   "federal_account": "070-0801",
+   "name": "Research and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0801/"
+  },
+  {
+   "federal_account": "070-0407",
+   "name": "Procurement, Construction, and Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0407/"
+  },
+  {
+   "federal_account": "070-0551",
+   "name": "Surface Transportation Security",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0551/"
+  },
+  {
+   "federal_account": "070-0554",
+   "name": "Transportation Security Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0554/"
+  },
+  {
+   "federal_account": "070-0543",
+   "name": "Automation Modernization, Immigration and Customs Enforcement",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0543/"
+  },
+  {
+   "federal_account": "070-0531",
+   "name": "Automation Modernization, Customs and Border Protection",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0531/"
+  },
+  {
+   "federal_account": "070-0544",
+   "name": "Air and Marine Interdiction, Operations, Maintenance, and Procurement",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0544/"
+  },
+  {
+   "federal_account": "070-5533",
+   "name": "Payments to Wool Manufacturers",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5533/"
+  },
+  {
+   "federal_account": "070-5703",
+   "name": "Electronic Visa Update System",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-5703/"
+  },
+  {
+   "federal_account": "070-0611",
+   "name": "Environmental Compliance and Restoration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0611/"
+  },
+  {
+   "federal_account": "070-0612",
+   "name": "Reserve Training",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0612/"
+  },
+  {
+   "federal_account": "070-0614",
+   "name": "Alteration of Bridges",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0614/"
+  },
+  {
+   "federal_account": "070-0117",
+   "name": "Operations and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0117/"
+  },
+  {
+   "federal_account": "070-0565",
+   "name": "Infrastructure Protection and Information Security",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0565/"
+  },
+  {
+   "federal_account": "070-0714",
+   "name": "Biodefense Countermeasures",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0714/"
+  },
+  {
+   "federal_account": "070-0560",
+   "name": "State and Local Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0560/"
+  },
+  {
+   "federal_account": "070-0564",
+   "name": "United States Fire Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0564/"
+  },
+  {
+   "federal_account": "070-0707",
+   "name": "Emergency Food and Shelter",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0707/"
+  },
+  {
+   "federal_account": "070-0712",
+   "name": "Administrative and Regional Operations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/070-0712/"
+  }
+ ],
+ "agency": "Department of Homeland Security",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-homeland-security/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 13840000000,
+   "outlays": 13159000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 16400000000,
+   "outlays": 14980000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 30570000000,
+   "outlays": 17570000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 30844000000,
+   "outlays": 31970000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 31650000000,
+   "outlays": 26575000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 100689000000,
+   "outlays": 38697000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 32285000000,
+   "outlays": 69025000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 39702000000,
+   "outlays": 39156000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 50624000000,
+   "outlays": 40676000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 46001000000,
+   "outlays": 51719000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 45423000000,
+   "outlays": 44457000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 41648000000,
+   "outlays": 45741000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 45911000000,
+   "outlays": 47422000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 61873000000,
+   "outlays": 57216000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 44146000000,
+   "outlays": 43263000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 45269000000,
+   "outlays": 42572000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 46021000000,
+   "outlays": 45196000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 62277000000,
+   "outlays": 50499000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 102988000000,
+   "outlays": 68374000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 61407000000,
+   "outlays": 56326000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 114212000000,
+   "outlays": 91965000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 123224000000,
+   "outlays": 91069000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 78037000000,
+   "outlays": 80861000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 86824000000,
+   "outlays": 89034000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 96750000000,
+   "outlays": 89288000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 309243000000,
+   "outlays": 115309000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 84802000000,
+   "outlays": 116341000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 88944000000,
+   "outlays": 146292000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 79677000000,
+   "outlays": 136229000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 79874000000,
+   "outlays": 121889000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 80252000000,
+   "outlays": 108895000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 80955000000,
+   "outlays": 86035000000,
+   "status": "projection"
+  }
+ }
+}

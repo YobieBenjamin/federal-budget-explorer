@@ -1,0 +1,40 @@
+{
+ "account": "0735N",
+ "account_title": "Family Housing Operation and Maintenance, Navy and Marine Corps",
+ "account_title_exhibit": "Family Housing Operation and Maintenance, Navy and Marine Corps",
+ "budget_activities": [
+  "Operation"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "017-0735",
+ "line_id": "N8800413",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/0735n-n8800413/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Furnishings — Unspecified Worldwide Locations — Worldwide Unspecified",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 17252000
+  }
+ }
+}

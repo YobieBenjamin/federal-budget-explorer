@@ -1,0 +1,40 @@
+{
+ "account": "0100D",
+ "account_title": "Operation and Maintenance, Defense-wide",
+ "account_title_exhibit": "Operation and Maintenance, Defense-Wide",
+ "budget_activities": [
+  "Administration and service-wide activities"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0100",
+ "line_id": "4GTJ",
+ "organization": "DODEA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0100d-4gtj/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Department of Defense Education Activity",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 3547352000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 3547352000
+  },
+  "2026": {
+   "discretionary": 3604951000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 110000000,
+   "status": "enacted",
+   "total": 3714951000
+  },
+  "2027": {
+   "discretionary": 3493232000,
+   "mandatory_or_reconciliation": 1650716000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 5143948000
+  }
+ }
+}

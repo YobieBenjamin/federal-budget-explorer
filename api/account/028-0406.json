@@ -1,0 +1,209 @@
+{
+ "account_type": "expenditure",
+ "agency": "Social Security Administration",
+ "bea_category": "Discretionary|Mandatory",
+ "bureau": "Social Security Administration",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "028-0406",
+ "name": "Supplemental Security Income Program",
+ "omb_account_code": "0406",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/028-0406/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "609 Other income security",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 33468000000,
+   "budget_authority_mandatory": 31028000000,
+   "outlays": 33489000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 33143000000,
+   "budget_authority_mandatory": 30561000000,
+   "outlays": 29892000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 31947000000,
+   "budget_authority_mandatory": 29090000000,
+   "outlays": 33857000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 34966000000,
+   "budget_authority_mandatory": 32110000000,
+   "outlays": 35146000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 37318000000,
+   "budget_authority_mandatory": 34305000000,
+   "outlays": 36411000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 41177000000,
+   "budget_authority_mandatory": 38162000000,
+   "outlays": 40940000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 40299000000,
+   "budget_authority_mandatory": 37546000000,
+   "outlays": 40203000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 40181000000,
+   "budget_authority_mandatory": 37211000000,
+   "outlays": 38461000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 43760000000,
+   "budget_authority_mandatory": 40716000000,
+   "outlays": 43872000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 46875000000,
+   "budget_authority_mandatory": 43640000000,
+   "outlays": 48101000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 50600000000,
+   "budget_authority_mandatory": 47116000000,
+   "outlays": 50753000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 55885000000,
+   "budget_authority_mandatory": 52454000000,
+   "outlays": 56462000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 51220000000,
+   "budget_authority_mandatory": 47608000000,
+   "outlays": 50674000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 55785000000,
+   "budget_authority_mandatory": 52170000000,
+   "outlays": 56489000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 60549000000,
+   "budget_authority_mandatory": 55589000000,
+   "outlays": 57861000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 60933000000,
+   "budget_authority_mandatory": 56278000000,
+   "outlays": 58901000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 65506000000,
+   "budget_authority_mandatory": 60763000000,
+   "outlays": 63351000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 58118000000,
+   "budget_authority_mandatory": 53038000000,
+   "outlays": 58710000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 53487000000,
+   "budget_authority_mandatory": 48983000000,
+   "outlays": 55099000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 60866000000,
+   "budget_authority_mandatory": 56488000000,
+   "outlays": 60336000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 61415000000,
+   "budget_authority_mandatory": 57034000000,
+   "outlays": 60807000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 60059000000,
+   "budget_authority_mandatory": 55686000000,
+   "outlays": 60154000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 65514000000,
+   "budget_authority_mandatory": 60903000000,
+   "outlays": 65708000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 64209000000,
+   "budget_authority_mandatory": 59361000000,
+   "outlays": 64588000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 61165000000,
+   "budget_authority_mandatory": 56472000000,
+   "outlays": 61931000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 67519000000,
+   "budget_authority_mandatory": 62701000000,
+   "outlays": 69472000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 72399000000,
+   "budget_authority_mandatory": 67691000000,
+   "outlays": 72456000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 75088000000,
+   "budget_authority_mandatory": 70471000000,
+   "outlays": 74499000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 82082000000,
+   "budget_authority_mandatory": 77370000000,
+   "outlays": 82054000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 74114000000,
+   "budget_authority_mandatory": 69433000000,
+   "outlays": 74164000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 81249000000,
+   "budget_authority_mandatory": 76534000000,
+   "outlays": 81236000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 83262000000,
+   "budget_authority_mandatory": 78544000000,
+   "outlays": 83251000000,
+   "status": "projection"
+  }
+ }
+}

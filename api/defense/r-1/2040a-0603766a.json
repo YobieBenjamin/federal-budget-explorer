@@ -1,0 +1,40 @@
+{
+ "account": "2040A",
+ "account_title": "Research, Development, Test and Evaluation, Army",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Army",
+ "budget_activities": [
+  "Advanced component development and prototypes"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "021-2040",
+ "line_id": "0603766A",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/2040a-0603766a/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Tactical Electronic Surveillance System - Adv Dev",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 87765000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 87765000
+  },
+  "2026": {
+   "discretionary": 117325000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 117325000
+  },
+  "2027": {
+   "discretionary": 98331000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 98331000
+  }
+ }
+}

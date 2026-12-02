@@ -1,0 +1,171 @@
+{
+ "basis": "net",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "name": "Health research and training",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/subfunction/552/",
+ "subfunction": "552",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 18527000000,
+   "outlays": 15977000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 21474000000,
+   "outlays": 17931000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 24345000000,
+   "outlays": 21330000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 28116000000,
+   "outlays": 24108000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 28959000000,
+   "outlays": 27125000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 29619000000,
+   "outlays": 28107000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 29382000000,
+   "outlays": 28868000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 30216000000,
+   "outlays": 29322000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 30226000000,
+   "outlays": 29910000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 42528000000,
+   "outlays": 30603000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 32281000000,
+   "outlays": 34227000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 32774000000,
+   "outlays": 36175000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 32668000000,
+   "outlays": 34515000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 31064000000,
+   "outlays": 32829000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 32060000000,
+   "outlays": 30959000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 32522000000,
+   "outlays": 31426000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 34480000000,
+   "outlays": 31859000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 36477000000,
+   "outlays": 34898000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 39294000000,
+   "outlays": 35468000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 41086000000,
+   "outlays": 37690000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 46971000000,
+   "outlays": 38766000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 44894000000,
+   "outlays": 41007000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 47453000000,
+   "outlays": 42642000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 50491000000,
+   "outlays": 48069000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 50340000000,
+   "outlays": 50647000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 50023000000,
+   "outlays": 50204000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 50597000000,
+   "outlays": 50954000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 43846000000,
+   "outlays": 47813000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 43839000000,
+   "outlays": 45740000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 43911000000,
+   "outlays": 44166000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 42666000000,
+   "outlays": 42764000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 42624000000,
+   "outlays": 42671000000,
+   "status": "projection"
+  }
+ }
+}

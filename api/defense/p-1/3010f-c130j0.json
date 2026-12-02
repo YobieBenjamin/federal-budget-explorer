@@ -1,0 +1,40 @@
+{
+ "account": "3010F",
+ "account_title": "Aircraft Procurement, Air Force",
+ "account_title_exhibit": "Aircraft Procurement, Air Force",
+ "budget_activities": [
+  "Airlift aircraft"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3010",
+ "line_id": "C130J0",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3010f-c130j0/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "C-130J",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 414005000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 414005000
+  },
+  "2026": {
+   "discretionary": 1191000000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 287060000,
+   "status": "enacted",
+   "total": 1478060000
+  },
+  "2027": {
+   "discretionary": 636680000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 636680000
+  }
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Transportation",
+ "bea_category": "Discretionary",
+ "bureau": "Federal Railroad Administration",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "069-0719",
+ "name": "Capital Assistance for High Speed Rail Corridors and Intercity Passenger Rail Service",
+ "omb_account_code": "0719",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/069-0719/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "401 Ground transportation",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 0,
+   "outlays": 2000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 2500000000,
+   "outlays": 16000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": -400000000,
+   "outlays": 304000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 0,
+   "outlays": 513000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 0,
+   "outlays": 768000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 0,
+   "outlays": 1094000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 0,
+   "outlays": 1096000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 0,
+   "outlays": 2077000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 0,
+   "outlays": 2579000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 0,
+   "outlays": 73000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 0,
+   "outlays": 26000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 0,
+   "outlays": 9000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 0,
+   "outlays": 12000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": -13000000,
+   "outlays": 4000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 0,
+   "outlays": 18000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": -53000000,
+   "outlays": 1000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 0,
+   "outlays": 66000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": -929000000,
+   "outlays": 48000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 0,
+   "outlays": 27000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 0,
+   "outlays": 22000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 0,
+   "outlays": 100000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "projection"
+  }
+ }
+}

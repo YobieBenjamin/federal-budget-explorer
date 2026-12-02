@@ -1,0 +1,40 @@
+{
+ "account": "3020F",
+ "account_title": "Missile Procurement, Air Force",
+ "account_title_exhibit": "Missile Procurement, Air Force",
+ "budget_activities": [
+  "Other missiles"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3020",
+ "line_id": "MAMRA0",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3020f-mamra0/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "AMRAAM",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 584391000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 584391000
+  },
+  "2026": {
+   "discretionary": 382125000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 298600000,
+   "status": "enacted",
+   "total": 680725000
+  },
+  "2027": {
+   "discretionary": 115856000,
+   "mandatory_or_reconciliation": 1944956000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2060812000
+  }
+ }
+}

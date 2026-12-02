@@ -1,0 +1,40 @@
+{
+ "account": "1810N",
+ "account_title": "Other Procurement, Navy",
+ "account_title_exhibit": "Other Procurement, Navy",
+ "budget_activities": [
+  "Ordnance support equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1810",
+ "line_id": "5509",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1810n-5509/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Explosive Ordnance Disposal Equip",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 52885000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 52885000
+  },
+  "2026": {
+   "discretionary": 17758000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 17758000
+  },
+  "2027": {
+   "discretionary": 48252000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 48252000
+  }
+ }
+}

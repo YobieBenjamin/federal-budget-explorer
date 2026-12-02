@@ -1,0 +1,922 @@
+{
+ "accounts": [
+  {
+   "federal_account": "017-1804",
+   "name": "Operation and Maintenance, Navy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1804/"
+  },
+  {
+   "federal_account": "057-3400",
+   "name": "Operation and Maintenance, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3400/"
+  },
+  {
+   "federal_account": "021-2020",
+   "name": "Operation and Maintenance, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2020/"
+  },
+  {
+   "federal_account": "097-0100",
+   "name": "Operation and Maintenance, Defense-wide",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0100/"
+  },
+  {
+   "federal_account": "021-2010",
+   "name": "Military Personnel, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2010/"
+  },
+  {
+   "federal_account": "057-3600",
+   "name": "Research, Development, Test and Evaluation, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3600/"
+  },
+  {
+   "federal_account": "097-0130",
+   "name": "Combat and Operational Medicine Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0130/"
+  },
+  {
+   "federal_account": "017-1453",
+   "name": "Military Personnel, Navy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1453/"
+  },
+  {
+   "federal_account": "057-3500",
+   "name": "Military Personnel, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3500/"
+  },
+  {
+   "federal_account": "097-0400",
+   "name": "Research, Development, Test and Evaluation, Defense-wide",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0400/"
+  },
+  {
+   "federal_account": "057-3080",
+   "name": "Other Procurement, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3080/"
+  },
+  {
+   "federal_account": "017-1319",
+   "name": "Research, Development, Test and Evaluation, Navy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1319/"
+  },
+  {
+   "federal_account": "097-0041",
+   "name": "Concurrent Receipt Accrual Payments to the Military Retirement Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0041/"
+  },
+  {
+   "federal_account": "017-1611",
+   "name": "Shipbuilding and Conversion, Navy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1611/"
+  },
+  {
+   "federal_account": "057-3010",
+   "name": "Aircraft Procurement, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3010/"
+  },
+  {
+   "federal_account": "017-1506",
+   "name": "Aircraft Procurement, Navy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1506/"
+  },
+  {
+   "federal_account": "057-3620",
+   "name": "Research, Development, Test, and Evaluation, Space Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3620/"
+  },
+  {
+   "federal_account": "017-1105",
+   "name": "Military Personnel, Marine Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1105/"
+  },
+  {
+   "federal_account": "021-2040",
+   "name": "Research, Development, Test and Evaluation, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2040/"
+  },
+  {
+   "federal_account": "017-1810",
+   "name": "Other Procurement, Navy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1810/"
+  },
+  {
+   "federal_account": "021-2060",
+   "name": "National Guard Personnel, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2060/"
+  },
+  {
+   "federal_account": "017-1106",
+   "name": "Operation and Maintenance, Marine Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1106/"
+  },
+  {
+   "federal_account": "021-2035",
+   "name": "Other Procurement, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2035/"
+  },
+  {
+   "federal_account": "097-0300",
+   "name": "Procurement, Defense-wide",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0300/"
+  },
+  {
+   "federal_account": "021-2065",
+   "name": "Operation and Maintenance, Army National Guard",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2065/"
+  },
+  {
+   "federal_account": "017-1612",
+   "name": "National Sea-Based Deterrence Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1612/"
+  },
+  {
+   "federal_account": "057-3840",
+   "name": "Operation and Maintenance, Air National Guard",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3840/"
+  },
+  {
+   "federal_account": "021-2070",
+   "name": "Reserve Personnel, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2070/"
+  },
+  {
+   "federal_account": "017-1507",
+   "name": "Weapons Procurement, Navy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1507/"
+  },
+  {
+   "federal_account": "021-2033",
+   "name": "Procurement of Weapons and Tracked Combat Vehicles, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2033/"
+  },
+  {
+   "federal_account": "057-3850",
+   "name": "National Guard Personnel, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3850/"
+  },
+  {
+   "federal_account": "021-2032",
+   "name": "Missile Procurement, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2032/"
+  },
+  {
+   "federal_account": "057-3410",
+   "name": "Operation and Maintenance, Space Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3410/"
+  },
+  {
+   "federal_account": "057-3740",
+   "name": "Operation and Maintenance, Air Force Reserve",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3740/"
+  },
+  {
+   "federal_account": "017-1205",
+   "name": "Military Construction, Navy and Marine Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1205/"
+  },
+  {
+   "federal_account": "021-2034",
+   "name": "Procurement of Ammunition, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2034/"
+  },
+  {
+   "federal_account": "057-3300",
+   "name": "Military Construction, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3300/"
+  },
+  {
+   "federal_account": "021-2031",
+   "name": "Aircraft Procurement, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2031/"
+  },
+  {
+   "federal_account": "017-1109",
+   "name": "Procurement, Marine Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1109/"
+  },
+  {
+   "federal_account": "021-2080",
+   "name": "Operation and Maintenance, Army Reserve",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2080/"
+  },
+  {
+   "federal_account": "021-1004",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-1004/"
+  },
+  {
+   "federal_account": "057-3020",
+   "name": "Missile Procurement, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3020/"
+  },
+  {
+   "federal_account": "057-3022",
+   "name": "Procurement, Space Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3022/"
+  },
+  {
+   "federal_account": "057-3700",
+   "name": "Reserve Personnel, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3700/"
+  },
+  {
+   "federal_account": "017-1405",
+   "name": "Reserve Personnel, Navy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1405/"
+  },
+  {
+   "federal_account": "097-0500",
+   "name": "Military Construction, Defense-wide",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0500/"
+  },
+  {
+   "federal_account": "017-1000",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, Navy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1000/"
+  },
+  {
+   "federal_account": "057-1007",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-1007/"
+  },
+  {
+   "federal_account": "097-4930",
+   "name": "Working Capital Fund, Defense Commissary Agency",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-4930-493004/"
+  },
+  {
+   "federal_account": "057-3510",
+   "name": "Military Personnel, Space Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3510/"
+  },
+  {
+   "federal_account": "021-2050",
+   "name": "Military Construction, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2050/"
+  },
+  {
+   "federal_account": "017-1806",
+   "name": "Operation and Maintenance, Navy Reserve",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1806/"
+  },
+  {
+   "federal_account": "097-4930",
+   "name": "Working Capital Fund, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-4930-493003/"
+  },
+  {
+   "federal_account": "097-4930",
+   "name": "Working Capital Fund, Navy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-4930-493002/"
+  },
+  {
+   "federal_account": "017-1001",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, Marine Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1001/"
+  },
+  {
+   "federal_account": "097-0360",
+   "name": "Defense Production Act Purchases",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0360/"
+  },
+  {
+   "federal_account": "021-1006",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, National Guard Personnel, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-1006/"
+  },
+  {
+   "federal_account": "017-1508",
+   "name": "Procurement of Ammunition, Navy and Marine Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1508/"
+  },
+  {
+   "federal_account": "017-1108",
+   "name": "Reserve Personnel, Marine Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1108/"
+  },
+  {
+   "federal_account": "097-9927",
+   "name": "Allied Contributions and Cooperation Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-9927/"
+  },
+  {
+   "federal_account": "097-4930",
+   "name": "Working Capital Fund, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-4930-493001/"
+  },
+  {
+   "federal_account": "097-0350",
+   "name": "National Guard and Reserve Equipment",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0350/"
+  },
+  {
+   "federal_account": "097-0390",
+   "name": "Chemical Agents and Munitions Destruction, Defense",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0390/"
+  },
+  {
+   "federal_account": "021-2085",
+   "name": "Military Construction, Army National Guard",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2085/"
+  },
+  {
+   "federal_account": "097-8337",
+   "name": "Host Nation Support Fund for Relocation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-8337/"
+  },
+  {
+   "federal_account": "097-0107",
+   "name": "Office of the Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0107/"
+  },
+  {
+   "federal_account": "021-1005",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, Reserve Personnel, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-1005/"
+  },
+  {
+   "federal_account": "097-0516",
+   "name": "Department of Defense Base Closure Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0516/"
+  },
+  {
+   "federal_account": "021-0725",
+   "name": "Family Housing Operation and Maintenance, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-0725/"
+  },
+  {
+   "federal_account": "057-1009",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, National Guard Personnel, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-1009/"
+  },
+  {
+   "federal_account": "097-4930",
+   "name": "Working Capital Fund, Defense-wide",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-4930-493005/"
+  },
+  {
+   "federal_account": "017-0735",
+   "name": "Family Housing Operation and Maintenance, Navy and Marine Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-0735/"
+  },
+  {
+   "federal_account": "097-0460",
+   "name": "Operational Test and Evaluation, Defense",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0460/"
+  },
+  {
+   "federal_account": "021-2099",
+   "name": "Counter-Islamic State of Iraq and Syria Train and Equip Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2099/"
+  },
+  {
+   "federal_account": "017-1107",
+   "name": "Operation and Maintenance, Marine Corps Reserve",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1107/"
+  },
+  {
+   "federal_account": "057-0745",
+   "name": "Family Housing Operation and Maintenance, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-0745/"
+  },
+  {
+   "federal_account": "057-3830",
+   "name": "Military Construction, Air National Guard",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3830/"
+  },
+  {
+   "federal_account": "097-0134",
+   "name": "Cooperative Threat Reduction Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0134/"
+  },
+  {
+   "federal_account": "097-4932",
+   "name": "Defense Counterintelligence and Security Agency Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-4932/"
+  },
+  {
+   "federal_account": "021-0720",
+   "name": "Family Housing Construction, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-0720/"
+  },
+  {
+   "federal_account": "057-3021",
+   "name": "Space Procurement, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3021/"
+  },
+  {
+   "federal_account": "097-0804",
+   "name": "North Atlantic Treaty Organization Security Investment Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0804/"
+  },
+  {
+   "federal_account": "057-1008",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, Reserve Personnel, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-1008/"
+  },
+  {
+   "federal_account": "057-3011",
+   "name": "Procurement of Ammunition, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3011/"
+  },
+  {
+   "federal_account": "017-1002",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, Reserve Personnel, Navy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1002/"
+  },
+  {
+   "federal_account": "097-0819",
+   "name": "Overseas Humanitarian, Disaster, and Civic Aid",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0819/"
+  },
+  {
+   "federal_account": "097-0834",
+   "name": "Department of Defense Family Housing Improvement Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0834/"
+  },
+  {
+   "federal_account": "017-0730",
+   "name": "Family Housing Construction, Navy and Marine Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-0730/"
+  },
+  {
+   "federal_account": "021-2086",
+   "name": "Military Construction, Army Reserve",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2086/"
+  },
+  {
+   "federal_account": "057-3730",
+   "name": "Military Construction, Air Force Reserve",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-3730/"
+  },
+  {
+   "federal_account": "097-4555",
+   "name": "National Defense Stockpile Transaction Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-4555/"
+  },
+  {
+   "federal_account": "017-1003",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, Reserve Personnel, Marine Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1003/"
+  },
+  {
+   "federal_account": "021-2091",
+   "name": "Afghanistan Security Forces Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2091/"
+  },
+  {
+   "federal_account": "057-0740",
+   "name": "Family Housing Construction, Air Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-0740/"
+  },
+  {
+   "federal_account": "097-0111",
+   "name": "Department of Defense Acquisition Workforce Development Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0111/"
+  },
+  {
+   "federal_account": "021-9971",
+   "name": "Other DOD Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-9971/"
+  },
+  {
+   "federal_account": "057-1010",
+   "name": "Medicare-Eligible Retiree Health Fund Contribution, Space Force",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-1010/"
+  },
+  {
+   "federal_account": "017-1235",
+   "name": "Military Construction, Navy Reserve",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1235/"
+  },
+  {
+   "federal_account": "097-0765",
+   "name": "Family Housing Operation and Maintenance, Defense-wide",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0765/"
+  },
+  {
+   "federal_account": "097-5189",
+   "name": "Lease of Department of Defense Real Property",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-5189/"
+  },
+  {
+   "federal_account": "017-4557",
+   "name": "National Defense Sealift Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-4557/"
+  },
+  {
+   "federal_account": "097-0104",
+   "name": "United States Court of Appeals for the Armed Forces",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0104/"
+  },
+  {
+   "federal_account": "097-0362",
+   "name": "Defense Strategic Capital Credit Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0362/"
+  },
+  {
+   "federal_account": "097-8164",
+   "name": "Commissary Stores Surcharge Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-8164/"
+  },
+  {
+   "federal_account": "097-8335",
+   "name": "Voluntary Separation Incentive Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-8335/"
+  },
+  {
+   "federal_account": "097-4931",
+   "name": "Buildings Maintenance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-4931/"
+  },
+  {
+   "federal_account": "097-4950",
+   "name": "Pentagon Reservation Maintenance Revolving Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-4950/"
+  },
+  {
+   "federal_account": "057-5616",
+   "name": "Support of Athletic Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/057-5616/"
+  },
+  {
+   "federal_account": "097-9922",
+   "name": "Miscellaneous Special Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-9922/"
+  },
+  {
+   "federal_account": "097-8165",
+   "name": "Foreign National Employees Separation Pay",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-8165/"
+  },
+  {
+   "federal_account": "097-5188",
+   "name": "Disposal of Department of Defense Real Property",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-5188/"
+  },
+  {
+   "federal_account": "097-0402",
+   "name": "Department of Defense Rapid Prototyping Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0402/"
+  },
+  {
+   "federal_account": "097-0838",
+   "name": "Support for International Sporting Competitions",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0838/"
+  },
+  {
+   "federal_account": "097-5613",
+   "name": "Mutually Beneficial Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-5613/"
+  },
+  {
+   "federal_account": "097-5750",
+   "name": "Department of Defense Vietnam War Commemoration Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-5750/"
+  },
+  {
+   "federal_account": "097-0361",
+   "name": "Defense Production Act Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0361/"
+  },
+  {
+   "federal_account": "097-0510",
+   "name": "Department of Defense Base Closure Account 1990",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0510/"
+  },
+  {
+   "federal_account": "097-4090",
+   "name": "Homeowners Assistance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-4090/"
+  },
+  {
+   "federal_account": "097-3007",
+   "name": "Golden Dome for America Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-3007/"
+  },
+  {
+   "federal_account": "017-1613",
+   "name": "Maritime Industrial Base Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-1613/"
+  },
+  {
+   "federal_account": "097-0810",
+   "name": "The Department of Defense Environmental Restoration Accounts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0810/"
+  },
+  {
+   "federal_account": "021-5756",
+   "name": "Natick Land Conveyance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-5756/"
+  },
+  {
+   "federal_account": "097-0105",
+   "name": "Drug Interdiction and Counter-Drug Activities, Defense",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0105/"
+  },
+  {
+   "federal_account": "097-0118",
+   "name": "Operation and Planning Transfer Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0118/"
+  },
+  {
+   "federal_account": "097-0120",
+   "name": "Counter-Islamic State of Iraq and the Levant Overseas Contingency Operations Transfer Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0120/"
+  },
+  {
+   "federal_account": "097-0145",
+   "name": "Counterterrorism Partnerships Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0145/"
+  },
+  {
+   "federal_account": "097-0146",
+   "name": "Private Sector Care Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0146/"
+  },
+  {
+   "federal_account": "017-0513",
+   "name": "Ship Modernization, Operations and Sustainment Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-0513/"
+  },
+  {
+   "federal_account": "097-0801",
+   "name": "Foreign Currency Fluctuations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0801/"
+  },
+  {
+   "federal_account": "097-0811",
+   "name": "Environmental Restoration, Formerly Used Defense Sites",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0811/"
+  },
+  {
+   "federal_account": "097-0833",
+   "name": "Emergency Response Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0833/"
+  },
+  {
+   "federal_account": "021-2092",
+   "name": "Iraq Security Forces Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2092/"
+  },
+  {
+   "federal_account": "021-2095",
+   "name": "Pakistan Counterinsurgency Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2095/"
+  },
+  {
+   "federal_account": "021-2096",
+   "name": "Afghanistan Infrastructure Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2096/"
+  },
+  {
+   "federal_account": "021-2097",
+   "name": "Iraq Train and Equip Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2097/"
+  },
+  {
+   "federal_account": "097-4965",
+   "name": "Emergency Response",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-4965/"
+  },
+  {
+   "federal_account": "097-5193",
+   "name": "Overseas Military Facility Investment Recovery",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-5193/"
+  },
+  {
+   "federal_account": "017-5630",
+   "name": "Department of Defense World War II Commemoration Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-5630/"
+  },
+  {
+   "federal_account": "097-5748",
+   "name": "Taiwan Security Cooperative Initiative",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-5748/"
+  },
+  {
+   "federal_account": "021-2089",
+   "name": "Iraq Relief and Reconstruction Fund, Army",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2089/"
+  },
+  {
+   "federal_account": "097-0117",
+   "name": "Defense Modernization Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0117/"
+  },
+  {
+   "federal_account": "017-0380",
+   "name": "Coastal Defense Augmentation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/017-0380/"
+  },
+  {
+   "federal_account": "097-2093",
+   "name": "Joint Improvised-Threat Defeat Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-2093/"
+  },
+  {
+   "federal_account": "097-0403",
+   "name": "Creating Helpful Incentives to Produce Semi-Conductors (CHIPS) for America Defense Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0403/"
+  },
+  {
+   "federal_account": "097-5753",
+   "name": "Contributions for Renewable Energy Impact Assessments and Mitigation, Defense",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-5753/"
+  },
+  {
+   "federal_account": "097-0391",
+   "name": "Chemical Demilitarization Construction, Defense-wide",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0391/"
+  },
+  {
+   "federal_account": "097-0512",
+   "name": "Department of Defense Base Closure Account 2005",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0512/"
+  },
+  {
+   "federal_account": "097-0836",
+   "name": "Military Unaccompanied Housing Improvement Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-0836/"
+  },
+  {
+   "federal_account": "097-8163",
+   "name": "Department of Defense General Gift Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-8163/"
+  },
+  {
+   "federal_account": "097-8168",
+   "name": "National Security Education Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/097-8168/"
+  }
+ ],
+ "agency": "Department of Defense--Military Programs",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-defense-military-programs/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 290307000000,
+   "outlays": 281028000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 318651000000,
+   "outlays": 290185000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 344878000000,
+   "outlays": 331845000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 439339000000,
+   "outlays": 388686000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 471796000000,
+   "outlays": 437034000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 483846000000,
+   "outlays": 474354000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 532926000000,
+   "outlays": 499344000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 602984000000,
+   "outlays": 528578000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 674694000000,
+   "outlays": 594662000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 667557000000,
+   "outlays": 636775000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 695646000000,
+   "outlays": 666715000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 691471000000,
+   "outlays": 678074000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 655397000000,
+   "outlays": 650867000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 585239000000,
+   "outlays": 607800000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 595723000000,
+   "outlays": 577898000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 570843000000,
+   "outlays": 562499000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 595715000000,
+   "outlays": 565370000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 626231000000,
+   "outlays": 568897000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 694617000000,
+   "outlays": 600804000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 712273000000,
+   "outlays": 653696000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 738740000000,
+   "outlays": 690364000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 719495000000,
+   "outlays": 717578000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 795545000000,
+   "outlays": 726452000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 874357000000,
+   "outlays": 775874000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 940294000000,
+   "outlays": 826274000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 1051776000000,
+   "outlays": 868406000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 881747000000,
+   "outlays": 913705000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 1481318000000,
+   "outlays": 1147538000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 1261324000000,
+   "outlays": 1262996000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 1267446000000,
+   "outlays": 1279009000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 1306295000000,
+   "outlays": 1286461000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 1330472000000,
+   "outlays": 1306281000000,
+   "status": "projection"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "definition": "Binding agreements that will lead to payments: a signed contract, a grant award, an order placed.",
+ "example": "USAspending.gov reports (a live figure, shown in the interactive app) of obligations for Disaster Relief Fund (070-0702) in the latest closed fiscal year.",
+ "id": "obligations",
+ "mistake": "Adding obligations to outlays: they describe the same money at different stages.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/obligations/",
+ "see_also": [
+  "budget-authority",
+  "outlays"
+ ],
+ "term": "Obligations",
+ "why": "Obligations sit between budget authority (permission) and outlays (payment); USAspending.gov reports them."
+}

@@ -1,0 +1,40 @@
+{
+ "account": "3740F",
+ "account_title": "Operation and Maintenance, Air Force Reserve",
+ "account_title_exhibit": "Operation and Maintenance, Air Force Reserve",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "057-3740",
+ "line_id": "012D",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/3740f-012d/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Cyberspace Activities",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 2325000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 2325000
+  },
+  "2026": {
+   "discretionary": 2484000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 2484000
+  },
+  "2027": {
+   "discretionary": 1655000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1655000
+  }
+ }
+}

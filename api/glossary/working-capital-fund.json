@@ -1,0 +1,13 @@
+{
+ "definition": "A revolving account that buys goods and services and is repaid by the organizations that use them.",
+ "example": "The Air Force working capital fund's FY2027 request in the RF-1 is $4.44B (Treasury account 097-4930).",
+ "id": "working-capital-fund",
+ "mistake": "Adding fund purchases to the appropriations that pay for them.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/working-capital-fund/",
+ "see_also": [
+  "exhibits",
+  "intragovernmental"
+ ],
+ "term": "Working capital fund",
+ "why": "Money passes through it, so its purchases are also counted in the appropriations of its customers."
+}

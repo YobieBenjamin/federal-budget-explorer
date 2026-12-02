@@ -1,0 +1,41 @@
+{
+ "account": "3010F",
+ "account_title": "Aircraft Procurement, Air Force",
+ "account_title_exhibit": "Aircraft Procurement, Air Force",
+ "budget_activities": [
+  "Airlift aircraft",
+  "Modification of inservice aircraft"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3010",
+ "line_id": "KC046A",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3010f-kc046a/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "KC-46A MDAP",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 2804572000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 2804572000
+  },
+  "2026": {
+   "discretionary": 2769318000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 2769318000
+  },
+  "2027": {
+   "discretionary": 3606045000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 3606045000
+  }
+ }
+}

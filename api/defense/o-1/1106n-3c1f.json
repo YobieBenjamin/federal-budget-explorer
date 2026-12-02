@@ -1,0 +1,40 @@
+{
+ "account": "1106N",
+ "account_title": "Operation and Maintenance, Marine Corps",
+ "account_title_exhibit": "Operation and Maintenance, Marine Corps",
+ "budget_activities": [
+  "Training and recruiting"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "017-1106",
+ "line_id": "3C1F",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/1106n-3c1f/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Recruiting and Advertising",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 231422000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 231422000
+  },
+  "2026": {
+   "discretionary": 235804000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 235804000
+  },
+  "2027": {
+   "discretionary": 363287000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 363287000
+  }
+ }
+}

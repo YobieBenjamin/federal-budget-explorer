@@ -1,0 +1,40 @@
+{
+ "account": "1319N",
+ "account_title": "Research, Development, Test and Evaluation, Navy",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Navy",
+ "budget_activities": [
+  "Advanced technology development"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "017-1319",
+ "line_id": "0603123N",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/1319n-0603123n/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Force Protection Advanced Technology",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 54667000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 54667000
+  },
+  "2026": {
+   "discretionary": 113756000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 21800000,
+   "status": "enacted",
+   "total": 135556000
+  },
+  "2027": {
+   "discretionary": 50869000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 50869000
+  }
+ }
+}

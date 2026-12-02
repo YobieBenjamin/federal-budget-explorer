@@ -1,0 +1,40 @@
+{
+ "account": "2035A",
+ "account_title": "Other Procurement, Army",
+ "account_title_exhibit": "Other Procurement, Army",
+ "budget_activities": [
+  "Communications and electronics equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2035",
+ "line_id": "9266AD5070",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2035a-9266ad5070/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "AIR & MSL Defense Planning & Control Sys",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 80011000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 80011000
+  },
+  "2026": {
+   "discretionary": 33103000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 33103000
+  },
+  "2027": {
+   "discretionary": 61127000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 61127000
+  }
+ }
+}

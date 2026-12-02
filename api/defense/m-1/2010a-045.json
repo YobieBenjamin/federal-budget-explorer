@@ -1,0 +1,40 @@
+{
+ "account": "2010A",
+ "account_title": "Military Personnel, Army",
+ "account_title_exhibit": "Military Personnel, Army",
+ "budget_activities": [
+  "Pay and Allowances of Officers"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "021-2010",
+ "line_id": "045",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/2010a-045/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Allowances",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 220548000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 220548000
+  },
+  "2026": {
+   "discretionary": 184340000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 88000,
+   "status": "enacted",
+   "total": 184428000
+  },
+  "2027": {
+   "discretionary": 207147000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 207147000
+  }
+ }
+}

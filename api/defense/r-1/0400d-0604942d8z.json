@@ -1,0 +1,40 @@
+{
+ "account": "0400D",
+ "account_title": "Research, Development, Test and Evaluation, Defense-wide",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Defense-Wide",
+ "budget_activities": [
+  "Management support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "097-0400",
+ "line_id": "0604942D8Z",
+ "organization": "OSD",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/0400d-0604942d8z/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Assessments and Evaluations",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1448000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1448000
+  },
+  "2026": {
+   "discretionary": 1257000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 1257000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "2040A",
+ "account_title": "Research, Development, Test and Evaluation, Army",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Army",
+ "budget_activities": [
+  "Operational system development"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "021-2040",
+ "line_id": "0605024A",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/2040a-0605024a/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Anti-Tamper Technology Support",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 7300000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 7300000
+  },
+  "2026": {
+   "discretionary": 8449000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 8449000
+  },
+  "2027": {
+   "discretionary": 6613000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 6613000
+  }
+ }
+}

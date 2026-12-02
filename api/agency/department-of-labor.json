@@ -1,0 +1,347 @@
+{
+ "accounts": [
+  {
+   "federal_account": "016-8042",
+   "name": "Unemployment Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-8042/"
+  },
+  {
+   "federal_account": "016-0178",
+   "name": "Payments to the Unemployment Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0178/"
+  },
+  {
+   "federal_account": "016-4204",
+   "name": "Pension Benefit Guaranty Corporation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-4204/"
+  },
+  {
+   "federal_account": "016-1523",
+   "name": "Energy Employees Occupational Illness Compensation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-1523/"
+  },
+  {
+   "federal_account": "016-0181",
+   "name": "Job Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0181/"
+  },
+  {
+   "federal_account": "016-0174",
+   "name": "Training and Employment Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0174/"
+  },
+  {
+   "federal_account": "016-1521",
+   "name": "Special Benefits",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-1521/"
+  },
+  {
+   "federal_account": "016-0200",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0200/"
+  },
+  {
+   "federal_account": "016-0400",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0400/"
+  },
+  {
+   "federal_account": "016-8144",
+   "name": "Black Lung Disability Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-8144/"
+  },
+  {
+   "federal_account": "016-0165",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0165/"
+  },
+  {
+   "federal_account": "016-1200",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-1200/"
+  },
+  {
+   "federal_account": "016-0175",
+   "name": "Community Service Employment for Older Americans",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0175/"
+  },
+  {
+   "federal_account": "016-0179",
+   "name": "State Unemployment Insurance and Employment Service Operations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0179/"
+  },
+  {
+   "federal_account": "016-0143",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0143/"
+  },
+  {
+   "federal_account": "016-1700",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-1700/"
+  },
+  {
+   "federal_account": "016-1524",
+   "name": "Administrative Expenses, Energy Employees Occupational Illness Compensation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-1524/"
+  },
+  {
+   "federal_account": "016-0172",
+   "name": "Program Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0172/"
+  },
+  {
+   "federal_account": "016-0163",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0163/"
+  },
+  {
+   "federal_account": "016-0148",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0148/"
+  },
+  {
+   "federal_account": "016-9971",
+   "name": "Special Workers' Compensation Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-9971/"
+  },
+  {
+   "federal_account": "016-0106",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0106/"
+  },
+  {
+   "federal_account": "016-1800",
+   "name": "Federal Additional Unemployment Compensation Program, Recovery",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-1800/"
+  },
+  {
+   "federal_account": "016-5393",
+   "name": "H-1 B and L Fraud Prevention and Detection",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-5393/"
+  },
+  {
+   "federal_account": "016-0166",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0166/"
+  },
+  {
+   "federal_account": "016-0164",
+   "name": "Veterans Employment and Training",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0164/"
+  },
+  {
+   "federal_account": "016-0150",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0150/"
+  },
+  {
+   "federal_account": "016-0326",
+   "name": "Federal Unemployment Benefits and Allowances",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0326/"
+  },
+  {
+   "federal_account": "016-0169",
+   "name": "Special Benefits for Disabled Coal Miners",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0169/"
+  },
+  {
+   "federal_account": "016-4601",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-4601/"
+  },
+  {
+   "federal_account": "016-0162",
+   "name": "IT Modernization",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0162/"
+  },
+  {
+   "federal_account": "016-5155",
+   "name": "Panama Canal Commission Compensation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-5155/"
+  },
+  {
+   "federal_account": "016-0168",
+   "name": "Short Time Compensation Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0168/"
+  },
+  {
+   "federal_account": "016-0170",
+   "name": "Workers Compensation Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0170/"
+  },
+  {
+   "federal_account": "016-0187",
+   "name": "TAA Community College and Career Training Grant Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-0187/"
+  }
+ ],
+ "agency": "Department of Labor",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-labor/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 31258000000,
+   "outlays": 31873000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 44437000000,
+   "outlays": 39707000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 65209000000,
+   "outlays": 64686000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 69074000000,
+   "outlays": 69563000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 56923000000,
+   "outlays": 56687000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 47155000000,
+   "outlays": 46949000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 45896000000,
+   "outlays": 43138000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 47624000000,
+   "outlays": 47544000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 57973000000,
+   "outlays": 58838000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 152821000000,
+   "outlays": 138157000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 179228000000,
+   "outlays": 173053000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 130168000000,
+   "outlays": 131975000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 105366000000,
+   "outlays": 104588000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 82267000000,
+   "outlays": 80307000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 55782000000,
+   "outlays": 56774000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 45953000000,
+   "outlays": 45217000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 46991000000,
+   "outlays": 41364000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 44850000000,
+   "outlays": 40124000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 43208000000,
+   "outlays": 39635000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 42260000000,
+   "outlays": 35805000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 506621000000,
+   "outlays": 477531000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 460053000000,
+   "outlays": 404775000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 45436000000,
+   "outlays": 51738000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 91872000000,
+   "outlays": 87535000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 70094000000,
+   "outlays": 65039000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 65260000000,
+   "outlays": 50386000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 65806000000,
+   "outlays": 71579000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 56208000000,
+   "outlays": 56497000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 54229000000,
+   "outlays": 50007000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 59169000000,
+   "outlays": 52820000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 62732000000,
+   "outlays": 55358000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 66092000000,
+   "outlays": 58209000000,
+   "status": "projection"
+  }
+ }
+}

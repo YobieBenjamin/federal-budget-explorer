@@ -1,0 +1,40 @@
+{
+ "account": "1507N",
+ "account_title": "Weapons Procurement, Navy",
+ "account_title_exhibit": "Weapons Procurement, Navy",
+ "budget_activities": [
+  "Torpedoes and related equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1507",
+ "line_id": "3117",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1507n-3117/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "MK-48 Torpedo",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 352047000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 352047000
+  },
+  "2026": {
+   "discretionary": 4581000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 381240000,
+   "status": "enacted",
+   "total": 385821000
+  },
+  "2027": {
+   "discretionary": 571274000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 571274000
+  }
+ }
+}

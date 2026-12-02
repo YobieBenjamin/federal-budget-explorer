@@ -1,0 +1,40 @@
+{
+ "account": "2065A",
+ "account_title": "Operation and Maintenance, Army National Guard",
+ "account_title_exhibit": "Operation and Maintenance, Army National Guard",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "021-2065",
+ "line_id": "112",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/2065a-112/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Modular Support Brigades",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 195141000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 195141000
+  },
+  "2026": {
+   "discretionary": 210737000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 11966000,
+   "status": "enacted",
+   "total": 222703000
+  },
+  "2027": {
+   "discretionary": 233114000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 233114000
+  }
+ }
+}

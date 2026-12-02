@@ -1,0 +1,40 @@
+{
+ "account": "1319N",
+ "account_title": "Research, Development, Test and Evaluation, Navy",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Navy",
+ "budget_activities": [
+  "Operational system development"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "017-1319",
+ "line_id": "0307577N",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/1319n-0307577n/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Intelligence Mission Data (IMD)",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 791000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 791000
+  },
+  "2026": {
+   "discretionary": 803000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 803000
+  },
+  "2027": {
+   "discretionary": 787000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 787000
+  }
+ }
+}

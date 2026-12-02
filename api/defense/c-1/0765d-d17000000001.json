@@ -1,0 +1,40 @@
+{
+ "account": "0765D",
+ "account_title": "Family Housing Operation and Maintenance, Defense-wide",
+ "account_title_exhibit": "Family Housing Operation and Maintenance, Defense-Wide",
+ "budget_activities": [
+  "Utilities"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "097-0765",
+ "line_id": "D17000000001",
+ "organization": "DIA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/0765d-d17000000001/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Utilities — Unspecified Worldwide Locations — Worldwide Unspecified",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": 4548000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 4548000
+  }
+ }
+}

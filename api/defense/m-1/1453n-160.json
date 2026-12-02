@@ -1,0 +1,40 @@
+{
+ "account": "1453N",
+ "account_title": "Military Personnel, Navy",
+ "account_title_exhibit": "Military Personnel, Navy",
+ "budget_activities": [
+  "Permanent change of station travel"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1453",
+ "line_id": "160",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1453n-160/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Temporary Lodging Expense",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 14318000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 14318000
+  },
+  "2026": {
+   "discretionary": 14690000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 31641000,
+   "status": "enacted",
+   "total": 46331000
+  },
+  "2027": {
+   "discretionary": 15072000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 15072000
+  }
+ }
+}

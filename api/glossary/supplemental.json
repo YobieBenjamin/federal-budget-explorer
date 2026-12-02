@@ -1,0 +1,13 @@
+{
+ "definition": "An extra appropriation enacted during the year, often for disasters or military operations.",
+ "example": "Supplementals enacted after the budget was printed are not in this site's budget data until the next budget is published.",
+ "id": "supplemental",
+ "mistake": "Assuming the annual totals include later supplementals.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/supplemental/",
+ "see_also": [
+  "appropriation",
+  "continuing-resolution"
+ ],
+ "term": "Supplemental appropriation",
+ "why": "It adds to what the regular appropriations provided."
+}

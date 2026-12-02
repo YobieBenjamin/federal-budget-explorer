@@ -1,0 +1,40 @@
+{
+ "account": "3850F",
+ "account_title": "National Guard Personnel, Air Force",
+ "account_title_exhibit": "National Guard Personnel, Air Force",
+ "budget_activities": [
+  "Reserve component training and support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "057-3850",
+ "line_id": "100",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/3850f-100/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Education Benefits",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 15933000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 15933000
+  },
+  "2026": {
+   "discretionary": 17387000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 17387000
+  },
+  "2027": {
+   "discretionary": 23896000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 23896000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "0362D",
+ "account_title": "Defense Strategic Capital Credit Program",
+ "account_title_exhibit": "Defense Strategic Capital Credit Program",
+ "budget_activities": [
+  "DIRECT LOAN SUBSIDY"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "097-0362",
+ "line_id": "OSCLOANS",
+ "organization": "OSD",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/0362d-oscloans/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Office of Strategic Capital Loan Program",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 138249000,
+   "mandatory_or_reconciliation": 150000000,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 288249000
+  },
+  "2026": {
+   "discretionary": 97770000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 1350000000,
+   "status": "enacted",
+   "total": 1447770000
+  },
+  "2027": {
+   "discretionary": 216000000,
+   "mandatory_or_reconciliation": 20000000000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 20216000000
+  }
+ }
+}

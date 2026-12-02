@@ -1,0 +1,40 @@
+{
+ "account": "3010F",
+ "account_title": "Aircraft Procurement, Air Force",
+ "account_title_exhibit": "Aircraft Procurement, Air Force",
+ "budget_activities": [
+  "Other aircraft"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3010",
+ "line_id": "C0400D",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3010f-c0400d/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "C-40 Fleet Expansion",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 10000000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 10000000
+  },
+  "2026": {
+   "discretionary": 250000000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 250000000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

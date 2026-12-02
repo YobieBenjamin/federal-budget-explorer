@@ -1,0 +1,40 @@
+{
+ "account": "2032A",
+ "account_title": "Missile Procurement, Army",
+ "account_title_exhibit": "Missile Procurement, Army",
+ "budget_activities": [
+  "Other missiles"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2032",
+ "line_id": "2605C70302",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2032a-2605c70302/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Joint Air-to-Ground MSLS (JAGM)",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 334102000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 334102000
+  },
+  "2026": {
+   "discretionary": 84667000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 84667000
+  },
+  "2027": {
+   "discretionary": 104059000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 104059000
+  }
+ }
+}

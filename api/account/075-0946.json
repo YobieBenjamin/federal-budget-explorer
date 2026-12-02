@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Health and Human Services",
+ "bea_category": "Mandatory",
+ "bureau": "Centers for Disease Control and Prevention",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "075-0946",
+ "name": "World Trade Center Health Program Fund",
+ "omb_account_code": "0946",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0946/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "551 Health care services",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 79000000,
+   "outlays": 11000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 205000000,
+   "outlays": 140000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 250000000,
+   "outlays": 170000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 254000000,
+   "outlays": 177000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 280000000,
+   "outlays": 238000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 1000000000,
+   "outlays": 245000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 356000000,
+   "outlays": 308000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 386000000,
+   "outlays": 343000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 447000000,
+   "outlays": 420000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 489000000,
+   "outlays": 430000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 508000000,
+   "outlays": 479000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 522000000,
+   "outlays": 512000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 1533000000,
+   "outlays": 526000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 994000000,
+   "outlays": 611000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 562000000,
+   "outlays": 680000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 649000000,
+   "outlays": 861000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 664000000,
+   "outlays": 784000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 646000000,
+   "outlays": 720000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 646000000,
+   "outlays": 676000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 646000000,
+   "outlays": 647000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 646000000,
+   "outlays": 647000000,
+   "status": "projection"
+  }
+ }
+}

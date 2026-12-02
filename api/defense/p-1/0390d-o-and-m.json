@@ -1,0 +1,40 @@
+{
+ "account": "0390D",
+ "account_title": "Chemical Agents and Munitions Destruction, Defense",
+ "account_title_exhibit": "Chemical Agents and Munitions Destruction, Defense",
+ "budget_activities": [
+  "Operation and maintenance"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "097-0390",
+ "line_id": "O&M",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/0390d-o-and-m/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Chem Demilitarization - O&M",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 17245000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 17245000
+  },
+  "2026": {
+   "discretionary": 3243000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 3243000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "0300D",
+ "account_title": "Procurement, Defense-wide",
+ "account_title_exhibit": "Procurement, Defense-Wide",
+ "budget_activities": [
+  "Major equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "097-0300",
+ "line_id": "500",
+ "organization": "DLA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/0300d-500/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Major Equipment",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 57494000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 57494000
+  },
+  "2026": {
+   "discretionary": 83048000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 83048000
+  },
+  "2027": {
+   "discretionary": 102145000,
+   "mandatory_or_reconciliation": 4550000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 106695000
+  }
+ }
+}

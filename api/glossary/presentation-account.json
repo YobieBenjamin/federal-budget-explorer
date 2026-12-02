@@ -1,0 +1,12 @@
+{
+ "definition": "A consolidated account in OMB's database that stands for several Treasury accounts. In OMB's data the consolidated account carries the money, and the accounts it stands for do not appear separately; USAspending.gov lists those accounts separately and has no page for the consolidated code.",
+ "example": "National Institutes of Health (075-9915) carries NIH's institutes in OMB's data, $45.6B of budget authority in FY2025; USAspending.gov lists each institute as its own account.",
+ "id": "presentation-account",
+ "mistake": "Adding USAspending.gov's separate accounts to the consolidated OMB figure, which already includes them.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/presentation-account/",
+ "see_also": [
+  "federal-account"
+ ],
+ "term": "Presentation account",
+ "why": "To find the spending on USAspending.gov, look up the separate accounts, not the consolidated code."
+}

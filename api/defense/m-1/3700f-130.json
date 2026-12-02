@@ -1,0 +1,40 @@
+{
+ "account": "3700F",
+ "account_title": "Reserve Personnel, Air Force",
+ "account_title_exhibit": "Reserve Personnel, Air Force",
+ "budget_activities": [
+  "Reserve component training and support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "057-3700",
+ "line_id": "130",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/3700f-130/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Other Programs (Admin & Support)",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1618000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1618000
+  },
+  "2026": {
+   "discretionary": 1457000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 1457000
+  },
+  "2027": {
+   "discretionary": 2272000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2272000
+  }
+ }
+}

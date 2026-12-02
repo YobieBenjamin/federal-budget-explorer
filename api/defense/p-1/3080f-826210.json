@@ -1,0 +1,40 @@
+{
+ "account": "3080F",
+ "account_title": "Other Procurement, Air Force",
+ "account_title_exhibit": "Other Procurement, Air Force",
+ "budget_activities": [
+  "Vehicular equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3080",
+ "line_id": "826210",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3080f-826210/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Runway Snow Remov And Cleaning Equ",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 8780000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 8780000
+  },
+  "2026": {
+   "discretionary": 11045000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 1000000,
+   "status": "enacted",
+   "total": 12045000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

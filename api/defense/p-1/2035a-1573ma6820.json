@@ -1,0 +1,40 @@
+{
+ "account": "2035A",
+ "account_title": "Other Procurement, Army",
+ "account_title_exhibit": "Other Procurement, Army",
+ "budget_activities": [
+  "Other support equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2035",
+ "line_id": "1573MA6820",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2035a-1573ma6820/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Special Equipment for Test and Evaluation",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 90705000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 90705000
+  },
+  "2026": {
+   "discretionary": 93777000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 93777000
+  },
+  "2027": {
+   "discretionary": 88721000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 88721000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "2040A",
+ "account_title": "Research, Development, Test and Evaluation, Army",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Army",
+ "budget_activities": [
+  "Applied research"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "021-2040",
+ "line_id": "0602144A",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/2040a-0602144a/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Ground Technology",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 148459000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 148459000
+  },
+  "2026": {
+   "discretionary": 130842000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 130842000
+  },
+  "2027": {
+   "discretionary": 44146000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 44146000
+  }
+ }
+}

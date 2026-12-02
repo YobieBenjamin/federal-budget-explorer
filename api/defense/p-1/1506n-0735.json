@@ -1,0 +1,40 @@
+{
+ "account": "1506N",
+ "account_title": "Aircraft Procurement, Navy",
+ "account_title_exhibit": "Aircraft Procurement, Navy",
+ "budget_activities": [
+  "Aircraft support equipment and facilities"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1506",
+ "line_id": "0735",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1506n-0735/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Special Support Equipment",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 396543000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 396543000
+  },
+  "2026": {
+   "discretionary": 117962000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 40000000,
+   "status": "enacted",
+   "total": 157962000
+  },
+  "2027": {
+   "discretionary": 218318000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 218318000
+  }
+ }
+}

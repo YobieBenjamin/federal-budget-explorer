@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Education",
+ "bea_category": "Discretionary",
+ "bureau": "Office of Elementary and Secondary Education",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "091-0900",
+ "name": "Education for the Disadvantaged",
+ "omb_account_code": "0900",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0900/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "501 Elementary, secondary, and vocational education",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 8701000000,
+   "outlays": 8529000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 9140000000,
+   "outlays": 8648000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 11722000000,
+   "outlays": 9247000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 14379000000,
+   "outlays": 11253000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 13846000000,
+   "outlays": 12487000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 14843000000,
+   "outlays": 14636000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 14481000000,
+   "outlays": 14696000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 14725000000,
+   "outlays": 14487000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 14937000000,
+   "outlays": 14872000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 25854000000,
+   "outlays": 15874000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 15864000000,
+   "outlays": 19535000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 15536000000,
+   "outlays": 19536000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 15722000000,
+   "outlays": 17112000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 14922000000,
+   "outlays": 16795000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 15553000000,
+   "outlays": 15775000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 15536000000,
+   "outlays": 15248000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 16017000000,
+   "outlays": 15617000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 16144000000,
+   "outlays": 16237000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 16444000000,
+   "outlays": 15328000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 16544000000,
+   "outlays": 16263000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 16997000000,
+   "outlays": 15862000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 17227000000,
+   "outlays": 16137000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 18230000000,
+   "outlays": 16671000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 19088000000,
+   "outlays": 17916000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 19108000000,
+   "outlays": 18911000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 19107000000,
+   "outlays": 20524000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 19127000000,
+   "outlays": 20033000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 20427000000,
+   "outlays": 19635000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 20427000000,
+   "outlays": 19971000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 20427000000,
+   "outlays": 20398000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 20427000000,
+   "outlays": 20435000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 20427000000,
+   "outlays": 20427000000,
+   "status": "projection"
+  }
+ }
+}

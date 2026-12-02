@@ -1,0 +1,277 @@
+{
+ "accounts": [
+  {
+   "federal_account": "096-3122",
+   "name": "Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3122/"
+  },
+  {
+   "federal_account": "096-3123",
+   "name": "Operation and Maintenance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3123/"
+  },
+  {
+   "federal_account": "096-8863",
+   "name": "Harbor Maintenance Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-8863/"
+  },
+  {
+   "federal_account": "096-8862",
+   "name": "Rivers and Harbors Contributed Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-8862/"
+  },
+  {
+   "federal_account": "096-3112",
+   "name": "Mississippi River and Tributaries",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3112/"
+  },
+  {
+   "federal_account": "096-3125",
+   "name": "Flood Control and Coastal Emergencies",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3125/"
+  },
+  {
+   "federal_account": "096-3126",
+   "name": "Regulatory Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3126/"
+  },
+  {
+   "federal_account": "096-3124",
+   "name": "Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3124/"
+  },
+  {
+   "federal_account": "096-3121",
+   "name": "Investigations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3121/"
+  },
+  {
+   "federal_account": "096-3130",
+   "name": "Formerly Utilized Sites Remedial Action Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3130/"
+  },
+  {
+   "federal_account": "096-8333",
+   "name": "Coastal Wetlands Restoration Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-8333/"
+  },
+  {
+   "federal_account": "096-9921",
+   "name": "Permanent Appropriations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-9921/"
+  },
+  {
+   "federal_account": "096-8861",
+   "name": "Inland Waterways Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-8861/"
+  },
+  {
+   "federal_account": "096-4902",
+   "name": "Revolving Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-4902/"
+  },
+  {
+   "federal_account": "096-3139",
+   "name": "Water Infrastructure Finance and Innovation Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3139/"
+  },
+  {
+   "federal_account": "096-3132",
+   "name": "Office of the Assistant Secretary of the Army for Civil Works",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3132/"
+  },
+  {
+   "federal_account": "096-3128",
+   "name": "Washington Aqueduct",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3128/"
+  },
+  {
+   "federal_account": "096-5570",
+   "name": "Interagency America the Beautiful Pass Revenues",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-5570/"
+  },
+  {
+   "federal_account": "096-5607",
+   "name": "Special Use Permit Fees",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-5607/"
+  },
+  {
+   "federal_account": "096-8217",
+   "name": "South Dakota Terrestrial Wildlife Habitat Restoration Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-8217/"
+  },
+  {
+   "federal_account": "096-3140",
+   "name": "District Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/096-3140/"
+  }
+ ],
+ "agency": "Corps of Engineers--Civil Works",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/corps-of-engineers-civil-works/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 4028000000,
+   "outlays": 4229000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 4619000000,
+   "outlays": 4640000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 4730000000,
+   "outlays": 4727000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 4771000000,
+   "outlays": 4682000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 4554000000,
+   "outlays": 4728000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 5494000000,
+   "outlays": 4719000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 11944000000,
+   "outlays": 6944000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 7046000000,
+   "outlays": 3918000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 9093000000,
+   "outlays": 5075000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 16587000000,
+   "outlays": 6842000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 5665000000,
+   "outlays": 9876000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 4854000000,
+   "outlays": 10138000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 6763000000,
+   "outlays": 7777000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 9716000000,
+   "outlays": 6299000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 5612000000,
+   "outlays": 6535000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 5477000000,
+   "outlays": 6685000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 6042000000,
+   "outlays": 6387000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 7089000000,
+   "outlays": 6453000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 24220000000,
+   "outlays": 5017000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 10197000000,
+   "outlays": 6450000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 7637000000,
+   "outlays": 7632000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 7284000000,
+   "outlays": 7925000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 28418000000,
+   "outlays": 8177000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 10783000000,
+   "outlays": 7804000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 9659000000,
+   "outlays": 11345000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 10107000000,
+   "outlays": 12122000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 10196000000,
+   "outlays": 8099000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 6422000000,
+   "outlays": 7570000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 6432000000,
+   "outlays": 8478000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 6438000000,
+   "outlays": 7095000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 6443000000,
+   "outlays": 6970000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 6447000000,
+   "outlays": 5395000000,
+   "status": "projection"
+  }
+ }
+}

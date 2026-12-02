@@ -1,0 +1,40 @@
+{
+ "account": "2035A",
+ "account_title": "Other Procurement, Army",
+ "account_title_exhibit": "Other Procurement, Army",
+ "budget_activities": [
+  "Communications and electronics equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2035",
+ "line_id": "0173BZ0501",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2035a-0173bz0501/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Indirect Fire Protection Family Of Systems",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 63122000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 63122000
+  },
+  "2026": {
+   "discretionary": 98021000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 98021000
+  },
+  "2027": {
+   "discretionary": 18000000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 18000000
+  }
+ }
+}

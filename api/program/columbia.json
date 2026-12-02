@@ -1,0 +1,59 @@
+{
+ "account_only": null,
+ "basis": "lines",
+ "components": [
+  {
+   "amounts": {
+    "actual": 0,
+    "enacted": 9279594,
+    "request": 15202874
+   },
+   "label": "P-1 1611N 1045",
+   "refs": [
+    "P-1/1611N/1045"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 9580774,
+    "enacted": 0,
+    "request": 0
+   },
+   "label": "P-1 1612N 1045",
+   "refs": [
+    "P-1/1612N/1045"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 188012,
+    "enacted": 278305,
+    "request": 331577
+   },
+   "label": "R-1 1319N 0603595N",
+   "refs": [
+    "R-1/1319N/0603595N"
+   ],
+   "status": "found",
+   "type": "line"
+  }
+ ],
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "excludes": "Military construction for Columbia support facilities; other submarine industrial-base lines.",
+ "id": "columbia",
+ "measures": {
+  "ba": {
+   "2025": 9768786000,
+   "2026": 9557899000,
+   "2027": 15534451000
+  }
+ },
+ "name": "Columbia-class submarine",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/program/columbia/",
+ "units": "dollars"
+}

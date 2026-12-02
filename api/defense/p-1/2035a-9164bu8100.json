@@ -1,0 +1,40 @@
+{
+ "account": "2035A",
+ "account_title": "Other Procurement, Army",
+ "account_title_exhibit": "Other Procurement, Army",
+ "budget_activities": [
+  "Communications and electronics equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2035",
+ "line_id": "9164BU8100",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2035a-9164bu8100/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "COTS Communications Equipment",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 489754000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 489754000
+  },
+  "2026": {
+   "discretionary": 199772000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 199772000
+  },
+  "2027": {
+   "discretionary": 5188000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 5188000
+  }
+ }
+}

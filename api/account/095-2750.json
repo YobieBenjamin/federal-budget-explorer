@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "International Assistance Programs",
+ "bea_category": "Discretionary",
+ "bureau": "Millennium Challenge Corporation",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "095-2750",
+ "name": "Millennium Challenge Corporation",
+ "omb_account_code": "2750",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-2750/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "151 International development and humanitarian assistance",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 994000000,
+   "outlays": 4000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 1488000000,
+   "outlays": 39000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 1752000000,
+   "outlays": 111000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 1751000000,
+   "outlays": 277000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 1475000000,
+   "outlays": 474000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 875000000,
+   "outlays": 766000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 1055000000,
+   "outlays": 1154000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 898000000,
+   "outlays": 1578000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 898000000,
+   "outlays": 1451000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 853000000,
+   "outlays": 1564000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 898000000,
+   "outlays": 1081000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 900000000,
+   "outlays": 725000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 901000000,
+   "outlays": 716000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 905000000,
+   "outlays": 717000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 905000000,
+   "outlays": 674000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 905000000,
+   "outlays": 632000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 905000000,
+   "outlays": 607000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 912000000,
+   "outlays": 724000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 397000000,
+   "outlays": 692000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 830000000,
+   "outlays": 730000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 455000000,
+   "outlays": 732000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 930000000,
+   "outlays": 780000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 169000000,
+   "outlays": 408000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 224000000,
+   "outlays": 359000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 609000000,
+   "outlays": 585000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 609000000,
+   "outlays": 634000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 609000000,
+   "outlays": 714000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 609000000,
+   "outlays": 681000000,
+   "status": "projection"
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "1106N",
+ "account_title": "Operation and Maintenance, Marine Corps",
+ "account_title_exhibit": "Operation and Maintenance, Marine Corps",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "017-1106",
+ "line_id": "1CCY",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/1106n-1ccy/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Cyberspace Activities",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 265358000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 265358000
+  },
+  "2026": {
+   "discretionary": 344706000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 1935000,
+   "status": "enacted",
+   "total": 346641000
+  },
+  "2027": {
+   "discretionary": 351199000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 351199000
+  }
+ }
+}

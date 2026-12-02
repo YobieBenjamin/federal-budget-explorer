@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Labor",
+ "bea_category": "Mandatory",
+ "bureau": "Office of Workers' Compensation Programs",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "016-1521",
+ "name": "Special Benefits",
+ "omb_account_code": "1521",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/016-1521/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "601 General retirement and disability insurance (excluding social se|602 Federal employee retirement and disability",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 79000000,
+   "outlays": 25000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 56000000,
+   "outlays": 124000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 121000000,
+   "outlays": 174000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 163000000,
+   "outlays": -21000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 163000000,
+   "outlays": 130000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 233000000,
+   "outlays": 215000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 237000000,
+   "outlays": 71000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 227000000,
+   "outlays": 114000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 203000000,
+   "outlays": 55000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 163000000,
+   "outlays": 1249000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 187000000,
+   "outlays": 216000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 183000000,
+   "outlays": 194000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 350000000,
+   "outlays": 122000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 350000000,
+   "outlays": 20000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 396000000,
+   "outlays": 59000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 210000000,
+   "outlays": 237000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 210000000,
+   "outlays": 225000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 220000000,
+   "outlays": 64000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 220000000,
+   "outlays": 82000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 230000000,
+   "outlays": 223000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 235000000,
+   "outlays": 195000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 239000000,
+   "outlays": 266000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 244000000,
+   "outlays": 441000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 250000000,
+   "outlays": 780000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 700000000,
+   "outlays": 1145000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 727000000,
+   "outlays": 1012000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 1298000000,
+   "outlays": 1446000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 1511000000,
+   "outlays": 1541000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 1491000000,
+   "outlays": 1521000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 1662000000,
+   "outlays": 1692000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 1810000000,
+   "outlays": 1840000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 1952000000,
+   "outlays": 1967000000,
+   "status": "projection"
+  }
+ }
+}

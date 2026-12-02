@@ -1,0 +1,14 @@
+{
+ "definition": "The Budget Enforcement Act category of each piece of spending: discretionary, mandatory or net interest.",
+ "example": "FY2025 budget authority: discretionary $1.85T, mandatory $4.78T, net interest $971B.",
+ "id": "bea-category",
+ "mistake": "Assuming an account is all one category: many mix both.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/bea-category/",
+ "see_also": [
+  "discretionary",
+  "mandatory",
+  "net-interest"
+ ],
+ "term": "BEA category",
+ "why": "It shows which spending is set each year and which follows permanent law."
+}

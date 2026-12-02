@@ -1,0 +1,40 @@
+{
+ "account": "2040A",
+ "account_title": "Research, Development, Test and Evaluation, Army",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Army",
+ "budget_activities": [
+  "System development and demonstration"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "021-2040",
+ "line_id": "0604601A",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/2040a-0604601a/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Infantry Support Weapons",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 55767000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 55767000
+  },
+  "2026": {
+   "discretionary": 77653000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 77653000
+  },
+  "2027": {
+   "discretionary": 55296000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 55296000
+  }
+ }
+}

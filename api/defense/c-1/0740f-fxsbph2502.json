@@ -1,0 +1,40 @@
+{
+ "account": "0740F",
+ "account_title": "Family Housing Construction, Air Force",
+ "account_title_exhibit": "Family Housing Construction, Air Force",
+ "budget_activities": [
+  "Construction Improvements"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "057-0740",
+ "line_id": "FXSBPH2502",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/0740f-fxsbph2502/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "MHPI Restructure - JBER Phase II (1,194 Units) — Joint Base Elmendorf-Richardson — Alaska",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 156964000
+  }
+ }
+}

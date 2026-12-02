@@ -1,0 +1,247 @@
+{
+ "accounts": [
+  {
+   "federal_account": "060-8010",
+   "name": "Railroad Social Security Equivalent Benefit Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-8010/"
+  },
+  {
+   "federal_account": "060-8011",
+   "name": "Rail Industry Pension Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-8011/"
+  },
+  {
+   "federal_account": "060-8118",
+   "name": "National Railroad Retirement Investment Trust",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-8118/"
+  },
+  {
+   "federal_account": "060-0113",
+   "name": "Federal Payments to the Railroad Retirement Accounts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-0113/"
+  },
+  {
+   "federal_account": "060-8051",
+   "name": "Railroad Unemployment Insurance Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-8051/"
+  },
+  {
+   "federal_account": "060-8237",
+   "name": "Limitation on Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-8237/"
+  },
+  {
+   "federal_account": "060-0111",
+   "name": "Dual Benefits Payments Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-0111/"
+  },
+  {
+   "federal_account": "060-8018",
+   "name": "Limitation on the Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-8018/"
+  },
+  {
+   "federal_account": "060-0114",
+   "name": "Railroad Unemployment Insurance Extended Benefit Payments, Recovery Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-0114/"
+  },
+  {
+   "federal_account": "060-0116",
+   "name": "Administrative Expenses, Recovery Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-0116/"
+  },
+  {
+   "federal_account": "060-0117",
+   "name": "Railroad Unemployment Insurance Extended Benefit Payments",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-0117/"
+  },
+  {
+   "federal_account": "060-0121",
+   "name": "Payment to Limitation on Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-0121/"
+  },
+  {
+   "federal_account": "060-0122",
+   "name": "Railroad Unemployment Insurance Enhanced Benefit Payments",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-0122/"
+  },
+  {
+   "federal_account": "060-0123",
+   "name": "Railroad Unemployment Insurance Waiver of 7 Day Period",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-0123/"
+  },
+  {
+   "federal_account": "060-0124",
+   "name": "Payment to Limitation on the Office of Inspector General, Railroad Retirement Board",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-0124/"
+  }
+ ],
+ "agency": "Railroad Retirement Board",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/railroad-retirement-board/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 5001000000,
+   "outlays": 4992000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 5555000000,
+   "outlays": 5540000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 5460000000,
+   "outlays": 5425000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 3066000000,
+   "outlays": 3056000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 2579000000,
+   "outlays": 2569000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 2219000000,
+   "outlays": 2192000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 3348000000,
+   "outlays": 3322000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 1517000000,
+   "outlays": 1483000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 12498000000,
+   "outlays": 12476000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 7417000000,
+   "outlays": 7351000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 4615000000,
+   "outlays": 4453000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 6679000000,
+   "outlays": 6658000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 3537000000,
+   "outlays": 3546000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 4424000000,
+   "outlays": 4479000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 5066000000,
+   "outlays": 5005000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 8158000000,
+   "outlays": 8181000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 6163000000,
+   "outlays": 6147000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 5042000000,
+   "outlays": 5036000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 6209000000,
+   "outlays": 6164000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 7864000000,
+   "outlays": 7796000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 7689000000,
+   "outlays": 7446000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 2009000000,
+   "outlays": 2072000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 11545000000,
+   "outlays": 11516000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 6019000000,
+   "outlays": 5991000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 4422000000,
+   "outlays": 4417000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 6304000000,
+   "outlays": 6298000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 6807000000,
+   "outlays": 8015000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 7128000000,
+   "outlays": 7107000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 8711000000,
+   "outlays": 8695000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 8808000000,
+   "outlays": 8788000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 8992000000,
+   "outlays": 8970000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 9188000000,
+   "outlays": 9165000000,
+   "status": "projection"
+  }
+ }
+}

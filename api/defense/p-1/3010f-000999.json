@@ -1,0 +1,40 @@
+{
+ "account": "3010F",
+ "account_title": "Aircraft Procurement, Air Force",
+ "account_title_exhibit": "Aircraft Procurement, Air Force",
+ "budget_activities": [
+  "Aircraft spares and repair parts"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3010",
+ "line_id": "000999",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3010f-000999/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Initial Spares/Repair Parts",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 982491000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 982491000
+  },
+  "2026": {
+   "discretionary": 1193535000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 23940000,
+   "status": "enacted",
+   "total": 1217475000
+  },
+  "2027": {
+   "discretionary": 1441052000,
+   "mandatory_or_reconciliation": 1132293000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2573345000
+  }
+ }
+}

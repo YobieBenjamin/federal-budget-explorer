@@ -1,0 +1,40 @@
+{
+ "account": "5189D",
+ "account_title": "Lease of Department of Defense Real Property",
+ "account_title_exhibit": "Lease of Department of Defense Real Property",
+ "budget_activities": [
+  "Concept Obligations"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-5189",
+ "line_id": "150",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/5189d-150/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Lease of DoW Real Property",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 21339000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 21339000
+  },
+  "2026": {
+   "discretionary": 17069000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 17069000
+  },
+  "2027": {
+   "discretionary": 16454000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 16454000
+  }
+ }
+}

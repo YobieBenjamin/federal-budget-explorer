@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of the Treasury",
+ "bea_category": "Net interest",
+ "bureau": "Interest on the Public Debt",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "020-0555",
+ "name": "Interest Paid to Trust Fund Receipt Accounts - Shadow Account",
+ "omb_account_code": "0555",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0555/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "901 Interest on Treasury debt securities (gross)",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 153989000000,
+   "outlays": 153989000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 160666000000,
+   "outlays": 160666000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 168052000000,
+   "outlays": 168052000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 177265000000,
+   "outlays": 177265000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 190820000000,
+   "outlays": 190820000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 180880000000,
+   "outlays": 180880000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 185174000000,
+   "outlays": 185174000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 187495000000,
+   "outlays": 187495000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 126713000000,
+   "outlays": 126713000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 156346000000,
+   "outlays": 156346000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 157635000000,
+   "outlays": 157635000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 141288000000,
+   "outlays": 141288000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 145627000000,
+   "outlays": 145627000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 146660000000,
+   "outlays": 146660000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 149805000000,
+   "outlays": 149805000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 149288000000,
+   "outlays": 149288000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 134876000000,
+   "outlays": 134876000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 149377000000,
+   "outlays": 149377000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 183801000000,
+   "outlays": 183801000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 169039000000,
+   "outlays": 169039000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 183687000000,
+   "outlays": 183687000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 187419000000,
+   "outlays": 187419000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 203308000000,
+   "outlays": 203308000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 193481000000,
+   "outlays": 193481000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 188657000000,
+   "outlays": 188657000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 190507000000,
+   "outlays": 190507000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 188392000000,
+   "outlays": 188392000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 192956000000,
+   "outlays": 192956000000,
+   "status": "projection"
+  }
+ }
+}

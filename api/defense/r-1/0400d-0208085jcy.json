@@ -1,0 +1,41 @@
+{
+ "account": "0400D",
+ "account_title": "Research, Development, Test and Evaluation, Defense-wide",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Defense-Wide",
+ "budget_activities": [
+  "Advanced component development and prototypes",
+  "Operational system development"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "097-0400",
+ "line_id": "0208085JCY",
+ "organization": "CYBER",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/0400d-0208085jcy/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Robust Infrastructure and Access",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 127372000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 127372000
+  },
+  "2026": {
+   "discretionary": 88522000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 61000000,
+   "status": "enacted",
+   "total": 149522000
+  },
+  "2027": {
+   "discretionary": 155613000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 155613000
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "account": "0107D",
+ "account_title": "Office of the Inspector General",
+ "account_title_exhibit": "Office of the Inspector General",
+ "budget_activities": [
+  "Operation and maintenance",
+  "Procurement",
+  "Research, Development, Test, and Evaluation"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0107",
+ "line_id": "4GTV",
+ "organization": "IG",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0107d-4gtv/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Office of the Inspector General",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 533479000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 533479000
+  },
+  "2026": {
+   "discretionary": 515569000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 10000000,
+   "status": "enacted",
+   "total": 525569000
+  },
+  "2027": {
+   "discretionary": 504270000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 504270000
+  }
+ }
+}

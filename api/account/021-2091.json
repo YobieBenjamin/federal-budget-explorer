@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Defense--Military Programs",
+ "bea_category": "Discretionary",
+ "bureau": "Operation and Maintenance",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "021-2091",
+ "name": "Afghanistan Security Forces Fund",
+ "omb_account_code": "2091",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/021-2091/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "051 Department of Defense-Military",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 995000000,
+   "outlays": 75000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 1908000000,
+   "outlays": 1766000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 7406000000,
+   "outlays": 3422000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 2750000000,
+   "outlays": 6255000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 5607000000,
+   "outlays": 5716000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 9167000000,
+   "outlays": 4468000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 11619000000,
+   "outlays": 7840000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 10200000000,
+   "outlays": 6643000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 3946000000,
+   "outlays": 7764000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 4727000000,
+   "outlays": 4659000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 3345000000,
+   "outlays": 6775000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 3252000000,
+   "outlays": 4274000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 4113000000,
+   "outlays": 3538000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 4567000000,
+   "outlays": 3966000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 4316000000,
+   "outlays": 3317000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 3804000000,
+   "outlays": 2431000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 639000000,
+   "outlays": 2709000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": -700000000,
+   "outlays": -434000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 0,
+   "outlays": -424000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 0,
+   "outlays": -317000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": -80000000,
+   "outlays": -88000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 0,
+   "outlays": 46000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 0,
+   "outlays": 12000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 0,
+   "outlays": 9000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 0,
+   "outlays": 8000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "projection"
+  }
+ }
+}

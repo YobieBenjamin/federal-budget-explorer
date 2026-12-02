@@ -1,0 +1,40 @@
+{
+ "account": "2080A",
+ "account_title": "Operation and Maintenance, Army Reserve",
+ "account_title_exhibit": "Operation and Maintenance, Army Reserve",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "021-2080",
+ "line_id": "132",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/2080a-132/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Facilities Sustainment, Restoration & Modernization",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 461261000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 461261000
+  },
+  "2026": {
+   "discretionary": 502865000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 50000000,
+   "status": "enacted",
+   "total": 552865000
+  },
+  "2027": {
+   "discretionary": 411093000,
+   "mandatory_or_reconciliation": 826647000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1237740000
+  }
+ }
+}

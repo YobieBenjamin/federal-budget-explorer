@@ -1,0 +1,40 @@
+{
+ "account": "2035A",
+ "account_title": "Other Procurement, Army",
+ "account_title_exhibit": "Other Procurement, Army",
+ "budget_activities": [
+  "Spares and repair parts"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2035",
+ "line_id": "0200BS9100",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2035a-0200bs9100/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "INITIAL SPARES - C&E",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 9810000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 9810000
+  },
+  "2026": {
+   "discretionary": 7254000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 7254000
+  },
+  "2027": {
+   "discretionary": 7323000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 7323000
+  }
+ }
+}

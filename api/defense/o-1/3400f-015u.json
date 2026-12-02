@@ -1,0 +1,40 @@
+{
+ "account": "3400F",
+ "account_title": "Operation and Maintenance, Air Force",
+ "account_title_exhibit": "Operation and Maintenance, Air Force",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "057-3400",
+ "line_id": "015U",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/3400f-015u/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "CENTCOM Cyberspace Sustainment",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1675000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1675000
+  },
+  "2026": {
+   "discretionary": 928000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 928000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

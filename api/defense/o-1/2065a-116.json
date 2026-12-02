@@ -1,0 +1,40 @@
+{
+ "account": "2065A",
+ "account_title": "Operation and Maintenance, Army National Guard",
+ "account_title_exhibit": "Operation and Maintenance, Army National Guard",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "021-2065",
+ "line_id": "116",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/2065a-116/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Aviation Assets",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1128409000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1128409000
+  },
+  "2026": {
+   "discretionary": 1114864000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 32087000,
+   "status": "enacted",
+   "total": 1146951000
+  },
+  "2027": {
+   "discretionary": 1096948000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1096948000
+  }
+ }
+}

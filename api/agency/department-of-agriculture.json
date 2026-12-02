@@ -1,0 +1,822 @@
+{
+ "accounts": [
+  {
+   "federal_account": "012-3505",
+   "name": "Supplemental Nutrition Assistance Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3505/"
+  },
+  {
+   "federal_account": "012-3539",
+   "name": "Child Nutrition Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3539/"
+  },
+  {
+   "federal_account": "012-9913",
+   "name": "Office of the Secretary",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-9913/"
+  },
+  {
+   "federal_account": "012-4085",
+   "name": "Federal Crop Insurance Corporation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4085/"
+  },
+  {
+   "federal_account": "012-3510",
+   "name": "Special Supplemental Nutrition Program for Women, Infants, and Children (WIC)",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3510/"
+  },
+  {
+   "federal_account": "012-1115",
+   "name": "Wildland Fire Management",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1115/"
+  },
+  {
+   "federal_account": "012-4336",
+   "name": "Commodity Credit Corporation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4336/"
+  },
+  {
+   "federal_account": "012-1004",
+   "name": "Farm Security and Rural Investment Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1004/"
+  },
+  {
+   "federal_account": "012-1600",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1600/"
+  },
+  {
+   "federal_account": "012-1106",
+   "name": "National Forest System",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1106/"
+  },
+  {
+   "federal_account": "012-2081",
+   "name": "Rural Housing Insurance Fund Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2081/"
+  },
+  {
+   "federal_account": "012-1124",
+   "name": "Assistance for Farmers and Ranchers Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1124/"
+  },
+  {
+   "federal_account": "012-0137",
+   "name": "Rental Assistance Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0137/"
+  },
+  {
+   "federal_account": "012-1400",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1400/"
+  },
+  {
+   "federal_account": "012-2278",
+   "name": "Food for Peace Title II Grants",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2278/"
+  },
+  {
+   "federal_account": "012-1000",
+   "name": "Private Lands Conservation Operations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1000/"
+  },
+  {
+   "federal_account": "012-5209",
+   "name": "Funds for Strengthening Markets, Income, and Supply (section 32)",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-5209/"
+  },
+  {
+   "federal_account": "012-1122",
+   "name": "Forest Service Operations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1122/"
+  },
+  {
+   "federal_account": "012-0600",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0600/"
+  },
+  {
+   "federal_account": "012-3700",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3700/"
+  },
+  {
+   "federal_account": "012-1500",
+   "name": "Research and Education Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1500/"
+  },
+  {
+   "federal_account": "012-2500",
+   "name": "Marketing Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2500/"
+  },
+  {
+   "federal_account": "012-1140",
+   "name": "Agricultural Credit Insurance Fund Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1140/"
+  },
+  {
+   "federal_account": "012-1980",
+   "name": "Rural Water and Waste Disposal Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1980/"
+  },
+  {
+   "federal_account": "012-1105",
+   "name": "State, Private and Tribal Forestry",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1105/"
+  },
+  {
+   "federal_account": "012-0502",
+   "name": "Extension Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0502/"
+  },
+  {
+   "federal_account": "012-1230",
+   "name": "Rural Electrification and Telecommunications Loans Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1230/"
+  },
+  {
+   "federal_account": "012-1951",
+   "name": "Rural Community Facilities Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1951/"
+  },
+  {
+   "federal_account": "012-1908",
+   "name": "Rural Energy for America Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1908/"
+  },
+  {
+   "federal_account": "012-3507",
+   "name": "Commodity Assistance Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3507/"
+  },
+  {
+   "federal_account": "012-1232",
+   "name": "Distance Learning, Telemedicine, and Broadband Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1232/"
+  },
+  {
+   "federal_account": "012-0408",
+   "name": "Food Supply Chain and Agriculture Pandemic Response Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0408/"
+  },
+  {
+   "federal_account": "012-1072",
+   "name": "Watershed and Flood Prevention Operations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1072/"
+  },
+  {
+   "federal_account": "012-9921",
+   "name": "Forest Service Permanent Appropriations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-9921/"
+  },
+  {
+   "federal_account": "012-0403",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0403/"
+  },
+  {
+   "federal_account": "012-3316",
+   "name": "Emergency Conservation Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3316/"
+  },
+  {
+   "federal_account": "012-1103",
+   "name": "Capital Improvement and Maintenance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1103/"
+  },
+  {
+   "federal_account": "012-9914",
+   "name": "Executive Operations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-9914/"
+  },
+  {
+   "federal_account": "012-0180",
+   "name": "Farm Production and Conservation Business Center",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0180/"
+  },
+  {
+   "federal_account": "012-1104",
+   "name": "Forest and Rangeland Research",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1104/"
+  },
+  {
+   "federal_account": "012-4141",
+   "name": "Rural Housing Insurance Fund Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4141/"
+  },
+  {
+   "federal_account": "012-2903",
+   "name": "McGovern-Dole International Food for Education and Child Nutrition Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2903/"
+  },
+  {
+   "federal_account": "012-2900",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2900/"
+  },
+  {
+   "federal_account": "012-0133",
+   "name": "Nonrecurring Expenses Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0133/"
+  },
+  {
+   "federal_account": "012-8015",
+   "name": "Expenses and Refunds, Inspection and Grading of Farm Products",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-8015/"
+  },
+  {
+   "federal_account": "012-1801",
+   "name": "National Agricultural Statistics Service",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1801/"
+  },
+  {
+   "federal_account": "012-1401",
+   "name": "Buildings and Facilities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1401/"
+  },
+  {
+   "federal_account": "012-3508",
+   "name": "Nutrition Programs Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3508/"
+  },
+  {
+   "federal_account": "012-1502",
+   "name": "Integrated Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1502/"
+  },
+  {
+   "federal_account": "012-9974",
+   "name": "Forest Service Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-9974/"
+  },
+  {
+   "federal_account": "012-5716",
+   "name": "National Parks and Public Land Legacy Restoration Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-5716/"
+  },
+  {
+   "federal_account": "012-0171",
+   "name": "Emergency Forest Restoration Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0171/"
+  },
+  {
+   "federal_account": "012-1902",
+   "name": "Rural Business Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1902/"
+  },
+  {
+   "federal_account": "012-3105",
+   "name": "Rural Economic Development Grants",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3105/"
+  },
+  {
+   "federal_account": "012-2073",
+   "name": "Energy Assistance Payments",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2073/"
+  },
+  {
+   "federal_account": "012-0900",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0900/"
+  },
+  {
+   "federal_account": "012-2501",
+   "name": "Payments to States and Possessions",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2501/"
+  },
+  {
+   "federal_account": "012-0117",
+   "name": "Agriculture Buildings and Facilities and Rental Payments",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0117/"
+  },
+  {
+   "federal_account": "012-1701",
+   "name": "Economic Research Service",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1701/"
+  },
+  {
+   "federal_account": "012-2707",
+   "name": "RMA Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2707/"
+  },
+  {
+   "federal_account": "012-3106",
+   "name": "Biorefinery Assistance Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3106/"
+  },
+  {
+   "federal_account": "012-9923",
+   "name": "LWCF Land Acquisition",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-9923/"
+  },
+  {
+   "federal_account": "012-1953",
+   "name": "Rural Housing Assistance Grants",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1953/"
+  },
+  {
+   "federal_account": "012-1900",
+   "name": "Rural Cooperative Development Grants",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1900/"
+  },
+  {
+   "federal_account": "012-2002",
+   "name": "Rural Housing Voucher Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2002/"
+  },
+  {
+   "federal_account": "012-4605",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4605/"
+  },
+  {
+   "federal_account": "012-1002",
+   "name": "Watershed Rehabilitation Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1002/"
+  },
+  {
+   "federal_account": "012-2006",
+   "name": "Mutual and Self-help Housing Grants",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2006/"
+  },
+  {
+   "federal_account": "012-5540",
+   "name": "Stewardship Contracting Product Sales",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-5540/"
+  },
+  {
+   "federal_account": "012-4155",
+   "name": "Rural Development Insurance Fund Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4155/"
+  },
+  {
+   "federal_account": "012-4230",
+   "name": "Rural Electrification and Telecommunications Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4230/"
+  },
+  {
+   "federal_account": "012-2274",
+   "name": "Expenses, Public Law 480, Foreign Assistance Programs, Agriculture Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2274/"
+  },
+  {
+   "federal_account": "012-8559",
+   "name": "Emergency Citrus Disease Research and Development Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-8559/"
+  },
+  {
+   "federal_account": "012-3301",
+   "name": "Farm Storage Facility Loans Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3301/"
+  },
+  {
+   "federal_account": "012-9971",
+   "name": "Miscellaneous Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-9971/"
+  },
+  {
+   "federal_account": "012-5636",
+   "name": "Agriculture Wool Apparel Manufacturers Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-5636/"
+  },
+  {
+   "federal_account": "012-8137",
+   "name": "Expenses and Refunds, Inspection and Grading of Farm Products",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-8137/"
+  },
+  {
+   "federal_account": "012-2277",
+   "name": "Public Law 480 Title I Direct Credit and Food for Progress Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2277/"
+  },
+  {
+   "federal_account": "012-8214",
+   "name": "Miscellaneous Contributed Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-8214/"
+  },
+  {
+   "federal_account": "012-5635",
+   "name": "Pima Agriculture Cotton Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-5635/"
+  },
+  {
+   "federal_account": "012-5070",
+   "name": "Perishable Agricultural Commodities Act Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-5070/"
+  },
+  {
+   "federal_account": "012-2042",
+   "name": "High Energy Cost Grants",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2042/"
+  },
+  {
+   "federal_account": "012-4609",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4609/"
+  },
+  {
+   "federal_account": "012-4140",
+   "name": "Agricultural Credit Insurance Fund Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4140/"
+  },
+  {
+   "federal_account": "012-2069",
+   "name": "Intermediary Relending Program Fund Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2069/"
+  },
+  {
+   "federal_account": "012-1601",
+   "name": "Buildings and Facilities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1601/"
+  },
+  {
+   "federal_account": "012-4050",
+   "name": "Fee Funded Inspection, Weighing, and Examination Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4050/"
+  },
+  {
+   "federal_account": "012-1336",
+   "name": "Commodity Credit Corporation Export Loans Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1336/"
+  },
+  {
+   "federal_account": "012-0017",
+   "name": "Emergency Watershed Protection",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0017/"
+  },
+  {
+   "federal_account": "012-1231",
+   "name": "Rural Telephone Bank Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1231/"
+  },
+  {
+   "federal_account": "012-0170",
+   "name": "State Mediation Grants",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0170/"
+  },
+  {
+   "federal_account": "012-8161",
+   "name": "Tobacco Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-8161/"
+  },
+  {
+   "federal_account": "012-3108",
+   "name": "Rural Economic Development Loans Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3108/"
+  },
+  {
+   "federal_account": "012-4368",
+   "name": "Damage Assessment and Restoration Revolving Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4368/"
+  },
+  {
+   "federal_account": "012-1955",
+   "name": "Rural Microentrepreneur Assistance Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1955/"
+  },
+  {
+   "federal_account": "012-2701",
+   "name": "USDA Supplemental Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2701/"
+  },
+  {
+   "federal_account": "012-1005",
+   "name": "Urban Agriculture and Innovative Production",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1005/"
+  },
+  {
+   "federal_account": "012-3320",
+   "name": "Water Bank Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3320/"
+  },
+  {
+   "federal_account": "012-5644",
+   "name": "Recreation Residence Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-5644/"
+  },
+  {
+   "federal_account": "012-8505",
+   "name": "Foreign Service National Separation Liability Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-8505/"
+  },
+  {
+   "federal_account": "012-5207",
+   "name": "Range Betterment Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-5207/"
+  },
+  {
+   "federal_account": "012-8203",
+   "name": "Gifts and Bequests",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-8203/"
+  },
+  {
+   "federal_account": "012-3304",
+   "name": "Grassroots Source Water Protection Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3304/"
+  },
+  {
+   "federal_account": "012-0015",
+   "name": "Healthy Foods Financing Initiative",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0015/"
+  },
+  {
+   "federal_account": "012-1119",
+   "name": "Management of National Forest Lands for Subsistence Uses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1119/"
+  },
+  {
+   "federal_account": "012-0405",
+   "name": "Rural Development Disaster Assistance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0405/"
+  },
+  {
+   "federal_account": "012-0123",
+   "name": "Office of the Chief Economist",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0123/"
+  },
+  {
+   "federal_account": "012-0503",
+   "name": "Office of Budget and Program Analysis",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0503/"
+  },
+  {
+   "federal_account": "012-0706",
+   "name": "Office of Hearings and Appeals",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0706/"
+  },
+  {
+   "federal_account": "012-3800",
+   "name": "Office of Civil Rights",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3800/"
+  },
+  {
+   "federal_account": "012-2300",
+   "name": "Office of the General Counsel",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2300/"
+  },
+  {
+   "federal_account": "012-0013",
+   "name": "Office of the Chief Information Officer",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0013/"
+  },
+  {
+   "federal_account": "012-0014",
+   "name": "Office of the Chief Financial Officer",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0014/"
+  },
+  {
+   "federal_account": "012-0500",
+   "name": "Hazardous Materials Management",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0500/"
+  },
+  {
+   "federal_account": "012-0520",
+   "name": "National Institute of Food and Agriculture",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0520/"
+  },
+  {
+   "federal_account": "012-1003",
+   "name": "Biomass Research and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1003/"
+  },
+  {
+   "federal_account": "012-1501",
+   "name": "Buildings and Facilities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1501/"
+  },
+  {
+   "federal_account": "012-2400",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-2400/"
+  },
+  {
+   "federal_account": "",
+   "name": "Limitation on Inspection and Weighing Services Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/omb-005-37-4050/"
+  },
+  {
+   "federal_account": "012-8412",
+   "name": "Milk Market Orders Assessment Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-8412/"
+  },
+  {
+   "federal_account": "012-0172",
+   "name": "Assistance for Socially Disadvantaged Farmers and Ranchers",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-0172/"
+  },
+  {
+   "federal_account": "012-3305",
+   "name": "Reforestation Pilot Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-3305/"
+  },
+  {
+   "federal_account": "012-4338",
+   "name": "Commodity Credit Corporation Guaranteed Loans Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4338/"
+  },
+  {
+   "federal_account": "012-5531",
+   "name": "Agricultural Disaster Relief Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-5531/"
+  },
+  {
+   "federal_account": "012-1090",
+   "name": "Healthy Forests Reserve Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1090/"
+  },
+  {
+   "federal_account": "012-8210",
+   "name": "Miscellaneous Contributed Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-8210/"
+  },
+  {
+   "federal_account": "012-1907",
+   "name": "Rural Business Investment Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1907/"
+  },
+  {
+   "federal_account": "012-4233",
+   "name": "Rural Development Loan Fund Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-4233/"
+  },
+  {
+   "federal_account": "012-1120",
+   "name": "FLAME Wildfire Suppression Reserve Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1120/"
+  },
+  {
+   "federal_account": "012-1121",
+   "name": "Wildfire Suppression Operations Reserve Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/012-1121/"
+  }
+ ],
+ "agency": "Department of Agriculture",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-agriculture/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 75162000000,
+   "outlays": 75071000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 73082000000,
+   "outlays": 68071000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 71209000000,
+   "outlays": 68622000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 78750000000,
+   "outlays": 72737000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 93037000000,
+   "outlays": 71560000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 95023000000,
+   "outlays": 85308000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 97339000000,
+   "outlays": 93533000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 91821000000,
+   "outlays": 84427000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 92950000000,
+   "outlays": 90795000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 127826000000,
+   "outlays": 114440000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 130983000000,
+   "outlays": 129459000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 140677000000,
+   "outlays": 139397000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 151789000000,
+   "outlays": 139717000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 154924000000,
+   "outlays": 155895000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 157510000000,
+   "outlays": 141808000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 142471000000,
+   "outlays": 139115000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 168801000000,
+   "outlays": 138163000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 136547000000,
+   "outlays": 127560000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 142537000000,
+   "outlays": 136716000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 166709000000,
+   "outlays": 150125000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 235204000000,
+   "outlays": 184221000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 275050000000,
+   "outlays": 235192000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 293537000000,
+   "outlays": 245210000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 290999000000,
+   "outlays": 228883000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 214813000000,
+   "outlays": 203404000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 272842000000,
+   "outlays": 227452000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 216554000000,
+   "outlays": 238841000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 206438000000,
+   "outlays": 223754000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 198459000000,
+   "outlays": 209100000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 199749000000,
+   "outlays": 202729000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 195060000000,
+   "outlays": 195597000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 198272000000,
+   "outlays": 195678000000,
+   "status": "projection"
+  }
+ }
+}

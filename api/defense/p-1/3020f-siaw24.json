@@ -1,0 +1,40 @@
+{
+ "account": "3020F",
+ "account_title": "Missile Procurement, Air Force",
+ "account_title_exhibit": "Missile Procurement, Air Force",
+ "budget_activities": [
+  "Other missiles"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3020",
+ "line_id": "SIAW24",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3020f-siaw24/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Stand-In Attack Weapon (SIAW)",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 152646000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 152646000
+  },
+  "2026": {
+   "discretionary": 152646000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 152646000
+  },
+  "2027": {
+   "discretionary": 401607000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 401607000
+  }
+ }
+}

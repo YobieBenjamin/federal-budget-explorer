@@ -1,0 +1,40 @@
+{
+ "account": "2020A",
+ "account_title": "Operation and Maintenance, Army",
+ "account_title_exhibit": "Operation and Maintenance, Army",
+ "budget_activities": [
+  "Operating Forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "021-2020",
+ "line_id": "131",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/2020a-131/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Base Operations Support",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 10281391000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 10281391000
+  },
+  "2026": {
+   "discretionary": 10264056000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 51750000,
+   "status": "enacted",
+   "total": 10315806000
+  },
+  "2027": {
+   "discretionary": 10390174000,
+   "mandatory_or_reconciliation": 403243000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 10793417000
+  }
+ }
+}

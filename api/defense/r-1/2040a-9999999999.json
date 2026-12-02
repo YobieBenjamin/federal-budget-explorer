@@ -1,0 +1,44 @@
+{
+ "account": "2040A",
+ "account_title": "Research, Development, Test and Evaluation, Army",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Army",
+ "budget_activities": [
+  "Advanced component development and prototypes",
+  "Advanced technology development",
+  "Applied research",
+  "Operational system development",
+  "System development and demonstration"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "021-2040",
+ "line_id": "9999999999",
+ "organization": "Department of Defense",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/2040a-9999999999/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Classified Programs",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 588216000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 588216000
+  },
+  "2026": {
+   "discretionary": 473182000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 25000000,
+   "status": "enacted",
+   "total": 498182000
+  },
+  "2027": {
+   "discretionary": 511529000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 511529000
+  }
+ }
+}

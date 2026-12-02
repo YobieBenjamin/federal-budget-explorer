@@ -1,0 +1,40 @@
+{
+ "account": "3600F",
+ "account_title": "Research, Development, Test and Evaluation, Air Force",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Air Force",
+ "budget_activities": [
+  "Advanced component development and prototypes"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "057-3600",
+ "line_id": "0604010F",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/3600f-0604010f/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Next Generation Adaptive Propulsion",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 489737000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 489737000
+  },
+  "2026": {
+   "discretionary": 326010000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 326010000
+  },
+  "2027": {
+   "discretionary": 513681000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 513681000
+  }
+ }
+}

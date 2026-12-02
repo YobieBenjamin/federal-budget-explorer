@@ -1,0 +1,40 @@
+{
+ "account": "0130D",
+ "account_title": "Combat and Operational Medicine Program",
+ "account_title_exhibit": "Combat and Operational Medicine Program",
+ "budget_activities": [
+  "Research, Development, Test, and Evaluation"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0130",
+ "line_id": "0604",
+ "organization": "DHA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0130d-0604/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "R&D Demonstration/Validation",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 195518000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 195518000
+  },
+  "2026": {
+   "discretionary": 208983000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 208983000
+  },
+  "2027": {
+   "discretionary": 186018000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 186018000
+  }
+ }
+}

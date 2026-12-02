@@ -1,0 +1,657 @@
+{
+ "accounts": [
+  {
+   "federal_account": "075-0512",
+   "name": "Grants to States for Medicaid",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0512/"
+  },
+  {
+   "federal_account": "075-0580",
+   "name": "Payments to Health Care Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0580/"
+  },
+  {
+   "federal_account": "075-8004",
+   "name": "Federal Supplementary Medical Insurance Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-8004/"
+  },
+  {
+   "federal_account": "075-8005",
+   "name": "Federal Hospital Insurance Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-8005/"
+  },
+  {
+   "federal_account": "075-8308",
+   "name": "Medicare Prescription Drug Account, Federal Supplementary Insurance Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-8308/"
+  },
+  {
+   "federal_account": "075-9915",
+   "name": "National Institutes of Health",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-9915/"
+  },
+  {
+   "federal_account": "075-0515",
+   "name": "Children's Health Insurance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0515/"
+  },
+  {
+   "federal_account": "075-1552",
+   "name": "Temporary Assistance for Needy Families",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1552/"
+  },
+  {
+   "federal_account": "075-1536",
+   "name": "Children and Families Services Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1536/"
+  },
+  {
+   "federal_account": "075-0350",
+   "name": "Health Resources and Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0350/"
+  },
+  {
+   "federal_account": "075-5733",
+   "name": "Risk Adjustment Program Payments",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-5733/"
+  },
+  {
+   "federal_account": "075-1515",
+   "name": "Payments to States for the Child Care and Development Block Grant",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1515/"
+  },
+  {
+   "federal_account": "075-0943",
+   "name": "CDC-wide Activities and Program Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0943/"
+  },
+  {
+   "federal_account": "075-1545",
+   "name": "Payments for Foster Care and Permanency",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1545/"
+  },
+  {
+   "federal_account": "075-1362",
+   "name": "Substance Abuse and Mental Health Services Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1362/"
+  },
+  {
+   "federal_account": "075-0140",
+   "name": "Public Health and Social Services Emergency Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0140/"
+  },
+  {
+   "federal_account": "075-1503",
+   "name": "Refugee and Entrant Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1503/"
+  },
+  {
+   "federal_account": "075-0390",
+   "name": "Indian Health Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0390/"
+  },
+  {
+   "federal_account": "075-1501",
+   "name": "Payments to States for Child Support Enforcement and Family Support Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1501/"
+  },
+  {
+   "federal_account": "075-1502",
+   "name": "Low Income Home Energy Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1502/"
+  },
+  {
+   "federal_account": "075-1550",
+   "name": "Child Care Entitlement to States",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1550/"
+  },
+  {
+   "federal_account": "075-9911",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-9911/"
+  },
+  {
+   "federal_account": "075-0142",
+   "name": "Aging and Disability Services Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0142/"
+  },
+  {
+   "federal_account": "075-8393",
+   "name": "Health Care Fraud and Abuse Control Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-8393/"
+  },
+  {
+   "federal_account": "075-1534",
+   "name": "Social Services Block Grant",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1534/"
+  },
+  {
+   "federal_account": "075-1000",
+   "name": "Research, Development, and Procurement",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1000/"
+  },
+  {
+   "federal_account": "075-0391",
+   "name": "Indian Health Facilities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0391/"
+  },
+  {
+   "federal_account": "075-0344",
+   "name": "Contract Support Costs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0344/"
+  },
+  {
+   "federal_account": "075-0125",
+   "name": "Nonrecurring Expenses Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0125/"
+  },
+  {
+   "federal_account": "075-0379",
+   "name": "Retirement Pay and Medical Benefits for Commissioned Officers",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0379/"
+  },
+  {
+   "federal_account": "075-0150",
+   "name": "Defense Production Act Medical Supplies Enhancement",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0150/"
+  },
+  {
+   "federal_account": "075-0522",
+   "name": "Center for Medicare and Medicaid Innovation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0522/"
+  },
+  {
+   "federal_account": "075-0837",
+   "name": "Advanced Research Projects Agency for Health, NIH",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0837/"
+  },
+  {
+   "federal_account": "075-0516",
+   "name": "State Grants and Demonstrations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0516/"
+  },
+  {
+   "federal_account": "075-1512",
+   "name": "Promoting Safe and Stable Families",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1512/"
+  },
+  {
+   "federal_account": "075-0946",
+   "name": "World Trade Center Health Program Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0946/"
+  },
+  {
+   "federal_account": "075-9912",
+   "name": "General Departmental Management",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-9912/"
+  },
+  {
+   "federal_account": "075-1522",
+   "name": "Contingency Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1522/"
+  },
+  {
+   "federal_account": "075-0200",
+   "name": "Payments for Tribal Leases",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0200/"
+  },
+  {
+   "federal_account": "075-0321",
+   "name": "Maternal, Infant, and Early Childhood Home Visiting Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0321/"
+  },
+  {
+   "federal_account": "075-1001",
+   "name": "Operations, Preparedness, and Emergency Response",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1001/"
+  },
+  {
+   "federal_account": "075-1700",
+   "name": "Healthcare Research and Quality",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1700/"
+  },
+  {
+   "federal_account": "075-8175",
+   "name": "Vaccine Injury Compensation Program Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-8175/"
+  },
+  {
+   "federal_account": "075-5628",
+   "name": "NIH Innovation, Cures Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-5628/"
+  },
+  {
+   "federal_account": "075-0147",
+   "name": "Payment to the NIH Innovation Account, CURES Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0147/"
+  },
+  {
+   "federal_account": "075-9941",
+   "name": "HHS Service and Supply Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-9941/"
+  },
+  {
+   "federal_account": "075-0511",
+   "name": "Program Management",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0511/"
+  },
+  {
+   "federal_account": "075-0145",
+   "name": "Transfers from the Patient-Centered Outcomes Research Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0145/"
+  },
+  {
+   "federal_account": "075-0944",
+   "name": "Agency for Toxic Substances and Disease Registry, Toxic Substances and Environmental Public Health",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0944/"
+  },
+  {
+   "federal_account": "075-0127",
+   "name": "No Surprises Implementation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0127/"
+  },
+  {
+   "federal_account": "075-0128",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0128/"
+  },
+  {
+   "federal_account": "075-0118",
+   "name": "Consumer Operated and Oriented Plan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0118/"
+  },
+  {
+   "federal_account": "075-9971",
+   "name": "Miscellaneous Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-9971/"
+  },
+  {
+   "federal_account": "075-5629",
+   "name": "FDA Innovation, Cures Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-5629/"
+  },
+  {
+   "federal_account": "075-0148",
+   "name": "Payment to the FDA Innovation Account, CURES Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0148/"
+  },
+  {
+   "federal_account": "075-5551",
+   "name": "Child Enrollment Contingency Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-5551/"
+  },
+  {
+   "federal_account": "075-0945",
+   "name": "Infectious Diseases Rapid Response Reserve Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0945/"
+  },
+  {
+   "federal_account": "075-0135",
+   "name": "Office for Civil Rights",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0135/"
+  },
+  {
+   "federal_account": "075-0170",
+   "name": "HHS Accrual Contribution to the Uniformed Services Retiree Health Care Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0170/"
+  },
+  {
+   "federal_account": "075-0960",
+   "name": "Buildings and Facilities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0960/"
+  },
+  {
+   "federal_account": "075-1553",
+   "name": "Children's Research and Technical Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1553/"
+  },
+  {
+   "federal_account": "075-0114",
+   "name": "Early Retiree Reinsurance Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0114/"
+  },
+  {
+   "federal_account": "075-4613",
+   "name": "FDA Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-4613/"
+  },
+  {
+   "federal_account": "075-0343",
+   "name": "Covered Countermeasure Process Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0343/"
+  },
+  {
+   "federal_account": "075-0130",
+   "name": "Office of the National Coordinator for Health Information Technology",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0130/"
+  },
+  {
+   "federal_account": "075-0139",
+   "name": "Medicare Hearings and Appeals",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0139/"
+  },
+  {
+   "federal_account": "075-0524",
+   "name": "Consumer Operated and Oriented Plan Program Contingency Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0524/"
+  },
+  {
+   "federal_account": "075-4553",
+   "name": "CDC Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-4553/"
+  },
+  {
+   "federal_account": "075-0320",
+   "name": "Vaccine Injury Compensation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0320/"
+  },
+  {
+   "federal_account": "075-4309",
+   "name": "Revolving Fund for Certification and Other Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-4309/"
+  },
+  {
+   "federal_account": "075-0112",
+   "name": "Rate Review Grants",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0112/"
+  },
+  {
+   "federal_account": "075-0508",
+   "name": "Medicare Health Information Technology Incentive Payments, Recovery Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0508/"
+  },
+  {
+   "federal_account": "075-5735",
+   "name": "Transitional Reinsurance Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-5735/"
+  },
+  {
+   "federal_account": "075-0966",
+   "name": "World Trade Center Health Program Fund for Certain WTC Responders at the Pentagon and Shanksville, Pennsylvania",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0966/"
+  },
+  {
+   "federal_account": "075-5745",
+   "name": "Debt Collection Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-5745/"
+  },
+  {
+   "federal_account": "075-0519",
+   "name": "Quality Improvement Organizations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0519/"
+  },
+  {
+   "federal_account": "075-0113",
+   "name": "Pre-Existing Condition Insurance Plan Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0113/"
+  },
+  {
+   "federal_account": "075-0115",
+   "name": "Affordable Insurance Exchange Grants",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0115/"
+  },
+  {
+   "federal_account": "075-0126",
+   "name": "Cost-sharing Reductions",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0126/"
+  },
+  {
+   "federal_account": "075-0381",
+   "name": "Policy, Research, and Oversight",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0381/"
+  },
+  {
+   "federal_account": "075-0382",
+   "name": "Health Workforce",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0382/"
+  },
+  {
+   "federal_account": "075-0383",
+   "name": "HIV/AIDS Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0383/"
+  },
+  {
+   "federal_account": "075-0384",
+   "name": "Maternal and Child Health",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0384/"
+  },
+  {
+   "federal_account": "075-0385",
+   "name": "Mental and Behavioral Health",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0385/"
+  },
+  {
+   "federal_account": "075-0395",
+   "name": "Primary Care",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0395/"
+  },
+  {
+   "federal_account": "075-9916",
+   "name": "Vaccine Injury Compensation Program Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-9916/"
+  },
+  {
+   "federal_account": "075-9917",
+   "name": "Maternal, Infant, and Early Childhood Home Visiting Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-9917/"
+  },
+  {
+   "federal_account": "075-1560",
+   "name": "Aging and Disability Services Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1560/"
+  },
+  {
+   "federal_account": "075-0104",
+   "name": "Assistant Secretary for Consumer Product Safety",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0104/"
+  },
+  {
+   "federal_account": "075-0117",
+   "name": "Pregnancy Assistance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0117/"
+  },
+  {
+   "federal_account": "075-0119",
+   "name": "Health Insurance Reform Implementation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0119/"
+  },
+  {
+   "federal_account": "075-0146",
+   "name": "Payment to the State Response to the Opioid Abuse Crisis Account, CURES Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0146/"
+  },
+  {
+   "federal_account": "075-0153",
+   "name": "Office of Strategy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0153/"
+  },
+  {
+   "federal_account": "075-0160",
+   "name": "Assistant Secretary for Civil Rights and Appeals",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0160/"
+  },
+  {
+   "federal_account": "075-0161",
+   "name": "Office of the Chief Information Officer",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-0161/"
+  },
+  {
+   "federal_account": "075-9918",
+   "name": "Covered Countermeasure Process Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-9918/"
+  },
+  {
+   "federal_account": "075-3902",
+   "name": "Section 241 Evaluation Transactions Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-3902/"
+  }
+ ],
+ "agency": "Department of Health and Human Services",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-health-and-human-services/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 392122000000,
+   "outlays": 382311000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 434443000000,
+   "outlays": 425885000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 478236000000,
+   "outlays": 465326000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 515464000000,
+   "outlays": 504922000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 556305000000,
+   "outlays": 542982000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 591392000000,
+   "outlays": 581390000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 684554000000,
+   "outlays": 614274000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 658365000000,
+   "outlays": 671982000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 721693000000,
+   "outlays": 700442000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 851721000000,
+   "outlays": 796267000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 889608000000,
+   "outlays": 854059000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 889186000000,
+   "outlays": 891247000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 874458000000,
+   "outlays": 848056000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 873330000000,
+   "outlays": 886292000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 960955000000,
+   "outlays": 936012000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 1045165000000,
+   "outlays": 1027515000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 1119006000000,
+   "outlays": 1102965000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 1144013000000,
+   "outlays": 1116779000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 1176362000000,
+   "outlays": 1120506000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 1283975000000,
+   "outlays": 1213798000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 1721365000000,
+   "outlays": 1503954000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 1675810000000,
+   "outlays": 1466675000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 1635325000000,
+   "outlays": 1642918000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 1799739000000,
+   "outlays": 1708519000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 1737583000000,
+   "outlays": 1720618000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 1908495000000,
+   "outlays": 1884278000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 2104213000000,
+   "outlays": 2035980000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 2194691000000,
+   "outlays": 2153600000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 2374081000000,
+   "outlays": 2310721000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 2388394000000,
+   "outlays": 2310538000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 2587248000000,
+   "outlays": 2496756000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 2722960000000,
+   "outlays": 2629696000000,
+   "status": "projection"
+  }
+ }
+}

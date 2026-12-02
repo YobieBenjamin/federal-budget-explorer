@@ -1,0 +1,40 @@
+{
+ "account": "0300D",
+ "account_title": "Procurement, Defense-wide",
+ "account_title_exhibit": "Procurement, Defense-Wide",
+ "budget_activities": [
+  "Major equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "097-0300",
+ "line_id": "97",
+ "organization": "DISA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/0300d-97/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Joint Service Provider",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 57877000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 57877000
+  },
+  "2026": {
+   "discretionary": 54186000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 54186000
+  },
+  "2027": {
+   "discretionary": 53596000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 53596000
+  }
+ }
+}

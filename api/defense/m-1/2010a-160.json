@@ -1,0 +1,40 @@
+{
+ "account": "2010A",
+ "account_title": "Military Personnel, Army",
+ "account_title_exhibit": "Military Personnel, Army",
+ "budget_activities": [
+  "Permanent change of station travel"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "021-2010",
+ "line_id": "160",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/2010a-160/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Temporary Lodging Expense",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 57861000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 57861000
+  },
+  "2026": {
+   "discretionary": 66169000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 169326000,
+   "status": "enacted",
+   "total": 235495000
+  },
+  "2027": {
+   "discretionary": 51035000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 51035000
+  }
+ }
+}

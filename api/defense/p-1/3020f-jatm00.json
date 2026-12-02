@@ -1,0 +1,40 @@
+{
+ "account": "3020F",
+ "account_title": "Missile Procurement, Air Force",
+ "account_title_exhibit": "Missile Procurement, Air Force",
+ "budget_activities": [
+  "Other missiles"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3020",
+ "line_id": "JATM00",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3020f-jatm00/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Joint Advanced Tactical Missile",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 0
+  },
+  "2026": {
+   "discretionary": 368593000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 225000000,
+   "status": "enacted",
+   "total": 593593000
+  },
+  "2027": {
+   "discretionary": 608743000,
+   "mandatory_or_reconciliation": 1055876000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1664619000
+  }
+ }
+}

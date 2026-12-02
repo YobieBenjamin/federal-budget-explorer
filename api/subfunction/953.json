@@ -1,0 +1,171 @@
+{
+ "basis": "net",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "name": "Rents and royalties on the Outer Continental Shelf",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/subfunction/953/",
+ "subfunction": "953",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": -4580000000,
+   "outlays": -4580000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": -7194000000,
+   "outlays": -7194000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": -5024000000,
+   "outlays": -5024000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": -5029000000,
+   "outlays": -5029000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": -5106000000,
+   "outlays": -5106000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": -6146000000,
+   "outlays": -6146000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": -7283000000,
+   "outlays": -7283000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": -6763000000,
+   "outlays": -6763000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": -18285000000,
+   "outlays": -18285000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": -5292000000,
+   "outlays": -5292000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": -4883000000,
+   "outlays": -4883000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": -6383000000,
+   "outlays": -6383000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": -6605000000,
+   "outlays": -6605000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": -8874000000,
+   "outlays": -8874000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": -7474000000,
+   "outlays": -7474000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": -4555000000,
+   "outlays": -4555000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": -2783000000,
+   "outlays": -2783000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": -3106000000,
+   "outlays": -3106000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": -4592000000,
+   "outlays": -4592000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": -6225000000,
+   "outlays": -6225000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": -3645000000,
+   "outlays": -3645000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": -4223000000,
+   "outlays": -4223000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": -11828000000,
+   "outlays": -11828000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": -6934000000,
+   "outlays": -6934000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": -7020000000,
+   "outlays": -7020000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": -5775000000,
+   "outlays": -5775000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": -6347000000,
+   "outlays": -6347000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": -6347000000,
+   "outlays": -6347000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": -6585000000,
+   "outlays": -6585000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": -6901000000,
+   "outlays": -6901000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": -6965000000,
+   "outlays": -6965000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": -7176000000,
+   "outlays": -7176000000,
+   "status": "projection"
+  }
+ }
+}

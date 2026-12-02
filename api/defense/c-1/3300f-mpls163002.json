@@ -1,0 +1,40 @@
+{
+ "account": "3300F",
+ "account_title": "Military Construction, Air Force",
+ "account_title_exhibit": "Military Construction, Air Force",
+ "budget_activities": [
+  "Major construction"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "057-3300",
+ "line_id": "MPLS163002",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/3300f-mpls163002/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "91 Cyber Operations Center — Lackland AFB — Texas",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": 96000000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 96000000
+  }
+ }
+}

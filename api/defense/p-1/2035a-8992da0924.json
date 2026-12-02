@@ -1,0 +1,40 @@
+{
+ "account": "2035A",
+ "account_title": "Other Procurement, Army",
+ "account_title_exhibit": "Other Procurement, Army",
+ "budget_activities": [
+  "Tactical and support vehicles"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2035",
+ "line_id": "8992DA0924",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2035a-8992da0924/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Modification Of In Svc Equip",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 152801000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 152801000
+  },
+  "2026": {
+   "discretionary": 148728000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 75000000,
+   "status": "enacted",
+   "total": 223728000
+  },
+  "2027": {
+   "discretionary": 28583000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 28583000
+  }
+ }
+}

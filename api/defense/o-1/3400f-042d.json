@@ -1,0 +1,40 @@
+{
+ "account": "3400F",
+ "account_title": "Operation and Maintenance, Air Force",
+ "account_title_exhibit": "Operation and Maintenance, Air Force",
+ "budget_activities": [
+  "Administration and service-wide activities"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "057-3400",
+ "line_id": "042D",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/3400f-042d/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Defense Environmental Restoration Account",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 330531000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 330531000
+  },
+  "2026": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 0
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

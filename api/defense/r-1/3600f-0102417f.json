@@ -1,0 +1,41 @@
+{
+ "account": "3600F",
+ "account_title": "Research, Development, Test and Evaluation, Air Force",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Air Force",
+ "budget_activities": [
+  "Operational system development",
+  "System development and demonstration"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "057-3600",
+ "line_id": "0102417F",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/3600f-0102417f/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Over-the-Horizon Backscatter Radar",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 376997000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 376997000
+  },
+  "2026": {
+   "discretionary": 130401000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 130401000
+  },
+  "2027": {
+   "discretionary": 173975000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 173975000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "2010A",
+ "account_title": "Military Personnel, Army",
+ "account_title_exhibit": "Military Personnel, Army",
+ "budget_activities": [
+  "Pay and allowances of enlisted personnel"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "021-2010",
+ "line_id": "090",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/2010a-090/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Special Pays",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1132456000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1132456000
+  },
+  "2026": {
+   "discretionary": 1167086000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 835000,
+   "status": "enacted",
+   "total": 1167921000
+  },
+  "2027": {
+   "discretionary": 1019394000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1019394000
+  }
+ }
+}

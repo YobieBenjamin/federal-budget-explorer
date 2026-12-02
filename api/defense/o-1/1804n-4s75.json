@@ -1,0 +1,40 @@
+{
+ "account": "1804N",
+ "account_title": "Operation and Maintenance, Navy",
+ "account_title_exhibit": "Operation and Maintenance, Navy",
+ "budget_activities": [
+  "Administration and service-wide activities"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "017-1804",
+ "line_id": "4S75",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/1804n-4s75/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "USN Training Ranges - Spectrum Sensing",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 50000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 50000
+  },
+  "2026": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 0
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

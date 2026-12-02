@@ -1,0 +1,150 @@
+{
+ "account_only": null,
+ "basis": "lines",
+ "components": [
+  {
+   "amounts": {
+    "actual": 4972514,
+    "enacted": 5444718,
+    "request": 5469884
+   },
+   "label": "P-1 3010F ATA000",
+   "refs": [
+    "P-1/3010F/ATA000"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 2511893,
+    "enacted": 2322520,
+    "request": 5573348
+   },
+   "label": "P-1 1506N 0147",
+   "refs": [
+    "P-1/1506N/0147"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 2141076,
+    "enacted": 1901057,
+    "request": 2075706
+   },
+   "label": "P-1 1506N 0152",
+   "refs": [
+    "P-1/1506N/0152"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 394454,
+    "enacted": 277264,
+    "request": 497973
+   },
+   "label": "P-1 3010F F03500",
+   "refs": [
+    "P-1/3010F/F03500"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 229843,
+    "enacted": 241051,
+    "request": 509881
+   },
+   "label": "P-1 1506N 0592",
+   "refs": [
+    "P-1/1506N/0592"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 154235,
+    "enacted": 140280,
+    "request": 216612
+   },
+   "label": "P-1 1506N 0593",
+   "refs": [
+    "P-1/1506N/0593"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 1099328,
+    "enacted": 960621,
+    "request": 2068334
+   },
+   "label": "R-1 3600F 0604840F",
+   "refs": [
+    "R-1/3600F/0604840F"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 451143,
+    "enacted": 401262,
+    "request": 1117464
+   },
+   "label": "R-1 1319N 0604840N",
+   "refs": [
+    "R-1/1319N/0604840N"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 465005,
+    "enacted": 418084,
+    "request": 1257558
+   },
+   "label": "R-1 1319N 0604840M",
+   "refs": [
+    "R-1/1319N/0604840M"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 45444,
+    "enacted": 32203,
+    "request": 47388
+   },
+   "label": "R-1 3600F 0207142F",
+   "refs": [
+    "R-1/3600F/0207142F"
+   ],
+   "status": "found",
+   "type": "line"
+  }
+ ],
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "excludes": "Sustainment (the largest life-cycle cost) is in operation and maintenance and is not visible by line; military construction for F-35 facilities.",
+ "id": "f-35",
+ "measures": {
+  "ba": {
+   "2025": 12464935000,
+   "2026": 12139060000,
+   "2027": 18834148000
+  }
+ },
+ "name": "F-35 Lightning II",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/program/f-35/",
+ "units": "dollars"
+}

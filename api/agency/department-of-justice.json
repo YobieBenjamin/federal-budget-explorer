@@ -1,0 +1,432 @@
+{
+ "accounts": [
+  {
+   "federal_account": "015-0200",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0200/"
+  },
+  {
+   "federal_account": "015-1060",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-1060/"
+  },
+  {
+   "federal_account": "015-1100",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-1100/"
+  },
+  {
+   "federal_account": "015-0322",
+   "name": "Salaries and Expenses, United States Attorneys",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0322/"
+  },
+  {
+   "federal_account": "015-0404",
+   "name": "State and Local Law Enforcement Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0404/"
+  },
+  {
+   "federal_account": "015-1020",
+   "name": "Federal Prisoner Detention",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-1020/"
+  },
+  {
+   "federal_account": "015-0139",
+   "name": "Victims Compensation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0139/"
+  },
+  {
+   "federal_account": "015-5041",
+   "name": "Crime Victims Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-5041/"
+  },
+  {
+   "federal_account": "015-0324",
+   "name": "Salaries and Expenses, United States Marshals Service",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0324/"
+  },
+  {
+   "federal_account": "015-5608",
+   "name": "United States Victims of State Sponsored Terrorism Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-5608/"
+  },
+  {
+   "federal_account": "015-0700",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0700/"
+  },
+  {
+   "federal_account": "015-5042",
+   "name": "Assets Forfeiture Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-5042/"
+  },
+  {
+   "federal_account": "015-0128",
+   "name": "Salaries and Expenses, General Legal Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0128/"
+  },
+  {
+   "federal_account": "015-0339",
+   "name": "Executive Office for Immigration Review",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0339/"
+  },
+  {
+   "federal_account": "015-5131",
+   "name": "Diversion Control Fee Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-5131/"
+  },
+  {
+   "federal_account": "015-0406",
+   "name": "Community Oriented Policing Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0406/"
+  },
+  {
+   "federal_account": "015-0409",
+   "name": "Violence against Women Prevention and Prosecution Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0409/"
+  },
+  {
+   "federal_account": "015-0323",
+   "name": "Organized Crime and Drug Enforcement Task Forces",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0323/"
+  },
+  {
+   "federal_account": "015-1003",
+   "name": "Buildings and Facilities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-1003/"
+  },
+  {
+   "federal_account": "015-0203",
+   "name": "Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0203/"
+  },
+  {
+   "federal_account": "015-0405",
+   "name": "Juvenile Justice Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0405/"
+  },
+  {
+   "federal_account": "015-0333",
+   "name": "Payment to Radiation Exposure Compensation Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0333/"
+  },
+  {
+   "federal_account": "015-0311",
+   "name": "Fees and Expenses of Witnesses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0311/"
+  },
+  {
+   "federal_account": "015-5073",
+   "name": "United States Trustee System Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-5073/"
+  },
+  {
+   "federal_account": "015-0403",
+   "name": "Public Safety Officer Benefits",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0403/"
+  },
+  {
+   "federal_account": "015-0129",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0129/"
+  },
+  {
+   "federal_account": "015-0328",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0328/"
+  },
+  {
+   "federal_account": "015-1300",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-1300/"
+  },
+  {
+   "federal_account": "015-0134",
+   "name": "Justice Information Sharing Technology",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0134/"
+  },
+  {
+   "federal_account": "015-0401",
+   "name": "Research, Evaluation, and Statistics",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0401/"
+  },
+  {
+   "federal_account": "015-4526",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-4526/"
+  },
+  {
+   "federal_account": "015-8408",
+   "name": "Commissary Funds, Federal Prisons (Trust Revolving Fund)",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-8408/"
+  },
+  {
+   "federal_account": "015-8116",
+   "name": "Radiation Exposure Compensation Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-8116/"
+  },
+  {
+   "federal_account": "015-0720",
+   "name": "Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0720/"
+  },
+  {
+   "federal_account": "015-0319",
+   "name": "Salaries and Expenses, Antitrust Division",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0319/"
+  },
+  {
+   "federal_account": "015-0500",
+   "name": "Salaries and Expenses, Community Relations Service",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0500/"
+  },
+  {
+   "federal_account": "015-0133",
+   "name": "Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0133/"
+  },
+  {
+   "federal_account": "015-4575",
+   "name": "Justice Prisoner and Alien Transportation System Fund, U.S. Marshals",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-4575/"
+  },
+  {
+   "federal_account": "015-1061",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-1061/"
+  },
+  {
+   "federal_account": "015-4500",
+   "name": "Federal Prison Industries, Incorporated",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-4500/"
+  },
+  {
+   "federal_account": "015-0327",
+   "name": "Independent Counsel",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0327/"
+  },
+  {
+   "federal_account": "015-5606",
+   "name": "Domestic Trafficking Victims' Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-5606/"
+  },
+  {
+   "federal_account": "015-0100",
+   "name": "Salaries and Expenses, Foreign Claims Settlement Commission",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0100/"
+  },
+  {
+   "federal_account": "015-1101",
+   "name": "Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-1101/"
+  },
+  {
+   "federal_account": "015-0410",
+   "name": "Bridging Immigration-Related Deficits Experienced Nationwide Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0410/"
+  },
+  {
+   "federal_account": "015-0132",
+   "name": "Tactical Law Enforcement Wireless Communications",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0132/"
+  },
+  {
+   "federal_account": "015-0136",
+   "name": "Detention Trustee",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0136/"
+  },
+  {
+   "federal_account": "015-1102",
+   "name": "National Drug Intelligence Center",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-1102/"
+  },
+  {
+   "federal_account": "015-0340",
+   "name": "September 11th Victim Compensation (general Fund)",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0340/"
+  },
+  {
+   "federal_account": "015-0420",
+   "name": "Salaries and Expenses, Office of Justice Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0420/"
+  },
+  {
+   "federal_account": "015-1103",
+   "name": "High Intensity Drug Trafficking Areas Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-1103/"
+  },
+  {
+   "federal_account": "015-0140",
+   "name": "Section 100054 Activities, Working Families Tax Cut Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/015-0140/"
+  }
+ ],
+ "agency": "Department of Justice",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-justice/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 15751000000,
+   "outlays": 16846000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 19196000000,
+   "outlays": 18443000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 21381000000,
+   "outlays": 21178000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 22934000000,
+   "outlays": 20790000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 28092000000,
+   "outlays": 29601000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 21772000000,
+   "outlays": 22361000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 23052000000,
+   "outlays": 23324000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 24771000000,
+   "outlays": 23349000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 26354000000,
+   "outlays": 26545000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 32661000000,
+   "outlays": 27711000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 30171000000,
+   "outlays": 29556000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 29184000000,
+   "outlays": 30519000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 31412000000,
+   "outlays": 31159000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 28106000000,
+   "outlays": 29745000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 32753000000,
+   "outlays": 28620000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 29371000000,
+   "outlays": 26906000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 32114000000,
+   "outlays": 29523000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 37048000000,
+   "outlays": 30979000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 36606000000,
+   "outlays": 34526000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 34656000000,
+   "outlays": 35111000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 37285000000,
+   "outlays": 39610000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 38715000000,
+   "outlays": 39261000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 41444000000,
+   "outlays": 39605000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 50290000000,
+   "outlays": 44327000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 42916000000,
+   "outlays": 43994000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 54240000000,
+   "outlays": 44944000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 45330000000,
+   "outlays": 51516000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 48381000000,
+   "outlays": 53343000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 49004000000,
+   "outlays": 55533000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 49667000000,
+   "outlays": 53651000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 48063000000,
+   "outlays": 48422000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 47617000000,
+   "outlays": 47632000000,
+   "status": "projection"
+  }
+ }
+}

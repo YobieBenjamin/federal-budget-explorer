@@ -1,0 +1,40 @@
+{
+ "account": "0400D",
+ "account_title": "Research, Development, Test and Evaluation, Defense-wide",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Defense-Wide",
+ "budget_activities": [
+  "Operational system development"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "097-0400",
+ "line_id": "0303140D8Z",
+ "organization": "OSD",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/0400d-0303140d8z/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Information Systems Security Program",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 34804000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 34804000
+  },
+  "2026": {
+   "discretionary": 60524000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 60524000
+  },
+  "2027": {
+   "discretionary": 35214000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 35214000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "4555D",
+ "account_title": "National Defense Stockpile Transaction Fund",
+ "account_title_exhibit": "National Defense Stockpile Transaction Fund",
+ "budget_activities": [
+  "ACQUISITION, UPGRADE, AND RELOCATION"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "RF-1",
+ "federal_account": "097-4555",
+ "line_id": "DS1",
+ "organization": "DLA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/rf-1/4555d-ds1/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Defense Stockpile",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 57172000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "actual",
+   "total": 57172000
+  },
+  "2026": {
+   "discretionary": 5700000,
+   "mandatory_or_reconciliation": 2000000000,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": 2005700000
+  },
+  "2027": {
+   "discretionary": 5700000,
+   "mandatory_or_reconciliation": 18000000000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 18005700000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "0400D",
+ "account_title": "Research, Development, Test and Evaluation, Defense-wide",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Defense-Wide",
+ "budget_activities": [
+  "Advanced technology development"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "097-0400",
+ "line_id": "0603720S",
+ "organization": "DLA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/0400d-0603720s/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Microelectronics Technology Development and Support",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 133103000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 133103000
+  },
+  "2026": {
+   "discretionary": 211331000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 151996000,
+   "status": "enacted",
+   "total": 363327000
+  },
+  "2027": {
+   "discretionary": 139923000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 139923000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "1319N",
+ "account_title": "Research, Development, Test and Evaluation, Navy",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Navy",
+ "budget_activities": [
+  "System development and demonstration"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "017-1319",
+ "line_id": "0604230N",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/1319n-0604230n/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Warfare Support System",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 105924000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 105924000
+  },
+  "2026": {
+   "discretionary": 15778000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 39300000,
+   "status": "enacted",
+   "total": 55078000
+  },
+  "2027": {
+   "discretionary": 73080000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 73080000
+  }
+ }
+}

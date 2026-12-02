@@ -1,0 +1,40 @@
+{
+ "account": "3080F",
+ "account_title": "Other Procurement, Air Force",
+ "account_title_exhibit": "Other Procurement, Air Force",
+ "budget_activities": [
+  "Vehicular equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3080",
+ "line_id": "825990",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3080f-825990/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Materials Handling Vehicles",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 18359000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 18359000
+  },
+  "2026": {
+   "discretionary": 18722000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 7400000,
+   "status": "enacted",
+   "total": 26122000
+  },
+  "2027": {
+   "discretionary": 2132000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2132000
+  }
+ }
+}

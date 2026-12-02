@@ -1,0 +1,40 @@
+{
+ "account": "1453N",
+ "account_title": "Military Personnel, Navy",
+ "account_title_exhibit": "Military Personnel, Navy",
+ "budget_activities": [
+  "Pay and allowances of enlisted personnel"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1453",
+ "line_id": "085",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1453n-085/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Incentive Pays",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 105479000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 105479000
+  },
+  "2026": {
+   "discretionary": 113941000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 113941000
+  },
+  "2027": {
+   "discretionary": 119410000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 119410000
+  }
+ }
+}

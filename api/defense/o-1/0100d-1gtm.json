@@ -1,0 +1,40 @@
+{
+ "account": "0100D",
+ "account_title": "Operation and Maintenance, Defense-wide",
+ "account_title_exhibit": "Operation and Maintenance, Defense-Wide",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0100",
+ "line_id": "1GTM",
+ "organization": "OSD",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0100d-1gtm/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Office of the Secretary of Defense - PSYOP",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 249710000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 249710000
+  },
+  "2026": {
+   "discretionary": 207636000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 18000000,
+   "status": "enacted",
+   "total": 225636000
+  },
+  "2027": {
+   "discretionary": 325609000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 325609000
+  }
+ }
+}

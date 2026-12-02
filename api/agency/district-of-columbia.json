@@ -1,0 +1,232 @@
+{
+ "accounts": [
+  {
+   "federal_account": "020-1714",
+   "name": "Federal Payment to the District of Columbia Pension Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1714/"
+  },
+  {
+   "federal_account": "020-5511",
+   "name": "District of Columbia Federal Pension Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5511/"
+  },
+  {
+   "federal_account": "095-1712",
+   "name": "Federal Payment to the District of Columbia Courts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-1712/"
+  },
+  {
+   "federal_account": "020-1771",
+   "name": "Federal Payment for Emergency Planning and Security Costs in the District of Columbia",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1771/"
+  },
+  {
+   "federal_account": "020-1736",
+   "name": "Federal Payment for Resident Tuition Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1736/"
+  },
+  {
+   "federal_account": "020-1817",
+   "name": "Federal Payment for School Improvement",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1817/"
+  },
+  {
+   "federal_account": "095-1736",
+   "name": "Federal Payment for Defender Services in District of Columbia Courts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-1736/"
+  },
+  {
+   "federal_account": "020-1713",
+   "name": "Federal Payment to the District of Columbia Judicial Retirement and Survivors Annuity Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1713/"
+  },
+  {
+   "federal_account": "020-1707",
+   "name": "Federal Support for Economic Development and Management Reforms in the District",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1707/"
+  },
+  {
+   "federal_account": "020-8212",
+   "name": "District of Columbia Judicial Retirement and Survivors Annuity Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-8212/"
+  },
+  {
+   "federal_account": "095-5676",
+   "name": "District of Columbia Crime Victims Compensation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-5676/"
+  },
+  {
+   "federal_account": "020-4446",
+   "name": "Federal Payment for Water and Sewer Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-4446/"
+  }
+ ],
+ "agency": "District of Columbia",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/district-of-columbia/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 511000000,
+   "outlays": 758000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 765000000,
+   "outlays": 713000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 910000000,
+   "outlays": 927000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 467000000,
+   "outlays": 779000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 452000000,
+   "outlays": 804000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": -930000000,
+   "outlays": 661000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 715000000,
+   "outlays": 672000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 706000000,
+   "outlays": 675000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 741000000,
+   "outlays": 733000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 914000000,
+   "outlays": 908000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 986000000,
+   "outlays": 955000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 961000000,
+   "outlays": 971000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 929000000,
+   "outlays": 950000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 830000000,
+   "outlays": 860000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 894000000,
+   "outlays": 899000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 896000000,
+   "outlays": 875000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 910000000,
+   "outlays": 864000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 944000000,
+   "outlays": 927000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 922000000,
+   "outlays": 919000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 929000000,
+   "outlays": 907000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 974000000,
+   "outlays": 970000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 1003000000,
+   "outlays": 1007000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 948000000,
+   "outlays": 957000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 960000000,
+   "outlays": 943000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 969000000,
+   "outlays": 955000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 1037000000,
+   "outlays": 1075000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 1075000000,
+   "outlays": 1027000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 965000000,
+   "outlays": 965000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 925000000,
+   "outlays": 926000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 897000000,
+   "outlays": 899000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 886000000,
+   "outlays": 891000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 875000000,
+   "outlays": 877000000,
+   "status": "projection"
+  }
+ }
+}

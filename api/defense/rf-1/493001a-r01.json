@@ -1,0 +1,40 @@
+{
+ "account": "493001A",
+ "account_title": "Working Capital Fund, Defense Commissary Agency",
+ "account_title_exhibit": "Working Capital Fund, Army",
+ "budget_activities": [
+  "Industrial Operations"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "RF-1",
+ "federal_account": "097-4930",
+ "line_id": "R01",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/rf-1/493001a-r01/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Industrial Operations",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 142689000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "actual",
+   "total": 142689000
+  },
+  "2026": {
+   "discretionary": 125589000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": 125589000
+  },
+  "2027": {
+   "discretionary": 20563000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 20563000
+  }
+ }
+}

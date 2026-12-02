@@ -1,0 +1,40 @@
+{
+ "account": "1109N",
+ "account_title": "Procurement, Marine Corps",
+ "account_title_exhibit": "Procurement, Marine Corps",
+ "budget_activities": [
+  "Communications and electronics equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1109",
+ "line_id": "4633",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1109n-4633/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Radio Systems",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 188927000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 188927000
+  },
+  "2026": {
+   "discretionary": 209444000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 209444000
+  },
+  "2027": {
+   "discretionary": 764001000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 764001000
+  }
+ }
+}

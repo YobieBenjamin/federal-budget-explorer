@@ -1,0 +1,40 @@
+{
+ "account": "0130D",
+ "account_title": "Combat and Operational Medicine Program",
+ "account_title_exhibit": "Combat and Operational Medicine Program",
+ "budget_activities": [
+  "Operation and maintenance"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0130",
+ "line_id": "7",
+ "organization": "DHA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0130d-7/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Base Operations/Communications",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 2324437000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 2324437000
+  },
+  "2026": {
+   "discretionary": 2331290000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 887000000,
+   "status": "enacted",
+   "total": 3218290000
+  },
+  "2027": {
+   "discretionary": 2463042000,
+   "mandatory_or_reconciliation": 3138924000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 5601966000
+  }
+ }
+}

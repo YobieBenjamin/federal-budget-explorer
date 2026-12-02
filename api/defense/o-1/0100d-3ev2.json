@@ -1,0 +1,40 @@
+{
+ "account": "0100D",
+ "account_title": "Operation and Maintenance, Defense-wide",
+ "account_title_exhibit": "Operation and Maintenance, Defense-Wide",
+ "budget_activities": [
+  "Training and recruiting"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0100",
+ "line_id": "3EV2",
+ "organization": "DAU",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0100d-3ev2/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Defense Acquisition University",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 184111000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 184111000
+  },
+  "2026": {
+   "discretionary": 171825000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 171825000
+  },
+  "2027": {
+   "discretionary": 193017000,
+   "mandatory_or_reconciliation": 15084000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 208101000
+  }
+ }
+}

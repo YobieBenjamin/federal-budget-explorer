@@ -1,0 +1,40 @@
+{
+ "account": "1108N",
+ "account_title": "Reserve Personnel, Marine Corps",
+ "account_title_exhibit": "Reserve Personnel, Marine Corps",
+ "budget_activities": [
+  "Reserve component training and support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1108",
+ "line_id": "060",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1108n-060/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Mobilization Training",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1124000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1124000
+  },
+  "2026": {
+   "discretionary": 1302000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 1302000
+  },
+  "2027": {
+   "discretionary": 1238000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1238000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "0811D",
+ "account_title": "Environmental Restoration, Formerly Used Defense Sites",
+ "account_title_exhibit": "Environmental Restoration, Formerly Used Defense Sites",
+ "budget_activities": [
+  "DEFENSE-WIDE"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0811",
+ "line_id": "047G",
+ "organization": "DEFW",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0811d-047g/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Environmental Restoration Formerly Used Sites",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 0
+  },
+  "2026": {
+   "discretionary": 235156000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 235156000
+  },
+  "2027": {
+   "discretionary": 238927000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 238927000
+  }
+ }
+}

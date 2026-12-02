@@ -1,0 +1,272 @@
+{
+ "accounts": [
+  {
+   "federal_account": "047-4542",
+   "name": "Federal Buildings Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-4542/"
+  },
+  {
+   "federal_account": "047-4534",
+   "name": "Acquisition Services Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-4534/"
+  },
+  {
+   "federal_account": "047-4549",
+   "name": "Federal Citizen Services Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-4549/"
+  },
+  {
+   "federal_account": "047-0108",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-0108/"
+  },
+  {
+   "federal_account": "047-0401",
+   "name": "Government-wide Policy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-0401/"
+  },
+  {
+   "federal_account": "047-0110",
+   "name": "Operating Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-0110/"
+  },
+  {
+   "federal_account": "047-0616",
+   "name": "Technology Modernization Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-0616/"
+  },
+  {
+   "federal_account": "047-4540",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-4540/"
+  },
+  {
+   "federal_account": "047-5381",
+   "name": "Acquisition Workforce Training Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-5381/"
+  },
+  {
+   "federal_account": "047-5250",
+   "name": "Expenses of Transportation Audit Contracts and Contract Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-5250/"
+  },
+  {
+   "federal_account": "047-0610",
+   "name": "Civilian Board of Contract Appeals",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-0610/"
+  },
+  {
+   "federal_account": "047-0105",
+   "name": "Allowances and Office Staff for Former Presidents",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-0105/"
+  },
+  {
+   "federal_account": "047-0603",
+   "name": "Pre-Election Presidential Transition",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-0603/"
+  },
+  {
+   "federal_account": "047-0107",
+   "name": "Expenses, Presidential Transition",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-0107/"
+  },
+  {
+   "federal_account": "047-4543",
+   "name": "Federal Buildings Fund, Recovery Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-4543/"
+  },
+  {
+   "federal_account": "047-4614",
+   "name": "Federal Capital Revolving Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-4614/"
+  },
+  {
+   "federal_account": "047-5254",
+   "name": "Disposal of Surplus Real and Related Personal Property",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-5254/"
+  },
+  {
+   "federal_account": "047-5594",
+   "name": "Asset Proceeds and Space Management Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-5594/"
+  },
+  {
+   "federal_account": "047-0600",
+   "name": "Electronic Government (E-GOV) Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-0600/"
+  },
+  {
+   "federal_account": "047-5640",
+   "name": "Environmental Review Improvement Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/047-5640/"
+  }
+ ],
+ "agency": "General Services Administration",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/general-services-administration/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": -304000000,
+   "outlays": 74000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 161000000,
+   "outlays": -309000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 237000000,
+   "outlays": -684000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 1348000000,
+   "outlays": 589000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 21000000,
+   "outlays": -451000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 297000000,
+   "outlays": 20000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 722000000,
+   "outlays": 24000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 89000000,
+   "outlays": 27000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 340000000,
+   "outlays": 343000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 6290000000,
+   "outlays": 319000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 261000000,
+   "outlays": 861000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": -1009000000,
+   "outlays": 1889000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": -977000000,
+   "outlays": 1753000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": -1255000000,
+   "outlays": -368000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 1932000000,
+   "outlays": -767000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": -481000000,
+   "outlays": -890000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 555000000,
+   "outlays": -735000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": -1291000000,
+   "outlays": -661000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": -535000000,
+   "outlays": -583000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": -195000000,
+   "outlays": -1100000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": -826000000,
+   "outlays": -268000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 214000000,
+   "outlays": -1270000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 6115000000,
+   "outlays": -1203000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 103000000,
+   "outlays": -699000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": -873000000,
+   "outlays": -246000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": -2351000000,
+   "outlays": -379000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": -501000000,
+   "outlays": 1760000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 10426000000,
+   "outlays": -500000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 451000000,
+   "outlays": 2546000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 451000000,
+   "outlays": 3252000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 451000000,
+   "outlays": 2841000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 450000000,
+   "outlays": 2267000000,
+   "status": "projection"
+  }
+ }
+}

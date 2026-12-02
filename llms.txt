@@ -1,0 +1,42 @@
+# Federal Budget Explorer
+
+> Free, open database of the U.S. federal budget: every budget account in OMB's Public Budget Database (budget
+> authority and outlays by year), every Pentagon program line in the R-1, P-1, O-1, M-1, C-1 and RF-1 exhibits,
+> registry totals for programs such as THAAD, F-35, SNAP and Medicaid, and a glossary. Rebuilt weekly from the
+> official files and validated before publishing. Current edition: FY2027 (data of 2026-12-02).
+
+## Key figures (FY2027 edition, generated from the data)
+
+- Total federal outlays FY2025 (official, net of offsetting receipts): $7.01T
+- Total federal outlays FY2026 (OMB estimate): $7.54T
+- Defense request FY2027 (Pentagon exhibit totals, memo lines excluded): $1.45T, of which $347B is proposed mandatory or reconciliation funding that requires new law
+- Accounts with money since FY2015: 1783; agencies: 146; Pentagon program lines with money: 2996
+
+## How to cite
+
+Yobie Benjamin, Federal Budget Explorer, FY2027 edition (data of 2026-12-02), https://yobiebenjamin.github.io/federal-budget-explorer/. Each page carries its own
+citation line. Underlying sources: OMB Public Budget Database; Department of Defense budget exhibits
+(comptroller); USAspending.gov and the Treasury's Fiscal Data API for live figures in the app.
+
+## Read before quoting a number
+
+- Budget authority (what may be spent) and outlays (what was spent) are different measures; Pentagon lines are
+  total obligation authority (TOA). Years have a status: actual, estimate, enacted or request (proposed).
+- Accounts and lines are gross; agency and function totals are net of offsetting receipts. Never add search
+  results: lines sit inside accounts, accounts inside agencies and functions.
+- https://yobiebenjamin.github.io/federal-budget-explorer/budget/how-to-read/ lists the eight questions to ask of any figure.
+
+## Pages and JSON (static, no JavaScript needed)
+
+- Hub: https://yobiebenjamin.github.io/federal-budget-explorer/budget/   ·  machine index: https://yobiebenjamin.github.io/federal-budget-explorer/api/index.json
+- account: https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/<federal-account>/  ·  https://yobiebenjamin.github.io/federal-budget-explorer/api/account/<federal-account>.json
+- agency: https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/<agency-slug>/  ·  https://yobiebenjamin.github.io/federal-budget-explorer/api/agency/<agency-slug>.json
+- function: https://yobiebenjamin.github.io/federal-budget-explorer/budget/function/<code>/  ·  https://yobiebenjamin.github.io/federal-budget-explorer/api/function/<code>.json
+- subfunction: https://yobiebenjamin.github.io/federal-budget-explorer/budget/subfunction/<code>/  ·  https://yobiebenjamin.github.io/federal-budget-explorer/api/subfunction/<code>.json
+- program: https://yobiebenjamin.github.io/federal-budget-explorer/budget/program/<id>/  ·  https://yobiebenjamin.github.io/federal-budget-explorer/api/program/<id>.json
+- defense line: https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/<exhibit>/<account>-<line-id>/  ·  https://yobiebenjamin.github.io/federal-budget-explorer/api/defense/<exhibit>/<account>-<line-id>.json
+- glossary: https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/<id>/  ·  https://yobiebenjamin.github.io/federal-budget-explorer/api/glossary/<id>.json
+- edition: https://yobiebenjamin.github.io/federal-budget-explorer/budget/edition/fy<year>/  ·  https://yobiebenjamin.github.io/federal-budget-explorer/api/edition/fy<year>.json
+- Full data: https://yobiebenjamin.github.io/federal-budget-explorer/results/FY2027/index.json, https://yobiebenjamin.github.io/federal-budget-explorer/results/FY2027/budget_accounts.csv.gz, https://yobiebenjamin.github.io/federal-budget-explorer/results/FY2027/defense_lines.csv.gz
+- Sitemap: https://yobiebenjamin.github.io/federal-budget-explorer/sitemap.xml
+- Interactive app (search, compare, live contracts and grants): https://yobiebenjamin.github.io/federal-budget-explorer/

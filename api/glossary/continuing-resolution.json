@@ -1,0 +1,13 @@
+{
+ "definition": "A temporary law that keeps agencies funded, usually at the previous year's rate, when appropriations are not enacted on time.",
+ "example": "Neither OMB's database nor the Pentagon's exhibits include continuing resolutions passed after the budget was printed; the request figures on this site are not current funding.",
+ "id": "continuing-resolution",
+ "mistake": "Treating a request as current funding while an agency operates under a CR.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/continuing-resolution/",
+ "see_also": [
+  "appropriation",
+  "status"
+ ],
+ "term": "Continuing resolution (CR)",
+ "why": "Many fiscal years start under a CR, sometimes for the whole year."
+}

@@ -1,0 +1,40 @@
+{
+ "account": "2034A",
+ "account_title": "Procurement of Ammunition, Army",
+ "account_title_exhibit": "Procurement of Ammunition, Army",
+ "budget_activities": [
+  "Ammunition"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2034",
+ "line_id": "0612E02000",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2034a-0612e02000/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "CTG, 7.62MM, All Types",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 41519000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 41519000
+  },
+  "2026": {
+   "discretionary": 51757000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 38000000,
+   "status": "enacted",
+   "total": 89757000
+  },
+  "2027": {
+   "discretionary": 41356000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 41356000
+  }
+ }
+}

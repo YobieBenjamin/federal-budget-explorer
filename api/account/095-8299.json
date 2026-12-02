@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Patient-Centered Outcomes Research Trust Fund",
+ "bea_category": "Mandatory",
+ "bureau": "Patient-Centered Outcomes Research Trust Fund",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "095-8299",
+ "name": "Patient-Centered Outcomes Research Trust Fund",
+ "omb_account_code": "8299",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-8299/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "552 Health research and training",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 10000000,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 50000000,
+   "outlays": 19000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 150000000,
+   "outlays": 191000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 460000000,
+   "outlays": 26000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 371000000,
+   "outlays": 176000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 495000000,
+   "outlays": 355000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 586000000,
+   "outlays": 471000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 577000000,
+   "outlays": 1460000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 615000000,
+   "outlays": 615000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 723000000,
+   "outlays": 723000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 542000000,
+   "outlays": 872000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 575000000,
+   "outlays": 575000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 651000000,
+   "outlays": 651000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 690000000,
+   "outlays": 689000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 765000000,
+   "outlays": 763000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 847000000,
+   "outlays": 848000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 896000000,
+   "outlays": 898000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 929000000,
+   "outlays": 929000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 899000000,
+   "outlays": 899000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 945000000,
+   "outlays": 945000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "projection"
+  }
+ }
+}

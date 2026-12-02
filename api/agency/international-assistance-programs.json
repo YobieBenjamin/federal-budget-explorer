@@ -1,0 +1,557 @@
+{
+ "accounts": [
+  {
+   "federal_account": "011-8242",
+   "name": "Foreign Military Sales Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-8242/"
+  },
+  {
+   "federal_account": "072-1037",
+   "name": "Economic Support Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1037/"
+  },
+  {
+   "federal_account": "011-1082",
+   "name": "Foreign Military Financing Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1082/"
+  },
+  {
+   "federal_account": "072-1035",
+   "name": "International Disaster Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1035/"
+  },
+  {
+   "federal_account": "072-1021",
+   "name": "Development Assistance Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1021/"
+  },
+  {
+   "federal_account": "072-1000",
+   "name": "Operating Expenses of the Agency for International Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1000/"
+  },
+  {
+   "federal_account": "020-0073",
+   "name": "Contribution to the International Development Association",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0073/"
+  },
+  {
+   "federal_account": "095-2750",
+   "name": "Millennium Challenge Corporation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-2750/"
+  },
+  {
+   "federal_account": "072-0306",
+   "name": "Assistance for Europe, Eurasia and Central Asia",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-0306/"
+  },
+  {
+   "federal_account": "011-1075",
+   "name": "Nonproliferation, Antiterrorism, Demining, and Related Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1075/"
+  },
+  {
+   "federal_account": "077-0110",
+   "name": "Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/077-0110/"
+  },
+  {
+   "federal_account": "072-1560",
+   "name": "Sovereign Credit Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1560/"
+  },
+  {
+   "federal_account": "011-0100",
+   "name": "Peace Corps",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0100/"
+  },
+  {
+   "federal_account": "019-1005",
+   "name": "International Organizations and Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1005/"
+  },
+  {
+   "federal_account": "072-1032",
+   "name": "National Security Engagement Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1032/"
+  },
+  {
+   "federal_account": "072-1033",
+   "name": "HIV/AIDS Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1033/"
+  },
+  {
+   "federal_account": "020-0077",
+   "name": "Contribution to the International Bank for Reconstruction and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0077/"
+  },
+  {
+   "federal_account": "072-9971",
+   "name": "Miscellaneous Trust Funds, AID",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-9971/"
+  },
+  {
+   "federal_account": "011-1081",
+   "name": "International Military Education and Training",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1081/"
+  },
+  {
+   "federal_account": "020-0080",
+   "name": "Clean Technology Fund Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0080/"
+  },
+  {
+   "federal_account": "072-1027",
+   "name": "Transition Initiatives",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1027/"
+  },
+  {
+   "federal_account": "020-0091",
+   "name": "Debt Restructuring",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0091/"
+  },
+  {
+   "federal_account": "072-1007",
+   "name": "Operating Expenses, Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1007/"
+  },
+  {
+   "federal_account": "011-1085",
+   "name": "Foreign Military Financing Loan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1085/"
+  },
+  {
+   "federal_account": "020-0082",
+   "name": "Contribution to the African Development Bank",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0082/"
+  },
+  {
+   "federal_account": "020-0088",
+   "name": "Contribution to the European Bank for Reconstruction and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0088/"
+  },
+  {
+   "federal_account": "077-4483",
+   "name": "Corporate Capital Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/077-4483/"
+  },
+  {
+   "federal_account": "011-1001",
+   "name": "Trade and Development Agency",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1001/"
+  },
+  {
+   "federal_account": "072-0300",
+   "name": "Capital Investment Fund of the United States Agency for International Development.",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-0300/"
+  },
+  {
+   "federal_account": "020-0076",
+   "name": "Contribution to the Asian Development Bank",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0076/"
+  },
+  {
+   "federal_account": "077-0410",
+   "name": "Insurance of Debt Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/077-0410/"
+  },
+  {
+   "federal_account": "020-1916",
+   "name": "Treasury International Assistance Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1916/"
+  },
+  {
+   "federal_account": "077-4103",
+   "name": "Economic Assistance Loans Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/077-4103/"
+  },
+  {
+   "federal_account": "011-4116",
+   "name": "Special Defense Acquisition Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-4116/"
+  },
+  {
+   "federal_account": "020-1045",
+   "name": "International Affairs Technical Assistance Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1045/"
+  },
+  {
+   "federal_account": "095-3100",
+   "name": "Inter-American Foundation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-3100/"
+  },
+  {
+   "federal_account": "095-0700",
+   "name": "African Development Foundation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-0700/"
+  },
+  {
+   "federal_account": "072-4513",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-4513/"
+  },
+  {
+   "federal_account": "072-8342",
+   "name": "Foreign Service National Separation Liability Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-8342/"
+  },
+  {
+   "federal_account": "020-1699",
+   "name": "Contributions to the International Monetary Fund Facilities and Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1699/"
+  },
+  {
+   "federal_account": "011-4121",
+   "name": "Foreign Military Loan Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-4121/"
+  },
+  {
+   "federal_account": "011-5395",
+   "name": "Host Country Resident Contractors Separation Liability Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-5395/"
+  },
+  {
+   "federal_account": "077-4340",
+   "name": "Housing and Other Credit Guaranty Programs Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/077-4340/"
+  },
+  {
+   "federal_account": "077-0111",
+   "name": "Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/077-0111/"
+  },
+  {
+   "federal_account": "072-1093",
+   "name": "Assistance for the Independent States of the Former Soviet Union",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1093/"
+  },
+  {
+   "federal_account": "077-0401",
+   "name": "Urban and Environmental Credit Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/077-0401/"
+  },
+  {
+   "federal_account": "072-1095",
+   "name": "Child Survival and Health Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1095/"
+  },
+  {
+   "federal_account": "072-4175",
+   "name": "Property Management Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-4175/"
+  },
+  {
+   "federal_account": "071-0100",
+   "name": "Overseas Private Investment Corporation Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/071-0100/"
+  },
+  {
+   "federal_account": "020-1039",
+   "name": "Contributions to the International Fund for Agricultural Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1039/"
+  },
+  {
+   "federal_account": "020-1475",
+   "name": "Global Agriculture and Food Security Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1475/"
+  },
+  {
+   "federal_account": "011-9972",
+   "name": "Peace Corps Miscellaneous Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-9972/"
+  },
+  {
+   "federal_account": "011-1041",
+   "name": "Global Security Contingency Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1041/"
+  },
+  {
+   "federal_account": "011-1071",
+   "name": "Nonproliferation and Disarmament Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1071/"
+  },
+  {
+   "federal_account": "011-1083",
+   "name": "Pakistan Counterinsurgency Capability Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1083/"
+  },
+  {
+   "federal_account": "019-1122",
+   "name": "National Security Investment Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1122/"
+  },
+  {
+   "federal_account": "019-1164",
+   "name": "America First Opportunity Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1164/"
+  },
+  {
+   "federal_account": "020-0071",
+   "name": "Strategic Climate Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0071/"
+  },
+  {
+   "federal_account": "020-0072",
+   "name": "Contribution to the Inter-American Development Bank",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0072/"
+  },
+  {
+   "federal_account": "020-0089",
+   "name": "Contribution to Enterprise for the Americas Multilateral Investment Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0089/"
+  },
+  {
+   "federal_account": "011-1008",
+   "name": "Contribution to the North American Development Bank",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1008/"
+  },
+  {
+   "federal_account": "072-0301",
+   "name": "Loan Guarantees to Israel Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-0301/"
+  },
+  {
+   "federal_account": "072-0304",
+   "name": "Loan Guarantees to Egypt Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-0304/"
+  },
+  {
+   "federal_account": "072-0305",
+   "name": "Conflict Stabilization Operations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-0305/"
+  },
+  {
+   "federal_account": "072-0402",
+   "name": "Ukraine Loan Guarantees Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-0402/"
+  },
+  {
+   "federal_account": "072-0409",
+   "name": "MENA Loan Guarantee Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-0409/"
+  },
+  {
+   "federal_account": "072-1010",
+   "name": "Assistance for Eastern Europe and the Baltic States",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1010/"
+  },
+  {
+   "federal_account": "072-1014",
+   "name": "Development Fund for Africa",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1014/"
+  },
+  {
+   "federal_account": "072-1264",
+   "name": "Development Credit Authority Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1264/"
+  },
+  {
+   "federal_account": "071-4184",
+   "name": "Overseas Private Investment Corporation Noncredit Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/071-4184/"
+  },
+  {
+   "federal_account": "077-0500",
+   "name": "Development Finance Corporate Equity Investment Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/077-0500/"
+  },
+  {
+   "federal_account": "095-8239",
+   "name": "Gifts and Donations, African Development Foundation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-8239/"
+  },
+  {
+   "federal_account": "095-0850",
+   "name": "United States Foundation for Natural Security and Counterterrorism",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-0850/"
+  },
+  {
+   "federal_account": "020-0003",
+   "name": "United States Quota, International Monetary Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0003/"
+  },
+  {
+   "federal_account": "011-0006",
+   "name": "United States Quota IMF Direct Loan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0006/"
+  },
+  {
+   "federal_account": "020-0074",
+   "name": "Loans to International Monetary Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0074/"
+  },
+  {
+   "federal_account": "011-0085",
+   "name": "Loans to the IMF Direct Loan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0085/"
+  }
+ ],
+ "agency": "International Assistance Programs",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/international-assistance-programs/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 14057000000,
+   "outlays": 12087000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 11399000000,
+   "outlays": 11804000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 14438000000,
+   "outlays": 13289000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 18457000000,
+   "outlays": 13449000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 15603000000,
+   "outlays": 13639000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 18249000000,
+   "outlays": 15024000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 18695000000,
+   "outlays": 13917000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 51359000000,
+   "outlays": 12752000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 24008000000,
+   "outlays": 11359000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 34651000000,
+   "outlays": 14797000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 28127000000,
+   "outlays": 20041000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 25564000000,
+   "outlays": 20583000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 63185000000,
+   "outlays": 9627000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 10775000000,
+   "outlays": 19905000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 27987000000,
+   "outlays": 18935000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 32730000000,
+   "outlays": 24414000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 20768000000,
+   "outlays": 16240000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 34262000000,
+   "outlays": 18918000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 48982000000,
+   "outlays": 21528000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 46272000000,
+   "outlays": 23860000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 3114000000,
+   "outlays": -15065000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 35775000000,
+   "outlays": 18295000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 60903000000,
+   "outlays": 34690000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 77820000000,
+   "outlays": 29802000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 90190000000,
+   "outlays": 20194000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 55739000000,
+   "outlays": 17298000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 51081000000,
+   "outlays": 24477000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 56226000000,
+   "outlays": 31896000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 42978000000,
+   "outlays": 29155000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 43929000000,
+   "outlays": 31306000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 44961000000,
+   "outlays": 28844000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 46087000000,
+   "outlays": 27952000000,
+   "status": "projection"
+  }
+ }
+}

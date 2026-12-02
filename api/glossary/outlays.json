@@ -1,0 +1,14 @@
+{
+ "definition": "Money actually paid out by the government in a fiscal year: checks issued, electronic transfers, cash spent.",
+ "example": "The Disaster Relief Fund spent $48.2B in FY2025. Total federal outlays that year were $7.01T.",
+ "id": "outlays",
+ "mistake": "Treating one year's outlays for a multi-year purchase as the cost of that purchase.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/outlays/",
+ "see_also": [
+  "budget-authority",
+  "obligations",
+  "fiscal-year"
+ ],
+ "term": "Outlays",
+ "why": "Outlays are what the Treasury and the Congressional Budget Office use for total spending and the deficit."
+}

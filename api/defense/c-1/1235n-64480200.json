@@ -1,0 +1,40 @@
+{
+ "account": "1235N",
+ "account_title": "Military Construction, Navy Reserve",
+ "account_title_exhibit": "Military Construction, Navy Reserve",
+ "budget_activities": [
+  "Design"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "017-1235",
+ "line_id": "64480200",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/1235n-64480200/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "USMCR Design — Unspecified Worldwide Locations — Worldwide Unspecified",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": 19302000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 19302000
+  }
+ }
+}

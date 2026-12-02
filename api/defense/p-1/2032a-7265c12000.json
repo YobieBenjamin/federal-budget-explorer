@@ -1,0 +1,40 @@
+{
+ "account": "2032A",
+ "account_title": "Missile Procurement, Army",
+ "account_title_exhibit": "Missile Procurement, Army",
+ "budget_activities": [
+  "Other missiles"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2032",
+ "line_id": "7265C12000",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2032a-7265c12000/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Lower Tier Air and Missile Defense (AMD)  Sen",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 387629000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 387629000
+  },
+  "2026": {
+   "discretionary": 532427000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 532427000
+  },
+  "2027": {
+   "discretionary": 2036358000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2036358000
+  }
+ }
+}

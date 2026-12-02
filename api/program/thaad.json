@@ -1,0 +1,89 @@
+{
+ "account_only": null,
+ "basis": "lines",
+ "components": [
+  {
+   "amounts": {
+    "actual": 0,
+    "enacted": 0,
+    "request": 11435205
+   },
+   "label": "P-1 2032A 8046C20200",
+   "refs": [
+    "P-1/2032A/8046C20200"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 955199,
+    "enacted": 823125,
+    "request": 0
+   },
+   "label": "P-1 0300D MD07",
+   "refs": [
+    "P-1/0300D/MD07"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 0,
+    "enacted": 0,
+    "request": 1053983
+   },
+   "label": "R-1 2040A 0605058A",
+   "refs": [
+    "R-1/2040A/0605058A"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 287414,
+    "enacted": 465312,
+    "request": 0
+   },
+   "confirm": "confirm against MDA's RDT&E budget justification (PE 0603881C) on the run with the real exhibits",
+   "label": "R-1 0400D 0603881C",
+   "note": "MDA's THAAD development program element (BMD Terminal Defense Segment). Its funding ends after FY2026 and passes to the Army's 0605058A in FY2027, the same move as procurement (MD07 to 8046C20200).",
+   "refs": [
+    "R-1/0400D/0603881C"
+   ],
+   "status": "found",
+   "type": "line"
+  },
+  {
+   "amounts": {
+    "actual": 25323,
+    "enacted": 37784,
+    "request": 0
+   },
+   "confirm": "confirm against MDA's RDT&E budget justification (PE 0604876C) on the run with the real exhibits",
+   "label": "R-1 0400D 0604876C",
+   "note": "MDA's THAAD test program element (BMD Terminal Defense Segment Test); passes to the Army in FY2027 with 0603881C.",
+   "refs": [
+    "R-1/0400D/0604876C"
+   ],
+   "status": "found",
+   "type": "line"
+  }
+ ],
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "excludes": "Operation and support (in O&M, not separable by line); military personnel; military construction.",
+ "id": "thaad",
+ "measures": {
+  "ba": {
+   "2025": 1267936000,
+   "2026": 1326221000,
+   "2027": 12489188000
+  }
+ },
+ "name": "THAAD (Terminal High Altitude Area Defense)",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/program/thaad/",
+ "units": "dollars"
+}

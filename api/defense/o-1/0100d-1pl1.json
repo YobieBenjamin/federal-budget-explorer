@@ -1,0 +1,40 @@
+{
+ "account": "0100D",
+ "account_title": "Operation and Maintenance, Defense-wide",
+ "account_title_exhibit": "Operation and Maintenance, Defense-Wide",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0100",
+ "line_id": "1PL1",
+ "organization": "TJS",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0100d-1pl1/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Joint Chiefs of Staff",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 461533000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 461533000
+  },
+  "2026": {
+   "discretionary": 407267000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 407267000
+  },
+  "2027": {
+   "discretionary": 534218000,
+   "mandatory_or_reconciliation": 11530000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 545748000
+  }
+ }
+}

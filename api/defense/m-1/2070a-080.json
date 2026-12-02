@@ -1,0 +1,40 @@
+{
+ "account": "2070A",
+ "account_title": "Reserve Personnel, Army",
+ "account_title_exhibit": "Reserve Personnel, Army",
+ "budget_activities": [
+  "Reserve component training and support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "021-2070",
+ "line_id": "080",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/2070a-080/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Special Training",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 398928000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 398928000
+  },
+  "2026": {
+   "discretionary": 353271000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 353271000
+  },
+  "2027": {
+   "discretionary": 360958000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 360958000
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "account_only": null,
+ "basis": "lines",
+ "components": [
+  {
+   "amounts": {
+    "actual": 34000,
+    "enacted": 21097100,
+    "request": 17518122
+   },
+   "label": "lines matching ^Golden Dome for America Fund$",
+   "refs": [
+    "R-1/3007D/0104159D8Z",
+    "R-1/3007D/0205159D8Z",
+    "R-1/3007D/0207159D8Z",
+    "R-1/3007D/0304159D8Z",
+    "R-1/3007D/0603159D8Z",
+    "R-1/3007D/0604139D8Z",
+    "R-1/3007D/0604159D8Z",
+    "R-1/3007D/0604250D8Z",
+    "R-1/3007D/0901159D8Z",
+    "R-1/3007D/1204159D8Z"
+   ],
+   "status": "found",
+   "type": "lines_matching"
+  },
+  {
+   "label": "lines matching Golden Dome",
+   "refs": [],
+   "status": "none matched",
+   "type": "lines_matching"
+  }
+ ],
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "excludes": "Related programs not titled 'Golden Dome'.",
+ "id": "golden-dome",
+ "measures": {
+  "ba": {
+   "2025": 34000000,
+   "2026": 21097100000,
+   "2027": 17518122000
+  }
+ },
+ "name": "Golden Dome for America",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/program/golden-dome/",
+ "units": "dollars"
+}

@@ -1,0 +1,40 @@
+{
+ "account": "3400F",
+ "account_title": "Operation and Maintenance, Air Force",
+ "account_title_exhibit": "Operation and Maintenance, Air Force",
+ "budget_activities": [
+  "Training and recruiting"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "057-3400",
+ "line_id": "031B",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/3400f-031b/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Recruit Training",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 37951000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 37951000
+  },
+  "2026": {
+   "discretionary": 29335000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 29335000
+  },
+  "2027": {
+   "discretionary": 70462000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 70462000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "3080F",
+ "account_title": "Other Procurement, Air Force",
+ "account_title_exhibit": "Other Procurement, Air Force",
+ "budget_activities": [
+  "Electronics and telecommunications equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "057-3080",
+ "line_id": "832050",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/3080f-832050/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "International Intel Tech & Architectures",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 5616000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 5616000
+  },
+  "2026": {
+   "discretionary": 5833000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 5833000
+  },
+  "2027": {
+   "discretionary": 19060000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 19060000
+  }
+ }
+}

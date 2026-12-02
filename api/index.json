@@ -1,0 +1,20 @@
+{
+ "base_url": "https://yobiebenjamin.github.io/federal-budget-explorer/",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "patterns": {
+  "account": "budget/account/<federal-account>/  ·  api/account/<federal-account>.json",
+  "agency": "budget/agency/<agency-slug>/  ·  api/agency/<agency-slug>.json",
+  "defense line": "budget/defense/<exhibit>/<account>-<line-id>/  ·  api/defense/<exhibit>/<account>-<line-id>.json",
+  "edition": "budget/edition/fy<year>/  ·  api/edition/fy<year>.json",
+  "function": "budget/function/<code>/  ·  api/function/<code>.json",
+  "glossary": "budget/glossary/<id>/  ·  api/glossary/<id>.json",
+  "program": "budget/program/<id>/  ·  api/program/<id>.json",
+  "subfunction": "budget/subfunction/<code>/  ·  api/subfunction/<code>.json"
+ },
+ "sections": {
+  "accounts": 1783,
+  "agencies": 146,
+  "programs": 15
+ }
+}

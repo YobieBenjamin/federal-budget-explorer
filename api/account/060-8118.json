@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Railroad Retirement Board",
+ "bea_category": "Mandatory",
+ "bureau": "Railroad Retirement Board",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "060-8118",
+ "name": "National Railroad Retirement Investment Trust",
+ "omb_account_code": "8118",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/060-8118/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "601 General retirement and disability insurance (excluding social se",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 2000000,
+   "outlays": 2000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 305000000,
+   "outlays": 305000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 1572000000,
+   "outlays": 1572000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 827000000,
+   "outlays": 827000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 987000000,
+   "outlays": 987000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 1446000000,
+   "outlays": 1446000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 1375000000,
+   "outlays": 1375000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 1623000000,
+   "outlays": 1623000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 2060000000,
+   "outlays": 2060000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 1817000000,
+   "outlays": 1817000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 2095000000,
+   "outlays": 2095000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 1646000000,
+   "outlays": 1646000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 1504000000,
+   "outlays": 1504000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 1257000000,
+   "outlays": 1257000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 1477000000,
+   "outlays": 1477000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 1886000000,
+   "outlays": 1886000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 1887000000,
+   "outlays": 1887000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 1853000000,
+   "outlays": 1853000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 2341000000,
+   "outlays": 2341000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 2906000000,
+   "outlays": 2906000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 2030000000,
+   "outlays": 2030000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 1473000000,
+   "outlays": 1473000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 1243000000,
+   "outlays": 1243000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 1381000000,
+   "outlays": 1381000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 1646000000,
+   "outlays": 1646000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 1713000000,
+   "outlays": 1713000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 1555000000,
+   "outlays": 1555000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 1498000000,
+   "outlays": 1498000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 1413000000,
+   "outlays": 1413000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 1334000000,
+   "outlays": 1334000000,
+   "status": "projection"
+  }
+ }
+}

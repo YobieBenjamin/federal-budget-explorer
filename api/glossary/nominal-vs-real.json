@@ -1,0 +1,12 @@
+{
+ "definition": "Nominal dollars are the amounts of each year; real dollars adjust them for price changes to one base year.",
+ "example": "",
+ "id": "nominal-vs-real",
+ "mistake": "Comparing decades in nominal dollars.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/nominal-vs-real/",
+ "see_also": [
+  "percent-gdp"
+ ],
+ "term": "Nominal vs real dollars",
+ "why": "Comparisons across many years mislead in nominal dollars."
+}

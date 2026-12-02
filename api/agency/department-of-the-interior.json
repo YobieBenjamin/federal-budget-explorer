@@ -1,0 +1,782 @@
+{
+ "accounts": [
+  {
+   "federal_account": "014-5003",
+   "name": "Mineral Leasing and Associated Payments",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5003/"
+  },
+  {
+   "federal_account": "014-1036",
+   "name": "Operation of the National Park System",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1036/"
+  },
+  {
+   "federal_account": "014-0680",
+   "name": "Water and Related Resources",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0680/"
+  },
+  {
+   "federal_account": "014-2100",
+   "name": "Operation of Indian Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2100/"
+  },
+  {
+   "federal_account": "014-1125",
+   "name": "Wildland Fire Service Operations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1125/"
+  },
+  {
+   "federal_account": "014-1611",
+   "name": "Resource Management",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1611/"
+  },
+  {
+   "federal_account": "014-0804",
+   "name": "Surveys, Investigations, and Research",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0804/"
+  },
+  {
+   "federal_account": "014-1109",
+   "name": "Management of Lands and Resources",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1109/"
+  },
+  {
+   "federal_account": "014-2106",
+   "name": "Operation of Indian Education Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2106/"
+  },
+  {
+   "federal_account": "014-5015",
+   "name": "Abandoned Mine Reclamation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5015/"
+  },
+  {
+   "federal_account": "014-5029",
+   "name": "Federal Aid in Wildlife Restoration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5029/"
+  },
+  {
+   "federal_account": "014-4529",
+   "name": "Interior Franchise Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-4529/"
+  },
+  {
+   "federal_account": "014-5715",
+   "name": "National Parks and Public Land Legacy Restoration Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5715/"
+  },
+  {
+   "federal_account": "014-0415",
+   "name": "Compact of Free Association",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0415/"
+  },
+  {
+   "federal_account": "014-1804",
+   "name": "Supplemental Payments to UMWA Plans",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1804/"
+  },
+  {
+   "federal_account": "014-1114",
+   "name": "Payments in Lieu of Taxes",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1114/"
+  },
+  {
+   "federal_account": "014-8151",
+   "name": "Sport Fish Restoration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-8151/"
+  },
+  {
+   "federal_account": "014-5035",
+   "name": "LWCF Land Acquisition and State Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5035/"
+  },
+  {
+   "federal_account": "014-9928",
+   "name": "Recreation Fee Permanent Appropriations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-9928/"
+  },
+  {
+   "federal_account": "014-5624",
+   "name": "Aging Infrastructure Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5624/"
+  },
+  {
+   "federal_account": "014-5535",
+   "name": "States Share from Certain Gulf of America Leases",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5535/"
+  },
+  {
+   "federal_account": "014-1039",
+   "name": "Construction (and Major Maintenance)",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1039/"
+  },
+  {
+   "federal_account": "014-2240",
+   "name": "Contract Support Costs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2240/"
+  },
+  {
+   "federal_account": "014-0418",
+   "name": "Payments to the United States Territories, Fiscal Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0418/"
+  },
+  {
+   "federal_account": "014-0102",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0102/"
+  },
+  {
+   "federal_account": "014-2105",
+   "name": "Education Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2105/"
+  },
+  {
+   "federal_account": "014-2641",
+   "name": "Energy Community Revitalization Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2641/"
+  },
+  {
+   "federal_account": "014-4523",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-4523/"
+  },
+  {
+   "federal_account": "014-5140",
+   "name": "Historic Preservation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5140/"
+  },
+  {
+   "federal_account": "014-9924",
+   "name": "Other Permanent Appropriations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-9924/"
+  },
+  {
+   "federal_account": "014-1700",
+   "name": "Offshore Safety and Environmental Enforcement",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1700/"
+  },
+  {
+   "federal_account": "014-1917",
+   "name": "Ocean Energy Management",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1917/"
+  },
+  {
+   "federal_account": "014-9926",
+   "name": "Permanent Operating Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-9926/"
+  },
+  {
+   "federal_account": "014-0200",
+   "name": "Payments for Tribal Leases",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0200/"
+  },
+  {
+   "federal_account": "014-2301",
+   "name": "Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2301/"
+  },
+  {
+   "federal_account": "014-8030",
+   "name": "Tribal Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-8030/"
+  },
+  {
+   "federal_account": "014-1113",
+   "name": "Office of Natural Resources Revenue",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1113/"
+  },
+  {
+   "federal_account": "014-5143",
+   "name": "Cooperative Endangered Species Conservation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5143/"
+  },
+  {
+   "federal_account": "014-9925",
+   "name": "Miscellaneous Permanent Appropriations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-9925/"
+  },
+  {
+   "federal_account": "014-1116",
+   "name": "Oregon and California Grant Lands",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1116/"
+  },
+  {
+   "federal_account": "014-5740",
+   "name": "Selis-Qlispe Ksanka Settlement Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5740/"
+  },
+  {
+   "federal_account": "014-1801",
+   "name": "Regulation and Technology",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1801/"
+  },
+  {
+   "federal_account": "014-1618",
+   "name": "Natural Resource Damage Assessment Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1618/"
+  },
+  {
+   "federal_account": "014-0412",
+   "name": "Assistance to Territories",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0412/"
+  },
+  {
+   "federal_account": "014-0107",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0107/"
+  },
+  {
+   "federal_account": "014-5656",
+   "name": "Colorado River Dam Fund, Boulder Canyon Project",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5656/"
+  },
+  {
+   "federal_account": "014-0120",
+   "name": "Federal Trust Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0120/"
+  },
+  {
+   "federal_account": "014-5593",
+   "name": "Reclamation Water Settlements Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5593/"
+  },
+  {
+   "federal_account": "014-1042",
+   "name": "National Recreation and Preservation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1042/"
+  },
+  {
+   "federal_account": "014-1612",
+   "name": "Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1612/"
+  },
+  {
+   "federal_account": "014-5137",
+   "name": "Migratory Bird Conservation Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5137/"
+  },
+  {
+   "federal_account": "014-9972",
+   "name": "Miscellaneous Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-9972/"
+  },
+  {
+   "federal_account": "014-5474",
+   "name": "State Wildlife Grants",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5474/"
+  },
+  {
+   "federal_account": "014-0104",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0104/"
+  },
+  {
+   "federal_account": "014-5248",
+   "name": "Leases of Lands Acquired for Flood Control, Navigation, and Allied Purposes",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5248/"
+  },
+  {
+   "federal_account": "014-5065",
+   "name": "Policy and Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5065/"
+  },
+  {
+   "federal_account": "014-5020",
+   "name": "LWCF Land Acquisition",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5020/"
+  },
+  {
+   "federal_account": "014-5033",
+   "name": "LWCF Land Acquisition",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5033/"
+  },
+  {
+   "federal_account": "014-5017",
+   "name": "Service Charges, Deposits, and Forfeitures",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5017/"
+  },
+  {
+   "federal_account": "014-1803",
+   "name": "Payments to States in Lieu of Coal Fee Receipts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1803/"
+  },
+  {
+   "federal_account": "014-4053",
+   "name": "Helium Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-4053/"
+  },
+  {
+   "federal_account": "014-5241",
+   "name": "North American Wetlands Conservation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5241/"
+  },
+  {
+   "federal_account": "014-4525",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-4525/"
+  },
+  {
+   "federal_account": "014-5173",
+   "name": "Central Valley Project Restoration Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5173/"
+  },
+  {
+   "federal_account": "014-9921",
+   "name": "Miscellaneous Permanent Payment Accounts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-9921/"
+  },
+  {
+   "federal_account": "014-5141",
+   "name": "National Indian Gaming Commission, Gaming Activity Fees",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5141/"
+  },
+  {
+   "federal_account": "014-0687",
+   "name": "California Bay-Delta Restoration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0687/"
+  },
+  {
+   "federal_account": "014-1121",
+   "name": "Central Hazardous Materials Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1121/"
+  },
+  {
+   "federal_account": "014-9971",
+   "name": "Miscellaneous Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-9971/"
+  },
+  {
+   "federal_account": "014-5091",
+   "name": "National Wildlife Refuge Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5091/"
+  },
+  {
+   "federal_account": "014-0787",
+   "name": "Central Utah Project Completion Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0787/"
+  },
+  {
+   "federal_account": "014-2303",
+   "name": "Indian Land and Water Claim Settlements and Miscellaneous Payments to Indians",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2303/"
+  },
+  {
+   "federal_account": "014-5045",
+   "name": "National Petroleum Reserve, Alaska",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5045/"
+  },
+  {
+   "federal_account": "014-8370",
+   "name": "Oil Spill Research",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-8370/"
+  },
+  {
+   "federal_account": "014-5174",
+   "name": "Utah Reclamation Mitigation and Conservation Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5174/"
+  },
+  {
+   "federal_account": "014-4081",
+   "name": "Upper Colorado River Basin Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-4081/"
+  },
+  {
+   "federal_account": "014-1652",
+   "name": "Multinational Species Conservation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1652/"
+  },
+  {
+   "federal_account": "014-2628",
+   "name": "Indian Guaranteed Loan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2628/"
+  },
+  {
+   "federal_account": "014-5132",
+   "name": "Range Improvements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5132/"
+  },
+  {
+   "federal_account": "014-4524",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-4524/"
+  },
+  {
+   "federal_account": "014-5574",
+   "name": "Geothermal Lease Revenues, Payment to Counties",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5574/"
+  },
+  {
+   "federal_account": "014-4079",
+   "name": "Lower Colorado River Basin Development Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-4079/"
+  },
+  {
+   "federal_account": "014-5252",
+   "name": "Recreation Enhancement Fee Program, FWS",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5252/"
+  },
+  {
+   "federal_account": "014-2103",
+   "name": "Indian Land Consolidation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2103/"
+  },
+  {
+   "federal_account": "014-1696",
+   "name": "Neotropical Migratory Bird Conservation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1696/"
+  },
+  {
+   "federal_account": "014-9927",
+   "name": "Miscellaneous Permanent Appropriations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-9927/"
+  },
+  {
+   "federal_account": "014-5243",
+   "name": "National Forests Fund, Payment to States",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5243/"
+  },
+  {
+   "federal_account": "014-4556",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-4556/"
+  },
+  {
+   "federal_account": "014-8562",
+   "name": "Contributed Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-8562/"
+  },
+  {
+   "federal_account": "014-8216",
+   "name": "Contributed Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-8216/"
+  },
+  {
+   "federal_account": "014-5051",
+   "name": "Operation and Maintenance of Quarters",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5051/"
+  },
+  {
+   "federal_account": "014-2645",
+   "name": "Centennial Challenge",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2645/"
+  },
+  {
+   "federal_account": "014-8361",
+   "name": "Gifts and Donations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-8361/"
+  },
+  {
+   "federal_account": "014-5265",
+   "name": "Tribal Special Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5265/"
+  },
+  {
+   "federal_account": "014-5614",
+   "name": "Decommissioning Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5614/"
+  },
+  {
+   "federal_account": "014-0667",
+   "name": "Bureau of Reclamation Loan Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0667/"
+  },
+  {
+   "federal_account": "014-5537",
+   "name": "San Joaquin Restoration Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5537/"
+  },
+  {
+   "federal_account": "014-5668",
+   "name": "Blackfeet Water Settlement Implementation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5668/"
+  },
+  {
+   "federal_account": "014-8367",
+   "name": "Gifts and Donations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-8367/"
+  },
+  {
+   "federal_account": "014-5621",
+   "name": "Operation and Maintenance of Quarters, Bureau of Indian Education",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5621/"
+  },
+  {
+   "federal_account": "014-0130",
+   "name": "Wildfire Suppression Operations Reserve Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0130/"
+  },
+  {
+   "federal_account": "014-4488",
+   "name": "Visitor Experience Improvements Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-4488/"
+  },
+  {
+   "federal_account": "014-1110",
+   "name": "Construction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1110/"
+  },
+  {
+   "federal_account": "014-2640",
+   "name": "Abandoned Well Remediation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2640/"
+  },
+  {
+   "federal_account": "014-0685",
+   "name": "Bureau of Reclamation Loan Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0685/"
+  },
+  {
+   "federal_account": "014-2638",
+   "name": "Taos Settlement Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2638/"
+  },
+  {
+   "federal_account": "014-5483",
+   "name": "San Gabriel Basin Restoration Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5483/"
+  },
+  {
+   "federal_account": "014-8070",
+   "name": "Reclamation Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-8070/"
+  },
+  {
+   "federal_account": "014-5496",
+   "name": "Landowner Incentive Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5496/"
+  },
+  {
+   "federal_account": "014-5579",
+   "name": "Coastal Impact Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5579/"
+  },
+  {
+   "federal_account": "014-1920",
+   "name": "Oil Spill Research",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1920/"
+  },
+  {
+   "federal_account": "014-1052",
+   "name": "Presidential Capital Stewardship Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1052/"
+  },
+  {
+   "federal_account": "014-2204",
+   "name": "White Earth Settlement Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2204/"
+  },
+  {
+   "federal_account": "014-2699",
+   "name": "Indian Water Rights Settlement Completion Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2699/"
+  },
+  {
+   "federal_account": "014-5620",
+   "name": "Navajo Utah Settlement Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5620/"
+  },
+  {
+   "federal_account": "",
+   "name": "Gifts and Donations, Bureau of Indian Affairs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/omb-010-76-8361/"
+  },
+  {
+   "federal_account": "014-5488",
+   "name": "Payment to Alaska, Arctic National Wildlife Refuge",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5488/"
+  },
+  {
+   "federal_account": "014-5670",
+   "name": "Trust Land Consolidation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-5670/"
+  },
+  {
+   "federal_account": "014-0118",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0118/"
+  },
+  {
+   "federal_account": "014-0132",
+   "name": "Great Salt Lake Watershed Recovery Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-0132/"
+  },
+  {
+   "federal_account": "014-1127",
+   "name": "FLAME Wildfire Suppression Reserve Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1127/"
+  },
+  {
+   "federal_account": "014-2010",
+   "name": "Indian Education Scholarship Holding Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-2010/"
+  }
+ ],
+ "agency": "Department of the Interior",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-the-interior/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 8363000000,
+   "outlays": 7998000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 9584000000,
+   "outlays": 7743000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 10768000000,
+   "outlays": 9739000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 10416000000,
+   "outlays": 9193000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 10137000000,
+   "outlays": 8606000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 10553000000,
+   "outlays": 9292000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 9940000000,
+   "outlays": 9037000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 10333000000,
+   "outlays": 10469000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 10556000000,
+   "outlays": 9817000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 14817000000,
+   "outlays": 11775000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 12843000000,
+   "outlays": 13164000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 12279000000,
+   "outlays": 13519000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 11486000000,
+   "outlays": 12891000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 11761000000,
+   "outlays": 9607000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 11898000000,
+   "outlays": 11279000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 12538000000,
+   "outlays": 12340000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 13969000000,
+   "outlays": 12583000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 13888000000,
+   "outlays": 12154000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 14986000000,
+   "outlays": 13213000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 15868000000,
+   "outlays": 13903000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 19294000000,
+   "outlays": 16413000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 20746000000,
+   "outlays": 15799000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 46034000000,
+   "outlays": 13486000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 22715000000,
+   "outlays": 15870000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 21177000000,
+   "outlays": 17086000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 25643000000,
+   "outlays": 22443000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 18241000000,
+   "outlays": 24292000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 30565000000,
+   "outlays": 22880000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 20124000000,
+   "outlays": 24448000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 19907000000,
+   "outlays": 25174000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 19612000000,
+   "outlays": 21919000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 18816000000,
+   "outlays": 19958000000,
+   "status": "projection"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "definition": "OMB's grouping of spending by purpose (for example National Defense or Health), regardless of agency.",
+ "example": "Function 050 (National Defense) outlays in FY2025: $916B, made of subfunctions 051 ($868B), 053 ($36.6B) and 054 ($11.2B).",
+ "id": "budget-function",
+ "mistake": "Equating function 050 with the Department of Defense: it also includes atomic energy defense activities and other defense-related spending.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/budget-function/",
+ "see_also": [
+  "bea-category",
+  "gross-vs-net"
+ ],
+ "term": "Budget function / subfunction",
+ "why": "Functions let you compare purposes across agencies."
+}

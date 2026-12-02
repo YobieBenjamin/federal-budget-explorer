@@ -1,0 +1,40 @@
+{
+ "account": "2033A",
+ "account_title": "Procurement of Weapons and Tracked Combat Vehicles, Army",
+ "account_title_exhibit": "Procurement of Weapons and Tracked Combat Vehicles, Army",
+ "budget_activities": [
+  "Tracked combat vehicles"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2033",
+ "line_id": "2072GA0400",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2033a-2072ga0400/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "M109 FOV Modifications",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 42574000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 42574000
+  },
+  "2026": {
+   "discretionary": 82537000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 82537000
+  },
+  "2027": {
+   "discretionary": 74070000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 74070000
+  }
+ }
+}

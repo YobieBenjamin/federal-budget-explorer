@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Education",
+ "bea_category": "Mandatory",
+ "bureau": "Office of Federal Student Aid",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "091-0230",
+ "name": "Federal Family Education Loan Liquidating Account",
+ "omb_account_code": "0230",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/091-0230/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "502 Higher education",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": -1188000000,
+   "outlays": -1635000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": -1064000000,
+   "outlays": -852000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": -528000000,
+   "outlays": -1493000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": -755000000,
+   "outlays": -1701000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": -179000000,
+   "outlays": -475000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": -628000000,
+   "outlays": -939000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": -554000000,
+   "outlays": -825000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": -492000000,
+   "outlays": -661000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": -402000000,
+   "outlays": -688000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": -370000000,
+   "outlays": -535000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": -262000000,
+   "outlays": -319000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": -269000000,
+   "outlays": -502000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": -188000000,
+   "outlays": -407000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": -133000000,
+   "outlays": -264000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": -139000000,
+   "outlays": -258000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": -129000000,
+   "outlays": -355000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": -175000000,
+   "outlays": -290000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": -160000000,
+   "outlays": -250000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 0,
+   "outlays": -166000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 0,
+   "outlays": -238000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": -100000000,
+   "outlays": -186000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 0,
+   "outlays": -73000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 0,
+   "outlays": -2000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 50000000,
+   "outlays": 16000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 50000000,
+   "outlays": -28000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 50000000,
+   "outlays": -47000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": -169000000,
+   "outlays": -169000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": -135000000,
+   "outlays": -135000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": -135000000,
+   "outlays": -135000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": -123000000,
+   "outlays": -123000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": -112000000,
+   "outlays": -112000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": -103000000,
+   "outlays": -103000000,
+   "status": "projection"
+  }
+ }
+}

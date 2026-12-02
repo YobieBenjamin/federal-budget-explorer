@@ -1,0 +1,40 @@
+{
+ "account": "0107D",
+ "account_title": "Office of the Inspector General",
+ "account_title_exhibit": "Office of the Inspector General",
+ "budget_activities": [
+  "Operation and maintenance"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0107",
+ "line_id": "4GXX",
+ "organization": "IG",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0107d-4gxx/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Office of the Inspector General - CYBER",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1988000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1988000
+  },
+  "2026": {
+   "discretionary": 2030000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 2030000
+  },
+  "2027": {
+   "discretionary": 2073000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2073000
+  }
+ }
+}

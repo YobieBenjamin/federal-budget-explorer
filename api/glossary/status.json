@@ -1,0 +1,13 @@
+{
+ "definition": "A request is what the President proposes; enacted is what became law; actual is what happened in a finished year; an estimate is a forecast for a year that is not finished; projections are later years.",
+ "example": "Shipbuilding and Conversion, Navy (Pentagon lines): FY2025 actual $29.4B, FY2026 enacted $45.1B, FY2027 request $65.8B. OMB estimated FY2026 total outlays at $7.54T; the Treasury's actual is (a live figure, shown in the interactive app).",
+ "id": "status",
+ "mistake": "Comparing a request with an actual as if both were spending.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/status/",
+ "see_also": [
+  "fiscal-year",
+  "appropriation"
+ ],
+ "term": "Request vs enacted vs actual vs estimate",
+ "why": "Numbers from different stages are not comparable without saying which is which."
+}

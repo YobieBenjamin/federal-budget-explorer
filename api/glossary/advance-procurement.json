@@ -1,0 +1,13 @@
+{
+ "definition": "Money provided before the main purchase year for long-lead parts of ships, submarines or aircraft.",
+ "example": "Procurement lines in this edition show full funding and advance procurement separately in the defense CSV.",
+ "id": "advance-procurement",
+ "mistake": "Reading a procurement line total as one year's purchases.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/advance-procurement/",
+ "see_also": [
+  "pe-bli",
+  "exhibits"
+ ],
+ "term": "Advance procurement",
+ "why": "A procurement line total can combine this year's purchase with advance money for later ones."
+}

@@ -1,0 +1,40 @@
+{
+ "account": "2032A",
+ "account_title": "Missile Procurement, Army",
+ "account_title_exhibit": "Missile Procurement, Army",
+ "budget_activities": [
+  "Other missiles"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2032",
+ "line_id": "8260C53101",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2032a-8260c53101/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "MSE Missile",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 905060000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 905060000
+  },
+  "2026": {
+   "discretionary": 1445905000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 200000000,
+   "status": "enacted",
+   "total": 1645905000
+  },
+  "2027": {
+   "discretionary": 1297528000,
+   "mandatory_or_reconciliation": 10931919000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 12229447000
+  }
+ }
+}

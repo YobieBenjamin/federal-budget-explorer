@@ -1,0 +1,40 @@
+{
+ "account": "1108N",
+ "account_title": "Reserve Personnel, Marine Corps",
+ "account_title_exhibit": "Reserve Personnel, Marine Corps",
+ "budget_activities": [
+  "Reserve component training and support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1108",
+ "line_id": "010",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1108n-010/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Pay Group A Training  (15 Days & Drills 24/48)",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 298700000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 298700000
+  },
+  "2026": {
+   "discretionary": 304272000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 304272000
+  },
+  "2027": {
+   "discretionary": 343418000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 343418000
+  }
+ }
+}

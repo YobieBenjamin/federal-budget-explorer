@@ -1,0 +1,177 @@
+{
+ "accounts": [
+  {
+   "federal_account": "095-5600",
+   "name": "Securities Investor Protection Corporation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-5600/"
+  }
+ ],
+ "agency": "Securities Investor Protection Corporation",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/securities-investor-protection-corporation/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 641000000,
+   "outlays": 641000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 379000000,
+   "outlays": 379000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 162000000,
+   "outlays": 162000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 220000000,
+   "outlays": 220000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 96000000,
+   "outlays": 96000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 122000000,
+   "outlays": 122000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 163000000,
+   "outlays": 163000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 113000000,
+   "outlays": 113000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 138000000,
+   "outlays": 138000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 75000000,
+   "outlays": 75000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 78000000,
+   "outlays": 78000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 82000000,
+   "outlays": 82000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 79000000,
+   "outlays": 79000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 70000000,
+   "outlays": 70000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 61000000,
+   "outlays": 61000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 73000000,
+   "outlays": 73000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 46000000,
+   "outlays": 45000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 95000000,
+   "outlays": 96000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 32000000,
+   "outlays": 32000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": -126000000,
+   "outlays": -126000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": -172000000,
+   "outlays": -172000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": -192000000,
+   "outlays": -192000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": -227000000,
+   "outlays": -227000000,
+   "status": "projection"
+  }
+ }
+}

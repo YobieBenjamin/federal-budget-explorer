@@ -1,0 +1,40 @@
+{
+ "account": "0130D",
+ "account_title": "Combat and Operational Medicine Program",
+ "account_title_exhibit": "Combat and Operational Medicine Program",
+ "budget_activities": [
+  "Procurement"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0130",
+ "line_id": "7787",
+ "organization": "DHA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0130d-7787/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "PROC DoD Healthcare Management System Modernization",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 26569000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 26569000
+  },
+  "2026": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 0
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

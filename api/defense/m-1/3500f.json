@@ -1,0 +1,40 @@
+{
+ "account": "3500F",
+ "account_title": "Military Personnel, Air Force",
+ "account_title_exhibit": "Military Personnel, Air Force",
+ "budget_activities": [
+  "Less Reimbursables"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "057-3500",
+ "line_id": "",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/3500f/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Less Reimbursables",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": -511887000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": -511887000
+  },
+  "2026": {
+   "discretionary": -515190000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": -515190000
+  },
+  "2027": {
+   "discretionary": -529181000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": -529181000
+  }
+ }
+}

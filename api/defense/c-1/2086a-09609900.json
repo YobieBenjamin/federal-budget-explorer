@@ -1,0 +1,40 @@
+{
+ "account": "2086A",
+ "account_title": "Military Construction, Army Reserve",
+ "account_title_exhibit": "Military Construction, Army Reserve",
+ "budget_activities": [
+  "Major construction"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "C-1",
+ "federal_account": "021-2086",
+ "line_id": "09609900",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/c-1/2086a-09609900/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Equipment Concentration Site — Fort Carson, Colorado — Colorado",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": null
+  },
+  "2026": {
+   "discretionary": null,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": null
+  },
+  "2027": {
+   "discretionary": 92000000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 92000000
+  }
+ }
+}

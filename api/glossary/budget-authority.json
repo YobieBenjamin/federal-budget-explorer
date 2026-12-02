@@ -1,0 +1,14 @@
+{
+ "definition": "The legal permission Congress gives an agency to commit money, which the agency can then spend over one or more years.",
+ "example": "In FY2025, the Disaster Relief Fund (070-0702) received $51.7B of budget authority and spent $48.2B in outlays.",
+ "id": "budget-authority",
+ "mistake": "Comparing one item's budget authority with another item's outlays.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/budget-authority/",
+ "see_also": [
+  "outlays",
+  "obligations",
+  "toa"
+ ],
+ "term": "Budget authority (BA)",
+ "why": "It shows what lawmakers made available, not what was spent in the year; spending can follow years later."
+}

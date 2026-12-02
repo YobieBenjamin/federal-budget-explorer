@@ -1,0 +1,40 @@
+{
+ "account": "5188D",
+ "account_title": "Disposal of Department of Defense Real Property",
+ "account_title_exhibit": "Disposal of Department of Defense Real Property",
+ "budget_activities": [
+  "Concept Obligations"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-5188",
+ "line_id": "110",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/5188d-110/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Disposal of DoW Real Property",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 2436000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 2436000
+  },
+  "2026": {
+   "discretionary": 24000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 24000
+  },
+  "2027": {
+   "discretionary": 3765000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 3765000
+  }
+ }
+}

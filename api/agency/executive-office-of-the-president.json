@@ -1,0 +1,302 @@
+{
+ "accounts": [
+  {
+   "federal_account": "011-0300",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0300/"
+  },
+  {
+   "federal_account": "011-0038",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0038/"
+  },
+  {
+   "federal_account": "011-0209",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0209/"
+  },
+  {
+   "federal_account": "011-0400",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0400/"
+  },
+  {
+   "federal_account": "011-0109",
+   "name": "White House Repair and Restoration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0109/"
+  },
+  {
+   "federal_account": "011-1457",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1457/"
+  },
+  {
+   "federal_account": "011-0036",
+   "name": "Information Technology Oversight and Reform",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0036/"
+  },
+  {
+   "federal_account": "011-8581",
+   "name": "Trade Enforcement Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-8581/"
+  },
+  {
+   "federal_account": "011-1800",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1800/"
+  },
+  {
+   "federal_account": "011-2000",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-2000/"
+  },
+  {
+   "federal_account": "011-0210",
+   "name": "Operating Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0210/"
+  },
+  {
+   "federal_account": "011-1750",
+   "name": "General Fund Payment to the Trade Enforcement Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1750/"
+  },
+  {
+   "federal_account": "011-1453",
+   "name": "Council on Environmental Quality and Office of Environmental Quality",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1453/"
+  },
+  {
+   "federal_account": "011-0041",
+   "name": "United States DOGE Service",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0041/"
+  },
+  {
+   "federal_account": "011-0108",
+   "name": "Presidential Transition Administrative Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0108/"
+  },
+  {
+   "federal_account": "011-1454",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1454/"
+  },
+  {
+   "federal_account": "011-1900",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1900/"
+  },
+  {
+   "federal_account": "011-2600",
+   "name": "Office of Science and Technology Policy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-2600/"
+  },
+  {
+   "federal_account": "011-1751",
+   "name": "Intellectual Property Enforcement Coordinator",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-1751/"
+  },
+  {
+   "federal_account": "011-5766",
+   "name": "Submarine Security Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-5766/"
+  },
+  {
+   "federal_account": "011-0048",
+   "name": "National Space Council",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0048/"
+  },
+  {
+   "federal_account": "011-0037",
+   "name": "Unanticipated Needs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0037/"
+  },
+  {
+   "federal_account": "011-3963",
+   "name": "Management Fund, Office of Environmental Quality",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-3963/"
+  },
+  {
+   "federal_account": "011-0030",
+   "name": "Data-Driven Innovation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0030/"
+  },
+  {
+   "federal_account": "011-0035",
+   "name": "Partnership Fund for Program Integrity Innovation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0035/"
+  },
+  {
+   "federal_account": "011-5512",
+   "name": "Spectrum Relocation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-5512/"
+  }
+ ],
+ "agency": "Executive Office of the President",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/executive-office-of-the-president/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 272000000,
+   "outlays": 283000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 3826000000,
+   "outlays": 246000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 330000000,
+   "outlays": 451000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 2568000000,
+   "outlays": 386000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 18804000000,
+   "outlays": 3349000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 369000000,
+   "outlays": 7686000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 341000000,
+   "outlays": 5379000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 390000000,
+   "outlays": 2956000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 289000000,
+   "outlays": 1173000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 374000000,
+   "outlays": 743000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 432000000,
+   "outlays": 582000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 385000000,
+   "outlays": 484000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 384000000,
+   "outlays": 405000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 365000000,
+   "outlays": 380000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 378000000,
+   "outlays": 375000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 3508000000,
+   "outlays": 397000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 396000000,
+   "outlays": 397000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 432000000,
+   "outlays": 411000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 412000000,
+   "outlays": 379000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 445000000,
+   "outlays": 424000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 491000000,
+   "outlays": 400000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 638000000,
+   "outlays": 428000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 548000000,
+   "outlays": 457000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 532000000,
+   "outlays": 540000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 521000000,
+   "outlays": 609000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 604000000,
+   "outlays": -506000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 537000000,
+   "outlays": -327000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 553000000,
+   "outlays": 962000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 553000000,
+   "outlays": 1042000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 553000000,
+   "outlays": 903000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 553000000,
+   "outlays": 781000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 553000000,
+   "outlays": 714000000,
+   "status": "projection"
+  }
+ }
+}

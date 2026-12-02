@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Court Services and Offender Supervision Agency for the District of Columbia",
+ "bea_category": "Discretionary",
+ "bureau": "Court Services and Offender Supervision Agency for the District of Columbia",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "095-1734",
+ "name": "Federal Payment to the Court Services and Offender Supervision Agency for the District of Columbia",
+ "omb_account_code": "1734",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-1734/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "752 Federal litigative and judicial activities",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 93000000,
+   "outlays": 66000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 112000000,
+   "outlays": 113000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 147000000,
+   "outlays": 129000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 154000000,
+   "outlays": 140000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 167000000,
+   "outlays": 167000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 179000000,
+   "outlays": 174000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 169000000,
+   "outlays": 162000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 180000000,
+   "outlays": 169000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 190000000,
+   "outlays": 184000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 203000000,
+   "outlays": 201000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 212000000,
+   "outlays": 210000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 212000000,
+   "outlays": 206000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 213000000,
+   "outlays": 214000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 202000000,
+   "outlays": 207000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 226000000,
+   "outlays": 196000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 234000000,
+   "outlays": 210000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 245000000,
+   "outlays": 216000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 248000000,
+   "outlays": 235000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 244000000,
+   "outlays": 244000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 257000000,
+   "outlays": 243000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 249000000,
+   "outlays": 232000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 246000000,
+   "outlays": 224000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 286000000,
+   "outlays": 234000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 285000000,
+   "outlays": 261000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 286000000,
+   "outlays": 277000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 286000000,
+   "outlays": 275000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 287000000,
+   "outlays": 275000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 277000000,
+   "outlays": 280000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 277000000,
+   "outlays": 277000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 277000000,
+   "outlays": 277000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 277000000,
+   "outlays": 277000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 277000000,
+   "outlays": 277000000,
+   "status": "projection"
+  }
+ }
+}

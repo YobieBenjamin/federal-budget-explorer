@@ -1,0 +1,40 @@
+{
+ "account": "2031A",
+ "account_title": "Aircraft Procurement, Army",
+ "account_title_exhibit": "Aircraft Procurement, Army",
+ "budget_activities": [
+  "Modification of aircraft"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2031",
+ "line_id": "8859AA0711",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2031a-8859aa0711/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "GATM Rollup",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 4842000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 4842000
+  },
+  "2026": {
+   "discretionary": 4651000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 4651000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

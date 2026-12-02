@@ -1,0 +1,40 @@
+{
+ "account": "0400D",
+ "account_title": "Research, Development, Test and Evaluation, Defense-wide",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Defense-Wide",
+ "budget_activities": [
+  "Basic research"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "097-0400",
+ "line_id": "0601384BP",
+ "organization": "CBDP",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/0400d-0601384bp/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Chemical and Biological Defense Program",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 36957000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 36957000
+  },
+  "2026": {
+   "discretionary": 28232000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 28232000
+  },
+  "2027": {
+   "discretionary": 27425000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 27425000
+  }
+ }
+}

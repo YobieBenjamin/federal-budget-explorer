@@ -1,0 +1,14 @@
+{
+ "definition": "A fast-track law that changes mandatory spending or taxes; P.L. 119-21 also gave the Pentagon money to spend over several years under a spend plan.",
+ "example": "The Pentagon's FY2026 'enacted' column includes $145B from the P.L. 119-21 spend plan; OMB's database records that money as FY2025 budget authority.",
+ "id": "reconciliation",
+ "mistake": "Counting the same reconciliation money in two different years.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/reconciliation/",
+ "see_also": [
+  "mandatory",
+  "spend-plan",
+  "status"
+ ],
+ "term": "Reconciliation (P.L. 119-21)",
+ "why": "The Pentagon and OMB record this money in different fiscal years."
+}

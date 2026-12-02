@@ -1,0 +1,40 @@
+{
+ "account": "3700F",
+ "account_title": "Reserve Personnel, Air Force",
+ "account_title_exhibit": "Reserve Personnel, Air Force",
+ "budget_activities": [
+  "Reserve component training and support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "057-3700",
+ "line_id": "120",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/3700f-120/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Health Profession Scholarship",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 59530000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 59530000
+  },
+  "2026": {
+   "discretionary": 68799000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 68799000
+  },
+  "2027": {
+   "discretionary": 73620000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 73620000
+  }
+ }
+}

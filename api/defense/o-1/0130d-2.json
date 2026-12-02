@@ -1,0 +1,40 @@
+{
+ "account": "0130D",
+ "account_title": "Combat and Operational Medicine Program",
+ "account_title_exhibit": "Combat and Operational Medicine Program",
+ "budget_activities": [
+  "Operation and maintenance"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0130",
+ "line_id": "2",
+ "organization": "DHA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0130d-2/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Private Sector Care",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 20201022000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 20201022000
+  },
+  "2026": {
+   "discretionary": 20773888000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 20773888000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

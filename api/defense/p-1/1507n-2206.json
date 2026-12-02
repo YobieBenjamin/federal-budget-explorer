@@ -1,0 +1,40 @@
+{
+ "account": "1507N",
+ "account_title": "Weapons Procurement, Navy",
+ "account_title_exhibit": "Weapons Procurement, Navy",
+ "budget_activities": [
+  "Other missiles"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1507",
+ "line_id": "2206",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1507n-2206/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "AMRAAM",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 207093000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 207093000
+  },
+  "2026": {
+   "discretionary": 69913000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 69913000
+  },
+  "2027": {
+   "discretionary": 167439000,
+   "mandatory_or_reconciliation": 636846000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 804285000
+  }
+ }
+}

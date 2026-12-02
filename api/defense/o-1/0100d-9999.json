@@ -1,0 +1,40 @@
+{
+ "account": "0100D",
+ "account_title": "Operation and Maintenance, Defense-wide",
+ "account_title_exhibit": "Operation and Maintenance, Defense-Wide",
+ "budget_activities": [
+  ""
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0100",
+ "line_id": "9999",
+ "organization": "Department of Defense",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0100d-9999/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Classified Programs",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 20802047000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 20802047000
+  },
+  "2026": {
+   "discretionary": 22233592000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 8000000,
+   "status": "enacted",
+   "total": 22241592000
+  },
+  "2027": {
+   "discretionary": 24579358000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 24579358000
+  }
+ }
+}

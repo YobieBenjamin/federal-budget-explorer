@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "International Assistance Programs",
+ "bea_category": "Mandatory",
+ "bureau": "Military Sales Program",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "011-8242",
+ "name": "Foreign Military Sales Trust Fund",
+ "omb_account_code": "8242",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-8242/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "155 International financial programs",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 13049000000,
+   "outlays": 11085000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 9738000000,
+   "outlays": 10171000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 13214000000,
+   "outlays": 11062000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 11751000000,
+   "outlays": 10601000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 11680000000,
+   "outlays": 10495000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 12432000000,
+   "outlays": 11481000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 14906000000,
+   "outlays": 13034000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 48022000000,
+   "outlays": 14188000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 28797000000,
+   "outlays": 17174000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 35987000000,
+   "outlays": 21894000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 27268000000,
+   "outlays": 23646000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 28164000000,
+   "outlays": 23038000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 66473000000,
+   "outlays": 25920000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 15314000000,
+   "outlays": 26402000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 35145000000,
+   "outlays": 26641000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 41307000000,
+   "outlays": 28417000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 29859000000,
+   "outlays": 28237000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 40483000000,
+   "outlays": 28330000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 56715000000,
+   "outlays": 31742000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 55173000000,
+   "outlays": 34020000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 54654000000,
+   "outlays": 37254000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 40005000000,
+   "outlays": 34434000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 54224000000,
+   "outlays": 34746000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 90650000000,
+   "outlays": 39701000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 107995000000,
+   "outlays": 48726000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 100317000000,
+   "outlays": 50826000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 97249000000,
+   "outlays": 56360000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 106818000000,
+   "outlays": 75769000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 96353000000,
+   "outlays": 77615000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 99224000000,
+   "outlays": 82859000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 102183000000,
+   "outlays": 84273000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 105229000000,
+   "outlays": 85690000000,
+   "status": "projection"
+  }
+ }
+}

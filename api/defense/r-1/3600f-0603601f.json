@@ -1,0 +1,40 @@
+{
+ "account": "3600F",
+ "account_title": "Research, Development, Test and Evaluation, Air Force",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Air Force",
+ "budget_activities": [
+  "Advanced technology development"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "057-3600",
+ "line_id": "0603601F",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/3600f-0603601f/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Conventional Weapons Technology",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 117877000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 117877000
+  },
+  "2026": {
+   "discretionary": 98569000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 98569000
+  },
+  "2027": {
+   "discretionary": 131397000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 131397000
+  }
+ }
+}

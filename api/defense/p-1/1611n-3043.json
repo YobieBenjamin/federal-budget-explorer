@@ -1,0 +1,40 @@
+{
+ "account": "1611N",
+ "account_title": "Shipbuilding and Conversion, Navy",
+ "account_title_exhibit": "Shipbuilding and Conversion, Navy",
+ "budget_activities": [
+  "Amphibious ships"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1611",
+ "line_id": "3043",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1611n-3043/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Expeditionary Fast Transport (EPF)",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 0
+  },
+  "2026": {
+   "discretionary": 11231000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 11231000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

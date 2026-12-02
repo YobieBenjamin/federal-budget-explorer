@@ -1,0 +1,40 @@
+{
+ "account": "1319N",
+ "account_title": "Research, Development, Test and Evaluation, Navy",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Navy",
+ "budget_activities": [
+  "Advanced component development and prototypes"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "017-1319",
+ "line_id": "0105519N",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/1319n-0105519n/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Nuclear-Armed Sea-Launched Cruise Missile (SLCM-N) Support",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 0
+  },
+  "2026": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 1677309000,
+   "status": "enacted",
+   "total": 1677309000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

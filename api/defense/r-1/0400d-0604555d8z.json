@@ -1,0 +1,40 @@
+{
+ "account": "0400D",
+ "account_title": "Research, Development, Test and Evaluation, Defense-wide",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Defense-Wide",
+ "budget_activities": [
+  "Advanced component development and prototypes"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "097-0400",
+ "line_id": "0604555D8Z",
+ "organization": "OSD",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/0400d-0604555d8z/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Operational Energy Prototyping - Non S&T",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 48723000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 48723000
+  },
+  "2026": {
+   "discretionary": 65462000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 29000000,
+   "status": "enacted",
+   "total": 94462000
+  },
+  "2027": {
+   "discretionary": 53505000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 53505000
+  }
+ }
+}

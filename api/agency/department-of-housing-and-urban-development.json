@@ -1,0 +1,502 @@
+{
+ "accounts": [
+  {
+   "federal_account": "086-0302",
+   "name": "Tenant Based Rental Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0302/"
+  },
+  {
+   "federal_account": "086-0236",
+   "name": "FHA-Mutual Mortgage Insurance Capital Reserve Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0236/"
+  },
+  {
+   "federal_account": "086-0303",
+   "name": "Project-based Rental Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0303/"
+  },
+  {
+   "federal_account": "086-0162",
+   "name": "Community Development Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0162/"
+  },
+  {
+   "federal_account": "086-0481",
+   "name": "Public Housing Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0481/"
+  },
+  {
+   "federal_account": "086-0238",
+   "name": "Guarantees of Mortgage-backed Securities Capital Reserve Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0238/"
+  },
+  {
+   "federal_account": "086-0192",
+   "name": "Homeless Assistance Grants",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0192/"
+  },
+  {
+   "federal_account": "086-0205",
+   "name": "Home Investment Partnership Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0205/"
+  },
+  {
+   "federal_account": "086-0183",
+   "name": "FHA-Mutual Mortgage Insurance Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0183/"
+  },
+  {
+   "federal_account": "086-0313",
+   "name": "Native American Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0313/"
+  },
+  {
+   "federal_account": "086-0479",
+   "name": "Program Offices",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0479/"
+  },
+  {
+   "federal_account": "086-0320",
+   "name": "Housing for the Elderly",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0320/"
+  },
+  {
+   "federal_account": "086-0335",
+   "name": "Administrative Support Offices",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0335/"
+  },
+  {
+   "federal_account": "086-8560",
+   "name": "Housing Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-8560/"
+  },
+  {
+   "federal_account": "086-0308",
+   "name": "Housing Opportunities for Persons with AIDS",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0308/"
+  },
+  {
+   "federal_account": "086-4586",
+   "name": "Information Technology Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-4586/"
+  },
+  {
+   "federal_account": "086-0200",
+   "name": "FHA-General and Special Risk Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0200/"
+  },
+  {
+   "federal_account": "086-0186",
+   "name": "Guarantees of Mortgage-backed Securities Loan Guarantee Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0186/"
+  },
+  {
+   "federal_account": "086-0304",
+   "name": "Public Housing Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0304/"
+  },
+  {
+   "federal_account": "086-0237",
+   "name": "Housing for Persons with Disabilities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0237/"
+  },
+  {
+   "federal_account": "086-0174",
+   "name": "Lead Hazard Reduction",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0174/"
+  },
+  {
+   "federal_account": "086-0349",
+   "name": "Choice Neighborhoods Initiative",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0349/"
+  },
+  {
+   "federal_account": "086-0350",
+   "name": "Self-Sufficiency Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0350/"
+  },
+  {
+   "federal_account": "086-0189",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0189/"
+  },
+  {
+   "federal_account": "086-0108",
+   "name": "Research and Technology",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0108/"
+  },
+  {
+   "federal_account": "086-0144",
+   "name": "Fair Housing Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0144/"
+  },
+  {
+   "federal_account": "086-0156",
+   "name": "Housing Counseling Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0156/"
+  },
+  {
+   "federal_account": "086-4115",
+   "name": "Housing for the Elderly or Handicapped Fund Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-4115/"
+  },
+  {
+   "federal_account": "086-0235",
+   "name": "Native Hawaiian Housing Block Grant",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0235/"
+  },
+  {
+   "federal_account": "086-0176",
+   "name": "Self-help and Assisted Homeownership Opportunity Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0176/"
+  },
+  {
+   "federal_account": "086-4072",
+   "name": "FHA-General and Special Risk Insurance Funds Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-4072/"
+  },
+  {
+   "federal_account": "086-0163",
+   "name": "Public Housing Operating Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0163/"
+  },
+  {
+   "federal_account": "086-0206",
+   "name": "Other Assisted Housing Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0206/"
+  },
+  {
+   "federal_account": "086-0332",
+   "name": "Executive Offices",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0332/"
+  },
+  {
+   "federal_account": "086-0482",
+   "name": "Green and Resilient Retrofit Program for Multifamily Housing",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0482/"
+  },
+  {
+   "federal_account": "086-4044",
+   "name": "Flexible Subsidy Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-4044/"
+  },
+  {
+   "federal_account": "086-0484",
+   "name": "Assisted Housing Inspections and Risk Assessments",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0484/"
+  },
+  {
+   "federal_account": "086-8119",
+   "name": "Manufactured Housing Fees Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-8119/"
+  },
+  {
+   "federal_account": "086-0344",
+   "name": "Neighborhood Stabilization Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0344/"
+  },
+  {
+   "federal_account": "086-4238",
+   "name": "Guarantees of Mortgage-backed Securities Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-4238/"
+  },
+  {
+   "federal_account": "086-0223",
+   "name": "Indian Housing Loan Guarantee Fund Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0223/"
+  },
+  {
+   "federal_account": "086-4598",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-4598/"
+  },
+  {
+   "federal_account": "086-0338",
+   "name": "Community Planning and Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0338/"
+  },
+  {
+   "federal_account": "086-0218",
+   "name": "Revitalization of Severely Distressed Public Housing (HOPE VI)",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0218/"
+  },
+  {
+   "federal_account": "086-0483",
+   "name": "Preservation and Reinvestment Initiative for Community Enhancement",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0483/"
+  },
+  {
+   "federal_account": "086-4070",
+   "name": "FHA-Mutual Mortgage and Cooperative Housing Insurance Funds Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-4070/"
+  },
+  {
+   "federal_account": "086-0143",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0143/"
+  },
+  {
+   "federal_account": "086-0233",
+   "name": "Native Hawaiian Housing Loan Guarantee Fund Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0233/"
+  },
+  {
+   "federal_account": "086-0319",
+   "name": "Housing Certificate Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0319/"
+  },
+  {
+   "federal_account": "086-0198",
+   "name": "Community Development Loan Guarantees Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0198/"
+  },
+  {
+   "federal_account": "086-0314",
+   "name": "Brownfields Redevelopment",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0314/"
+  },
+  {
+   "federal_account": "086-0324",
+   "name": "Rural Housing and Economic Development",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0324/"
+  },
+  {
+   "federal_account": "086-0342",
+   "name": "Permanent Supportive Housing",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0342/"
+  },
+  {
+   "federal_account": "086-4097",
+   "name": "Community Development Loan Guarantees Liquidating Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-4097/"
+  },
+  {
+   "federal_account": "086-0196",
+   "name": "Homeownership and Opportunity for People Everywhere Grants (HOPE Grants)",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0196/"
+  },
+  {
+   "federal_account": "086-0343",
+   "name": "Home Ownership Preservation Equity Fund Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0343/"
+  },
+  {
+   "federal_account": "086-0401",
+   "name": "Energy Innovation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0401/"
+  },
+  {
+   "federal_account": "086-0407",
+   "name": "Emergency Homeowners' Relief Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0407/"
+  },
+  {
+   "federal_account": "086-4041",
+   "name": "Rental Housing Assistance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-4041/"
+  },
+  {
+   "federal_account": "086-0480",
+   "name": "Guarantees of Mortgage-Backed Securities Pass-Through Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0480/"
+  },
+  {
+   "federal_account": "086-0334",
+   "name": "Housing",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0334/"
+  },
+  {
+   "federal_account": "086-0337",
+   "name": "Public and Indian Housing",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0337/"
+  },
+  {
+   "federal_account": "086-0339",
+   "name": "Policy Development and Research",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0339/"
+  },
+  {
+   "federal_account": "086-0340",
+   "name": "Fair Housing and Equal Opportunity",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0340/"
+  },
+  {
+   "federal_account": "086-0341",
+   "name": "Office of Lead Hazard Control and Healthy Homes",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0341/"
+  },
+  {
+   "federal_account": "086-0402",
+   "name": "Transformation Initiative",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/086-0402/"
+  }
+ ],
+ "agency": "Department of Housing and Urban Development",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-housing-and-urban-development/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 24277000000,
+   "outlays": 30781000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 32296000000,
+   "outlays": 33865000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 34481000000,
+   "outlays": 31788000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 34371000000,
+   "outlays": 37410000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 35077000000,
+   "outlays": 44984000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 35029000000,
+   "outlays": 42453000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 52405000000,
+   "outlays": 42435000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 35364000000,
+   "outlays": 45561000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 50930000000,
+   "outlays": 49088000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 61810000000,
+   "outlays": 61019000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 45075000000,
+   "outlays": 60141000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 48528000000,
+   "outlays": 57004000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 40115000000,
+   "outlays": 49600000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 68969000000,
+   "outlays": 56577000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 42676000000,
+   "outlays": 38527000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 44115000000,
+   "outlays": 35527000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 48843000000,
+   "outlays": 26388000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 60734000000,
+   "outlays": 55630000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 81310000000,
+   "outlays": 54667000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 56769000000,
+   "outlays": 29193000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 73755000000,
+   "outlays": 33190000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 69382000000,
+   "outlays": 35081000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 67751000000,
+   "outlays": 29308000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 75706000000,
+   "outlays": 55190000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 73718000000,
+   "outlays": 51977000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 87218000000,
+   "outlays": 50531000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 83839000000,
+   "outlays": 76031000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 72603000000,
+   "outlays": 75767000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 72903000000,
+   "outlays": 71015000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 72913000000,
+   "outlays": 68995000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 72922000000,
+   "outlays": 62757000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 72926000000,
+   "outlays": 59095000000,
+   "status": "projection"
+  }
+ }
+}

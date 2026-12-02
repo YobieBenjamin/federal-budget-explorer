@@ -1,0 +1,702 @@
+{
+ "accounts": [
+  {
+   "federal_account": "020-0550",
+   "name": "Interest on Treasury Debt Securities (gross)",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0550/"
+  },
+  {
+   "federal_account": "020-0555",
+   "name": "Interest Paid to Trust Fund Receipt Accounts - Shadow Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0555/"
+  },
+  {
+   "federal_account": "020-0949",
+   "name": "Refundable Premium Tax Credit",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0949/"
+  },
+  {
+   "federal_account": "020-0906",
+   "name": "Payment Where Earned Income Credit Exceeds Liability for Tax",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0906/"
+  },
+  {
+   "federal_account": "020-0922",
+   "name": "Payment Where Child Tax Credit Exceeds Liability for Tax",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0922/"
+  },
+  {
+   "federal_account": "020-0557",
+   "name": "Interest Paid to Federal Fund Receipt Accounts - Shadow Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0557/"
+  },
+  {
+   "federal_account": "020-0556",
+   "name": "Interest Paid to Expenditure Accounts - Shadow Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0556/"
+  },
+  {
+   "federal_account": "020-0936",
+   "name": "U.S. Coronavirus Refundable Credits",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0936/"
+  },
+  {
+   "federal_account": "020-0904",
+   "name": "Refunding Internal Revenue Collections, Interest",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0904/"
+  },
+  {
+   "federal_account": "020-1880",
+   "name": "Interest Paid to Credit Financing Accounts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1880/"
+  },
+  {
+   "federal_account": "020-0913",
+   "name": "Enforcement",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0913/"
+  },
+  {
+   "federal_account": "020-0919",
+   "name": "Technology and Operations Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0919/"
+  },
+  {
+   "federal_account": "020-1875",
+   "name": "Restitution of Forgone Interest",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1875/"
+  },
+  {
+   "federal_account": "020-0912",
+   "name": "Taxpayer Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0912/"
+  },
+  {
+   "federal_account": "020-1895",
+   "name": "Claims, Judgments, and Relief Acts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1895/"
+  },
+  {
+   "federal_account": "020-0964",
+   "name": "Clean Vehicle Credit",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0964/"
+  },
+  {
+   "federal_account": "020-0963",
+   "name": "Elective Payment for Energy Property and Electricity Produced from Certain Renewable Resources, Etc.",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0963/"
+  },
+  {
+   "federal_account": "020-0932",
+   "name": "Payment Where American Opportunity Credit Exceeds Liability for Tax",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0932/"
+  },
+  {
+   "federal_account": "020-0962",
+   "name": "Advanced Manufacturing Investment Credit",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0962/"
+  },
+  {
+   "federal_account": "020-0142",
+   "name": "State Small Business Credit Initiative",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0142/"
+  },
+  {
+   "federal_account": "020-0935",
+   "name": "Build America Bond Payments, Recovery Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0935/"
+  },
+  {
+   "federal_account": "020-4444",
+   "name": "Exchange Stabilization Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-4444/"
+  },
+  {
+   "federal_account": "020-1802",
+   "name": "Financial Agent Services",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1802/"
+  },
+  {
+   "federal_account": "020-1892",
+   "name": "Coronavirus Relief Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1892/"
+  },
+  {
+   "federal_account": "020-0931",
+   "name": "Payment Where Certain Tax Credits Exceed Liability for Corporate Tax",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0931/"
+  },
+  {
+   "federal_account": "020-5697",
+   "name": "Treasury Forfeiture Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5697/"
+  },
+  {
+   "federal_account": "020-0921",
+   "name": "Business Systems Modernization",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0921/"
+  },
+  {
+   "federal_account": "020-1851",
+   "name": "Payment to the Resolution Funding Corporation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1851/"
+  },
+  {
+   "federal_account": "020-0905",
+   "name": "U.S. Coronavirus Payments",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0905/"
+  },
+  {
+   "federal_account": "020-4394",
+   "name": "Financial Integrity Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-4394/"
+  },
+  {
+   "federal_account": "020-4159",
+   "name": "United States Mint Public Enterprise Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-4159/"
+  },
+  {
+   "federal_account": "020-1884",
+   "name": "Federal Reserve Bank Reimbursement Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1884/"
+  },
+  {
+   "federal_account": "020-0946",
+   "name": "Payment to Issuer of Qualified School Construction Bonds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0946/"
+  },
+  {
+   "federal_account": "020-0965",
+   "name": "Credit for Previously-owned Clean Vehicles",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0965/"
+  },
+  {
+   "federal_account": "020-5737",
+   "name": "Internal Revenue Collections for Puerto Rico",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5737/"
+  },
+  {
+   "federal_account": "020-1881",
+   "name": "Community Development Financial Institutions Fund Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1881/"
+  },
+  {
+   "federal_account": "020-0520",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0520/"
+  },
+  {
+   "federal_account": "020-8625",
+   "name": "Gulf Coast Restoration Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-8625/"
+  },
+  {
+   "federal_account": "020-0101",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0101/"
+  },
+  {
+   "federal_account": "020-5510",
+   "name": "Private Collection Agent Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5510/"
+  },
+  {
+   "federal_account": "020-1804",
+   "name": "Office of Terrorism and Financial Intelligence",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1804/"
+  },
+  {
+   "federal_account": "020-8524",
+   "name": "Capital Magnet Fund, Community Development Financial Institutions",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-8524/"
+  },
+  {
+   "federal_account": "020-0562",
+   "name": "Reimbursements to Federal Reserve Banks",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0562/"
+  },
+  {
+   "federal_account": "020-0119",
+   "name": "Treasury Inspector General for Tax Administration",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0119/"
+  },
+  {
+   "federal_account": "020-0173",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0173/"
+  },
+  {
+   "federal_account": "020-5445",
+   "name": "Debt Collection Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5445/"
+  },
+  {
+   "federal_account": "020-1008",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1008/"
+  },
+  {
+   "federal_account": "020-0160",
+   "name": "Community Development Financial Institutions Fund Program, Emergency Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0160/"
+  },
+  {
+   "federal_account": "020-4521",
+   "name": "Federal Financing Bank",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-4521/"
+  },
+  {
+   "federal_account": "020-5590",
+   "name": "Financial Research Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5590/"
+  },
+  {
+   "federal_account": "020-0150",
+   "name": "Emergency Rental Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0150/"
+  },
+  {
+   "federal_account": "020-5433",
+   "name": "Informant Payments",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5433/"
+  },
+  {
+   "federal_account": "020-1855",
+   "name": "Cybersecurity Enhancement Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1855/"
+  },
+  {
+   "federal_account": "020-0106",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0106/"
+  },
+  {
+   "federal_account": "020-4502",
+   "name": "Bureau of Engraving and Printing Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-4502/"
+  },
+  {
+   "federal_account": "020-1860",
+   "name": "Interest on Uninvested Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1860/"
+  },
+  {
+   "federal_account": "020-0947",
+   "name": "Payment to Issuer of New Clean Renewable Energy Bonds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0947/"
+  },
+  {
+   "federal_account": "020-0124",
+   "name": "Homeowner Assistance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0124/"
+  },
+  {
+   "federal_account": "020-0945",
+   "name": "Payment to Issuer of Qualified Zone Academy Bonds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0945/"
+  },
+  {
+   "federal_account": "020-0948",
+   "name": "Payment to Issuer of Qualified Energy Conservation Bonds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0948/"
+  },
+  {
+   "federal_account": "020-1889",
+   "name": "Economic Stabilization Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1889/"
+  },
+  {
+   "federal_account": "020-5081",
+   "name": "Presidential Election Campaign Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5081/"
+  },
+  {
+   "federal_account": "020-8413",
+   "name": "Assessment Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-8413/"
+  },
+  {
+   "federal_account": "020-0943",
+   "name": "Child and Dependent Care Tax Credit",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0943/"
+  },
+  {
+   "federal_account": "020-0161",
+   "name": "Emergency Capital Investment Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0161/"
+  },
+  {
+   "federal_account": "020-0115",
+   "name": "Department-Wide Systems and Capital Investments Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0115/"
+  },
+  {
+   "federal_account": "020-1894",
+   "name": "Air Carrier Worker Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1894/"
+  },
+  {
+   "federal_account": "020-1710",
+   "name": "Payment of Government Losses in Shipment",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1710/"
+  },
+  {
+   "federal_account": "020-4560",
+   "name": "Treasury Franchise Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-4560/"
+  },
+  {
+   "federal_account": "020-0123",
+   "name": "Terrorism Insurance Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0123/"
+  },
+  {
+   "federal_account": "020-0165",
+   "name": "Committee on Foreign Investment in the United States Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0165/"
+  },
+  {
+   "federal_account": "020-1893",
+   "name": "Special Inspector General for Pandemic Recovery",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1893/"
+  },
+  {
+   "federal_account": "020-5688",
+   "name": "Continued Dumping and Subsidy Offset",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5688/"
+  },
+  {
+   "federal_account": "020-0958",
+   "name": "Energy Security",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0958/"
+  },
+  {
+   "federal_account": "020-0126",
+   "name": "GSE Mortgage-backed Securities Purchase Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0126/"
+  },
+  {
+   "federal_account": "020-5432",
+   "name": "IRS Miscellaneous Retained Fees",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5432/"
+  },
+  {
+   "federal_account": "020-0146",
+   "name": "Social Impact Demonstration Projects",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0146/"
+  },
+  {
+   "federal_account": "020-4109",
+   "name": "Check Forgery Insurance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-4109/"
+  },
+  {
+   "federal_account": "020-0141",
+   "name": "Small Business Lending Fund Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0141/"
+  },
+  {
+   "federal_account": "020-8790",
+   "name": "Gifts and Bequests",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-8790/"
+  },
+  {
+   "federal_account": "020-1877",
+   "name": "Federal Interest Liabilities to States",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1877/"
+  },
+  {
+   "federal_account": "020-8209",
+   "name": "Cheyenne River Sioux Tribe Terrestrial Wildlife Habitat Restoration Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-8209/"
+  },
+  {
+   "federal_account": "020-4413",
+   "name": "Federal Tax Lien Revolving Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-4413/"
+  },
+  {
+   "federal_account": "020-1921",
+   "name": "Information Technology System Modernization and Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1921/"
+  },
+  {
+   "federal_account": "020-0967",
+   "name": "Opportunity Zone Data Reporting",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0967/"
+  },
+  {
+   "federal_account": "020-0125",
+   "name": "GSE Preferred Stock Purchase Agreements",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0125/"
+  },
+  {
+   "federal_account": "020-0128",
+   "name": "Office of Financial Stability",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0128/"
+  },
+  {
+   "federal_account": "020-0132",
+   "name": "Troubled Asset Relief Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0132/"
+  },
+  {
+   "federal_account": "020-0133",
+   "name": "Special Inspector General for the Troubled Asset Relief Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0133/"
+  },
+  {
+   "federal_account": "020-0134",
+   "name": "Troubled Asset Relief Program Equity Purchase Program",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0134/"
+  },
+  {
+   "federal_account": "020-0136",
+   "name": "Troubled Asset Relief Program, Housing Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0136/"
+  },
+  {
+   "federal_account": "020-0140",
+   "name": "Grants for Specified Energy Property in Lieu of Tax Credits, Recovery Act",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0140/"
+  },
+  {
+   "federal_account": "020-0156",
+   "name": "Transportation Services Economic Relief",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0156/"
+  },
+  {
+   "federal_account": "020-0504",
+   "name": "Restoration of Lost Interest, Medicare Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0504/"
+  },
+  {
+   "federal_account": "020-5581",
+   "name": "Hope Reserve Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5581/"
+  },
+  {
+   "federal_account": "020-5680",
+   "name": "Guam World War II Claims Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-5680/"
+  },
+  {
+   "federal_account": "020-8627",
+   "name": "Yankton Sioux Tribe Development Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-8627/"
+  },
+  {
+   "federal_account": "020-0159",
+   "name": "Payment to United States Virgin Islands and Puerto Rico for Disaster Tax Relief",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0159/"
+  },
+  {
+   "federal_account": "020-0923",
+   "name": "Payment Where Health Coverage Tax Credit Exceeds Liability for Tax",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0923/"
+  },
+  {
+   "federal_account": "020-0929",
+   "name": "Payment Where Alternative Minimum Tax Credit Exceeds Liability for Tax",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0929/"
+  },
+  {
+   "federal_account": "020-0950",
+   "name": "Payment Where Adoption Credit Exceeds Liability for Tax",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0950/"
+  },
+  {
+   "federal_account": "020-0951",
+   "name": "Payment Where Small Business Health Insurance Tax Credit Exceeds Liability for Tax",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0951/"
+  },
+  {
+   "federal_account": "020-0957",
+   "name": "Direct Efile Taskforce",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0957/"
+  },
+  {
+   "federal_account": "020-0966",
+   "name": "Section 530A Trump Accounts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0966/"
+  },
+  {
+   "federal_account": "020-1904",
+   "name": "Refundable Savers Credit",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-1904/"
+  },
+  {
+   "federal_account": "020-0117",
+   "name": "Counterterrorism Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/020-0117/"
+  }
+ ],
+ "agency": "Department of the Treasury",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-the-treasury/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 391649000000,
+   "outlays": 390524000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 389999000000,
+   "outlays": 388268000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 371204000000,
+   "outlays": 371187000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 369139000000,
+   "outlays": 368256000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 376958000000,
+   "outlays": 375844000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 411697000000,
+   "outlays": 410240000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 466551000000,
+   "outlays": 464675000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 492728000000,
+   "outlays": 490589000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 751174000000,
+   "outlays": 548797000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 896975000000,
+   "outlays": 701775000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 392169000000,
+   "outlays": 444338000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 494153000000,
+   "outlays": 538707000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 442633000000,
+   "outlays": 464714000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 440900000000,
+   "outlays": 399068000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 442972000000,
+   "outlays": 446897000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 485987000000,
+   "outlays": 485623000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 519865000000,
+   "outlays": 526116000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 548859000000,
+   "outlays": 546397000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 633499000000,
+   "outlays": 629472000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 700238000000,
+   "outlays": 689496000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 1635439000000,
+   "outlays": 1151724000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 1336293000000,
+   "outlays": 1633751000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 1109801000000,
+   "outlays": 1162219000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 1113021000000,
+   "outlays": 1106946000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 1317739000000,
+   "outlays": 1316857000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 1455901000000,
+   "outlays": 1458915000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 1501055000000,
+   "outlays": 1522683000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 1521377000000,
+   "outlays": 1530276000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 1618651000000,
+   "outlays": 1612869000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 1692198000000,
+   "outlays": 1699532000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 1761741000000,
+   "outlays": 1760400000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 1827800000000,
+   "outlays": 1826290000000,
+   "status": "projection"
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "account": "1453N",
+ "account_title": "Military Personnel, Navy",
+ "account_title_exhibit": "Military Personnel, Navy",
+ "budget_activities": [
+  "Pay and allowances of enlisted personnel",
+  "Subsistence of enlisted personnel"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1453",
+ "line_id": "120",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1453n-120/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Subsistence-In-Kind",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 585003000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 585003000
+  },
+  "2026": {
+   "discretionary": 603791000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 603791000
+  },
+  "2027": {
+   "discretionary": 637076000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 637076000
+  }
+ }
+}

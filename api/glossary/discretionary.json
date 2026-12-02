@@ -1,0 +1,14 @@
+{
+ "definition": "Spending set each year through appropriation acts.",
+ "example": "For FY2027, OMB's database shows $1.10T of discretionary budget authority for subfunction 051 (Department of Defense, military).",
+ "id": "discretionary",
+ "mistake": "Assuming all of an agency's money is discretionary.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/discretionary/",
+ "see_also": [
+  "mandatory",
+  "appropriation",
+  "bea-category"
+ ],
+ "term": "Discretionary spending",
+ "why": "This is the part of the budget Congress decides annually; defense is mostly discretionary."
+}

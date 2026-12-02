@@ -1,0 +1,40 @@
+{
+ "account": "1508N",
+ "account_title": "Procurement of Ammunition, Navy and Marine Corps",
+ "account_title_exhibit": "Procurement of Ammunition, Navy and Marine Corps",
+ "budget_activities": [
+  "Procurement of Ammunition, Navy"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1508",
+ "line_id": "1776",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1508n-1776/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Expeditionary Loitering Munitions",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 588005000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 588005000
+  },
+  "2026": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 247000000,
+   "status": "enacted",
+   "total": 247000000
+  },
+  "2027": {
+   "discretionary": 165662000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 165662000
+  }
+ }
+}

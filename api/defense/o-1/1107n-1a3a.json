@@ -1,0 +1,40 @@
+{
+ "account": "1107N",
+ "account_title": "Operation and Maintenance, Marine Corps Reserve",
+ "account_title_exhibit": "Operation and Maintenance, Marine Corps Reserve",
+ "budget_activities": [
+  "Operating forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "017-1107",
+ "line_id": "1A3A",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/1107n-1a3a/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Depot Maintenance",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 22039000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 22039000
+  },
+  "2026": {
+   "discretionary": 22686000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 22686000
+  },
+  "2027": {
+   "discretionary": 23213000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 23213000
+  }
+ }
+}

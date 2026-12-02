@@ -1,0 +1,13 @@
+{
+ "definition": "Payments from one federal account to another, such as general-fund payments into a trust fund.",
+ "example": "Payments to Health Care Trust Funds (075-0580) paid $592B in FY2025 into the Medicare trust funds (075-8004, 075-8005), which then paid benefits.",
+ "id": "intragovernmental",
+ "mistake": "Counting both the paying account and the receiving fund.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/intragovernmental/",
+ "see_also": [
+  "trust-fund",
+  "gross-vs-net"
+ ],
+ "term": "Intragovernmental transfers",
+ "why": "The money is counted when it is paid and again when the receiving fund spends it."
+}

@@ -1,0 +1,40 @@
+{
+ "account": "2020A",
+ "account_title": "Operation and Maintenance, Army",
+ "account_title_exhibit": "Operation and Maintenance, Army",
+ "budget_activities": [
+  "Training and Recruiting"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "021-2020",
+ "line_id": "322",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/2020a-322/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Flight Training",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1452130000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1452130000
+  },
+  "2026": {
+   "discretionary": 1359850000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 1359850000
+  },
+  "2027": {
+   "discretionary": 1381437000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1381437000
+  }
+ }
+}

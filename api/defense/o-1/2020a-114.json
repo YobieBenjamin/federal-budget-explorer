@@ -1,0 +1,40 @@
+{
+ "account": "2020A",
+ "account_title": "Operation and Maintenance, Army",
+ "account_title_exhibit": "Operation and Maintenance, Army",
+ "budget_activities": [
+  "Operating Forces"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "021-2020",
+ "line_id": "114",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/2020a-114/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Theater Level Assets",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 2556623000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 2556623000
+  },
+  "2026": {
+   "discretionary": 2195156000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 100000000,
+   "status": "enacted",
+   "total": 2295156000
+  },
+  "2027": {
+   "discretionary": 2395049000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2395049000
+  }
+ }
+}

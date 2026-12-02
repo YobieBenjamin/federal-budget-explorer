@@ -1,0 +1,40 @@
+{
+ "account": "1319N",
+ "account_title": "Research, Development, Test and Evaluation, Navy",
+ "account_title_exhibit": "Research, Development, Test and Evaluation, Navy",
+ "budget_activities": [
+  "Operational system development"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "017-1319",
+ "line_id": "0605520M",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/1319n-0605520m/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "MARINE CORPS AIR DEFENSE WEAPONS SYSTEMS",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 82640000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 82640000
+  },
+  "2026": {
+   "discretionary": 63863000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 63863000
+  },
+  "2027": {
+   "discretionary": 133041000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 133041000
+  }
+ }
+}

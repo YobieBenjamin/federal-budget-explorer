@@ -1,0 +1,40 @@
+{
+ "account": "1804N",
+ "account_title": "Operation and Maintenance, Navy",
+ "account_title_exhibit": "Operation and Maintenance, Navy",
+ "budget_activities": [
+  "Mobilization"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "017-1804",
+ "line_id": "2A2F",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/1804n-2a2f/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Ready Reserve Force",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 780558000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 780558000
+  },
+  "2026": {
+   "discretionary": 785052000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 150000000,
+   "status": "enacted",
+   "total": 935052000
+  },
+  "2027": {
+   "discretionary": 881029000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 881029000
+  }
+ }
+}

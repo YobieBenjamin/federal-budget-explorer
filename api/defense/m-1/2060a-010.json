@@ -1,0 +1,40 @@
+{
+ "account": "2060A",
+ "account_title": "National Guard Personnel, Army",
+ "account_title_exhibit": "National Guard Personnel, Army",
+ "budget_activities": [
+  "Reserve Component Training and Support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "021-2060",
+ "line_id": "010",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/2060a-010/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Pay Group A Training  (15 Days & Drills 24/48)",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 2863466000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 2863466000
+  },
+  "2026": {
+   "discretionary": 2963462000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 2963462000
+  },
+  "2027": {
+   "discretionary": 3287246000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 3287246000
+  }
+ }
+}

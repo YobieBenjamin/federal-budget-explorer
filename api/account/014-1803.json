@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of the Interior",
+ "bea_category": "Mandatory",
+ "bureau": "Office of Surface Mining Reclamation and Enforcement",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "014-1803",
+ "name": "Payments to States in Lieu of Coal Fee Receipts",
+ "omb_account_code": "1803",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/014-1803/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "302 Conservation and land management|806 General purpose fiscal assistance",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 0,
+   "outlays": 0,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 187000000,
+   "outlays": 16000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 208000000,
+   "outlays": 74000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 227000000,
+   "outlays": 118000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 245000000,
+   "outlays": 118000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 265000000,
+   "outlays": 156000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 122000000,
+   "outlays": 206000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 132000000,
+   "outlays": 161000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 58000000,
+   "outlays": 160000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 303000000,
+   "outlays": 161000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 47000000,
+   "outlays": 202000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 106000000,
+   "outlays": 132000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 103000000,
+   "outlays": 69000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 42000000,
+   "outlays": 72000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 38000000,
+   "outlays": 85000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 35000000,
+   "outlays": 97000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 29000000,
+   "outlays": 56000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 29000000,
+   "outlays": 45000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 24000000,
+   "outlays": 47000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 23000000,
+   "outlays": 70000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 20000000,
+   "outlays": 59000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 16000000,
+   "outlays": 43000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 14000000,
+   "outlays": 39000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 14000000,
+   "outlays": 24000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 13000000,
+   "outlays": 19000000,
+   "status": "projection"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "definition": "The Pentagon's summary budget exhibits: procurement (P-1), research and development (R-1), operation and maintenance (O-1), military personnel (M-1), military construction (C-1) and revolving funds (RF-1).",
+ "example": "FY2027 request totals (memo lines excluded): P-1 $413B, R-1 $344B, O-1 $431B, M-1 $205B, C-1 $31.3B, RF-1 $26.3B.",
+ "id": "exhibits",
+ "mistake": "Adding exhibits without removing memo lines.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/exhibits/",
+ "see_also": [
+  "pe-bli",
+  "toa",
+  "memo-line"
+ ],
+ "term": "P-1, R-1, O-1, M-1, C-1, RF-1",
+ "why": "Together they list the Pentagon's program lines; some lines appear in two exhibits as memo entries."
+}

@@ -1,0 +1,13 @@
+{
+ "definition": "Interest the government pays on its debt minus interest it receives, mainly the interest credited to its own trust funds.",
+ "example": "FY2025: net interest (function 900) $970B; gross interest on Treasury debt securities (subfunction 901) $1.22T, of which $983B in account 020-0550.",
+ "id": "net-interest",
+ "mistake": "Quoting gross interest as the cost of the debt.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/net-interest/",
+ "see_also": [
+  "deficit-vs-debt",
+  "intragovernmental"
+ ],
+ "term": "Net interest",
+ "why": "Net interest is the cost of the debt held by the public; gross interest includes interest paid to the government's own accounts."
+}

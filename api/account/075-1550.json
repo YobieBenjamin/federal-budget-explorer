@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Department of Health and Human Services",
+ "bea_category": "Mandatory",
+ "bureau": "Administration for Children and Families",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "075-1550",
+ "name": "Child Care Entitlement to States",
+ "omb_account_code": "1550",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/075-1550/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "609 Other income security",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 2367000000,
+   "outlays": 2237000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 2571000000,
+   "outlays": 2341000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 2758000000,
+   "outlays": 2365000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 2740000000,
+   "outlays": 2883000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 2732000000,
+   "outlays": 2695000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 3708000000,
+   "outlays": 2784000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 1926000000,
+   "outlays": 3060000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 2917000000,
+   "outlays": 2994000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 2917000000,
+   "outlays": 2909000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 2917000000,
+   "outlays": 2952000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 2917000000,
+   "outlays": 2723000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 2917000000,
+   "outlays": 3100000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 2917000000,
+   "outlays": 2828000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 2917000000,
+   "outlays": 2872000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 2917000000,
+   "outlays": 2838000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 2917000000,
+   "outlays": 2821000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 2917000000,
+   "outlays": 2788000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 2917000000,
+   "outlays": 2905000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 2917000000,
+   "outlays": 2358000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 2917000000,
+   "outlays": 3244000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 2917000000,
+   "outlays": 2979000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 3550000000,
+   "outlays": 3151000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 3550000000,
+   "outlays": 3206000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 3550000000,
+   "outlays": 3628000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 3550000000,
+   "outlays": 3566000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 3550000000,
+   "outlays": 4033000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 3550000000,
+   "outlays": 3540000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 3550000000,
+   "outlays": 3609000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 3550000000,
+   "outlays": 3585000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 3550000000,
+   "outlays": 3590000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 3550000000,
+   "outlays": 3555000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 3550000000,
+   "outlays": 3550000000,
+   "status": "projection"
+  }
+ }
+}

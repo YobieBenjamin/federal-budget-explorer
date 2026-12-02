@@ -1,0 +1,40 @@
+{
+ "account": "1611N",
+ "account_title": "Shipbuilding and Conversion, Navy",
+ "account_title_exhibit": "Shipbuilding and Conversion, Navy",
+ "budget_activities": [
+  "Other warships"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1611",
+ "line_id": "2122",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1611n-2122/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "DDG-51",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 8268628000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 8268628000
+  },
+  "2026": {
+   "discretionary": 1942268000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 5400000000,
+   "status": "enacted",
+   "total": 7342268000
+  },
+  "2027": {
+   "discretionary": 2954238000,
+   "mandatory_or_reconciliation": 314000000,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 3268238000
+  }
+ }
+}

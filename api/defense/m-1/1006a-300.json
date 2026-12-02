@@ -1,0 +1,40 @@
+{
+ "account": "1006A",
+ "account_title": "Medicare-Eligible Retiree Health Fund Contribution, National Guard Personnel, Army",
+ "account_title_exhibit": "Medicare-Eligible Retiree Health Fund Contribution, Guard Pers., Army",
+ "budget_activities": [
+  "Health care contribution - Reserve component"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "021-1006",
+ "line_id": "300",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1006a-300/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Medicare-Eligible Retiree Health Fund Contribution, Guard Pers., Army — Health care contribution - Reserve component",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 953525000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 953525000
+  },
+  "2026": {
+   "discretionary": 1102336000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 1102336000
+  },
+  "2027": {
+   "discretionary": 1239331000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1239331000
+  }
+ }
+}

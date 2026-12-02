@@ -1,0 +1,14 @@
+{
+ "definition": "The Pentagon's measure of the money available for a program in a year, close to budget authority but adjusted for transfers and prior-year amounts.",
+ "example": "The Pentagon's lines in Shipbuilding and Conversion, Navy add to $65.8B of TOA for FY2027; OMB's database shows $65.8B of budget authority for the same account.",
+ "id": "toa",
+ "mistake": "Treating TOA as cash spent in the year.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/toa/",
+ "see_also": [
+  "budget-authority",
+  "exhibits",
+  "pe-bli"
+ ],
+ "term": "Total obligation authority (TOA)",
+ "why": "The Pentagon's budget exhibits (P-1, R-1 and others) report TOA, not outlays."
+}

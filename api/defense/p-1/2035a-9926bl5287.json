@@ -1,0 +1,40 @@
+{
+ "account": "2035A",
+ "account_title": "Other Procurement, Army",
+ "account_title_exhibit": "Other Procurement, Army",
+ "budget_activities": [
+  "Communications and electronics equipment"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2035",
+ "line_id": "9926BL5287",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2035a-9926bl5287/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "FAMILY OF PERSISTENT SURVEILLANCE CAP.",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 13013000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 13013000
+  },
+  "2026": {
+   "discretionary": 15382000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 16600000,
+   "status": "enacted",
+   "total": 31982000
+  },
+  "2027": {
+   "discretionary": 163000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 163000
+  }
+ }
+}

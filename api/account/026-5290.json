@@ -1,0 +1,177 @@
+{
+ "account_type": "expenditure",
+ "agency": "Federal Retirement Thrift Investment Board",
+ "bea_category": "Mandatory",
+ "bureau": "Federal Retirement Thrift Investment Board",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "federal_account": "026-5290",
+ "name": "Program Expenses",
+ "omb_account_code": "5290",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/026-5290/",
+ "source": "https://www.govinfo.gov/app/details/BUDGET-2027-DB",
+ "subfunctions": "602 Federal employee retirement and disability",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 102000000,
+   "outlays": 83000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 76000000,
+   "outlays": 89000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 96000000,
+   "outlays": 84000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 97000000,
+   "outlays": 86000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 102000000,
+   "outlays": 105000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 92000000,
+   "outlays": 66000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 80000000,
+   "outlays": 99000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 80000000,
+   "outlays": 72000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 98000000,
+   "outlays": 98000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 114000000,
+   "outlays": 114000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 116000000,
+   "outlays": 116000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 128000000,
+   "outlays": 128000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 143000000,
+   "outlays": 130000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 170000000,
+   "outlays": 153000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 201000000,
+   "outlays": 167000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 207000000,
+   "outlays": 177000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 220000000,
+   "outlays": 193000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 257000000,
+   "outlays": 252000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 310000000,
+   "outlays": 296000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 361000000,
+   "outlays": 350000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 386000000,
+   "outlays": 365000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 498000000,
+   "outlays": 449000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 497000000,
+   "outlays": 452000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 481000000,
+   "outlays": 428000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 476000000,
+   "outlays": 434000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 501000000,
+   "outlays": 468000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 490000000,
+   "outlays": 490000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 503000000,
+   "outlays": 503000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 501000000,
+   "outlays": 501000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 495000000,
+   "outlays": 495000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 500000000,
+   "outlays": 500000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 504000000,
+   "outlays": 504000000,
+   "status": "projection"
+  }
+ }
+}

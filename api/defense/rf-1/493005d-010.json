@@ -1,0 +1,40 @@
+{
+ "account": "493005D",
+ "account_title": "Working Capital Fund, Defense Commissary Agency",
+ "account_title_exhibit": "Working Capital Fund, Defense-Wide",
+ "budget_activities": [
+  "Energy Management - Defense"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "RF-1",
+ "federal_account": "097-4930",
+ "line_id": "010",
+ "organization": "DLA",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/rf-1/493005d-010/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Energy Management - Def",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 59787000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "actual",
+   "total": 59787000
+  },
+  "2026": {
+   "discretionary": 1272000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": 1272000
+  },
+  "2027": {
+   "discretionary": 0,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 0
+  }
+ }
+}

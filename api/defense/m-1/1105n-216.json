@@ -1,0 +1,40 @@
+{
+ "account": "1105N",
+ "account_title": "Military Personnel, Marine Corps",
+ "account_title_exhibit": "Military Personnel, Marine Corps",
+ "budget_activities": [
+  "Other military personnel costs"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1105",
+ "line_id": "216",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1105n-216/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "SGLI Extra Hazard Payments",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 811000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 811000
+  },
+  "2026": {
+   "discretionary": 2040000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 2040000
+  },
+  "2027": {
+   "discretionary": 2190000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 2190000
+  }
+ }
+}

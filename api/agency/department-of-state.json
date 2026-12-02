@@ -1,0 +1,397 @@
+{
+ "accounts": [
+  {
+   "federal_account": "019-0113",
+   "name": "Diplomatic Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0113/"
+  },
+  {
+   "federal_account": "019-1031",
+   "name": "Global Health Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1031/"
+  },
+  {
+   "federal_account": "019-5713",
+   "name": "Consular and Border Security Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-5713/"
+  },
+  {
+   "federal_account": "019-1143",
+   "name": "Migration and Refugee Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1143/"
+  },
+  {
+   "federal_account": "019-0535",
+   "name": "Embassy Security, Construction, and Maintenance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0535/"
+  },
+  {
+   "federal_account": "019-1022",
+   "name": "International Narcotics Control and Law Enforcement",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1022/"
+  },
+  {
+   "federal_account": "019-8186",
+   "name": "Foreign Service Retirement and Disability Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-8186/"
+  },
+  {
+   "federal_account": "019-1160",
+   "name": "Enduring Welcome Administration and Support",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1160/"
+  },
+  {
+   "federal_account": "019-0209",
+   "name": "Educational and Cultural Exchange Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0209/"
+  },
+  {
+   "federal_account": "019-0540",
+   "name": "Payment to Foreign Service Retirement and Disability Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0540/"
+  },
+  {
+   "federal_account": "019-1126",
+   "name": "Contributions to International Organizations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1126/"
+  },
+  {
+   "federal_account": "019-0120",
+   "name": "Capital Investment Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0120/"
+  },
+  {
+   "federal_account": "019-0210",
+   "name": "National Endowment for Democracy",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0210/"
+  },
+  {
+   "federal_account": "019-4519",
+   "name": "Working Capital Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-4519/"
+  },
+  {
+   "federal_account": "011-0040",
+   "name": "United States Emergency Refugee and Migration Assistance Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/011-0040/"
+  },
+  {
+   "federal_account": "019-1121",
+   "name": "Democracy Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1121/"
+  },
+  {
+   "federal_account": "019-0529",
+   "name": "Office of Inspector General",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0529/"
+  },
+  {
+   "federal_account": "019-5497",
+   "name": "Foreign Service National Defined Contributions Retirement Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-5497/"
+  },
+  {
+   "federal_account": "019-1078",
+   "name": "Construction, IBWC",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1078/"
+  },
+  {
+   "federal_account": "019-0522",
+   "name": "Emergencies in the Diplomatic and Consular Service",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0522/"
+  },
+  {
+   "federal_account": "019-1069",
+   "name": "Salaries and Expenses, IBWC",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1069/"
+  },
+  {
+   "federal_account": "019-1087",
+   "name": "International Fisheries Commissions",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1087/"
+  },
+  {
+   "federal_account": "019-5515",
+   "name": "H&L Fraud Prevention and Detection Fee",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-5515/"
+  },
+  {
+   "federal_account": "019-8340",
+   "name": "Foreign Service National Separation Liability Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-8340/"
+  },
+  {
+   "federal_account": "072-1015",
+   "name": "Complex Crises Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/072-1015/"
+  },
+  {
+   "federal_account": "019-0523",
+   "name": "Payment to the American Institute in Taiwan",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0523/"
+  },
+  {
+   "federal_account": "019-0202",
+   "name": "East-West Center",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0202/"
+  },
+  {
+   "federal_account": "019-0520",
+   "name": "Protection of Foreign Missions and Officials",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0520/"
+  },
+  {
+   "federal_account": "019-9971",
+   "name": "Miscellaneous Trust Funds",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-9971/"
+  },
+  {
+   "federal_account": "019-1082",
+   "name": "American Sections, International Commissions",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1082/"
+  },
+  {
+   "federal_account": "019-0525",
+   "name": "Payment to the Asia Foundation",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0525/"
+  },
+  {
+   "federal_account": "019-0545",
+   "name": "Representation Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0545/"
+  },
+  {
+   "federal_account": "019-0601",
+   "name": "Repatriation Loans Program Account",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0601/"
+  },
+  {
+   "federal_account": "019-5177",
+   "name": "International Litigation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-5177/"
+  },
+  {
+   "federal_account": "019-5151",
+   "name": "International Center, Washington, D.C.",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-5151/"
+  },
+  {
+   "federal_account": "019-8813",
+   "name": "Center for Middle Eastern-Western Dialogue Trust Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-8813/"
+  },
+  {
+   "federal_account": "019-1124",
+   "name": "Contributions for International Peacekeeping Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1124/"
+  },
+  {
+   "federal_account": "019-1159",
+   "name": "Creating Helpful Incentives to Produce Semiconductors (CHIPS) for America International Technology Security and Innovation Fund",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1159/"
+  },
+  {
+   "federal_account": "019-0121",
+   "name": "Conflict Stabilization Operations",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-0121/"
+  },
+  {
+   "federal_account": "019-1158",
+   "name": "Sudan Claims",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1158/"
+  },
+  {
+   "federal_account": "019-1165",
+   "name": "International Communications Activities",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1165/"
+  },
+  {
+   "federal_account": "019-1030",
+   "name": "Global HIV/AIDs Initiative",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1030/"
+  },
+  {
+   "federal_account": "019-1154",
+   "name": "Andean Counterdrug Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1154/"
+  },
+  {
+   "federal_account": "019-1550",
+   "name": "International Humanitarian Assistance",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/019-1550/"
+  },
+  {
+   "federal_account": "095-8276",
+   "name": "Israeli Arab and Eisenhower Exchange Fellowship Programs",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/095-8276/"
+  }
+ ],
+ "agency": "Department of State",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/department-of-state/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 8113000000,
+   "outlays": 6687000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 8371000000,
+   "outlays": 7487000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 9859000000,
+   "outlays": 9327000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 10353000000,
+   "outlays": 9343000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 11951000000,
+   "outlays": 10915000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 14595000000,
+   "outlays": 12748000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 15438000000,
+   "outlays": 12953000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 17084000000,
+   "outlays": 13737000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 23124000000,
+   "outlays": 17493000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 27164000000,
+   "outlays": 21427000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 30285000000,
+   "outlays": 23802000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 26879000000,
+   "outlays": 24354000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 30122000000,
+   "outlays": 26947000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 29584000000,
+   "outlays": 25972000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 28586000000,
+   "outlays": 27481000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 29118000000,
+   "outlays": 26498000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 29828000000,
+   "outlays": 29449000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 31512000000,
+   "outlays": 27070000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 29927000000,
+   "outlays": 26391000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 30410000000,
+   "outlays": 28004000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 31816000000,
+   "outlays": 32864000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 36377000000,
+   "outlays": 35816000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 36602000000,
+   "outlays": 33234000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 34308000000,
+   "outlays": 32995000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 35716000000,
+   "outlays": 37022000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 30269000000,
+   "outlays": 28361000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 32912000000,
+   "outlays": 35351000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 24811000000,
+   "outlays": 32391000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 25244000000,
+   "outlays": 30154000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 25270000000,
+   "outlays": 28754000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 25296000000,
+   "outlays": 26577000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 25323000000,
+   "outlays": 26102000000,
+   "status": "projection"
+  }
+ }
+}

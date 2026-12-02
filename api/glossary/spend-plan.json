@@ -1,0 +1,12 @@
+{
+ "definition": "The Pentagon's plan for how it will use money provided by a law over several years, such as P.L. 119-21.",
+ "example": "$145B of P.L. 119-21 money is shown in the FY2026 column.",
+ "id": "spend-plan",
+ "mistake": "Adding the spend plan to the year in which OMB records the money.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/spend-plan/",
+ "see_also": [
+  "reconciliation"
+ ],
+ "term": "Spend plan",
+ "why": "The exhibits show each year's planned part in that year's column."
+}

@@ -1,0 +1,40 @@
+{
+ "account": "1405N",
+ "account_title": "Reserve Personnel, Navy",
+ "account_title_exhibit": "Reserve Personnel, Navy",
+ "budget_activities": [
+  "Reserve Component Training and Support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1405",
+ "line_id": "090",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1405n-090/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Administration and Support",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 1450195000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 1450195000
+  },
+  "2026": {
+   "discretionary": 1486732000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 41746000,
+   "status": "enacted",
+   "total": 1528478000
+  },
+  "2027": {
+   "discretionary": 1535014000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 1535014000
+  }
+ }
+}

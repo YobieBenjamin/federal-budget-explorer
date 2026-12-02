@@ -1,0 +1,40 @@
+{
+ "account": "3620F",
+ "account_title": "Research, Development, Test, and Evaluation, Space Force",
+ "account_title_exhibit": "Research, Development, Test, and Evaluation, Space Force",
+ "budget_activities": [
+  "Management support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "057-3620",
+ "line_id": "1206398SF",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/3620f-1206398sf/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Space & Missile Systems Center - MHA",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 12867000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 12867000
+  },
+  "2026": {
+   "discretionary": 15356000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 15356000
+  },
+  "2027": {
+   "discretionary": 13717000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 13717000
+  }
+ }
+}

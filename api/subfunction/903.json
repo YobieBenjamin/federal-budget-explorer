@@ -1,0 +1,171 @@
+{
+ "basis": "net",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "name": "Interest received by off-budget trust funds",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/subfunction/903/",
+ "subfunction": "903",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": -59796000000,
+   "outlays": -59796000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": -68811000000,
+   "outlays": -68811000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": -76819000000,
+   "outlays": -76819000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": -83544000000,
+   "outlays": -83544000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": -86228000000,
+   "outlays": -86228000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": -91836000000,
+   "outlays": -91836000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": -97722000000,
+   "outlays": -97722000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": -106003000000,
+   "outlays": -106003000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": -113718000000,
+   "outlays": -113718000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": -117954000000,
+   "outlays": -117954000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": -118502000000,
+   "outlays": -118502000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": -115981000000,
+   "outlays": -115981000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": -112393000000,
+   "outlays": -112393000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": -105650000000,
+   "outlays": -105650000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": -100266000000,
+   "outlays": -100266000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": -95968000000,
+   "outlays": -95968000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": -90575000000,
+   "outlays": -90575000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": -86512000000,
+   "outlays": -86512000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": -83809000000,
+   "outlays": -83809000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": -82504000000,
+   "outlays": -82504000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": -78804000000,
+   "outlays": -78804000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": -73253000000,
+   "outlays": -73253000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": -67738000000,
+   "outlays": -67738000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": -66507000000,
+   "outlays": -66507000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": -67420000000,
+   "outlays": -67420000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": -70026000000,
+   "outlays": -70026000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": -67838000000,
+   "outlays": -67838000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": -66157000000,
+   "outlays": -66157000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": -63297000000,
+   "outlays": -63297000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": -59012000000,
+   "outlays": -59012000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": -55099000000,
+   "outlays": -55099000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": -51079000000,
+   "outlays": -51079000000,
+   "status": "projection"
+  }
+ }
+}

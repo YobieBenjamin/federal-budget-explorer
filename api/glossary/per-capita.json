@@ -1,0 +1,12 @@
+{
+ "definition": "An amount divided by the resident population (or by the number of households) of the same year.",
+ "example": "Supplemental Nutrition Assistance Program outlays in FY2025: $315 per resident (Census Bureau July population).",
+ "id": "per-capita",
+ "mistake": "Reading a per-person figure as each person's benefit or tax.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/per-capita/",
+ "see_also": [
+  "percent-gdp"
+ ],
+ "term": "Per person / per household",
+ "why": "It shows scale in terms people can relate to; it is not what each person paid or received."
+}

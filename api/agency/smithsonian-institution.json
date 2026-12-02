@@ -1,0 +1,207 @@
+{
+ "accounts": [
+  {
+   "federal_account": "033-0100",
+   "name": "Salaries and Expenses",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/033-0100/"
+  },
+  {
+   "federal_account": "033-0103",
+   "name": "Facilities Capital",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/033-0103/"
+  },
+  {
+   "federal_account": "033-0200",
+   "name": "Salaries and Expenses, National Gallery of Art",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/033-0200/"
+  },
+  {
+   "federal_account": "033-0302",
+   "name": "Operations and Maintenance, Trump-Kennedy Center for the Performing Arts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/033-0302/"
+  },
+  {
+   "federal_account": "033-0201",
+   "name": "Repair, Restoration, and Renovation of Buildings, National Gallery of Art",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/033-0201/"
+  },
+  {
+   "federal_account": "033-0400",
+   "name": "Salaries and Expenses, Woodrow Wilson International Center for Scholars",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/033-0400/"
+  },
+  {
+   "federal_account": "033-0303",
+   "name": "Capital Repair and Restoration, Trump-Kennedy Center for the Performing Arts",
+   "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/account/033-0303/"
+  }
+ ],
+ "agency": "Smithsonian Institution",
+ "basis": "net, offsetting receipts included",
+ "data_date": "2026-12-02",
+ "edition": 2027,
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/agency/smithsonian-institution/",
+ "units": "dollars",
+ "years": {
+  "2000": {
+   "budget_authority": 546000000,
+   "outlays": 517000000,
+   "status": "actual"
+  },
+  "2001": {
+   "budget_authority": 577000000,
+   "outlays": 561000000,
+   "status": "actual"
+  },
+  "2002": {
+   "budget_authority": 668000000,
+   "outlays": 637000000,
+   "status": "actual"
+  },
+  "2003": {
+   "budget_authority": 710000000,
+   "outlays": 648000000,
+   "status": "actual"
+  },
+  "2004": {
+   "budget_authority": 705000000,
+   "outlays": 752000000,
+   "status": "actual"
+  },
+  "2005": {
+   "budget_authority": 742000000,
+   "outlays": 740000000,
+   "status": "actual"
+  },
+  "2006": {
+   "budget_authority": 767000000,
+   "outlays": 795000000,
+   "status": "actual"
+  },
+  "2007": {
+   "budget_authority": 787000000,
+   "outlays": 776000000,
+   "status": "actual"
+  },
+  "2008": {
+   "budget_authority": 853000000,
+   "outlays": 808000000,
+   "status": "actual"
+  },
+  "2009": {
+   "budget_authority": 916000000,
+   "outlays": 882000000,
+   "status": "actual"
+  },
+  "2010": {
+   "budget_authority": 980000000,
+   "outlays": 923000000,
+   "status": "actual"
+  },
+  "2011": {
+   "budget_authority": 967000000,
+   "outlays": 940000000,
+   "status": "actual"
+  },
+  "2012": {
+   "budget_authority": 980000000,
+   "outlays": 997000000,
+   "status": "actual"
+  },
+  "2013": {
+   "budget_authority": 942000000,
+   "outlays": 995000000,
+   "status": "actual"
+  },
+  "2014": {
+   "budget_authority": 983000000,
+   "outlays": 1022000000,
+   "status": "actual"
+  },
+  "2015": {
+   "budget_authority": 1002000000,
+   "outlays": 971000000,
+   "status": "actual"
+  },
+  "2016": {
+   "budget_authority": 1036000000,
+   "outlays": 1005000000,
+   "status": "actual"
+  },
+  "2017": {
+   "budget_authority": 1066000000,
+   "outlays": 1025000000,
+   "status": "actual"
+  },
+  "2018": {
+   "budget_authority": 1262000000,
+   "outlays": 1048000000,
+   "status": "actual"
+  },
+  "2019": {
+   "budget_authority": 1265000000,
+   "outlays": 1111000000,
+   "status": "actual"
+  },
+  "2020": {
+   "budget_authority": 1311000000,
+   "outlays": 1223000000,
+   "status": "actual"
+  },
+  "2021": {
+   "budget_authority": 1263000000,
+   "outlays": 1213000000,
+   "status": "actual"
+  },
+  "2022": {
+   "budget_authority": 1297000000,
+   "outlays": 1270000000,
+   "status": "actual"
+  },
+  "2023": {
+   "budget_authority": 1415000000,
+   "outlays": 1397000000,
+   "status": "actual"
+  },
+  "2024": {
+   "budget_authority": 1360000000,
+   "outlays": 1426000000,
+   "status": "actual"
+  },
+  "2025": {
+   "budget_authority": 1616000000,
+   "outlays": 1376000000,
+   "status": "actual"
+  },
+  "2026": {
+   "budget_authority": 1327000000,
+   "outlays": 1646000000,
+   "status": "estimate"
+  },
+  "2027": {
+   "budget_authority": 1184000000,
+   "outlays": 1300000000,
+   "status": "request (proposed)"
+  },
+  "2028": {
+   "budget_authority": 1184000000,
+   "outlays": 1246000000,
+   "status": "projection"
+  },
+  "2029": {
+   "budget_authority": 1184000000,
+   "outlays": 1193000000,
+   "status": "projection"
+  },
+  "2030": {
+   "budget_authority": 1184000000,
+   "outlays": 1184000000,
+   "status": "projection"
+  },
+  "2031": {
+   "budget_authority": 1184000000,
+   "outlays": 1184000000,
+   "status": "projection"
+  }
+ }
+}

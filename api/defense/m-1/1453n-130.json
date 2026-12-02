@@ -1,0 +1,40 @@
+{
+ "account": "1453N",
+ "account_title": "Military Personnel, Navy",
+ "account_title_exhibit": "Military Personnel, Navy",
+ "budget_activities": [
+  "Permanent change of station travel"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1453",
+ "line_id": "130",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1453n-130/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Training Travel",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 123312000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 123312000
+  },
+  "2026": {
+   "discretionary": 192866000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 192866000
+  },
+  "2027": {
+   "discretionary": 185723000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 185723000
+  }
+ }
+}

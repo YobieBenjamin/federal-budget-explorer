@@ -1,0 +1,12 @@
+{
+ "definition": "The federal government's budget year, which runs from the first of October to the thirtieth of September and is named for the calendar year in which it ends.",
+ "example": "FY2026 ran from 1 October 2025 to 30 September 2026.",
+ "id": "fiscal-year",
+ "mistake": "Comparing fiscal-year spending with calendar-year figures.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/fiscal-year/",
+ "see_also": [
+  "status"
+ ],
+ "term": "Fiscal year (FY)",
+ "why": "Budget figures are by fiscal year, not calendar year."
+}

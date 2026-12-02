@@ -1,0 +1,14 @@
+{
+ "definition": "Spending set by permanent laws rather than annual appropriations, such as benefit programs where everyone eligible is paid.",
+ "example": "Many accounts mix both. Student Financial Assistance (091-0200) had $34.0B of budget authority in FY2025: $24.6B discretionary (set in the appropriation act) and $9.37B mandatory (set by permanent law).",
+ "id": "mandatory",
+ "mistake": "Assuming mandatory spending cannot change: Congress can change the laws behind it.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/mandatory/",
+ "see_also": [
+  "discretionary",
+  "reconciliation",
+  "bea-category"
+ ],
+ "term": "Mandatory spending",
+ "why": "It changes when eligibility rules, the economy or the law change, not through the yearly appropriation process."
+}

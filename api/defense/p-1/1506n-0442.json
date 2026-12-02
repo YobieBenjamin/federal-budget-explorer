@@ -1,0 +1,40 @@
+{
+ "account": "1506N",
+ "account_title": "Aircraft Procurement, Navy",
+ "account_title_exhibit": "Aircraft Procurement, Navy",
+ "budget_activities": [
+  "Other aircraft"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "017-1506",
+ "line_id": "0442",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/1506n-0442/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "MQ-4 Triton",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 159226000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 159226000
+  },
+  "2026": {
+   "discretionary": 123839000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 123839000
+  },
+  "2027": {
+   "discretionary": 104326000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 104326000
+  }
+ }
+}

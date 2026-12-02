@@ -1,0 +1,40 @@
+{
+ "account": "1003N",
+ "account_title": "Medicare-Eligible Retiree Health Fund Contribution, Reserve Personnel, Marine Corps",
+ "account_title_exhibit": "Medicare-Eligible Retiree Health Fund Contribution, Reserve Pers., MC",
+ "budget_activities": [
+  "Health care contribution - Reserve component"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "M-1",
+ "federal_account": "017-1003",
+ "line_id": "300",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/m-1/1003n-300/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Medicare-Eligible Retiree Health Fund Contribution, Reserve Pers., MC — Health care contribution - Reserve component",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 92828000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 92828000
+  },
+  "2026": {
+   "discretionary": 107730000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 107730000
+  },
+  "2027": {
+   "discretionary": 122767000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 122767000
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "account": "493003F",
+ "account_title": "Working Capital Fund, Defense Commissary Agency",
+ "account_title_exhibit": "Working Capital Fund, Air Force",
+ "budget_activities": [
+  "Supply Management"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "RF-1",
+ "federal_account": "097-4930",
+ "line_id": "110",
+ "organization": "Air Force",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/rf-1/493003f-110/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Supplies and Materials",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 86874000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "actual",
+   "total": 86874000
+  },
+  "2026": {
+   "discretionary": 90262000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "enacted",
+   "total": 90262000
+  },
+  "2027": {
+   "discretionary": 194851000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 194851000
+  }
+ }
+}

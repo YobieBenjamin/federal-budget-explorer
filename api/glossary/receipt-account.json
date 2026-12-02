@@ -1,0 +1,12 @@
+{
+ "definition": "An account that records collections rather than spending; its amounts are usually negative.",
+ "example": "Receipt accounts are hidden in search unless 'offsetting receipts' is ticked.",
+ "id": "receipt-account",
+ "mistake": "Treating a receipt account as a program.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/receipt-account/",
+ "see_also": [
+  "offsetting-receipts"
+ ],
+ "term": "Receipt account",
+ "why": "Receipt accounts offset spending in net totals."
+}

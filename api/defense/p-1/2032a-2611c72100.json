@@ -1,0 +1,40 @@
+{
+ "account": "2032A",
+ "account_title": "Missile Procurement, Army",
+ "account_title_exhibit": "Missile Procurement, Army",
+ "budget_activities": [
+  "Other missiles"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "P-1",
+ "federal_account": "021-2032",
+ "line_id": "2611C72100",
+ "organization": "Army",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/p-1/2032a-2611c72100/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "LONG-RANGE HYPERSONIC WEAPON",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 669178000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 669178000
+  },
+  "2026": {
+   "discretionary": 347845000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 113932000,
+   "status": "enacted",
+   "total": 461777000
+  },
+  "2027": {
+   "discretionary": 301777000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 301777000
+  }
+ }
+}

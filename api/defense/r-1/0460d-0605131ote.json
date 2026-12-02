@@ -1,0 +1,40 @@
+{
+ "account": "0460D",
+ "account_title": "Operational Test and Evaluation, Defense",
+ "account_title_exhibit": "Operational Test and Evaluation, Defense",
+ "budget_activities": [
+  "Management support"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "R-1",
+ "federal_account": "097-0460",
+ "line_id": "0605131OTE",
+ "organization": "OTE",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/r-1/0460d-0605131ote/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Live Fire Test and Evaluation",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 109561000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 109561000
+  },
+  "2026": {
+   "discretionary": 108109000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 108109000
+  },
+  "2027": {
+   "discretionary": 11000000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 11000000
+  }
+ }
+}

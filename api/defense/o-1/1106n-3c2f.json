@@ -1,0 +1,40 @@
+{
+ "account": "1106N",
+ "account_title": "Operation and Maintenance, Marine Corps",
+ "account_title_exhibit": "Operation and Maintenance, Marine Corps",
+ "budget_activities": [
+  "Training and recruiting"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "017-1106",
+ "line_id": "3C2F",
+ "organization": "Navy",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/1106n-3c2f/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Off-Duty and Voluntary Education",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 47416000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 47416000
+  },
+  "2026": {
+   "discretionary": 27850000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 15000000,
+   "status": "enacted",
+   "total": 42850000
+  },
+  "2027": {
+   "discretionary": 47840000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 47840000
+  }
+ }
+}

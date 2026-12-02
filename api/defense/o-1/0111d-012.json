@@ -1,0 +1,40 @@
+{
+ "account": "0111D",
+ "account_title": "Department of Defense Acquisition Workforce Development Account",
+ "account_title_exhibit": "Department of Defense Acquisition Workforce Development Fund",
+ "budget_activities": [
+  "Acquisition workforce development"
+ ],
+ "data_date": "2026-12-02",
+ "exhibit": "O-1",
+ "federal_account": "097-0111",
+ "line_id": "012",
+ "organization": "DAU",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/defense/o-1/0111d-012/",
+ "source": "https://comptroller.war.gov/Budget-Materials/Budget2027/",
+ "title": "Acq Workforce Dev Fd",
+ "units": "dollars, total obligation authority",
+ "years": {
+  "2025": {
+   "discretionary": 55826000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "actual",
+   "total": 55826000
+  },
+  "2026": {
+   "discretionary": 50846000,
+   "mandatory_or_reconciliation": null,
+   "pl119_21_spend_plan": 0,
+   "status": "enacted",
+   "total": 50846000
+  },
+  "2027": {
+   "discretionary": 37478000,
+   "mandatory_or_reconciliation": 0,
+   "pl119_21_spend_plan": null,
+   "status": "request (proposed)",
+   "total": 37478000
+  }
+ }
+}

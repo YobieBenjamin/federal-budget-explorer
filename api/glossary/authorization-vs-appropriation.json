@@ -1,0 +1,13 @@
+{
+ "definition": "An authorization law sets up a program or allows it to be funded; an appropriation law provides the money.",
+ "example": "The military construction exhibit (C-1) for FY2027 lists $38.2B of authorization and $31.3B of appropriation requested.",
+ "id": "authorization-vs-appropriation",
+ "mistake": "Quoting an authorized amount as money provided.",
+ "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/glossary/authorization-vs-appropriation/",
+ "see_also": [
+  "appropriation",
+  "exhibits"
+ ],
+ "term": "Authorization vs appropriation",
+ "why": "Authorized amounts are ceilings or plans; appropriations are what let agencies spend."
+}
