@@ -139,3 +139,61 @@ def projections_warnings(today=None):
 def review_items():
     """Items the edition's review issue lists every year."""
     return [f"{k} ({p['report_year']} report, data/projections.json): {p['review']}" for k, p in projections().items() if not k.startswith("_")]
+
+
+README_START = "<!-- GENERATED: live figures (budget_pipeline.py --gen-docs); do not edit by hand -->"
+README_END = "<!-- END GENERATED: live figures -->"
+
+
+def _usd(v):
+    return "n/a" if v is None else ("−" if v < 0 else "") + f"${abs(v):,.0f}"
+
+
+def readme_block(snap):
+    """The worked example of the live figures in README.md, from the snapshot recorded by the last build."""
+    p = projections()["social_security"]
+    o, c = p["oasi"], p["oasdi_combined"]
+    out = [README_START, "#### Worked example with the figures recorded by the last build", ""]
+    sm = summarize(snap)
+    if not sm:
+        out += ["No build has recorded the Treasury figures yet (the API was not reachable, or this is an offline build);",
+                "the next build that reaches `api.fiscaldata.treasury.gov` fills in this example.", ""]
+    else:
+        d, it = sm["debt"], sm.get("interest") or {}
+        out += [f"Recorded {sm['fetched_utc']} UTC from the Treasury Fiscal Data API (`results/live_snapshot.json`).", ""]
+        if d.get("rate_per_second") is not None:
+            secs = (_end_of_day(d["date"]) - _end_of_day(d["year_ago_date"])).total_seconds()
+            out += ["**National debt** ([Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/)):", "",
+                    f"- D0 = {_usd(d['total'])} on {d['date']} (`tot_pub_debt_out_amt`); held by the public {_usd(d['held_by_public'])}, "
+                    f"intragovernmental holdings {_usd(d['intragovernmental'])}.",
+                    f"- D−365 = {_usd(d['year_ago_total'])} on {d['year_ago_date']} (the record date nearest to 365 days earlier).",
+                    f"- r = ({_usd(d['total'])} − {_usd(d['year_ago_total'])}) / {secs:,.0f} s = {_usd(d['rate_per_second'])} per second "
+                    f"({_usd(d['rate_per_second'] * 86400)} per day).",
+                    f"- One day after the end of {d['date']} the page shows D0 + r × 86,400 s = {_usd(d['total'] + d['rate_per_second'] * 86400)}.", ""]
+        if it.get("rate_per_second") is not None:
+            out += ["**Gross interest on the debt** ([Interest Expense on the Debt Outstanding](https://fiscaldata.treasury.gov/datasets/interest-expense-debt-outstanding/)):", "",
+                    f"- Fiscal-year-to-date through {it['month']} (FY{it['fiscal_year']}): {_usd(it['fytd'])} = {_usd(it['public'])} public issues "
+                    f"+ {_usd(it['intragovernmental'])} Government Account Series (`fytd_expense_amt`).",
+                    f"- Past 12 months ({it['first_month']} to {it['month']}, `month_expense_amt`): {_usd(it['past_12_months'])}; "
+                    f"r = {_usd(it['rate_per_second'])} per second ({_usd(it['rate_per_second'] * 86400)} per day).", ""]
+    q = {1: "first", 2: "second", 3: "third", 4: "fourth"}
+    out += [f"**Social Security** ([{p['report_year']} Trustees Report summary]({p['source_url']})): OASI reserves projected depleted in the "
+            f"{q[o['depletion_quarter']]} quarter of {o['depletion_year']}, then {o['payable_percent_after']}% of scheduled benefits payable; "
+            f"combined OASDI (hypothetical) {q[c['depletion_quarter']]} quarter of {c['depletion_year']}, {c['payable_percent_after']}%. "
+            f"The countdown runs to {o['depletion_year']}-{3 * (o['depletion_quarter'] - 1) + 1:02d}-01 00:00 Eastern time.", "", README_END]
+    return "\n".join(out)
+
+
+def replace_readme_block(text, block):
+    i, j = text.find(README_START), text.find(README_END)
+    if i < 0 or j < i:
+        raise SystemExit("README has no live-figures generated block")
+    return text[:i] + block + text[j + len(README_END):]
+
+
+def snapshot_from(results: Path):
+    p = results / "live_snapshot.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    idx = results / "index.json"
+    return json.loads(idx.read_text()).get("live_snapshot") if idx.exists() else None

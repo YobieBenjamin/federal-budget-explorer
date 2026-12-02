@@ -1562,7 +1562,9 @@ def gen_docs():
     idx = json.loads((folder / "index.json").read_text())
     stats = json.loads((folder / "stats.json").read_text())
     readme = ROOT / "README.md"
-    readme.write_text(editions.replace_generated(readme.read_text(), editions.generated_readme_block(idx, stats)))
+    text = editions.replace_generated(readme.read_text(), editions.generated_readme_block(idx, stats))
+    text = editions.replace_block(text, editions.SOURCES_START, editions.SOURCES_END, editions.sources_block(idx))
+    readme.write_text(live_figures.replace_readme_block(text, live_figures.readme_block(live_figures.snapshot_from(RESULTS))))
     gpath = folder / "glossary.json"
     if gpath.exists():
         (ROOT / "GLOSSARY.md").write_text(glossary_mod.markdown(json.loads(gpath.read_text()), y or idx["omb"]["budget"]))

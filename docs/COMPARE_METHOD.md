@@ -83,7 +83,7 @@ A small curated file mapping a public program name to its budget components. Eac
   "program_activity": null,               // for accounts that hold several programs (see SNAP, Head Start)
   "excludes": "Operation & support (in O&M, not separable by line); military personnel; MilCon",
   "measure_note": "Procurement and R&D only; one-time and multi-year funding",
-  "sources": ["FY2027 P-1, R-1 (comptroller.war.gov)", "CRS R49023 (cross-check)"],
+  "sources": ["FY2027 P-1, R-1 (comptroller.war.gov)", "CRS R49023 (cross-check; https://www.everycrsreport.com/files/2026-09-03_R49023_c5b46e7b1fc53a3458223b3cb0e736973b0a9a95.pdf, a third-party mirror of the CRS report)"],
   "cross_check": { "FY2027_request_total_usd": 12489000000, "source": "CRS R49023: $10.53B mand + $1.96B disc" },
   "reviewed_for_budget_year": 2027 }
 ```

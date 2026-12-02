@@ -216,9 +216,63 @@ def generated_readme_block(idx, stats):
     if tie:
         lines += ["", f"Accounts where the Pentagon's lines and OMB's budget authority differ by more than 2% (FY{d.get('budget')} request):", ""]
         lines += [f"- {t['federal_account']} {t['account']}: Pentagon {k(t['dod_lines'])}, OMB {k(t['omb_budget_authority'])}, difference {k(t['difference'])}" for t in tie]
-    lines += ["", f"Edition-specific notes: [editions/FY{y}/NOTES.md](editions/FY{y}/NOTES.md).",
+    cc = cross_checks(y)
+    if cc:
+        lines += ["", "Cross-checks against published figures (everycrsreport.com is a third-party mirror of Congressional Research Service reports):", ""]
+        lines += [f"- {c['publisher']} {c['id']}, “{c['title']}” ({c['date']}), {c['url']}: "
+                  + "; ".join([f"“{q}”" for q in c.get("quotes", [])] + ([c["figure"]] if c.get("figure") else []))
+                  + f". Checks {c['checks']}." for c in cc]
+    src = ((idx.get("sources") or {}).get("omb") or {}).get("url")
+    lines += ["", f"Sources: OMB Public Budget Database, FY{o.get('budget')} ({src or 'govinfo.gov'}); Department of Defense budget exhibits, "
+              f"FY{d.get('budget')} ({d.get('source') or 'comptroller.war.gov'}); totals computed by this build (`results/FY{y}/REPORT.md`).",
+              "", f"Edition-specific notes: [editions/FY{y}/NOTES.md](editions/FY{y}/NOTES.md).",
               "<!-- END GENERATED -->"]
     return "\n".join(lines)
+
+
+def cross_checks(year):
+    """editions/FY<year>/cross_checks.json -> list of external sources the edition's figures can be checked against."""
+    p = Path(__file__).resolve().parent / "editions" / f"FY{year}" / "cross_checks.json"
+    try:
+        return json.loads(p.read_text()).get("sources", [])
+    except (OSError, ValueError):
+        return []
+
+
+SOURCES_START = "<!-- GENERATED: edition sources (budget_pipeline.py --gen-docs); do not edit by hand -->"
+SOURCES_END = "<!-- END GENERATED: edition sources -->"
+
+
+def sources_block(idx):
+    """README: the exact source addresses of the current edition (the Sources table gives the patterns)."""
+    o, d = idx.get("omb") or {}, idx.get("dod") or {}
+    so, sd = (idx.get("sources") or {}).get("omb") or {}, (idx.get("sources") or {}).get("dod") or {}
+    yo, yd = o.get("budget"), d.get("budget")
+    lines = [SOURCES_START, f"#### Addresses for the current edition (OMB FY{yo}, Pentagon FY{yd})", ""]
+    if yo:
+        lines += [f"- OMB Public Budget Database: https://www.govinfo.gov/app/details/BUDGET-{yo}-DB; files "
+                  f"https://www.govinfo.gov/content/pkg/BUDGET-{yo}-DB/xls/BUDGET-{yo}-DB-1.xlsx (budget authority) and "
+                  f"https://www.govinfo.gov/content/pkg/BUDGET-{yo}-DB/xls/BUDGET-{yo}-DB-2.xlsx (outlays); "
+                  f"channel {so.get('channel', 'n/a')}, as of {so.get('as_of', 'n/a')}; SHA-256 of the files in `index.json` (`sources.omb.file_sha256`).",
+                  f"- OMB Historical Tables: https://www.govinfo.gov/app/details/BUDGET-{yo}-TAB."]
+    if yd:
+        via, asof = sd.get("via") or {}, sd.get("as_of") or {}
+        lines += [f"- Pentagon exhibits, page `{d.get('source') or ''}`; files (channel and date of the copy used):"]
+        lines += [f"  - `{sd.get('host', 'https://comptroller.war.gov')}/Portals/45/Documents/defbudget/FY{yd}/{e}_display.xlsx`: "
+                  f"{via.get(e, 'missing')}, {asof.get(e, 'n/a')}" for e in sd.get("exhibits") or []]
+    cc = cross_checks(yo or yd)
+    if cc:
+        lines += ["- Congressional Research Service reports used as cross-checks (via everycrsreport.com, a third-party mirror):"]
+        lines += [f"  - {c['id']}, “{c['title']}” ({c['date']}): {c['url']}" for c in cc]
+    lines.append(SOURCES_END)
+    return "\n".join(lines)
+
+
+def replace_block(text, start, end, block):
+    i, j = text.find(start), text.find(end)
+    if i < 0 or j < i:
+        raise SystemExit(f"README has no block {start[:40]}")
+    return text[:i] + block + text[j + len(end):]
 
 
 def replace_generated(readme_text, block):

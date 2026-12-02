@@ -1,0 +1,38 @@
+{
+  "_about": "Published figures from other sources that this edition's numbers can be checked against. Rendered into the README's generated blocks (budget_pipeline.py --gen-docs). everycrsreport.com is a third-party mirror of Congressional Research Service reports. 'quotes' are verbatim; 'figure' is a figure stated in the report, in our words.",
+  "sources": [
+    {
+      "id": "R49023",
+      "title": "FY2027 Defense Budget: Funding for Selected Weapon Systems",
+      "publisher": "Congressional Research Service (CRS)",
+      "date": "updated September 3, 2026",
+      "url": "https://www.everycrsreport.com/files/2026-09-03_R49023_c5b46e7b1fc53a3458223b3cb0e736973b0a9a95.pdf",
+      "quotes": [
+        "included $1.1 trillion in discretionary funding and $350.0 billion in mandatory funding",
+        "the Administration requested a total of $1.45 trillion for DOD"
+      ],
+      "checks": "the defense request total and its mandatory part (edition figures above)"
+    },
+    {
+      "id": "IN12755",
+      "title": "FY2027 Proposed Military Construction Appropriations: A Summary",
+      "publisher": "Congressional Research Service (CRS Insight)",
+      "date": "November 6, 2026",
+      "url": "https://www.everycrsreport.com/reports/IN12755.html",
+      "quotes": [],
+      "checks": "the enacted FY2026 military construction (C-1) column",
+      "figure": "$19.737 billion enacted in P.L. 119-37 for FY2026 military construction"
+    },
+    {
+      "id": "R48891",
+      "title": "FY2026 Department of Defense Appropriations: In Brief",
+      "publisher": "Congressional Research Service (CRS)",
+      "date": "April 2, 2026",
+      "url": "https://www.everycrsreport.com/reports/R48891.html",
+      "quotes": [
+        "FY2025 mandatory appropriations with a five-year period of availability"
+      ],
+      "checks": "P.L. 119-21 Title II money: counted by OMB in FY2025, allocated by DoD in its FY2026 spend plan (the Pentagon's spend-plan column)"
+    }
+  ]
+}

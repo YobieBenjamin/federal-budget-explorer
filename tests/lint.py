@@ -50,9 +50,10 @@ for f in ("app.js", "index.html", "compare.js", "search.js", "counters.js"):
             problems.append(f"{f}:{n}: fiscal year typed into the code (derive it from the index): {line.strip()[:100]}")
 readme = (ROOT / "README.md").read_text()
 gen = re.compile(r"<!-- GENERATED: edition figures.*?<!-- END GENERATED -->", re.S)
+gen_all = re.compile(r"<!-- GENERATED: .*?<!-- END GENERATED[^>]*-->", re.S)   # every generated block of the README
 if not gen.search(readme):
     problems.append("README.md: generated block missing")
-for n, line in enumerate(gen.sub("", readme).splitlines(), 1):
+for n, line in enumerate(gen_all.sub("", readme).splitlines(), 1):
     if re.search(r"\bFY ?20[2-9]\d\b", line):
         problems.append(f"README.md (outside the generated block): fiscal year in prose, move it to editions/FY<year>/NOTES.md: {line.strip()[:100]}")
 

@@ -91,6 +91,16 @@ jobs:
           { cat "results/FY${year}/REVIEW.md"; if [[ -s dl/output/SEARCH_REVIEW.md ]]; then echo; echo "## search (from the build's tests)"; echo; cat dl/output/SEARCH_REVIEW.md; fi; } > review_body.md
           num="$(gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title == \"${title}\") | .number" | head -n1)"
           if [[ -n "$num" ]]; then gh issue edit "$num" --body-file review_body.md; else gh issue create --title "$title" --body-file review_body.md; fi
+      - name: Check the documentation links (a warning, never blocks; broken ones are listed in a review issue)
+        continue-on-error: true
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 tests/check_links.py --report links.md
+          title="Documentation links to check"
+          num="$(gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title == \"${title}\") | .number" | head -n1)"
+          if grep -q '^- \[ \]' links.md; then
+            if [[ -n "$num" ]]; then gh issue edit "$num" --body-file links.md; else gh issue create --title "$title" --body-file links.md; fi
+          elif [[ -n "$num" ]]; then gh issue close "$num" --comment "Every documentation link answered at the last publish."; fi
   # Recovery when the attest step failed after publish.sh pushed (the next build then refuses the unattested files).
   # Runs only when the repository owner dispatches it with the exact SHA at the tip of main, after checking the files
   # (SECURITY.md, "Recovery"). It re-checks every SHA256SUMS and signs the files as they are; it builds nothing.
