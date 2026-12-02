@@ -16,6 +16,7 @@ A token that does not resolve drops the entry's example (warning, never a block)
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -37,8 +38,8 @@ def money(dollars):
     if a >= 1e6:
         return f"{s}{a / 1e6:.1f}M"
     if a >= 1e3:
-        return f"{s}{round(a / 1e3)}K"
-    return f"{s}{round(a)}"
+        return f"{s}{math.floor(a / 1e3 + 0.5)}K"      # half up, as JavaScript's Math.round
+    return f"{s}{math.floor(a + 0.5)}"
 
 
 class Unresolved(Exception):
@@ -119,11 +120,12 @@ class Resolver:
             i = self.oyi(self.year(arg))
             if f in ("ba", "outlays"):
                 return ("$", sum(r[F[f]][i] for r in rows) * 1000)
-            if f == "ba_mandatory":
+            if f in ("ba_mandatory", "ba_discretionary"):
                 tot = 0
                 for r in rows:
                     arr = r[F["ba_mandatory"]]
-                    tot += arr[i] if arr is not None else (r[F["ba"]][i] if r[F["bea"]] == "Mandatory" else 0)
+                    m = arr[i] if arr is not None else (r[F["ba"]][i] if r[F["bea"]] == "Mandatory" else 0)
+                    tot += m if f == "ba_mandatory" else r[F["ba"]][i] - m
                 return ("$", tot * 1000)
         if kind == "line":
             ref, _, spec = rest.rpartition(".")

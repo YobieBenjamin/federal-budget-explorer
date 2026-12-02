@@ -8,10 +8,16 @@
       "components": [
         {"type": "line", "exhibit": "P-1", "account": "2032A", "line_id": "8046C20200"},
         {"type": "line", "exhibit": "P-1", "account": "0300D", "line_id": "MD07"},
-        {"type": "line", "exhibit": "R-1", "account": "2040A", "line_id": "0605058A"}
+        {"type": "line", "exhibit": "R-1", "account": "2040A", "line_id": "0605058A"},
+        {"type": "line", "exhibit": "R-1", "account": "0400D", "line_id": "0603881C",
+         "note": "MDA's THAAD development program element (BMD Terminal Defense Segment). Its funding ends after FY2026 and passes to the Army's 0605058A in FY2027, the same move as procurement (MD07 to 8046C20200).",
+         "confirm": "confirm against MDA's RDT&E budget justification (PE 0603881C) on the run with the real exhibits"},
+        {"type": "line", "exhibit": "R-1", "account": "0400D", "line_id": "0604876C",
+         "note": "MDA's THAAD test program element (BMD Terminal Defense Segment Test); passes to the Army in FY2027 with 0603881C.",
+         "confirm": "confirm against MDA's RDT&E budget justification (PE 0604876C) on the run with the real exhibits"}
       ],
-      "excludes": "Operation and support (in O&M, not separable by line); military personnel; military construction. MDA's 'Ballistic Missile Defense Terminal Defense Segment' R-1 lines (0603881C, 0604876C) are not included: their exhibit titles do not name THAAD.",
-      "caveat": "Procurement moved from MDA (MD07, to FY2026) to the Army (8046C20200, from FY2027). Operation and support costs are not included.",
+      "excludes": "Operation and support (in O&M, not separable by line); military personnel; military construction.",
+      "caveat": "Procurement and development moved from MDA (MD07, 0603881C, 0604876C, to FY2026) to the Army (8046C20200, 0605058A, from FY2027). Operation and support costs are not included.",
       "measure_note": "Procurement and research and development only; one-time and multi-year funding.",
       "sources": ["DoD P-1 and R-1 exhibits (comptroller.war.gov)", "CRS R49023 (cross-check)"],
       "cross_check": {"for_budget_year": 2027, "year_slot": "request", "total_usd": 12489000000, "source": "CRS R49023: $10.53B mandatory + $1.96B discretionary"},
@@ -84,6 +90,7 @@
       "id": "snap", "name": "SNAP (Supplemental Nutrition Assistance Program)", "kind": "benefit program",
       "aliases": ["snap", "food stamps", "supplemental nutrition assistance program"],
       "components": [{"type": "account", "federal_account": "012-3505"}],
+      "account_label": "SNAP account (012-3505: benefits, state administration, employment and training)",
       "benefit_only": {"federal_account": "012-3505", "program_activity_regex": "benefit", "cross_check_url": "https://www.fns.usda.gov/pd/supplemental-nutrition-assistance-program-snap"},
       "excludes": "State spending; the cost of the program to states (administrative matching is federal and is included unless the benefit-only measure is chosen).",
       "caveat": "The account includes state administrative matching and employment and training, unless the benefit-only measure is chosen.",

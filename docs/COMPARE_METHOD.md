@@ -37,9 +37,11 @@ available in this order:
 3. Nothing else is defaulted. The user may switch measure; the switch is refused for items lacking it.
 
 Rules:
-- **Same status.** Default year for a compare containing defense lines: the **latest enacted year**
-  (FY2026 in the FY2027 edition, discretionary + P.L. 119-21 spend plan, labelled). The request year is
-  selectable but labelled "proposed" on every number.
+- **Same status.** Default year: the **latest year that is "actual" for every item, in both sources**
+  (FY2025 in the FY2027 edition: the Pentagon's actual column and OMB's actual year). Revised after review:
+  an earlier draft defaulted to the latest enacted year (FY2026), which set the Pentagon's enacted figures
+  beside OMB's estimates. Enacted, estimate and request years stay selectable; the year selector and every
+  number carry their status ("enacted", "estimate", "request (proposed)").
 - **Discretionary vs mandatory.** Default is the **total** (disc + mand). The split is always shown under the
   total. Proposed mandatory/reconciliation money is never included in a "request" default without the
   "proposed, needs new law" label.

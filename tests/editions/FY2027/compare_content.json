@@ -1,0 +1,7 @@
+{
+  "_about": "Registry totals for the FY2027 edition, thousands of dollars (TOA). Checked by tests/compare.test.js: blocking against the published edition, warnings on a new build.",
+  "programs": [
+    {"id": "thaad", "why": "MDA lines MD07, 0603881C, 0604876C to FY2026; Army 8046C20200, 0605058A from FY2027",
+     "ba": {"2025": 1267936, "2026": 1326221, "2027": 12489188}}
+  ]
+}

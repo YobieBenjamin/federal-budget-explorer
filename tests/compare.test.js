@@ -4,7 +4,9 @@
 const fs = require("fs"), path = require("path");
 const C = require(path.join(__dirname, "..", "compare.js"));
 const glossary = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "glossary.json"), "utf8"));
-const idxPath = process.argv[2] || path.join(__dirname, "..", "results", "index.json");
+const args = process.argv.slice(2), strict = args.includes("--strict-content");
+const idxPath = args.find((a) => !a.startsWith("--")) || path.join(__dirname, "..", "results", "index.json");
+let warns = 0;
 let fails = 0;
 const ok = (name, cond, extra) => { if (!cond) fails++; console.log(`  [${cond ? "ok" : "FAIL"}] ${name}${!cond && extra ? " — " + extra : ""}`); };
 const money = (v) => "$" + (v / 1e9).toFixed(2) + "B";
@@ -25,7 +27,8 @@ ok("SNAP is gross, THAAD is TOA lines", snap.gross && thaad.toa && !snap.toa);
 
 // common-measure rule
 const cm = C.common(X, [thaad, snap]);
-ok("program lines + accounts: budget authority in the enacted year", cm.measure === "ba" && cm.year === IDX.dod.budget - 1, JSON.stringify(cm).slice(0, 120));
+ok("program lines + accounts: budget authority, default year = latest actual in both sources", cm.measure === "ba" && cm.year === Math.min(IDX.dod.budget - 2, IDX.omb.actual_through), JSON.stringify(cm).slice(0, 120));
+ok("enacted and request years stay selectable", [IDX.dod.budget - 1, IDX.dod.budget].every((y) => cm.years.ba.includes(y)));
 const a1 = it(`a:012-3505~${IDX.omb.rows.find((r) => r[X.OF.federal_account] === "012-3505")[X.OF.account_code]}`);
 const a2 = it(`a:075-0512~${IDX.omb.rows.find((r) => r[X.OF.federal_account] === "075-0512")[X.OF.account_code]}`);
 const cm2 = C.common(X, [a1, a2]);
@@ -43,6 +46,54 @@ const text = (s0.sentences.concat(s0.caveats.map((c) => c.t))).join(" ").toLower
 ok("no judgment words in generated sentences", !banned.some((w) => new RegExp(`(?<!-)\\b${w}\\b`).test(text)), text.slice(0, 160));
 ok("ratio has 3 significant figures", /= [\d,.]+ ×/.test(s0.sentences[0]) && C.sig3(130.67) === "131" && C.sig3(0.7658) === "0.766");
 ok("days statement only for recurring money (SNAP is the larger, recurring)", s0.sentences.some((t) => /days of/.test(t)));
+ok("sentences do not carry the item description (\"registry program, N components\")", !s0.sentences.some((t) => /registry program|components?\)/.test(t)), s0.sentences[0]);
+
+// programs without program-activity figures are shown as their account, never under the program's name
+for (const p of IDX.programs.items.filter((x) => x.account_only)) {
+  const x = it("p:" + p.id), st2 = C.statements(X, [x, thaad], { measure: "ba", year: cm.year }, money).statements[0];
+  ok(`${p.id}: named as its account (${x.name})`, x.name.includes(p.account_only.federal_account) && x.accountOnly);
+  ok(`${p.id}: no statement starts with the program's name, and the account-total caveat is present`,
+    !st2.sentences.some((t) => t.startsWith(p.name.replace(/\s*\(.*\)$/, "") + ",") || t.startsWith(p.name + ",")) && st2.caveats.some((c) => /account total, not program-only/.test(c.t)));
+}
+
+// the mandatory caveat names the kind of money: permanent law, the P.L. 119-21 spend plan, or a proposal
+const mk = (y) => C.statements(X, [thaad, snap], { measure: "ba", year: y }, money).statements[0].caveats.map((c) => c.t).join(" | ");
+ok("SNAP: 'set by permanent law'", /SNAP[^|]*set by permanent law/.test(mk(cm.year)), mk(cm.year));
+ok("THAAD request year: 'proposed mandatory funding requiring new law'", /THAAD[^|]*proposed mandatory funding requiring new law/.test(mk(IDX.dod.budget)), mk(IDX.dod.budget));
+const DF0 = X.DF, planLine = IDX.dod.rows.find((r) => !r[DF0.memo] && r[DF0.amounts][1][3] > 2 * Math.max(1, r[DF0.amounts][1][1] || 0) && r[DF0.amounts][1][3] > 500000);
+if (planLine) {
+  const pl = it(`d:${planLine[DF0.exhibit]}/${planLine[DF0.account]}/${planLine[DF0.line_id]}`), disc = it("p:f-35");
+  const t = C.statements(X, [pl, disc], { measure: "ba", year: IDX.dod.budget - 1 }, money).statements[0].caveats.map((c) => c.t).join(" | ");
+  ok(`spend-plan line (${planLine[DF0.line_id]}): 'provided by the 2025 reconciliation act (P.L. 119-21)'`, /reconciliation act \(P\.L\. 119-21\)/.test(t), t);
+}
+
+// money: rounded, never truncated; the JS and Python formatters agree
+const vals = [38183658000, 38095858000, 31250315000, 1326221000, 823125000, 12489188000, 999949999, 99950000000, 7011e9, -1.82e12, 0, 4500, 1234567];
+ok("money(38,183,658K) = $38.2B", money_ok());
+function money_ok() { return C.money(38183658000) === "$38.2B" && C.money(38095858000) === "$38.1B" && C.money(1326221000) === "$1.33B"; }
+try {
+  const py = require("child_process").execFileSync(process.env.PYTHON || "python3", ["-c", `import sys,json; sys.path.insert(0, ${JSON.stringify(path.join(__dirname, ".."))}); import glossary; print(json.dumps([glossary.money(v) for v in ${JSON.stringify(vals)}]))`]).toString();
+  const js = vals.map(C.money), pv = JSON.parse(py);
+  ok("JS and Python money() agree", JSON.stringify(js) === JSON.stringify(pv), `js ${js} py ${pv}`);
+} catch (e) { console.log("  [skip] python not available for the money() parity check"); }
+
+// presentation accounts such as 075-9915 carry their money in OMB's data and can be compared
+const nihRow = IDX.omb.rows.find((r) => r[X.OF.federal_account] === "075-9915");
+if (nihRow) ok("075-9915 (NIH, consolidated) is not refused", !it(`a:075-9915~${nihRow[X.OF.account_code]}`).refuse);
+
+// edition content (tests/editions/FY<year>/compare_content.json): blocking with --strict-content, else warnings
+const cp = path.join(__dirname, "editions", `FY${IDX.omb.budget}`, "compare_content.json");
+if (fs.existsSync(cp)) {
+  console.log(`\nCOMPARE CONTENT, FY${IDX.omb.budget} edition${strict ? " (strict)" : " (warnings only)"}`);
+  for (const t of JSON.parse(fs.readFileSync(cp, "utf8")).programs) {
+    const p = IDX.programs.items.find((x) => x.id === t.id);
+    for (const [y, v] of Object.entries(t.ba || {})) {
+      const got = p && p.measures.ba && p.measures.ba[y], pass = got === v;
+      if (!pass && !strict) { warns++; console.log(`  [warn] ${t.id} FY${y}: ${got} (expected ${v})`); continue; }
+      ok(`${t.id} FY${y} = ${v}K (${t.why || ""})`, pass, `got ${got}`);
+    }
+  }
+}
 
 // overlaps are refused
 const F = X.DF, thaadLine = IDX.dod.rows.find((r) => r[F.line_id] === "8046C20200");
@@ -84,5 +135,5 @@ ok("per household is refused for a request year", C.value(X, snap, "ba", IDX.omb
 
 // templates carry no judgment words (also in tests/lint.py)
 ok("templates carry no judgment words", !Object.values(C.TEMPLATES).some((t) => banned.some((w) => new RegExp(`(?<!-)\\b${w}\\b`).test(t.replace(/\{\w+\}/g, " ").toLowerCase()))));
-console.log(fails ? `\nCOMPARE TESTS FAILED (${fails})` : "\nCOMPARE TESTS PASSED");
+console.log(fails ? `\nCOMPARE TESTS FAILED (${fails})` : `\nCOMPARE TESTS PASSED${warns ? ` (${warns} warnings)` : ""}`);
 process.exit(fails ? 1 : 0);

@@ -6,14 +6,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 /* only http(s) URLs from API data become links */
 const safeUrl = (u) => { try { const x = new URL(String(u)); return x.protocol === "https:" || x.protocol === "http:" ? x.href : ""; } catch (e) { return ""; } };
-/* dollars -> "$1.2B"; zero is "$0"; null/undefined is "n/a" (not reported) */
-const money = (v) => {
-  if (v === null || v === undefined || v === "") return "n/a";
-  v = Number(v); if (!isFinite(v)) return "n/a"; if (v === 0) return "$0";
-  const a = Math.abs(v), s = v < 0 ? "−$" : "$";
-  return a >= 1e12 ? s + (a / 1e12).toFixed(2) + "T" : a >= 1e9 ? s + (a / 1e9).toFixed(a >= 1e11 ? 0 : a >= 1e10 ? 1 : 2) + "B"
-    : a >= 1e6 ? s + (a / 1e6).toFixed(1) + "M" : a >= 1e3 ? s + Math.round(a / 1e3) + "K" : s + Math.round(a);
-};
+const money = BudgetCompare.money;   // dollars -> "$1.2B" (shared with compare.js; rounded, never truncated)
 const K = (v) => (v === null || v === undefined ? "n/a" : money(v * 1000));   // index amounts are in thousands
 const now = new Date(), curFY = now.getFullYear() + (now.getMonth() >= 9 ? 1 : 0);
 const fedAcctUrl = (c) => `https://www.usaspending.gov/federal_account/${encodeURIComponent(c)}`;
@@ -176,9 +169,9 @@ function progRow(p) {
     const lab = p.basis === "lines" ? `TOA${gq("toa")}` : mm === "outlays" ? `outlays${gq("outlays")}` : `budget authority${gq("budget-authority")}`;
     return `<span>FY${y} ${st}${gq("status")} ${lab} <b>${K(v)}</b></span>`;
   }).join("");
-  const missing = p.components.filter((c) => c.status === "missing").length;
-  return `<div class="row click prog" data-prog="${esc(p.id)}"><div><div class="n"><span class="tag def">PROGRAM</span>${p.reviewed ? "" : `<span class="tag warn" title="The registry entry has not been reviewed for this edition">NOT REVIEWED</span>`}${missing ? `<span class="tag warn" title="Some components were not found in this edition">INCOMPLETE</span>` : ""}${esc(p.name)}</div>
-    <div class="m">${esc(p.kind)} · registry total of ${p.components.length} component${p.components.length > 1 ? "s" : ""} (${p.basis === "lines" ? "Pentagon lines" : "OMB accounts"}) · gross${gq("gross-vs-net")}</div>
+  const missing = p.components.filter((c) => c.status === "missing").length, ao = p.account_only;
+  return `<div class="row click prog" data-prog="${esc(p.id)}"><div><div class="n"><span class="tag def">PROGRAM</span>${p.reviewed ? "" : `<span class="tag warn" title="The registry entry has not been reviewed for this edition">NOT REVIEWED</span>`}${missing ? `<span class="tag warn" title="Some components were not found in this edition">INCOMPLETE</span>` : ""}${ao ? `<span class="tag warn" title="${esc(ao.reason)}">ACCOUNT TOTAL</span>${esc(ao.label)}` : esc(p.name)}</div>
+    <div class="m">${ao ? `${esc(ao.reason)} · ` : ""}${esc(p.kind)} · registry total of ${p.components.length} component${p.components.length > 1 ? "s" : ""} (${p.basis === "lines" ? "Pentagon lines" : "OMB accounts"}) · gross${gq("gross-vs-net")}</div>
     <div class="trio">${trio}</div></div><div>${cmpBtn("p:" + p.id, p.name)}</div></div>`;
 }
 
@@ -437,7 +430,8 @@ function progDetail(p) {
   const mlab = { ba: p.basis === "lines" ? `TOA${gq("toa")}` : `Budget authority${gq("budget-authority")}`, outlays: `Outlays${gq("outlays")}` };
   const comp = p.components.map((c) => `<tr><td class="l">${esc(c.label)}</td><td class="l">${esc(c.type)}</td><td class="l">${c.status === "found" ? "found" : `<b>${esc(c.status)}</b>`}</td><td class="l">${(c.refs || []).map(esc).join(", ")}</td></tr>`).join("");
   const xc = p.cross_check;
-  return `<h3 id="dlg-title" tabindex="-1">${esc(p.name)}</h3>
+  return `<h3 id="dlg-title" tabindex="-1">${esc(p.account_only ? p.account_only.label : p.name)}</h3>
+    ${p.account_only ? `<p class="banner">Shown as an account total, not as ${esc(p.name)} alone: ${esc(p.account_only.reason.replace(/^account total, not program-only: /, ""))}.</p>` : ""}
     <p class="sub"><span class="tag def">PROGRAM</span>${p.reviewed ? "" : `<span class="tag warn">NOT REVIEWED</span>`} ${esc(p.kind)} · a registry total: the sum of the components below, built from ${p.basis === "lines" ? "the Pentagon’s exhibits (TOA)" : "OMB’s accounts"} · gross${gq("gross-vs-net")}</p>
     <div class="links">${cmpBtn("p:" + p.id, p.name)}</div>
     ${p.caveat ? `<p class="banner">${esc(p.caveat)}</p>` : ""}
@@ -691,21 +685,23 @@ function compareHtml() {
   const measure = cm.measures.includes(state.cm) ? state.cm : cm.measure;
   const years = cm.years[measure].slice().sort((a, b) => b - a);
   if (!years.length) return parts.join("") + `<p class="banner">No comparison: these items have no fiscal year in common for ${measure === "ba" ? "budget authority" : "outlays"}.</p>`;
-  const year = years.includes(state.cy) ? state.cy : (measure === cm.measure && years.includes(cm.year) ? cm.year : years[0]);
+  const dflt = cm.latestActual(measure) ?? years[0];
+  const year = years.includes(state.cy) ? state.cy : dflt;
+  const ylab = (y) => `FY${y}: ${[...new Set(items.map((it) => it.status(y)))].join("; ")}${y === dflt ? " (default)" : ""}`;
   const der = IDX.derived || {}, ok = (k) => der[k] && der[k].values && Object.keys(der[k].values).length;
   const avail = { nominal: true, real: ok("hist10_1"), pct_total: true, pct_gdp: ok("hist10_1"), per_capita: ok("population"), per_household: ok("households") };
   const unit = avail[state.cu] ? state.cu : "nominal";
   state.cm = measure; state.cy = year; state.cu = unit;
   const ml = (m) => m === "ba" ? "Budget authority (TOA for Pentagon lines)" : "Outlays";
   parts.push(`<div class="ctl"><label>Measure${gq(measure === "ba" ? "budget-authority" : "outlays")}<select id="c-m">${cm.measures.map((m) => `<option value="${m}"${m === measure ? " selected" : ""}>${ml(m)}</option>`).join("")}</select></label>
-    <label>Fiscal year${gq("fiscal-year")}<select id="c-y">${years.map((y) => `<option value="${y}"${y === year ? " selected" : ""}>FY${y}</option>`).join("")}</select></label>
+    <label>Fiscal year${gq("fiscal-year")}<select id="c-y">${years.map((y) => `<option value="${y}"${y === year ? " selected" : ""}>${esc(ylab(y))}</option>`).join("")}</select></label>
     <label>Show as${gq(UNIT_GLOSS[unit])}<select id="c-u">${UNITS.map((u) => `<option value="${u}"${u === unit ? " selected" : ""}${avail[u] ? "" : " disabled"}>${UNIT_LABEL[u]}${avail[u] ? "" : " (not available in this edition)"}</option>`).join("")}</select></label></div>`);
   const ov = BudgetCompare.overlaps(CC, items);
   if (items.some((x) => x.gross) && items.some((x) => !x.gross)) parts.push(`<p class="banner">Mixing gross amounts (accounts, lines, programs) with net totals (agencies, functions: offsetting receipts subtracted).${gq("gross-vs-net")}</p>`);
   parts.push(...ov.map((o) => `<p class="banner">${esc(o.text[0].toUpperCase() + o.text.slice(1))}. Adding them double counts, and no ratio is given for this pair.${gq("intragovernmental")}</p>`));
   const fmt = (r) => r.v === null ? `<span class="sub">${esc(r.why)}</span>` : r.pct ? `${BudgetCompare.sig3(r.v)}%` : r.per ? `$${r.v >= 100 ? Math.round(r.v).toLocaleString("en-US") : r.v.toFixed(2)}` : money(r.v);
   parts.push(`<div class="scroll"><table class="ctab"><caption class="sr">Compared items</caption><thead><tr><th class="l">Item</th><th class="l">What</th><th class="l">Status${gq("status")}</th><th class="l">Gross / net${gq("gross-vs-net")}</th><th>${esc(UNIT_LABEL[unit])}</th></tr></thead><tbody>
-    ${items.map((it) => `<tr><td class="l">${esc(it.name)}${it.reviewed === false ? ` <span class="tag warn">NOT REVIEWED</span>` : ""}</td><td class="l">${esc(it.what)}</td><td class="l">${esc(it.status(year))}</td><td class="l">${it.gross ? "gross" : "net"}</td><td>${fmt(BudgetCompare.value(CC, it, measure, year, unit, der))}</td></tr>`).join("")}</tbody></table></div>`);
+    ${items.map((it) => `<tr><td class="l">${esc(it.name)}${it.accountOnly ? ` <span class="tag warn">ACCOUNT TOTAL</span>${gq("federal-account")}` : ""}${it.reviewed === false ? ` <span class="tag warn">NOT REVIEWED</span>` : ""}</td><td class="l">${esc(it.what)}</td><td class="l">${esc(it.status(year))}</td><td class="l">${it.gross ? "gross" : "net"}</td><td>${fmt(BudgetCompare.value(CC, it, measure, year, unit, der))}</td></tr>`).join("")}</tbody></table></div>`);
   if (unit !== "nominal" && unit !== "pct_total") {
     const src = { real: "hist10_1", pct_gdp: "hist10_1", per_capita: "population", per_household: "households" }[unit], dd = der[src];
     parts.push(`<p class="sub">${esc(dd.source || src)}${dd.vintage ? `, vintage ${esc(dd.vintage)}` : ""}${dd.stale ? " (stale: kept from an earlier build)" : ""}${unit === "real" ? `; FY${(O() || D()).budget} dollars, chained price index` : ""}.</p>`);

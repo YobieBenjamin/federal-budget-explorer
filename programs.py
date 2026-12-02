@@ -140,8 +140,15 @@ def resolve(registry, idx, derived=None, prev_idx=None):
                     for y in omb_years:
                         contrib.setdefault(y, []).append(entry["label"])
                     entry["status"] = "found" if any(arrays["ba"]) or any(arrays["outlays"]) else "zero"
-            if entry["status"] != "found":
+            if c["type"] == "lines_matching" and entry["status"] == "missing":
+                entry["status"] = "none matched"      # a title pattern that matches nothing this year is not an error
+            elif entry["status"] != "found":
                 review.append(f"program '{p['id']}': component {entry['label']} is {entry['status']} in the FY{year} edition")
+            if c.get("confirm"):
+                entry["confirm"] = c["confirm"]
+                review.append(f"program '{p['id']}': component {entry['label']}: {c['confirm']}")
+            if c.get("note"):
+                entry["note"] = c["note"]
             comps.append(entry)
         if has_lines and has_omb:
             review.append(f"program '{p['id']}' mixes defense lines and OMB accounts; only budget authority/TOA years they share are comparable")
@@ -194,6 +201,15 @@ def resolve(registry, idx, derived=None, prev_idx=None):
                     review.append(f"program '{p['id']}': no program activity matches /{bo['program_activity_regex']}/ in {bo['federal_account']}")
             else:
                 entry["benefit_only_unavailable"] = "USAspending program-activity figures were not fetched for this edition"
+            if "benefit_only" not in entry:
+                # without program-activity figures the amounts are the whole account's: never present them as the program
+                rows = _omb_accounts(bo["federal_account"], idx) if o else []
+                acct = rows[0][_fields(o)["account"]] if rows else bo["federal_account"]
+                short = re.sub(r"\s*\(.*\)\s*$", "", p["name"])
+                entry["account_only"] = {
+                    "federal_account": bo["federal_account"], "account": acct,
+                    "label": p.get("account_label") or f"{acct} ({bo['federal_account']}, which includes {short})",
+                    "reason": "account total, not program-only: program-activity figures were not available for this edition"}
         if prev_idx and prev_idx.get("programs"):
             old = next((x for x in prev_idx["programs"].get("items", []) if x["id"] == p["id"]), None)
             if old and "ba" in measures and "ba" in old.get("measures", {}):
