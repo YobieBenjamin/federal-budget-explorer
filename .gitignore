@@ -1,6 +1,7 @@
 .venv/
 data/*
 !data/ACCEPT_CHANGE.txt
+!data/RETRACT_BUDGET_YEARS.txt
 output/
 __pycache__/
 .DS_Store

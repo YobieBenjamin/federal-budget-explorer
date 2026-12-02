@@ -29,10 +29,33 @@ def ledger(results: Path):
         return {"current": None, "highest_budget_year": None, "editions": []}
 
 
+def current_fiscal_year(today=None):
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    return today.year + (1 if today.month >= 10 else 0)
+
+
+def retracted_years(root: Path):
+    """Owner recovery for a bogus future budget year that was published (SECURITY.md): years listed in
+    data/RETRACT_BUDGET_YEARS.txt ('<year> <reason>' per line) are ignored as evidence of the highest year, but
+    only while they are still impossible (later than the current fiscal year + 1), so a real year can never be
+    retracted to allow an older publish."""
+    p = root / "data" / "RETRACT_BUDGET_YEARS.txt"
+    out = set()
+    try:
+        for line in p.read_text().splitlines():
+            m = re.match(r"\s*(\d{4})\b", line)
+            if m and int(m.group(1)) > current_fiscal_year() + 1:
+                out.add(int(m.group(1)))
+    except OSError:
+        pass
+    return out
+
+
 def highest_recorded_year(root: Path, results: Path):
     """The highest budget year ever published: the ledger, the edition folders, and git history of the ledger and
     of results/index.json (so rewriting the files in place cannot lower it). -> (year or None, evidence)"""
     years, ev = [], []
+    retracted = retracted_years(root)
     led = ledger(results)
     for e in led.get("editions", []):
         years.append(int(e["year"]))
@@ -61,6 +84,9 @@ def highest_recorded_year(root: Path, results: Path):
             ev.append(f"git history: {max(gy)}")
     except (ValueError, OSError, subprocess.SubprocessError):
         pass
+    years = [y for y in years if y not in retracted]
+    if retracted:
+        ev.append(f"retracted by the owner: {', '.join(map(str, sorted(retracted)))}")
     return (max(years) if years else None), "; ".join(ev)
 
 
@@ -89,13 +115,16 @@ def publish(out: Path, results: Path):
     if not (out / "REPORT.md").exists() or not re.search(r"^PASSED", (out / "REPORT.md").read_text(), re.M):
         raise SystemExit("No validated build; not publishing.")
     idx = json.loads((out / "index.json").read_text())
-    der = idx.get("derived") or {}
-    if any(isinstance(v, dict) and (v.get("fixture") or any(isinstance(x, dict) and x.get("fixture") for x in v.values()))
-           for v in der.values()):
-        raise SystemExit("Refusing to publish: the index contains test fixture values (BUDGET_DERIVED_FIXTURES was set).")
+    st0 = json.loads((out / "stats.json").read_text()) if (out / "stats.json").exists() else {}
+    if st0.get("derived_fixture_mode") or _has_fixture(idx):
+        raise SystemExit("Refusing to publish: the build used test fixture values (BUDGET_DERIVED_FIXTURES was set).")
     year = (idx.get("omb") or idx.get("dod"))["budget"]
     led = ledger(results)
-    high = max([int(e["year"]) for e in led.get("editions", [])] + [led.get("highest_budget_year") or 0])
+    if year > current_fiscal_year() + 1:
+        raise SystemExit(f"Refusing to publish FY{year}: later than the current fiscal year + 1 ({current_fiscal_year() + 1}).")
+    gone = retracted_years(results.resolve().parent)
+    high = max([int(e["year"]) for e in led.get("editions", []) if int(e["year"]) not in gone]
+               + [h for h in [led.get("highest_budget_year") or 0] if h not in gone] + [0])
     if high and year < high:
         raise SystemExit(f"Refusing to publish FY{year}: FY{high} has already been published (editions are never rebuilt backwards).")
     folder = results / f"FY{year}"
@@ -119,7 +148,7 @@ def publish(out: Path, results: Path):
              "dod_as_of": ((idx.get("sources") or {}).get("dod") or {}).get("as_of"),
              "review_items": st.get("review_item_count", 0)}
     entry["status"] = "partial" if entry["partial"] else "current"
-    eds = [e for e in led.get("editions", []) if int(e["year"]) != year]
+    eds = [e for e in led.get("editions", []) if int(e["year"]) != year and int(e["year"]) not in gone]
     for e in eds:
         if int(e["year"]) < year:
             e["status"] = "archived"
@@ -132,6 +161,15 @@ def publish(out: Path, results: Path):
             shutil.copy(folder / n, results / n)
     write_sums(results, TOP_FILES + ["editions.json"])
     return year, changed
+
+
+def _has_fixture(o):
+    """Any 'fixture' flag anywhere in the index, at any depth."""
+    if isinstance(o, dict):
+        return bool(o.get("fixture")) or any(_has_fixture(v) for v in o.values())
+    if isinstance(o, list):
+        return any(_has_fixture(v) for v in o)
+    return False
 
 
 def _same(a: Path, b: Path, name):

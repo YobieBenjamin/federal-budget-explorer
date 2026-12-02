@@ -1142,12 +1142,16 @@ def write_outputs(accounts, years, measure_years, totals, omb_year, lines, dod_c
         **accepted_change(totals.get("sha256", "")),
         "index_bytes": (OUT / "index.json").stat().st_size,
         "dod_enacted_discretionary_usd": round(sum(l["split"][1][1] or 0 for l in counted) * 1000) if lines else 0,
-        "c1_request_authorization_usd": round(sum(l["amounts"].get(f"FY {dod_year} Authorization", 0) for l in counted if l["exhibit"] == "C-1") * 1000) if lines else 0,
-        "c1_request_appropriation_usd": round(sum(l["amounts"].get(f"FY {dod_year} Appropriation", 0) for l in counted if l["exhibit"] == "C-1") * 1000) if lines else 0,
+        # every C-1 project, including authorization-only projects with no appropriation (dropped from the index as all-zero)
+        "c1_request_authorization_usd": round(sum(l["amounts"].get(f"FY {dod_year} Authorization", 0) or 0 for l in lines if l["exhibit"] == "C-1" and not l["memo"]) * 1000) if lines else 0,
+        "c1_request_appropriation_usd": round(sum(l["amounts"].get(f"FY {dod_year} Appropriation", 0) or 0 for l in lines if l["exhibit"] == "C-1" and not l["memo"]) * 1000) if lines else 0,
         "omb_combined_rows": sum(1 for a in in_index if a.get("note")),
         "omb_treasury_code_inferred_count": sum(1 for a in in_index if a["tac_source"] == "inferred"),
         "edition_partial": bool(lines) and bool(omb_year) and dod_year != omb_year,
         **highest_year_check(prev, omb_year),
+        **unmapped_and_gaps(live, fa_omb, idx, prev, dod_year),
+        **budget_year_check(omb_year, years),
+        "derived_fixture_mode": bool(os.environ.get("BUDGET_DERIVED_FIXTURES")),
     }
     # review items: curated lists that may go stale warn (never block) and go into one review issue per edition
     for u in [x for x in stats["dod_unmapped_accounts"].split(", ") if x]:
@@ -1367,6 +1371,47 @@ def tieout(lines, accounts, dod_year, omb_year):
     return out
 
 
+UNMAPPED_MAX_USD = 100e6       # defense lines with no OMB account: more than this (or 0.1% of the exhibit) fails
+NEW_GAP_MAX_USD = 1e9          # a new account-level DoD-vs-OMB gap over this (same budget year) fails
+OMB_PROJECTION_YEARS = 4       # OMB's database runs to the budget year + 4 (FY2027 file: last column 2031)
+
+
+def unmapped_and_gaps(live, fa_omb, idx, prev, dod_year):
+    """Size (request year) of the defense lines that map to no OMB account, and account-level DoD-vs-OMB gaps over $1B that the
+    previous publish of the same budget year did not have. A small unmapped account is a review item; money of
+    this size moving out of the crosswalk, or a large new gap, is a data problem and fails the build."""
+    if not live:
+        return {"dod_unmapped_lines_usd": 0, "dod_unmapped_max_exhibit_share": 0.0, "dod_new_gaps_over_1b": ""}
+    unm = [l for l in live if not l["memo"] and l["federal_account"] not in fa_omb and l["federal_account"] not in DOD_FA_EXCEPTIONS]
+    size = lambda l: abs(l["split"][2][0] or 0)  # noqa: E731   (request year, as the exhibit totals and tie-outs)
+    by_ex = defaultdict(float)
+    for l in live:
+        if not l["memo"]:
+            by_ex[l["exhibit"]] += size(l)
+    u_ex = defaultdict(float)
+    for l in unm:
+        u_ex[l["exhibit"]] += size(l)
+    share = max([u_ex[e] / by_ex[e] for e in u_ex if by_ex[e]] or [0.0])
+    gaps = [r for r in (idx.get("reconciliation") or {}).get("dod_vs_omb", []) if abs(r["difference"]) * 1000 > NEW_GAP_MAX_USD]
+    pd_ = (prev or {}).get("dod") or {}
+    new = []
+    if pd_.get("budget") == dod_year:
+        old = {r["federal_account"] for r in ((prev or {}).get("reconciliation") or {}).get("dod_vs_omb", [])
+               if abs(r["difference"]) * 1000 > NEW_GAP_MAX_USD}
+        new = [r for r in gaps if r["federal_account"] not in old]
+    return {"dod_unmapped_lines_usd": round(sum(size(l) for l in unm) * 1000), "dod_unmapped_max_exhibit_share": round(share, 6),
+            "dod_new_gaps_over_1b": ", ".join(f"{r['federal_account']} {r['difference'] * 1000 / 1e9:+.2f}B" for r in new)}
+
+
+def budget_year_check(omb_year, years):
+    """A budget year from the future would be published as the highest year and lock out every real one."""
+    today = dt.datetime.now(dt.timezone.utc).date()
+    cur_fy = today.year + (1 if today.month >= 10 else 0)
+    last = max(years) if years else None
+    return {"current_fiscal_year": cur_fy, "omb_last_year_column": last,
+            "budget_year_ok": not omb_year or (omb_year <= cur_fy + 1 and last == omb_year + OMB_PROJECTION_YEARS)}
+
+
 def validate(stats, selftest=False):
     y = stats["omb_budget_year"]
     a = (y - 2) if y else None
@@ -1395,6 +1440,12 @@ def validate(stats, selftest=False):
             not prev_d or not stats.get("previous_same_budget_year") or stats["dod_lines"] >= prev_d * (1 - MAX_ROW_DROP),
         "previous publish is not older than the highest budget year ever published (and neither is this build)":
             stats.get("highest_year_ok", True),
+        "budget year is at most the current fiscal year + 1, and OMB's last year column is the budget year + 4":
+            stats.get("budget_year_ok", True),
+        "defense lines with no OMB account total at most $100M and 0.1% of their exhibit in the request year (smaller ones are review items)":
+            stats.get("dod_unmapped_lines_usd", 0) <= UNMAPPED_MAX_USD and stats.get("dod_unmapped_max_exhibit_share", 0) <= 0.001,
+        "no new account-level DoD-vs-OMB gap over $1B since the last publish of the same budget year":
+            not stats.get("dod_new_gaps_over_1b"),
         # anchors: an actual year's totals do not change between builds of the same budget
         f"FY{a} outlays within 1% of the last published build (same budget year)":
             acc or not stats["previous_actual_outlays_usd"] or abs(off_t - stats["previous_actual_outlays_usd"]) <= abs(stats["previous_actual_outlays_usd"]) * 0.01,
@@ -2039,6 +2090,45 @@ def selftest():
     except SystemExit as e:
         tests["publishing an older edition after a newer one is refused"] = "Refusing" in str(e)
     tests["build writes REVIEW.md and the glossary and program registry"] = all((OUT / f).exists() for f in ("REVIEW.md", "glossary.json", "programs.json"))
+    # I-1: a budget year from the future, or an OMB file whose last year is not the budget year + 4, fails
+    ys = list(range(1962, 2032))
+    tests["budget year check: FY2027 with years to 2031 passes"] = budget_year_check(2027, ys)["budget_year_ok"]
+    tests["budget year check: FY2099 fails"] = not budget_year_check(2099, list(range(1962, 2104)))["budget_year_ok"]
+    tests["budget year check: last year column not budget year + 4 fails"] = not budget_year_check(2027, ys[:-1])["budget_year_ok"]
+    # I-2: unmapped defense money and new account-level gaps
+    def L(fa, v, ex="P-1"):
+        return {"memo": "", "federal_account": fa, "exhibit": ex, "split": [[0, 0, 0, None], [0, 0, 0, None], [v, v, 0, None]]}
+    fa_ok = {"057-3010": {}}
+    base_lines = [L("057-3010", 9_000_000)]
+    lim = lambda st: st["dod_unmapped_lines_usd"] <= UNMAPPED_MAX_USD and st["dod_unmapped_max_exhibit_share"] <= 0.001  # noqa: E731
+    small = unmapped_and_gaps([L("057-3010", 900_000_000), L("057-5555", 50_000)], fa_ok, {}, None, 2027)     # $50M of $900B
+    big = unmapped_and_gaps([L("057-3010", 900_000_000), L("057-5555", 5_000_000)], fa_ok, {}, None, 2027)    # $5B
+    share = unmapped_and_gaps([L("057-3010", 9_000_000), L("057-5555", 50_000)], fa_ok, {}, None, 2027)       # $50M of $9B
+    tests["unmapped defense lines: $50M of $900B is a review item; $5B, or more than 0.1% of the exhibit, fails"] = \
+        lim(small) and not lim(big) and not lim(share)
+    gap = {"reconciliation": {"dod_vs_omb": [{"federal_account": "057-3010", "difference": -5_000_000}]}}
+    prev_same = {"dod": {"budget": 2027}, "reconciliation": {"dod_vs_omb": []}}
+    prev_had = {"dod": {"budget": 2027}, "reconciliation": {"dod_vs_omb": gap["reconciliation"]["dod_vs_omb"]}}
+    tests["new DoD-vs-OMB gap over $1B (same budget year) fails; one already published, or a new edition, does not"] = \
+        bool(unmapped_and_gaps(base_lines, fa_ok, gap, prev_same, 2027)["dod_new_gaps_over_1b"]) \
+        and not unmapped_and_gaps(base_lines, fa_ok, gap, prev_had, 2027)["dod_new_gaps_over_1b"] \
+        and not unmapped_and_gaps(base_lines, fa_ok, gap, {"dod": {"budget": 2026}}, 2027)["dod_new_gaps_over_1b"]
+    # I-4: fixture values are never published, flagged in stats or anywhere in the index
+    for name, idx_extra, st_extra in (("stats fixture mode", {}, {"derived_fixture_mode": True}),
+                                      ("nested fixture flag", {"programs": {"items": [{"x": [{"fixture": True}]}]}}, {})):
+        fo = tmp / f"fx_{name.replace(' ', '_')}"
+        shutil.copytree(OUT, fo)
+        (fo / "index.json").write_text(json.dumps({**json.loads((fo / "index.json").read_text()), **idx_extra}))
+        (fo / "stats.json").write_text(json.dumps({**json.loads((fo / "stats.json").read_text()), **st_extra}))
+        try:
+            editions.publish(fo, tmp / "fx_results")
+            tests[f"publish refuses fixture values ({name})"] = False
+        except SystemExit as e:
+            tests[f"publish refuses fixture values ({name})"] = "fixture" in str(e)
+    # owner retraction: only an impossible future year can be retracted
+    (tmp / "rt" / "data").mkdir(parents=True)
+    (tmp / "rt" / "data" / "RETRACT_BUDGET_YEARS.txt").write_text("2099 published by mistake\n2027 trying to lower the highest year\n")
+    tests["retraction file: FY2099 retracted, a real year (FY2027) ignored"] = editions.retracted_years(tmp / "rt") == {2099}
     PREVIOUS = tmp / "none" / "index.json"
     # exhibit-level tie-out catches a mis-summed exhibit (e.g. P-1 cost types counted twice)
     fake = [{"exhibit": "P-1", "federal_account": "057-3010", "memo": "", "zero": False, "split": [[0] * 4, [0] * 4, [v, v, 0, None]]}

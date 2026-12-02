@@ -22,8 +22,10 @@ if [[ $SELFTEST == 1 ]]; then
   .venv/bin/python tests/lint.py
   .venv/bin/python tests/derived_test.py
   if command -v node >/dev/null 2>&1; then
-    node tests/search.test.js ${BUDGET_GOLDEN_INDEX:+"$BUDGET_GOLDEN_INDEX"}
-    node tests/compare.test.js ${BUDGET_GOLDEN_INDEX:+"$BUDGET_GOLDEN_INDEX"}
+    # the published edition's content tests block here (its numbers must not change); on another index they only warn
+    if [[ -n "${BUDGET_GOLDEN_INDEX:-}" ]]; then T=("$BUDGET_GOLDEN_INDEX"); else T=(results/index.json --strict-content); fi
+    node tests/search.test.js "${T[@]}"
+    node tests/compare.test.js "${T[@]}"
   else
     echo "node not found: search and compare tests skipped (install Node.js to run them)"
   fi

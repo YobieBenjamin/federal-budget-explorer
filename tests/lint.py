@@ -35,14 +35,14 @@ else:
     for key, text in re.findall(r'(\w+): "((?:[^"\\]|\\.)*)"', m.group(1)):
         low = re.sub(r"\{\w+\}", " ", text).lower()
         for w in banned:
-            if re.search(rf"\b{re.escape(w)}\b", low):
+            if re.search(rf"(?<!-)\b{re.escape(w)}\b", low):     # "program-only" is a measure name
                 problems.append(f"compare.js template {key}: judgment word '{w}'")
 
 # 3. fiscal years typed into code or README prose
 YEAR = re.compile(r"\bFY ?20[2-9]\d\b|(?<![\d.\-/])20[2-9]\d(?![\d])")
 for f in ("app.js", "index.html", "compare.js", "search.js"):
     for n, line in enumerate((ROOT / f).read_text().splitlines(), 1):
-        if YEAR.search(line):
+        if YEAR.search(re.sub(r"\b20\d\d reconciliation act \(P\.L\. \d+-\d+\)", "", line)):   # a law's name, not a fiscal year
             problems.append(f"{f}:{n}: fiscal year typed into the code (derive it from the index): {line.strip()[:100]}")
 readme = (ROOT / "README.md").read_text()
 gen = re.compile(r"<!-- GENERATED: edition figures.*?<!-- END GENERATED -->", re.S)

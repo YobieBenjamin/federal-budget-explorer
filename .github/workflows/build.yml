@@ -10,11 +10,17 @@ on:
     branches: [main]
     paths: ["*.py", "*.js", "*.json", "requirements*.txt", "seed/**", "editions/**", "tests/**", "publish.sh", "run.sh",
             "verify_previous.sh", ".github/workflows/build.yml"]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      reattest_sha:
+        description: "Owner only, recovery: the full commit SHA of main whose results/ you have checked (see SECURITY.md). Leave empty for a normal build."
+        required: false
+        default: ""
 permissions: { contents: read }
 concurrency: { group: build, cancel-in-progress: false }
 jobs:
   build:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.reattest_sha == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions: { contents: read, attestations: read }
@@ -73,3 +79,29 @@ jobs:
           { cat "results/FY${year}/REVIEW.md"; if [[ -s dl/output/SEARCH_REVIEW.md ]]; then echo; echo "## search (from the build's tests)"; echo; cat dl/output/SEARCH_REVIEW.md; fi; } > review_body.md
           num="$(gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title == \"${title}\") | .number" | head -n1)"
           if [[ -n "$num" ]]; then gh issue edit "$num" --body-file review_body.md; else gh issue create --title "$title" --body-file review_body.md; fi
+  # Recovery when the attest step failed after publish.sh pushed (the next build then refuses the unattested files).
+  # Runs only when the repository owner dispatches it with the exact SHA at the tip of main, after checking the files
+  # (SECURITY.md, "Recovery"). It re-checks every SHA256SUMS and signs the files as they are; it builds nothing.
+  reattest:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.reattest_sha != '' && github.actor == github.repository_owner }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read, id-token: write, attestations: write }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with: { persist-credentials: false, ref: main }
+      - name: The checked-out tip of main must be the SHA the owner confirmed, and every checksum must match
+        env: { WANT: "${{ inputs.reattest_sha }}" }
+        run: |
+          [[ "$(git rev-parse HEAD)" == "$WANT" ]] || { echo "main is at $(git rev-parse HEAD), not the confirmed $WANT"; exit 1; }
+          (cd results && sha256sum -c SHA256SUMS)
+          for d in results/FY*/; do (cd "$d" && sha256sum -c SHA256SUMS); done
+      - name: Attest build provenance of the confirmed files
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be  # v2
+        with:
+          subject-path: |
+            results/*.json
+            results/*.csv.gz
+            results/*.md
+            results/SHA256SUMS
+            results/FY*/*
