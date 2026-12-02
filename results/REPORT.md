@@ -1,5 +1,5 @@
 # Federal Budget Explorer — index build report
-Generated 2026-12-01 23:18 UTC
+Generated 2026-12-02 00:30 UTC
 
 | metric | value |
 |---|---|
@@ -42,7 +42,7 @@ Generated 2026-12-01 23:18 UTC
 | omb index without treasury code in file | 118 |
 | treasury mts outlays actual year usd | None |
 | omb index rows without any amount | 0 |
-| previous omb rows | 3195 |
+| previous omb rows | 3194 |
 | previous dod rows | 3080 |
 | previous actual outlays usd | $7.011T |
 | previous actual ba usd | $7.602T |
@@ -57,12 +57,55 @@ Generated 2026-12-01 23:18 UTC
 | anchor same source agency changes | 0 |
 | change accepted by owner | False |
 | change accepted reason |  |
-| index bytes | 2820088 |
+| index bytes | 3058420 |
+| dod enacted discretionary usd | $843.7B |
+| c1 request authorization usd | $38.2B |
+| c1 request appropriation usd | $31.3B |
+| omb combined rows | 37 |
+| omb treasury code inferred count | 92 |
+| edition partial | False |
+| highest budget year recorded | 2027 |
+| highest budget year evidence | editions.json: 2027; git history: 2027 |
+| highest year ok | True |
+| previous budget year | 2027 |
+| previous same budget year | True |
+| dod unmapped lines usd | 0 |
+| dod unmapped max exhibit share | 0.0 |
+| dod new gaps over 1b |  |
+| current fiscal year | 2027 |
+| omb last year column | 2031 |
+| budget year ok | True |
+| derived fixture mode | False |
+|  review | [('derived measures', "derived 'hist10_1': offline build (sources not fetched); not available in this edition"), ('derived measures', "derived 'population': offline build (sources not fetched); not available in this edition"), ('derived measures', "derived 'households': offline build (sources not fetched); not available in this edition"), ('derived measures', 'derived program activity 012-3505: offline build; not available in this edition'), ('derived measures', 'derived program activity 075-1536: offline build; not available in this edition'), ('derived measures', 'derived program activity 091-0200: offline build; not available in this edition'), ('program registry', "program 'thaad': component R-1 0400D 0603881C: confirm against MDA's RDT&E budget justification (PE 0603881C) on the run with the real exhibits"), ('program registry', "program 'thaad': component R-1 0400D 0604876C: confirm against MDA's RDT&E budget justification (PE 0604876C) on the run with the real exhibits"), ('OMB vs DoD', '021-2032 Missile Procurement, Army: DoD lines differ from OMB budget authority by +5.76B (FY2027)'), ('OMB vs DoD', '097-0300 Procurement, Defense-wide: DoD lines differ from OMB budget authority by -5.76B (FY2027)'), ('sources', 'OMB database from the seed copy'), ('sources', 'defense exhibit R1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)'), ('sources', 'defense exhibit P1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)'), ('sources', 'defense exhibit O1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)'), ('sources', 'defense exhibit M1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)'), ('sources', 'defense exhibit C1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)'), ('sources', 'defense exhibit RF1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)'), ('Treasury codes', 'inferred codes: 92 accounts (not linked), e.g. 036-0139, 010-8123, 012-0113, 012-0123, 012-0503, 012-0705, 012-0706, 012-3800'), ('glossary', "glossary 'nominal-vs-real': example dropped (real:acct:070-0702.outlays[y.actual])"), ('glossary', "glossary 'percent-gdp': example dropped (pctgdp:fn:050.outlays[y.actual])"), ('glossary', "glossary 'per-capita': example dropped (percap:acct:012-3505.outlays[y.actual])")] |
+| glossary lint problems |  |
 
 ## Warnings
 - OMB database came from the seed copy (as of 2026-12-01), not a live download
 - Treasury's Monthly Treasury Statement not reachable (or offline build): the outlays anchor was not checked
 - Treasury agency code inferred (blank in OMB's file): 92 accounts (not linked), e.g. 036-0139, 010-8123, 012-0113, 012-0123, 012-0503, 012-0705, 012-0706, 012-3800
+
+## Review items (21; publishing continues, see REVIEW.md)
+- [derived measures] derived 'hist10_1': offline build (sources not fetched); not available in this edition
+- [derived measures] derived 'population': offline build (sources not fetched); not available in this edition
+- [derived measures] derived 'households': offline build (sources not fetched); not available in this edition
+- [derived measures] derived program activity 012-3505: offline build; not available in this edition
+- [derived measures] derived program activity 075-1536: offline build; not available in this edition
+- [derived measures] derived program activity 091-0200: offline build; not available in this edition
+- [program registry] program 'thaad': component R-1 0400D 0603881C: confirm against MDA's RDT&E budget justification (PE 0603881C) on the run with the real exhibits
+- [program registry] program 'thaad': component R-1 0400D 0604876C: confirm against MDA's RDT&E budget justification (PE 0604876C) on the run with the real exhibits
+- [OMB vs DoD] 021-2032 Missile Procurement, Army: DoD lines differ from OMB budget authority by +5.76B (FY2027)
+- [OMB vs DoD] 097-0300 Procurement, Defense-wide: DoD lines differ from OMB budget authority by -5.76B (FY2027)
+- [sources] OMB database from the seed copy
+- [sources] defense exhibit R1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)
+- [sources] defense exhibit P1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)
+- [sources] defense exhibit O1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)
+- [sources] defense exhibit M1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)
+- [sources] defense exhibit C1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)
+- [sources] defense exhibit RF1 from: rebuilt from the published defense_lines.csv.gz of 2026-12-01 (comptroller files not reachable from this build host)
+- [Treasury codes] inferred codes: 92 accounts (not linked), e.g. 036-0139, 010-8123, 012-0113, 012-0123, 012-0503, 012-0705, 012-0706, 012-3800
+- [glossary] glossary 'nominal-vs-real': example dropped (real:acct:070-0702.outlays[y.actual])
+- [glossary] glossary 'percent-gdp': example dropped (pctgdp:fn:050.outlays[y.actual])
+- [glossary] glossary 'per-capita': example dropped (percap:acct:012-3505.outlays[y.actual])
 
 ## Validation
 - [x] previous publish verified against its SHA256SUMS (fails closed; explicit first build excepted)
@@ -74,11 +117,14 @@ Generated 2026-12-01 23:18 UTC
 - [x] every defense exhibit has a non-zero request
 - [x] defense discretionary + mandatory + spend plan = exhibit total on every line
 - [x] defense 'Total of Displayed Rows' matches the lines (where the file carries one)
-- [x] every defense account maps to an OMB account (or a listed exception)
 - [x] index small enough for phones (< 8 MB)
 - [x] no all-zero accounts in the index
-- [x] account rows did not drop more than 10% since the last publish
-- [x] defense rows did not drop more than 10% since the last publish
+- [x] account rows did not drop more than 10% since the last publish of the same budget year
+- [x] defense rows did not drop more than 10% since the last publish of the same budget year
+- [x] previous publish is not older than the highest budget year ever published (and neither is this build)
+- [x] budget year is at most the current fiscal year + 1, and OMB's last year column is the budget year + 4
+- [x] defense lines with no OMB account total at most $100M and 0.1% of their exhibit in each of the three years (smaller ones are review items)
+- [x] no new account-level DoD-vs-OMB gap over $1B since the last publish of the same budget year
 - [x] FY2025 outlays within 1% of the last published build (same budget year)
 - [x] FY2025 budget authority within 1% of the last published build (same budget year)
 - [x] OMB source row count did not drop more than 2% since the last build
@@ -89,5 +135,6 @@ Generated 2026-12-01 23:18 UTC
 - [x] no duplicated rows in the OMB source files
 - [x] at most 1% of active accounts use a CGAC or inferred Treasury code (OMB's code column is filled)
 - [x] each defense exhibit's request within 1% of OMB budget authority for its accounts (same budget year)
+- [x] glossary text passes lint (required entries, no digits or dollar amounts typed by hand, no judgment words)
 
 PASSED

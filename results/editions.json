@@ -1,0 +1,26 @@
+{
+  "current": 2027,
+  "highest_budget_year": 2027,
+  "editions": [
+    {
+      "year": 2027,
+      "path": "results/FY2027/",
+      "omb_budget": 2027,
+      "dod_budget": 2027,
+      "partial": false,
+      "dod_stale": false,
+      "built_utc": "2026-12-02 00:30",
+      "omb_as_of": "2026-12-01",
+      "dod_as_of": {
+        "r1": "2026-12-01",
+        "p1": "2026-12-01",
+        "o1": "2026-12-01",
+        "m1": "2026-12-01",
+        "c1": "2026-12-01",
+        "rf1": "2026-12-01"
+      },
+      "review_items": 21,
+      "status": "current"
+    }
+  ]
+}

@@ -1,0 +1,3222 @@
+{
+ "items": [
+  {
+   "id": "thaad",
+   "name": "THAAD (Terminal High Altitude Area Defense)",
+   "kind": "weapon system",
+   "aliases": [
+    "thaad",
+    "terminal high altitude area defense"
+   ],
+   "components": [
+    {
+     "label": "P-1 2032A 8046C20200",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "P-1/2032A/8046C20200"
+     ],
+     "amounts": {
+      "actual": 0,
+      "enacted": 0,
+      "request": 11435205
+     }
+    },
+    {
+     "label": "P-1 0300D MD07",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "P-1/0300D/MD07"
+     ],
+     "amounts": {
+      "actual": 955199,
+      "enacted": 823125,
+      "request": 0
+     }
+    },
+    {
+     "label": "R-1 2040A 0605058A",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "R-1/2040A/0605058A"
+     ],
+     "amounts": {
+      "actual": 0,
+      "enacted": 0,
+      "request": 1053983
+     }
+    },
+    {
+     "label": "R-1 0400D 0603881C",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "R-1/0400D/0603881C"
+     ],
+     "amounts": {
+      "actual": 287414,
+      "enacted": 465312,
+      "request": 0
+     },
+     "confirm": "confirm against MDA's RDT&E budget justification (PE 0603881C) on the run with the real exhibits",
+     "note": "MDA's THAAD development program element (BMD Terminal Defense Segment). Its funding ends after FY2026 and passes to the Army's 0605058A in FY2027, the same move as procurement (MD07 to 8046C20200)."
+    },
+    {
+     "label": "R-1 0400D 0604876C",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "R-1/0400D/0604876C"
+     ],
+     "amounts": {
+      "actual": 25323,
+      "enacted": 37784,
+      "request": 0
+     },
+     "confirm": "confirm against MDA's RDT&E budget justification (PE 0604876C) on the run with the real exhibits",
+     "note": "MDA's THAAD test program element (BMD Terminal Defense Segment Test); passes to the Army in FY2027 with 0603881C."
+    }
+   ],
+   "measures": {
+    "ba": {
+     "2025": 1267936,
+     "2026": 1326221,
+     "2027": 12489188
+    }
+   },
+   "basis": "lines",
+   "split": {
+    "disc": {
+     "2025": 1267936,
+     "2026": 1326221,
+     "2027": 1961145
+    },
+    "mand": {
+     "2025": 0,
+     "2027": 10528043
+    },
+    "plan": {
+     "2026": 0
+    }
+   },
+   "mandatory": null,
+   "contributors": {
+    "2025": [
+     "P-1 0300D MD07",
+     "P-1 2032A 8046C20200",
+     "R-1 0400D 0603881C",
+     "R-1 0400D 0604876C",
+     "R-1 2040A 0605058A"
+    ],
+    "2026": [
+     "P-1 0300D MD07",
+     "P-1 2032A 8046C20200",
+     "R-1 0400D 0603881C",
+     "R-1 0400D 0604876C",
+     "R-1 2040A 0605058A"
+    ],
+    "2027": [
+     "P-1 0300D MD07",
+     "P-1 2032A 8046C20200",
+     "R-1 0400D 0603881C",
+     "R-1 0400D 0604876C",
+     "R-1 2040A 0605058A"
+    ]
+   },
+   "excludes": "Operation and support (in O&M, not separable by line); military personnel; military construction.",
+   "caveat": "Procurement and development moved from MDA (MD07, 0603881C, 0604876C, to FY2026) to the Army (8046C20200, 0605058A, from FY2027). Operation and support costs are not included.",
+   "measure_note": "Procurement and research and development only; one-time and multi-year funding.",
+   "sources": [
+    "DoD P-1 and R-1 exhibits (comptroller.war.gov)",
+    "CRS R49023 (cross-check)"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true,
+   "cross_check": {
+    "for_budget_year": 2027,
+    "year_slot": "request",
+    "total_usd": 12489000000,
+    "source": "CRS R49023: $10.53B mandatory + $1.96B discretionary",
+    "difference_pct": 0.0
+   }
+  },
+  {
+   "id": "f-35",
+   "name": "F-35 Lightning II",
+   "kind": "weapon system",
+   "aliases": [
+    "f 35",
+    "jsf",
+    "joint strike fighter"
+   ],
+   "components": [
+    {
+     "label": "P-1 3010F ATA000",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "P-1/3010F/ATA000"
+     ],
+     "amounts": {
+      "actual": 4972514,
+      "enacted": 5444718,
+      "request": 5469884
+     }
+    },
+    {
+     "label": "P-1 1506N 0147",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "P-1/1506N/0147"
+     ],
+     "amounts": {
+      "actual": 2511893,
+      "enacted": 2322520,
+      "request": 5573348
+     }
+    },
+    {
+     "label": "P-1 1506N 0152",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "P-1/1506N/0152"
+     ],
+     "amounts": {
+      "actual": 2141076,
+      "enacted": 1901057,
+      "request": 2075706
+     }
+    },
+    {
+     "label": "P-1 3010F F03500",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "P-1/3010F/F03500"
+     ],
+     "amounts": {
+      "actual": 394454,
+      "enacted": 277264,
+      "request": 497973
+     }
+    },
+    {
+     "label": "P-1 1506N 0592",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "P-1/1506N/0592"
+     ],
+     "amounts": {
+      "actual": 229843,
+      "enacted": 241051,
+      "request": 509881
+     }
+    },
+    {
+     "label": "P-1 1506N 0593",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "P-1/1506N/0593"
+     ],
+     "amounts": {
+      "actual": 154235,
+      "enacted": 140280,
+      "request": 216612
+     }
+    },
+    {
+     "label": "R-1 3600F 0604840F",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "R-1/3600F/0604840F"
+     ],
+     "amounts": {
+      "actual": 1099328,
+      "enacted": 960621,
+      "request": 2068334
+     }
+    },
+    {
+     "label": "R-1 1319N 0604840N",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "R-1/1319N/0604840N"
+     ],
+     "amounts": {
+      "actual": 451143,
+      "enacted": 401262,
+      "request": 1117464
+     }
+    },
+    {
+     "label": "R-1 1319N 0604840M",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "R-1/1319N/0604840M"
+     ],
+     "amounts": {
+      "actual": 465005,
+      "enacted": 418084,
+      "request": 1257558
+     }
+    },
+    {
+     "label": "R-1 3600F 0207142F",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "R-1/3600F/0207142F"
+     ],
+     "amounts": {
+      "actual": 45444,
+      "enacted": 32203,
+      "request": 47388
+     }
+    }
+   ],
+   "measures": {
+    "ba": {
+     "2025": 12464935,
+     "2026": 12139060,
+     "2027": 18834148
+    }
+   },
+   "basis": "lines",
+   "split": {
+    "disc": {
+     "2025": 12464935,
+     "2026": 11139060,
+     "2027": 7893866
+    },
+    "mand": {
+     "2025": 0,
+     "2027": 10940282
+    },
+    "plan": {
+     "2026": 1000000
+    }
+   },
+   "mandatory": null,
+   "contributors": {
+    "2025": [
+     "P-1 1506N 0147",
+     "P-1 1506N 0152",
+     "P-1 1506N 0592",
+     "P-1 1506N 0593",
+     "P-1 3010F ATA000",
+     "P-1 3010F F03500",
+     "R-1 1319N 0604840M",
+     "R-1 1319N 0604840N",
+     "R-1 3600F 0207142F",
+     "R-1 3600F 0604840F"
+    ],
+    "2026": [
+     "P-1 1506N 0147",
+     "P-1 1506N 0152",
+     "P-1 1506N 0592",
+     "P-1 1506N 0593",
+     "P-1 3010F ATA000",
+     "P-1 3010F F03500",
+     "R-1 1319N 0604840M",
+     "R-1 1319N 0604840N",
+     "R-1 3600F 0207142F",
+     "R-1 3600F 0604840F"
+    ],
+    "2027": [
+     "P-1 1506N 0147",
+     "P-1 1506N 0152",
+     "P-1 1506N 0592",
+     "P-1 1506N 0593",
+     "P-1 3010F ATA000",
+     "P-1 3010F F03500",
+     "R-1 1319N 0604840M",
+     "R-1 1319N 0604840N",
+     "R-1 3600F 0207142F",
+     "R-1 3600F 0604840F"
+    ]
+   },
+   "excludes": "Sustainment (the largest life-cycle cost) is in operation and maintenance and is not visible by line; military construction for F-35 facilities.",
+   "caveat": "Procurement and development lines; sustainment is not included.",
+   "measure_note": "Procurement and research and development only; one-time and multi-year funding.",
+   "sources": [
+    "DoD P-1 and R-1 exhibits (comptroller.war.gov)"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true
+  },
+  {
+   "id": "columbia",
+   "name": "Columbia-class submarine",
+   "kind": "weapon system",
+   "aliases": [
+    "columbia class",
+    "columbia submarine",
+    "ohio replacement",
+    "ssbn 826"
+   ],
+   "components": [
+    {
+     "label": "P-1 1611N 1045",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "P-1/1611N/1045"
+     ],
+     "amounts": {
+      "actual": 0,
+      "enacted": 9279594,
+      "request": 15202874
+     }
+    },
+    {
+     "label": "P-1 1612N 1045",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "P-1/1612N/1045"
+     ],
+     "amounts": {
+      "actual": 9580774,
+      "enacted": 0,
+      "request": 0
+     }
+    },
+    {
+     "label": "R-1 1319N 0603595N",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "R-1/1319N/0603595N"
+     ],
+     "amounts": {
+      "actual": 188012,
+      "enacted": 278305,
+      "request": 331577
+     }
+    }
+   ],
+   "measures": {
+    "ba": {
+     "2025": 9768786,
+     "2026": 9557899,
+     "2027": 15534451
+    }
+   },
+   "basis": "lines",
+   "split": {
+    "disc": {
+     "2025": 9768786,
+     "2026": 9557899,
+     "2027": 15328751
+    },
+    "mand": {
+     "2025": 0,
+     "2027": 205700
+    },
+    "plan": {
+     "2026": 0
+    }
+   },
+   "mandatory": null,
+   "contributors": {
+    "2025": [
+     "P-1 1611N 1045",
+     "P-1 1612N 1045",
+     "R-1 1319N 0603595N"
+    ],
+    "2026": [
+     "P-1 1611N 1045",
+     "P-1 1612N 1045",
+     "R-1 1319N 0603595N"
+    ],
+    "2027": [
+     "P-1 1611N 1045",
+     "P-1 1612N 1045",
+     "R-1 1319N 0603595N"
+    ]
+   },
+   "excludes": "Military construction for Columbia support facilities; other submarine industrial-base lines.",
+   "caveat": "Full funding and advance procurement for several boats; not a per-boat cost. The R-1 element 0603595N carries the program's former name, 'Ohio Replacement'.",
+   "measure_note": "Procurement and research and development only; one-time and multi-year funding.",
+   "sources": [
+    "DoD P-1 and R-1 exhibits (comptroller.war.gov)"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true
+  },
+  {
+   "id": "sentinel",
+   "name": "Sentinel ICBM (Ground Based Strategic Deterrent)",
+   "kind": "weapon system",
+   "aliases": [
+    "sentinel icbm",
+    "gbsd",
+    "ground based strategic deterrent",
+    "lgm 35"
+   ],
+   "components": [
+    {
+     "label": "R-1 3600F 0605238F",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "R-1/3600F/0605238F"
+     ],
+     "amounts": {
+      "actual": 1942400,
+      "enacted": 4805352,
+      "request": 4521370
+     }
+    },
+    {
+     "label": "R-1 3600F 0603851F",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "R-1/3600F/0603851F"
+     ],
+     "amounts": {
+      "actual": 106040,
+      "enacted": 117120,
+      "request": 72112
+     }
+    },
+    {
+     "label": "P-1 3020F MGBSD0",
+     "type": "line",
+     "status": "found",
+     "refs": [
+      "P-1/3020F/MGBSD0"
+     ],
+     "amounts": {
+      "actual": 0,
+      "enacted": 176000,
+      "request": 107602
+     }
+    },
+    {
+     "label": "lines matching C-1 3300F ^(Sentinel|GBSD)\\b",
+     "type": "lines_matching",
+     "status": "found",
+     "refs": [
+      "C-1/3300F/GHLN244125",
+      "C-1/3300F/GHLN274779",
+      "C-1/3300F/NZAS220028",
+      "C-1/3300F/NZAS233014",
+      "C-1/3300F/QJVF012003",
+      "C-1/3300F/QJVF063102"
+     ],
+     "amounts": {
+      "actual": 0,
+      "enacted": 0,
+      "request": 1002658
+     }
+    }
+   ],
+   "measures": {
+    "ba": {
+     "2025": 2048440,
+     "2026": 5098472,
+     "2027": 5703742
+    }
+   },
+   "basis": "lines",
+   "split": {
+    "disc": {
+     "2025": 2048440,
+     "2026": 2733472,
+     "2027": 5703742
+    },
+    "mand": {
+     "2025": 0,
+     "2027": 0
+    },
+    "plan": {
+     "2026": 2365000
+    }
+   },
+   "mandatory": null,
+   "contributors": {
+    "2025": [
+     "P-1 3020F MGBSD0",
+     "R-1 3600F 0603851F",
+     "R-1 3600F 0605238F"
+    ],
+    "2026": [
+     "P-1 3020F MGBSD0",
+     "R-1 3600F 0603851F",
+     "R-1 3600F 0605238F"
+    ],
+    "2027": [
+     "P-1 3020F MGBSD0",
+     "R-1 3600F 0603851F",
+     "R-1 3600F 0605238F",
+     "lines matching C-1 3300F ^(Sentinel|GBSD)\\b"
+    ]
+   },
+   "excludes": "The Army 'Sentinel' radar (P-1 0125WK5057) is a different program and is excluded by design; ICBM reentry vehicles and fuzes.",
+   "caveat": "Development, early procurement and military construction titled 'Sentinel' or 'GBSD'.",
+   "measure_note": "One-time and multi-year funding.",
+   "sources": [
+    "DoD R-1, P-1 and C-1 exhibits (comptroller.war.gov)"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true
+  },
+  {
+   "id": "golden-dome",
+   "name": "Golden Dome for America",
+   "kind": "weapon system",
+   "aliases": [
+    "golden dome"
+   ],
+   "components": [
+    {
+     "label": "lines matching ^Golden Dome for America Fund$",
+     "type": "lines_matching",
+     "status": "found",
+     "refs": [
+      "R-1/3007D/0104159D8Z",
+      "R-1/3007D/0205159D8Z",
+      "R-1/3007D/0207159D8Z",
+      "R-1/3007D/0304159D8Z",
+      "R-1/3007D/0603159D8Z",
+      "R-1/3007D/0604139D8Z",
+      "R-1/3007D/0604159D8Z",
+      "R-1/3007D/0604250D8Z",
+      "R-1/3007D/0901159D8Z",
+      "R-1/3007D/1204159D8Z"
+     ],
+     "amounts": {
+      "actual": 34000,
+      "enacted": 21097100,
+      "request": 17518122
+     }
+    },
+    {
+     "label": "lines matching Golden Dome",
+     "type": "lines_matching",
+     "status": "none matched",
+     "refs": []
+    }
+   ],
+   "measures": {
+    "ba": {
+     "2025": 34000,
+     "2026": 21097100,
+     "2027": 17518122
+    }
+   },
+   "basis": "lines",
+   "split": {
+    "disc": {
+     "2025": 0,
+     "2026": 0,
+     "2027": 397971
+    },
+    "mand": {
+     "2025": 34000,
+     "2027": 17120151
+    },
+    "plan": {
+     "2026": 21097100
+    }
+   },
+   "mandatory": null,
+   "contributors": {
+    "2025": [
+     "lines matching ^Golden Dome for America Fund$"
+    ],
+    "2026": [
+     "lines matching ^Golden Dome for America Fund$"
+    ],
+    "2027": [
+     "lines matching ^Golden Dome for America Fund$"
+    ]
+   },
+   "excludes": "Related programs not titled 'Golden Dome'.",
+   "caveat": "Mostly proposed mandatory funding in the request year.",
+   "measure_note": "One-time and multi-year funding.",
+   "sources": [
+    "DoD exhibits (comptroller.war.gov)"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true
+  },
+  {
+   "id": "snap",
+   "name": "SNAP (Supplemental Nutrition Assistance Program)",
+   "kind": "benefit program",
+   "aliases": [
+    "snap",
+    "food stamps",
+    "supplemental nutrition assistance program"
+   ],
+   "components": [
+    {
+     "label": "account 012-3505",
+     "type": "account",
+     "status": "found",
+     "refs": [
+      "012-3505"
+     ]
+    }
+   ],
+   "measures": {
+    "outlays": {
+     "2000": 18295000,
+     "2001": 19096000,
+     "2002": 22069000,
+     "2003": 25325000,
+     "2004": 28621000,
+     "2005": 32614000,
+     "2006": 34620000,
+     "2007": 34885000,
+     "2008": 39319000,
+     "2009": 55604000,
+     "2010": 70492000,
+     "2011": 77637000,
+     "2012": 80401000,
+     "2013": 82548000,
+     "2014": 76237000,
+     "2015": 76141000,
+     "2016": 73081000,
+     "2017": 70147000,
+     "2018": 68493000,
+     "2019": 63466000,
+     "2020": 85642000,
+     "2021": 134526000,
+     "2022": 148514000,
+     "2023": 134635000,
+     "2024": 106754000,
+     "2025": 106336000,
+     "2026": 107573000,
+     "2027": 98762000,
+     "2028": 92950000,
+     "2029": 93164000,
+     "2030": 90906000,
+     "2031": 92320000
+    },
+    "ba": {
+     "2000": 21072000,
+     "2001": 20074000,
+     "2002": 22849000,
+     "2003": 26229000,
+     "2004": 30846000,
+     "2005": 35035000,
+     "2006": 40700000,
+     "2007": 38151000,
+     "2008": 39622000,
+     "2009": 59165000,
+     "2010": 69448000,
+     "2011": 79870000,
+     "2012": 88447000,
+     "2013": 84104000,
+     "2014": 87973000,
+     "2015": 81830000,
+     "2016": 80839000,
+     "2017": 78489000,
+     "2018": 74004000,
+     "2019": 74116000,
+     "2020": 96597000,
+     "2021": 177068000,
+     "2022": 169731000,
+     "2023": 187847000,
+     "2024": 122368000,
+     "2025": 112897000,
+     "2026": 107465000,
+     "2027": 101221000,
+     "2028": 95173000,
+     "2029": 96325000,
+     "2030": 93558000,
+     "2031": 95597000
+    }
+   },
+   "basis": "accounts",
+   "split": null,
+   "mandatory": {
+    "ba": {
+     "2000": 21072000,
+     "2001": 20072500,
+     "2002": 22847500,
+     "2003": 26227500,
+     "2004": 30844500,
+     "2005": 35033500,
+     "2006": 40698500,
+     "2007": 38148500,
+     "2008": 39617500,
+     "2009": 59150000,
+     "2010": 69045000,
+     "2011": 79868000,
+     "2012": 88446000,
+     "2013": 84103000,
+     "2014": 87972000,
+     "2015": 81829000,
+     "2016": 80838000,
+     "2017": 78488000,
+     "2018": 74003000,
+     "2019": 74110000,
+     "2020": 96586000,
+     "2021": 177063000,
+     "2022": 169724000,
+     "2023": 187839000,
+     "2024": 122361000,
+     "2025": 112890000,
+     "2026": 107457000,
+     "2027": 101218000,
+     "2028": 95170000,
+     "2029": 96322000,
+     "2030": 93555000,
+     "2031": 95594000
+    },
+    "outlays": {
+     "2000": 18295000,
+     "2001": 19087000,
+     "2002": 22068000,
+     "2003": 25324000,
+     "2004": 28620000,
+     "2005": 32614000,
+     "2006": 34618000,
+     "2007": 34876000,
+     "2008": 39288000,
+     "2009": 55593000,
+     "2010": 70368000,
+     "2011": 77423000,
+     "2012": 80321000,
+     "2013": 82540000,
+     "2014": 76230000,
+     "2015": 76070000,
+     "2016": 73074000,
+     "2017": 70142000,
+     "2018": 68492000,
+     "2019": 63465000,
+     "2020": 85641000,
+     "2021": 134524000,
+     "2022": 148507000,
+     "2023": 134630000,
+     "2024": 106752000,
+     "2025": 106331000,
+     "2026": 107565000,
+     "2027": 98755000,
+     "2028": 92947000,
+     "2029": 93161000,
+     "2030": 90903000,
+     "2031": 92317000
+    }
+   },
+   "contributors": {
+    "2000": [
+     "account 012-3505"
+    ],
+    "2001": [
+     "account 012-3505"
+    ],
+    "2002": [
+     "account 012-3505"
+    ],
+    "2003": [
+     "account 012-3505"
+    ],
+    "2004": [
+     "account 012-3505"
+    ],
+    "2005": [
+     "account 012-3505"
+    ],
+    "2006": [
+     "account 012-3505"
+    ],
+    "2007": [
+     "account 012-3505"
+    ],
+    "2008": [
+     "account 012-3505"
+    ],
+    "2009": [
+     "account 012-3505"
+    ],
+    "2010": [
+     "account 012-3505"
+    ],
+    "2011": [
+     "account 012-3505"
+    ],
+    "2012": [
+     "account 012-3505"
+    ],
+    "2013": [
+     "account 012-3505"
+    ],
+    "2014": [
+     "account 012-3505"
+    ],
+    "2015": [
+     "account 012-3505"
+    ],
+    "2016": [
+     "account 012-3505"
+    ],
+    "2017": [
+     "account 012-3505"
+    ],
+    "2018": [
+     "account 012-3505"
+    ],
+    "2019": [
+     "account 012-3505"
+    ],
+    "2020": [
+     "account 012-3505"
+    ],
+    "2021": [
+     "account 012-3505"
+    ],
+    "2022": [
+     "account 012-3505"
+    ],
+    "2023": [
+     "account 012-3505"
+    ],
+    "2024": [
+     "account 012-3505"
+    ],
+    "2025": [
+     "account 012-3505"
+    ],
+    "2026": [
+     "account 012-3505"
+    ],
+    "2027": [
+     "account 012-3505"
+    ],
+    "2028": [
+     "account 012-3505"
+    ],
+    "2029": [
+     "account 012-3505"
+    ],
+    "2030": [
+     "account 012-3505"
+    ],
+    "2031": [
+     "account 012-3505"
+    ]
+   },
+   "excludes": "State spending; the cost of the program to states (administrative matching is federal and is included unless the benefit-only measure is chosen).",
+   "caveat": "The account includes state administrative matching and employment and training, unless the benefit-only measure is chosen.",
+   "measure_note": "Recurring benefit payments.",
+   "sources": [
+    "OMB Public Budget Database",
+    "USAspending.gov program activity (benefit-only)"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true,
+   "benefit_only_unavailable": "USAspending program-activity figures were not fetched for this edition",
+   "account_only": {
+    "federal_account": "012-3505",
+    "account": "Supplemental Nutrition Assistance Program",
+    "label": "SNAP account (012-3505: benefits, state administration, employment and training)",
+    "reason": "account total, not program-only: program-activity figures were not available for this edition"
+   }
+  },
+  {
+   "id": "medicaid",
+   "name": "Medicaid (federal share)",
+   "kind": "benefit program",
+   "aliases": [
+    "medicaid"
+   ],
+   "components": [
+    {
+     "label": "account 075-0512",
+     "type": "account",
+     "status": "found",
+     "refs": [
+      "075-0512"
+     ]
+    }
+   ],
+   "measures": {
+    "outlays": {
+     "2000": 117921000,
+     "2001": 129374000,
+     "2002": 147512000,
+     "2003": 160693000,
+     "2004": 176231000,
+     "2005": 181720000,
+     "2006": 180625000,
+     "2007": 190624000,
+     "2008": 201426000,
+     "2009": 250924000,
+     "2010": 272771000,
+     "2011": 274964000,
+     "2012": 250534000,
+     "2013": 265392000,
+     "2014": 301472000,
+     "2015": 349762000,
+     "2016": 368280000,
+     "2017": 374682000,
+     "2018": 389157000,
+     "2019": 409421000,
+     "2020": 458468000,
+     "2021": 520588000,
+     "2022": 591949000,
+     "2023": 615772000,
+     "2024": 617517000,
+     "2025": 668139000,
+     "2026": 714928000,
+     "2027": 715402000,
+     "2028": 732223000,
+     "2029": 772939000,
+     "2030": 813511000,
+     "2031": 859957000
+    },
+    "ba": {
+     "2000": 117744000,
+     "2001": 129419000,
+     "2002": 147341000,
+     "2003": 164551000,
+     "2004": 182753000,
+     "2005": 177540000,
+     "2006": 215471000,
+     "2007": 168255000,
+     "2008": 206886000,
+     "2009": 254890000,
+     "2010": 292662000,
+     "2011": 258365000,
+     "2012": 270724000,
+     "2013": 249441000,
+     "2014": 305844000,
+     "2015": 354916000,
+     "2016": 366672000,
+     "2017": 389350000,
+     "2018": 410017000,
+     "2019": 411084000,
+     "2020": 467569000,
+     "2021": 519484000,
+     "2022": 608670000,
+     "2023": 611245000,
+     "2024": 640469000,
+     "2025": 672310000,
+     "2026": 779652000,
+     "2027": 784913000,
+     "2028": 805964000,
+     "2029": 851995000,
+     "2030": 898261000,
+     "2031": 950601000
+    }
+   },
+   "basis": "accounts",
+   "split": null,
+   "mandatory": {
+    "ba": {
+     "2000": 117744000,
+     "2001": 129419000,
+     "2002": 147341000,
+     "2003": 164551000,
+     "2004": 182753000,
+     "2005": 177540000,
+     "2006": 215471000,
+     "2007": 168255000,
+     "2008": 206886000,
+     "2009": 254890000,
+     "2010": 292662000,
+     "2011": 258365000,
+     "2012": 270724000,
+     "2013": 249441000,
+     "2014": 305844000,
+     "2015": 354916000,
+     "2016": 366672000,
+     "2017": 389350000,
+     "2018": 410017000,
+     "2019": 411084000,
+     "2020": 467569000,
+     "2021": 519484000,
+     "2022": 608620000,
+     "2023": 611245000,
+     "2024": 640469000,
+     "2025": 672310000,
+     "2026": 779652000,
+     "2027": 785193000,
+     "2028": 805964000,
+     "2029": 851995000,
+     "2030": 898261000,
+     "2031": 950601000
+    },
+    "outlays": {
+     "2000": 117921000,
+     "2001": 129374000,
+     "2002": 147512000,
+     "2003": 160693000,
+     "2004": 176231000,
+     "2005": 181720000,
+     "2006": 180625000,
+     "2007": 190624000,
+     "2008": 201426000,
+     "2009": 250924000,
+     "2010": 272771000,
+     "2011": 274964000,
+     "2012": 250534000,
+     "2013": 265392000,
+     "2014": 301472000,
+     "2015": 349762000,
+     "2016": 368280000,
+     "2017": 374682000,
+     "2018": 389157000,
+     "2019": 409421000,
+     "2020": 458468000,
+     "2021": 520588000,
+     "2022": 591949000,
+     "2023": 615772000,
+     "2024": 617517000,
+     "2025": 668134000,
+     "2026": 714918000,
+     "2027": 715672000,
+     "2028": 732213000,
+     "2029": 772929000,
+     "2030": 813506000,
+     "2031": 859957000
+    }
+   },
+   "contributors": {
+    "2000": [
+     "account 075-0512"
+    ],
+    "2001": [
+     "account 075-0512"
+    ],
+    "2002": [
+     "account 075-0512"
+    ],
+    "2003": [
+     "account 075-0512"
+    ],
+    "2004": [
+     "account 075-0512"
+    ],
+    "2005": [
+     "account 075-0512"
+    ],
+    "2006": [
+     "account 075-0512"
+    ],
+    "2007": [
+     "account 075-0512"
+    ],
+    "2008": [
+     "account 075-0512"
+    ],
+    "2009": [
+     "account 075-0512"
+    ],
+    "2010": [
+     "account 075-0512"
+    ],
+    "2011": [
+     "account 075-0512"
+    ],
+    "2012": [
+     "account 075-0512"
+    ],
+    "2013": [
+     "account 075-0512"
+    ],
+    "2014": [
+     "account 075-0512"
+    ],
+    "2015": [
+     "account 075-0512"
+    ],
+    "2016": [
+     "account 075-0512"
+    ],
+    "2017": [
+     "account 075-0512"
+    ],
+    "2018": [
+     "account 075-0512"
+    ],
+    "2019": [
+     "account 075-0512"
+    ],
+    "2020": [
+     "account 075-0512"
+    ],
+    "2021": [
+     "account 075-0512"
+    ],
+    "2022": [
+     "account 075-0512"
+    ],
+    "2023": [
+     "account 075-0512"
+    ],
+    "2024": [
+     "account 075-0512"
+    ],
+    "2025": [
+     "account 075-0512"
+    ],
+    "2026": [
+     "account 075-0512"
+    ],
+    "2027": [
+     "account 075-0512"
+    ],
+    "2028": [
+     "account 075-0512"
+    ],
+    "2029": [
+     "account 075-0512"
+    ],
+    "2030": [
+     "account 075-0512"
+    ],
+    "2031": [
+     "account 075-0512"
+    ]
+   },
+   "excludes": "CHIP (075-0515); state spending.",
+   "caveat": "The federal share; excludes CHIP.",
+   "measure_note": "Recurring benefit payments.",
+   "sources": [
+    "OMB Public Budget Database"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true
+  },
+  {
+   "id": "pell",
+   "name": "Pell Grants",
+   "kind": "grant program",
+   "aliases": [
+    "pell",
+    "pell grant"
+   ],
+   "components": [
+    {
+     "label": "account 091-0200",
+     "type": "account",
+     "status": "found",
+     "refs": [
+      "091-0200"
+     ]
+    }
+   ],
+   "measures": {
+    "outlays": {
+     "2000": 9060000,
+     "2001": 10161000,
+     "2002": 12369000,
+     "2003": 14048000,
+     "2004": 14854000,
+     "2005": 15102000,
+     "2006": 14710000,
+     "2007": 14927000,
+     "2008": 17081000,
+     "2009": 23185000,
+     "2010": 33954000,
+     "2011": 37894000,
+     "2012": 34980000,
+     "2013": 34037000,
+     "2014": 33176000,
+     "2015": 31590000,
+     "2016": 29882000,
+     "2017": 28576000,
+     "2018": 29984000,
+     "2019": 30904000,
+     "2020": 29367000,
+     "2021": 28633000,
+     "2022": 28114000,
+     "2023": 30734000,
+     "2024": 34721000,
+     "2025": 42052000,
+     "2026": 35131000,
+     "2027": 43150000,
+     "2028": 41025000,
+     "2029": 40929000,
+     "2030": 40969000,
+     "2031": 41003000
+    },
+    "ba": {
+     "2000": 9375000,
+     "2001": 10674000,
+     "2002": 13286000,
+     "2003": 13363000,
+     "2004": 14007000,
+     "2005": 14266000,
+     "2006": 19254000,
+     "2007": 15542000,
+     "2008": 18122000,
+     "2009": 37730000,
+     "2010": 24597000,
+     "2011": 43731000,
+     "2012": 43281000,
+     "2013": 36841000,
+     "2014": 29910000,
+     "2015": 29343000,
+     "2016": 29039000,
+     "2017": 29888000,
+     "2018": 31810000,
+     "2019": 30604000,
+     "2020": 30997000,
+     "2021": 30572000,
+     "2022": 28614000,
+     "2023": 30440000,
+     "2024": 31550000,
+     "2025": 33987000,
+     "2026": 43802000,
+     "2027": 40884000,
+     "2028": 40917000,
+     "2029": 40958000,
+     "2030": 40994000,
+     "2031": 41024000
+    }
+   },
+   "basis": "accounts",
+   "split": null,
+   "mandatory": {
+    "ba": {
+     "2000": 0,
+     "2001": 0,
+     "2002": 0,
+     "2003": 0,
+     "2004": 0,
+     "2005": 0,
+     "2006": 4328000,
+     "2007": 0,
+     "2008": 2041000,
+     "2009": 2733000,
+     "2010": 5300000,
+     "2011": 19060000,
+     "2012": 18745000,
+     "2013": 12441000,
+     "2014": 5424000,
+     "2015": 5153000,
+     "2016": 4841000,
+     "2017": 7000000,
+     "2018": 7332000,
+     "2019": 6759000,
+     "2020": 6977000,
+     "2021": 6527000,
+     "2022": 5097000,
+     "2023": 6246000,
+     "2024": 7141000,
+     "2025": 9372000,
+     "2026": 19187000,
+     "2027": 7738000,
+     "2028": 7771000,
+     "2029": 7812000,
+     "2030": 7848000,
+     "2031": 7878000
+    },
+    "outlays": {
+     "2000": 0,
+     "2001": 0,
+     "2002": 0,
+     "2003": 0,
+     "2004": 0,
+     "2005": 0,
+     "2006": 20000,
+     "2007": 0,
+     "2008": 563000,
+     "2009": 2478000,
+     "2010": 3743000,
+     "2011": 14242000,
+     "2012": 11972000,
+     "2013": 15762000,
+     "2014": 8296000,
+     "2015": 9609000,
+     "2016": 6028000,
+     "2017": 6046000,
+     "2018": 5754000,
+     "2019": 7898000,
+     "2020": 6186000,
+     "2021": 6605000,
+     "2022": 5414000,
+     "2023": 7280000,
+     "2024": 6314000,
+     "2025": 8996000,
+     "2026": 10445000,
+     "2027": 15653000,
+     "2028": 7863000,
+     "2029": 7783000,
+     "2030": 7823000,
+     "2031": 7857000
+    }
+   },
+   "contributors": {
+    "2000": [
+     "account 091-0200"
+    ],
+    "2001": [
+     "account 091-0200"
+    ],
+    "2002": [
+     "account 091-0200"
+    ],
+    "2003": [
+     "account 091-0200"
+    ],
+    "2004": [
+     "account 091-0200"
+    ],
+    "2005": [
+     "account 091-0200"
+    ],
+    "2006": [
+     "account 091-0200"
+    ],
+    "2007": [
+     "account 091-0200"
+    ],
+    "2008": [
+     "account 091-0200"
+    ],
+    "2009": [
+     "account 091-0200"
+    ],
+    "2010": [
+     "account 091-0200"
+    ],
+    "2011": [
+     "account 091-0200"
+    ],
+    "2012": [
+     "account 091-0200"
+    ],
+    "2013": [
+     "account 091-0200"
+    ],
+    "2014": [
+     "account 091-0200"
+    ],
+    "2015": [
+     "account 091-0200"
+    ],
+    "2016": [
+     "account 091-0200"
+    ],
+    "2017": [
+     "account 091-0200"
+    ],
+    "2018": [
+     "account 091-0200"
+    ],
+    "2019": [
+     "account 091-0200"
+    ],
+    "2020": [
+     "account 091-0200"
+    ],
+    "2021": [
+     "account 091-0200"
+    ],
+    "2022": [
+     "account 091-0200"
+    ],
+    "2023": [
+     "account 091-0200"
+    ],
+    "2024": [
+     "account 091-0200"
+    ],
+    "2025": [
+     "account 091-0200"
+    ],
+    "2026": [
+     "account 091-0200"
+    ],
+    "2027": [
+     "account 091-0200"
+    ],
+    "2028": [
+     "account 091-0200"
+    ],
+    "2029": [
+     "account 091-0200"
+    ],
+    "2030": [
+     "account 091-0200"
+    ],
+    "2031": [
+     "account 091-0200"
+    ]
+   },
+   "excludes": "Other student aid in the same account, unless the program-activity measure is chosen; Pell's mandatory add-on funding in other accounts.",
+   "caveat": "The account (Student Financial Assistance) also holds other student aid unless the program-activity measure is chosen.",
+   "measure_note": "Recurring grants.",
+   "sources": [
+    "OMB Public Budget Database",
+    "USAspending.gov program activity"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true,
+   "benefit_only_unavailable": "USAspending program-activity figures were not fetched for this edition",
+   "account_only": {
+    "federal_account": "091-0200",
+    "account": "Student Financial Assistance",
+    "label": "Student Financial Assistance (091-0200, which includes Pell Grants)",
+    "reason": "account total, not program-only: program-activity figures were not available for this edition"
+   }
+  },
+  {
+   "id": "head-start",
+   "name": "Head Start",
+   "kind": "grant program",
+   "aliases": [
+    "head start"
+   ],
+   "components": [
+    {
+     "label": "account 075-1536",
+     "type": "account",
+     "status": "found",
+     "refs": [
+      "075-1536"
+     ]
+    }
+   ],
+   "measures": {
+    "outlays": {
+     "2000": 6152000,
+     "2001": 6931000,
+     "2002": 8069000,
+     "2003": 8470000,
+     "2004": 8677000,
+     "2005": 8847000,
+     "2006": 8860000,
+     "2007": 8871000,
+     "2008": 9008000,
+     "2009": 9175000,
+     "2010": 10855000,
+     "2011": 10521000,
+     "2012": 9859000,
+     "2013": 9722000,
+     "2014": 9372000,
+     "2015": 9975000,
+     "2016": 10393000,
+     "2017": 10599000,
+     "2018": 11018000,
+     "2019": 11607000,
+     "2020": 12259000,
+     "2021": 13206000,
+     "2022": 13852000,
+     "2023": 14952000,
+     "2024": 14804000,
+     "2025": 15174000,
+     "2026": 15203000,
+     "2027": 14741000,
+     "2028": 14213000,
+     "2029": 13943000,
+     "2030": 13813000,
+     "2031": 13755000
+    },
+    "ba": {
+     "2000": 5327000,
+     "2001": 7956000,
+     "2002": 8427000,
+     "2003": 8630000,
+     "2004": 8777000,
+     "2005": 9047000,
+     "2006": 8956000,
+     "2007": 8989000,
+     "2008": 9021000,
+     "2009": 13878000,
+     "2010": 9314000,
+     "2011": 9519000,
+     "2012": 9908000,
+     "2013": 9497000,
+     "2014": 10339000,
+     "2015": 10346000,
+     "2016": 10984000,
+     "2017": 11255000,
+     "2018": 12642000,
+     "2019": 12281000,
+     "2020": 14751000,
+     "2021": 16249000,
+     "2022": 13446000,
+     "2023": 15021000,
+     "2024": 14759000,
+     "2025": 14789000,
+     "2026": 14923000,
+     "2027": 13754000,
+     "2028": 13755000,
+     "2029": 13755000,
+     "2030": 13755000,
+     "2031": 13755000
+    }
+   },
+   "basis": "accounts",
+   "split": null,
+   "mandatory": {
+    "ba": {
+     "2000": 0,
+     "2001": 0,
+     "2002": 0,
+     "2003": 0,
+     "2004": 13000,
+     "2005": 50000,
+     "2006": 50000,
+     "2007": 50000,
+     "2008": 50000,
+     "2009": 38000,
+     "2010": 0,
+     "2011": 0,
+     "2012": 0,
+     "2013": 0,
+     "2014": 0,
+     "2015": 0,
+     "2016": 0,
+     "2017": 0,
+     "2018": 0,
+     "2019": 0,
+     "2020": 0,
+     "2021": 2320000,
+     "2022": 0,
+     "2023": -5000,
+     "2024": 0,
+     "2025": 0,
+     "2026": 0,
+     "2027": 0,
+     "2028": 1000,
+     "2029": 1000,
+     "2030": 1000,
+     "2031": 1000
+    },
+    "outlays": {
+     "2000": 0,
+     "2001": 0,
+     "2002": 0,
+     "2003": 0,
+     "2004": 10000,
+     "2005": 19000,
+     "2006": 50000,
+     "2007": 41000,
+     "2008": 14000,
+     "2009": 20000,
+     "2010": 3000,
+     "2011": 3000,
+     "2012": 2000,
+     "2013": -1000,
+     "2014": 0,
+     "2015": 0,
+     "2016": 0,
+     "2017": 0,
+     "2018": -1000,
+     "2019": 0,
+     "2020": 0,
+     "2021": 59000,
+     "2022": 538000,
+     "2023": 902000,
+     "2024": 386000,
+     "2025": 248000,
+     "2026": 143000,
+     "2027": 0,
+     "2028": 0,
+     "2029": 0,
+     "2030": 0,
+     "2031": 0
+    }
+   },
+   "contributors": {
+    "2000": [
+     "account 075-1536"
+    ],
+    "2001": [
+     "account 075-1536"
+    ],
+    "2002": [
+     "account 075-1536"
+    ],
+    "2003": [
+     "account 075-1536"
+    ],
+    "2004": [
+     "account 075-1536"
+    ],
+    "2005": [
+     "account 075-1536"
+    ],
+    "2006": [
+     "account 075-1536"
+    ],
+    "2007": [
+     "account 075-1536"
+    ],
+    "2008": [
+     "account 075-1536"
+    ],
+    "2009": [
+     "account 075-1536"
+    ],
+    "2010": [
+     "account 075-1536"
+    ],
+    "2011": [
+     "account 075-1536"
+    ],
+    "2012": [
+     "account 075-1536"
+    ],
+    "2013": [
+     "account 075-1536"
+    ],
+    "2014": [
+     "account 075-1536"
+    ],
+    "2015": [
+     "account 075-1536"
+    ],
+    "2016": [
+     "account 075-1536"
+    ],
+    "2017": [
+     "account 075-1536"
+    ],
+    "2018": [
+     "account 075-1536"
+    ],
+    "2019": [
+     "account 075-1536"
+    ],
+    "2020": [
+     "account 075-1536"
+    ],
+    "2021": [
+     "account 075-1536"
+    ],
+    "2022": [
+     "account 075-1536"
+    ],
+    "2023": [
+     "account 075-1536"
+    ],
+    "2024": [
+     "account 075-1536"
+    ],
+    "2025": [
+     "account 075-1536"
+    ],
+    "2026": [
+     "account 075-1536"
+    ],
+    "2027": [
+     "account 075-1536"
+    ],
+    "2028": [
+     "account 075-1536"
+    ],
+    "2029": [
+     "account 075-1536"
+    ],
+    "2030": [
+     "account 075-1536"
+    ],
+    "2031": [
+     "account 075-1536"
+    ]
+   },
+   "excludes": "The other programs in the same account, unless the program-activity measure is chosen; state and local contributions.",
+   "caveat": "The account (Children and Families Services Programs) holds many programs unless the program-activity measure is chosen.",
+   "measure_note": "Recurring grants.",
+   "sources": [
+    "OMB Public Budget Database",
+    "USAspending.gov program activity"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true,
+   "benefit_only_unavailable": "USAspending program-activity figures were not fetched for this edition",
+   "account_only": {
+    "federal_account": "075-1536",
+    "account": "Children and Families Services Programs",
+    "label": "Children and Families Services Programs (075-1536, which includes Head Start)",
+    "reason": "account total, not program-only: program-activity figures were not available for this edition"
+   }
+  },
+  {
+   "id": "wic",
+   "name": "WIC (Special Supplemental Nutrition Program for Women, Infants, and Children)",
+   "kind": "benefit program",
+   "aliases": [
+    "wic",
+    "women infants and children"
+   ],
+   "components": [
+    {
+     "label": "account 012-3510",
+     "type": "account",
+     "status": "found",
+     "refs": [
+      "012-3510"
+     ]
+    }
+   ],
+   "measures": {
+    "outlays": {
+     "2000": 3950000,
+     "2001": 4077000,
+     "2002": 4330000,
+     "2003": 4547000,
+     "2004": 4858000,
+     "2005": 4985000,
+     "2006": 5056000,
+     "2007": 5309000,
+     "2008": 6160000,
+     "2009": 6480000,
+     "2010": 6469000,
+     "2011": 6787000,
+     "2012": 6837000,
+     "2013": 6557000,
+     "2014": 6266000,
+     "2015": 6349000,
+     "2016": 5964000,
+     "2017": 5699000,
+     "2018": 5433000,
+     "2019": 5314000,
+     "2020": 5011000,
+     "2021": 5026000,
+     "2022": 5610000,
+     "2023": 6819000,
+     "2024": 7257000,
+     "2025": 7960000,
+     "2026": 6936000,
+     "2027": 7790000,
+     "2028": 7641000,
+     "2029": 7641000,
+     "2030": 7641000,
+     "2031": 7641000
+    },
+    "ba": {
+     "2000": 4032000,
+     "2001": 4044000,
+     "2002": 4477000,
+     "2003": 4696000,
+     "2004": 4712000,
+     "2005": 5235000,
+     "2006": 5172000,
+     "2007": 5204000,
+     "2008": 6170000,
+     "2009": 7360000,
+     "2010": 7257000,
+     "2011": 6173000,
+     "2012": 7019000,
+     "2013": 6523000,
+     "2014": 6717000,
+     "2015": 6624000,
+     "2016": 6351000,
+     "2017": 5501000,
+     "2018": 5389000,
+     "2019": 5575000,
+     "2020": 5501000,
+     "2021": 5631000,
+     "2022": 5379000,
+     "2023": 6189000,
+     "2024": 7031000,
+     "2025": 7598000,
+     "2026": 8201000,
+     "2027": 8001000,
+     "2028": 8001000,
+     "2029": 8001000,
+     "2030": 8001000,
+     "2031": 8001000
+    }
+   },
+   "basis": "accounts",
+   "split": null,
+   "mandatory": {
+    "ba": {
+     "2000": 0,
+     "2001": 1000,
+     "2002": 15000,
+     "2003": 0,
+     "2004": 100000,
+     "2005": 0,
+     "2006": 0,
+     "2007": 0,
+     "2008": 0,
+     "2009": 0,
+     "2010": 0,
+     "2011": 1000,
+     "2012": 1000,
+     "2013": 1000,
+     "2014": 1000,
+     "2015": 1000,
+     "2016": 1000,
+     "2017": 1000,
+     "2018": 1000,
+     "2019": 1000,
+     "2020": 1000,
+     "2021": 881000,
+     "2022": 1000,
+     "2023": 1000,
+     "2024": 1000,
+     "2025": 1000,
+     "2026": 1000,
+     "2027": 1000,
+     "2028": 1000,
+     "2029": 1000,
+     "2030": 1000,
+     "2031": 1000
+    },
+    "outlays": {
+     "2000": 0,
+     "2001": 0,
+     "2002": 15000,
+     "2003": 0,
+     "2004": 0,
+     "2005": 0,
+     "2006": 0,
+     "2007": 0,
+     "2008": 0,
+     "2009": 0,
+     "2010": 0,
+     "2011": 0,
+     "2012": 0,
+     "2013": 2000,
+     "2014": 1000,
+     "2015": 0,
+     "2016": 1000,
+     "2017": 1000,
+     "2018": 1000,
+     "2019": 0,
+     "2020": 0,
+     "2021": 115000,
+     "2022": 160000,
+     "2023": 31000,
+     "2024": 47000,
+     "2025": 68000,
+     "2026": 1000,
+     "2027": 2000,
+     "2028": 2000,
+     "2029": 2000,
+     "2030": 2000,
+     "2031": 2000
+    }
+   },
+   "contributors": {
+    "2000": [
+     "account 012-3510"
+    ],
+    "2001": [
+     "account 012-3510"
+    ],
+    "2002": [
+     "account 012-3510"
+    ],
+    "2003": [
+     "account 012-3510"
+    ],
+    "2004": [
+     "account 012-3510"
+    ],
+    "2005": [
+     "account 012-3510"
+    ],
+    "2006": [
+     "account 012-3510"
+    ],
+    "2007": [
+     "account 012-3510"
+    ],
+    "2008": [
+     "account 012-3510"
+    ],
+    "2009": [
+     "account 012-3510"
+    ],
+    "2010": [
+     "account 012-3510"
+    ],
+    "2011": [
+     "account 012-3510"
+    ],
+    "2012": [
+     "account 012-3510"
+    ],
+    "2013": [
+     "account 012-3510"
+    ],
+    "2014": [
+     "account 012-3510"
+    ],
+    "2015": [
+     "account 012-3510"
+    ],
+    "2016": [
+     "account 012-3510"
+    ],
+    "2017": [
+     "account 012-3510"
+    ],
+    "2018": [
+     "account 012-3510"
+    ],
+    "2019": [
+     "account 012-3510"
+    ],
+    "2020": [
+     "account 012-3510"
+    ],
+    "2021": [
+     "account 012-3510"
+    ],
+    "2022": [
+     "account 012-3510"
+    ],
+    "2023": [
+     "account 012-3510"
+    ],
+    "2024": [
+     "account 012-3510"
+    ],
+    "2025": [
+     "account 012-3510"
+    ],
+    "2026": [
+     "account 012-3510"
+    ],
+    "2027": [
+     "account 012-3510"
+    ],
+    "2028": [
+     "account 012-3510"
+    ],
+    "2029": [
+     "account 012-3510"
+    ],
+    "2030": [
+     "account 012-3510"
+    ],
+    "2031": [
+     "account 012-3510"
+    ]
+   },
+   "excludes": "State and local spending; the WIC farmers' market program in other accounts.",
+   "caveat": "",
+   "measure_note": "Recurring benefit payments.",
+   "sources": [
+    "OMB Public Budget Database"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true
+  },
+  {
+   "id": "nih",
+   "name": "National Institutes of Health",
+   "kind": "agency program",
+   "aliases": [
+    "nih",
+    "national institutes of health"
+   ],
+   "components": [
+    {
+     "label": "account 075-9915",
+     "type": "account",
+     "status": "found",
+     "refs": [
+      "075-9915"
+     ]
+    },
+    {
+     "label": "account 075-5628",
+     "type": "account",
+     "status": "found",
+     "refs": [
+      "075-5628"
+     ]
+    }
+   ],
+   "measures": {
+    "outlays": {
+     "2000": 15415000,
+     "2001": 17253000,
+     "2002": 20450000,
+     "2003": 22834000,
+     "2004": 25626000,
+     "2005": 27123000,
+     "2006": 27771000,
+     "2007": 28138000,
+     "2008": 29123000,
+     "2009": 29847000,
+     "2010": 33068000,
+     "2011": 34370000,
+     "2012": 32781000,
+     "2013": 30976000,
+     "2014": 29348000,
+     "2015": 29294000,
+     "2016": 29260000,
+     "2017": 31062000,
+     "2018": 32716000,
+     "2019": 34914000,
+     "2020": 35895000,
+     "2021": 38464000,
+     "2022": 40124000,
+     "2023": 44984000,
+     "2024": 46693000,
+     "2025": 46500000,
+     "2026": 44914000,
+     "2027": 43904000,
+     "2028": 42911000,
+     "2029": 41329000,
+     "2030": 41319000,
+     "2031": 41349000
+    },
+    "ba": {
+     "2000": 17837000,
+     "2001": 20479000,
+     "2002": 23294000,
+     "2003": 27084000,
+     "2004": 27895000,
+     "2005": 28512000,
+     "2006": 28407000,
+     "2007": 29052000,
+     "2008": 29328000,
+     "2009": 40659000,
+     "2010": 30950000,
+     "2011": 30637000,
+     "2012": 30868000,
+     "2013": 29309000,
+     "2014": 30077000,
+     "2015": 29863000,
+     "2016": 31718000,
+     "2017": 33448000,
+     "2018": 36396000,
+     "2019": 38090000,
+     "2020": 44098000,
+     "2021": 41782000,
+     "2022": 43919000,
+     "2023": 46342000,
+     "2024": 45989000,
+     "2025": 45630000,
+     "2026": 46105000,
+     "2027": 41262000,
+     "2028": 41215000,
+     "2029": 41215000,
+     "2030": 41215000,
+     "2031": 41215000
+    }
+   },
+   "basis": "accounts",
+   "split": null,
+   "mandatory": {
+    "ba": {
+     "2000": 37000,
+     "2001": 111000,
+     "2002": 112000,
+     "2003": 113000,
+     "2004": 162000,
+     "2005": 166000,
+     "2006": 165000,
+     "2007": 172000,
+     "2008": 166000,
+     "2009": 163000,
+     "2010": 166000,
+     "2011": 167000,
+     "2012": 166000,
+     "2013": 160000,
+     "2014": 155000,
+     "2015": 178000,
+     "2016": 184000,
+     "2017": 182000,
+     "2018": 195000,
+     "2019": 201000,
+     "2020": 206000,
+     "2021": 204000,
+     "2022": 192000,
+     "2023": 198000,
+     "2024": 245000,
+     "2025": 166000,
+     "2026": 244000,
+     "2027": 98000,
+     "2028": 51000,
+     "2029": 51000,
+     "2030": 51000,
+     "2031": 51000
+    },
+    "outlays": {
+     "2000": 42000,
+     "2001": 12000,
+     "2002": 84000,
+     "2003": 96000,
+     "2004": 120000,
+     "2005": 143000,
+     "2006": 162000,
+     "2007": 163000,
+     "2008": 49000,
+     "2009": 65000,
+     "2010": 191000,
+     "2011": 269000,
+     "2012": 146000,
+     "2013": 156000,
+     "2014": 48000,
+     "2015": 115000,
+     "2016": 171000,
+     "2017": 163000,
+     "2018": 182000,
+     "2019": 201000,
+     "2020": 172000,
+     "2021": 154000,
+     "2022": -436000,
+     "2023": 167000,
+     "2024": 171000,
+     "2025": -54000,
+     "2026": 404000,
+     "2027": 313000,
+     "2028": 231000,
+     "2029": 223000,
+     "2030": 163000,
+     "2031": 137000
+    }
+   },
+   "contributors": {
+    "2000": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2001": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2002": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2003": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2004": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2005": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2006": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2007": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2008": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2009": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2010": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2011": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2012": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2013": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2014": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2015": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2016": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2017": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2018": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2019": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2020": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2021": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2022": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2023": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2024": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2025": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2026": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2027": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2028": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2029": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2030": [
+     "account 075-5628",
+     "account 075-9915"
+    ],
+    "2031": [
+     "account 075-5628",
+     "account 075-9915"
+    ]
+   },
+   "excludes": "The CURES Act transfer 075-0147 (counted again in 075-5628); ARPA-H (075-0837), listed separately.",
+   "caveat": "In OMB's database the institutes appear in the consolidated presentation account 075-9915 and nowhere else, so it is included here. Program level differs from budget authority (Public Health Service evaluation transfer).",
+   "measure_note": "Recurring grants and operations.",
+   "sources": [
+    "OMB Public Budget Database"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true
+  },
+  {
+   "id": "nasa",
+   "name": "NASA (agency total, net)",
+   "kind": "agency program",
+   "aliases": [
+    "nasa"
+   ],
+   "components": [
+    {
+     "label": "agency National Aeronautics and Space Administration (net)",
+     "type": "agency",
+     "status": "found",
+     "refs": [
+      "National Aeronautics and Space Administration"
+     ]
+    }
+   ],
+   "measures": {
+    "outlays": {
+     "2000": 13428000,
+     "2001": 14092000,
+     "2002": 14405000,
+     "2003": 14610000,
+     "2004": 15152000,
+     "2005": 15602000,
+     "2006": 15125000,
+     "2007": 15861000,
+     "2008": 17833000,
+     "2009": 19168000,
+     "2010": 18906000,
+     "2011": 17618000,
+     "2012": 17190000,
+     "2013": 16975000,
+     "2014": 17095000,
+     "2015": 18268000,
+     "2016": 18828000,
+     "2017": 18699000,
+     "2018": 19754000,
+     "2019": 20179000,
+     "2020": 21526000,
+     "2021": 22249000,
+     "2022": 23079000,
+     "2023": 25321000,
+     "2024": 25014000,
+     "2025": 24576000,
+     "2026": 24629000,
+     "2027": 24434000,
+     "2028": 22132000,
+     "2029": 21110000,
+     "2030": 20078000,
+     "2031": 19029000
+    },
+    "ba": {
+     "2000": 13588000,
+     "2001": 14254000,
+     "2002": 14868000,
+     "2003": 15449000,
+     "2004": 15342000,
+     "2005": 16187000,
+     "2006": 16570000,
+     "2007": 16275000,
+     "2008": 17209000,
+     "2009": 18777000,
+     "2010": 18719000,
+     "2011": 18432000,
+     "2012": 17773000,
+     "2013": 16868000,
+     "2014": 17644000,
+     "2015": 18009000,
+     "2016": 19280000,
+     "2017": 19834000,
+     "2018": 20816000,
+     "2019": 21498000,
+     "2020": 22598000,
+     "2021": 23269000,
+     "2022": 24362000,
+     "2023": 25566000,
+     "2024": 24871000,
+     "2025": 35585000,
+     "2026": 24434000,
+     "2027": 18824000,
+     "2028": 18824000,
+     "2029": 18824000,
+     "2030": 18824000,
+     "2031": 18824000
+    }
+   },
+   "basis": "accounts",
+   "split": null,
+   "mandatory": null,
+   "contributors": {
+    "2000": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2001": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2002": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2003": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2004": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2005": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2006": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2007": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2008": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2009": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2010": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2011": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2012": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2013": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2014": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2015": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2016": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2017": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2018": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2019": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2020": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2021": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2022": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2023": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2024": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2025": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2026": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2027": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2028": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2029": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2030": [
+     "agency National Aeronautics and Space Administration (net)"
+    ],
+    "2031": [
+     "agency National Aeronautics and Space Administration (net)"
+    ]
+   },
+   "excludes": "Nothing within the agency: the total is every NASA account, offsetting receipts netted.",
+   "caveat": "Agency total, net of offsetting receipts.",
+   "measure_note": "Operations, research and procurement.",
+   "sources": [
+    "OMB Public Budget Database"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true
+  },
+  {
+   "id": "social-security",
+   "name": "Social Security (OASDI)",
+   "kind": "benefit program",
+   "aliases": [
+    "social security",
+    "oasdi"
+   ],
+   "components": [
+    {
+     "label": "account 028-8006",
+     "type": "account",
+     "status": "found",
+     "refs": [
+      "028-8006"
+     ]
+    },
+    {
+     "label": "account 028-8007",
+     "type": "account",
+     "status": "found",
+     "refs": [
+      "028-8007"
+     ]
+    }
+   ],
+   "measures": {
+    "outlays": {
+     "2000": 409473000,
+     "2001": 433874000,
+     "2002": 456013000,
+     "2003": 474680000,
+     "2004": 495855000,
+     "2005": 523298000,
+     "2006": 554635000,
+     "2007": 586162000,
+     "2008": 617160000,
+     "2009": 669778000,
+     "2010": 706351000,
+     "2011": 730943000,
+     "2012": 773364000,
+     "2013": 813433000,
+     "2014": 850568000,
+     "2015": 887767000,
+     "2016": 916073000,
+     "2017": 944904000,
+     "2018": 987904000,
+     "2019": 1044606000,
+     "2020": 1095562000,
+     "2021": 1134687000,
+     "2022": 1218615000,
+     "2023": 1354565000,
+     "2024": 1460892000,
+     "2025": 1581790000,
+     "2026": 1676453000,
+     "2027": 1771353000,
+     "2028": 1864701000,
+     "2029": 1957593000,
+     "2030": 2052408000,
+     "2031": 2151781000
+    },
+    "ba": {
+     "2000": 412074000,
+     "2001": 441281000,
+     "2002": 462001000,
+     "2003": 476637000,
+     "2004": 496127000,
+     "2005": 531710000,
+     "2006": 558265000,
+     "2007": 589022000,
+     "2008": 619742000,
+     "2009": 675710000,
+     "2010": 706844000,
+     "2011": 731911000,
+     "2012": 777700000,
+     "2013": 816549000,
+     "2014": 854347000,
+     "2015": 892071000,
+     "2016": 920142000,
+     "2017": 946225000,
+     "2018": 989722000,
+     "2019": 1047151000,
+     "2020": 1099016000,
+     "2021": 1137321000,
+     "2022": 1233579000,
+     "2023": 1372568000,
+     "2024": 1472197000,
+     "2025": 1593410000,
+     "2026": 1684671000,
+     "2027": 1779323000,
+     "2028": 1872373000,
+     "2029": 1965378000,
+     "2030": 2060312000,
+     "2031": 2160242000
+    }
+   },
+   "basis": "accounts",
+   "split": null,
+   "mandatory": {
+    "ba": {
+     "2000": 408879000,
+     "2001": 437851000,
+     "2002": 458497000,
+     "2003": 472839000,
+     "2004": 491994000,
+     "2005": 527282000,
+     "2006": 553658000,
+     "2007": 584355000,
+     "2008": 614740000,
+     "2009": 670415000,
+     "2010": 701033000,
+     "2011": 726273000,
+     "2012": 771885000,
+     "2013": 811164000,
+     "2014": 849476000,
+     "2015": 886649000,
+     "2016": 914468000,
+     "2017": 940505000,
+     "2018": 983694000,
+     "2019": 1041075000,
+     "2020": 1092946000,
+     "2021": 1131460000,
+     "2022": 1227665000,
+     "2023": 1366341000,
+     "2024": 1465762000,
+     "2025": 1587298000,
+     "2026": 1678176000,
+     "2027": 1772795000,
+     "2028": 1865897000,
+     "2029": 1958948000,
+     "2030": 2053839000,
+     "2031": 2153742000
+    },
+    "outlays": {
+     "2000": 406098000,
+     "2001": 430284000,
+     "2002": 452154000,
+     "2003": 470531000,
+     "2004": 491615000,
+     "2005": 518772000,
+     "2006": 549974000,
+     "2007": 581518000,
+     "2008": 612199000,
+     "2009": 664732000,
+     "2010": 700719000,
+     "2011": 725121000,
+     "2012": 767817000,
+     "2013": 807951000,
+     "2014": 844996000,
+     "2015": 881970000,
+     "2016": 910351000,
+     "2017": 939278000,
+     "2018": 982086000,
+     "2019": 1038614000,
+     "2020": 1090011000,
+     "2021": 1128859000,
+     "2022": 1212507000,
+     "2023": 1348179000,
+     "2024": 1454368000,
+     "2025": 1575410000,
+     "2026": 1669911000,
+     "2027": 1764752000,
+     "2028": 1858221000,
+     "2029": 1951161000,
+     "2030": 2045937000,
+     "2031": 2145283000
+    }
+   },
+   "contributors": {
+    "2000": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2001": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2002": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2003": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2004": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2005": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2006": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2007": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2008": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2009": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2010": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2011": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2012": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2013": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2014": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2015": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2016": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2017": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2018": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2019": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2020": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2021": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2022": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2023": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2024": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2025": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2026": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2027": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2028": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2029": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2030": [
+     "account 028-8006",
+     "account 028-8007"
+    ],
+    "2031": [
+     "account 028-8006",
+     "account 028-8007"
+    ]
+   },
+   "excludes": "Supplemental Security Income (a separate program).",
+   "caveat": "Off-budget; benefits and administration.",
+   "measure_note": "Recurring benefit payments.",
+   "sources": [
+    "OMB Public Budget Database"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true
+  },
+  {
+   "id": "medicare",
+   "name": "Medicare (function 570, net)",
+   "kind": "benefit program",
+   "aliases": [
+    "medicare"
+   ],
+   "components": [
+    {
+     "label": "function 570 (net)",
+     "type": "function",
+     "status": "found",
+     "refs": [
+      "570"
+     ]
+    }
+   ],
+   "measures": {
+    "outlays": {
+     "2000": 197113000,
+     "2001": 217384000,
+     "2002": 230855000,
+     "2003": 249433000,
+     "2004": 269360000,
+     "2005": 298638000,
+     "2006": 329868000,
+     "2007": 375407000,
+     "2008": 390758000,
+     "2009": 430093000,
+     "2010": 451636000,
+     "2011": 485653000,
+     "2012": 471793000,
+     "2013": 497826000,
+     "2014": 511688000,
+     "2015": 546202000,
+     "2016": 594536000,
+     "2017": 597307000,
+     "2018": 588706000,
+     "2019": 650996000,
+     "2020": 776225000,
+     "2021": 696458000,
+     "2022": 755094000,
+     "2023": 847544000,
+     "2024": 874133000,
+     "2025": 996718000,
+     "2026": 1070248000,
+     "2027": 1200809000,
+     "2028": 1350466000,
+     "2029": 1316240000,
+     "2030": 1473374000,
+     "2031": 1573538000
+    },
+    "ba": {
+     "2000": 200588000,
+     "2001": 217096000,
+     "2002": 234428000,
+     "2003": 249947000,
+     "2004": 271656000,
+     "2005": 303410000,
+     "2006": 365371000,
+     "2007": 385008000,
+     "2008": 406561000,
+     "2009": 436987000,
+     "2010": 452618000,
+     "2011": 502275000,
+     "2012": 484282000,
+     "2013": 507813000,
+     "2014": 527580000,
+     "2015": 547592000,
+     "2016": 604450000,
+     "2017": 607068000,
+     "2018": 606339000,
+     "2019": 702139000,
+     "2020": 819844000,
+     "2021": 745777000,
+     "2022": 818588000,
+     "2023": 984704000,
+     "2024": 893354000,
+     "2025": 1030310000,
+     "2026": 1088301000,
+     "2027": 1202279000,
+     "2028": 1350265000,
+     "2029": 1315818000,
+     "2030": 1473199000,
+     "2031": 1573602000
+    }
+   },
+   "basis": "accounts",
+   "split": null,
+   "mandatory": null,
+   "contributors": {
+    "2000": [
+     "function 570 (net)"
+    ],
+    "2001": [
+     "function 570 (net)"
+    ],
+    "2002": [
+     "function 570 (net)"
+    ],
+    "2003": [
+     "function 570 (net)"
+    ],
+    "2004": [
+     "function 570 (net)"
+    ],
+    "2005": [
+     "function 570 (net)"
+    ],
+    "2006": [
+     "function 570 (net)"
+    ],
+    "2007": [
+     "function 570 (net)"
+    ],
+    "2008": [
+     "function 570 (net)"
+    ],
+    "2009": [
+     "function 570 (net)"
+    ],
+    "2010": [
+     "function 570 (net)"
+    ],
+    "2011": [
+     "function 570 (net)"
+    ],
+    "2012": [
+     "function 570 (net)"
+    ],
+    "2013": [
+     "function 570 (net)"
+    ],
+    "2014": [
+     "function 570 (net)"
+    ],
+    "2015": [
+     "function 570 (net)"
+    ],
+    "2016": [
+     "function 570 (net)"
+    ],
+    "2017": [
+     "function 570 (net)"
+    ],
+    "2018": [
+     "function 570 (net)"
+    ],
+    "2019": [
+     "function 570 (net)"
+    ],
+    "2020": [
+     "function 570 (net)"
+    ],
+    "2021": [
+     "function 570 (net)"
+    ],
+    "2022": [
+     "function 570 (net)"
+    ],
+    "2023": [
+     "function 570 (net)"
+    ],
+    "2024": [
+     "function 570 (net)"
+    ],
+    "2025": [
+     "function 570 (net)"
+    ],
+    "2026": [
+     "function 570 (net)"
+    ],
+    "2027": [
+     "function 570 (net)"
+    ],
+    "2028": [
+     "function 570 (net)"
+    ],
+    "2029": [
+     "function 570 (net)"
+    ],
+    "2030": [
+     "function 570 (net)"
+    ],
+    "2031": [
+     "function 570 (net)"
+    ]
+   },
+   "excludes": "Medicare spending recorded outside function 570 (for example Medicare-eligible retiree health for the military).",
+   "caveat": "Net of premiums and other offsetting receipts.",
+   "measure_note": "Recurring benefit payments.",
+   "sources": [
+    "OMB Public Budget Database"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true
+  },
+  {
+   "id": "net-interest",
+   "name": "Interest on the debt (net interest, function 900)",
+   "kind": "agency program",
+   "aliases": [
+    "interest on the debt",
+    "net interest"
+   ],
+   "components": [
+    {
+     "label": "function 900 (net)",
+     "type": "function",
+     "status": "found",
+     "refs": [
+      "900"
+     ]
+    }
+   ],
+   "measures": {
+    "outlays": {
+     "2000": 222949000,
+     "2001": 206167000,
+     "2002": 170949000,
+     "2003": 153073000,
+     "2004": 160245000,
+     "2005": 183986000,
+     "2006": 226603000,
+     "2007": 237109000,
+     "2008": 252757000,
+     "2009": 186902000,
+     "2010": 196194000,
+     "2011": 229962000,
+     "2012": 220408000,
+     "2013": 220885000,
+     "2014": 228956000,
+     "2015": 223181000,
+     "2016": 240033000,
+     "2017": 262551000,
+     "2018": 324975000,
+     "2019": 375158000,
+     "2020": 345470000,
+     "2021": 352338000,
+     "2022": 475887000,
+     "2023": 658267000,
+     "2024": 879879000,
+     "2025": 970065000,
+     "2026": 1016650000,
+     "2027": 1065368000,
+     "2028": 1166961000,
+     "2029": 1234644000,
+     "2030": 1304508000,
+     "2031": 1363769000
+    },
+    "ba": {
+     "2000": 222951000,
+     "2001": 206164000,
+     "2002": 170947000,
+     "2003": 153150000,
+     "2004": 160177000,
+     "2005": 183974000,
+     "2006": 226603000,
+     "2007": 237138000,
+     "2008": 252729000,
+     "2009": 186904000,
+     "2010": 196193000,
+     "2011": 230471000,
+     "2012": 219921000,
+     "2013": 220895000,
+     "2014": 228968000,
+     "2015": 223196000,
+     "2016": 240033000,
+     "2017": 262535000,
+     "2018": 324985000,
+     "2019": 375881000,
+     "2020": 344785000,
+     "2021": 352333000,
+     "2022": 475885000,
+     "2023": 658296000,
+     "2024": 879902000,
+     "2025": 970692000,
+     "2026": 1016206000,
+     "2027": 1065368000,
+     "2028": 1166961000,
+     "2029": 1234644000,
+     "2030": 1304508000,
+     "2031": 1363769000
+    }
+   },
+   "basis": "accounts",
+   "split": null,
+   "mandatory": null,
+   "contributors": {
+    "2000": [
+     "function 900 (net)"
+    ],
+    "2001": [
+     "function 900 (net)"
+    ],
+    "2002": [
+     "function 900 (net)"
+    ],
+    "2003": [
+     "function 900 (net)"
+    ],
+    "2004": [
+     "function 900 (net)"
+    ],
+    "2005": [
+     "function 900 (net)"
+    ],
+    "2006": [
+     "function 900 (net)"
+    ],
+    "2007": [
+     "function 900 (net)"
+    ],
+    "2008": [
+     "function 900 (net)"
+    ],
+    "2009": [
+     "function 900 (net)"
+    ],
+    "2010": [
+     "function 900 (net)"
+    ],
+    "2011": [
+     "function 900 (net)"
+    ],
+    "2012": [
+     "function 900 (net)"
+    ],
+    "2013": [
+     "function 900 (net)"
+    ],
+    "2014": [
+     "function 900 (net)"
+    ],
+    "2015": [
+     "function 900 (net)"
+    ],
+    "2016": [
+     "function 900 (net)"
+    ],
+    "2017": [
+     "function 900 (net)"
+    ],
+    "2018": [
+     "function 900 (net)"
+    ],
+    "2019": [
+     "function 900 (net)"
+    ],
+    "2020": [
+     "function 900 (net)"
+    ],
+    "2021": [
+     "function 900 (net)"
+    ],
+    "2022": [
+     "function 900 (net)"
+    ],
+    "2023": [
+     "function 900 (net)"
+    ],
+    "2024": [
+     "function 900 (net)"
+    ],
+    "2025": [
+     "function 900 (net)"
+    ],
+    "2026": [
+     "function 900 (net)"
+    ],
+    "2027": [
+     "function 900 (net)"
+    ],
+    "2028": [
+     "function 900 (net)"
+    ],
+    "2029": [
+     "function 900 (net)"
+    ],
+    "2030": [
+     "function 900 (net)"
+    ],
+    "2031": [
+     "function 900 (net)"
+    ]
+   },
+   "excludes": "Interest credited to government accounts (trust funds), which is intragovernmental.",
+   "caveat": "Net interest. Gross interest on Treasury debt securities (subfunction 901) is larger because it includes interest credited to government accounts.",
+   "measure_note": "Recurring interest payments.",
+   "sources": [
+    "OMB Public Budget Database"
+   ],
+   "reviewed_for_budget_year": 2027,
+   "reviewed": true
+  }
+ ],
+ "glossary_example": "thaad",
+ "budget_year": 2027
+}
