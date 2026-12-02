@@ -178,7 +178,7 @@
     {"id": "deficit-vs-debt", "term": "Deficit vs debt",
      "definition": "The deficit is one year's spending minus revenue; the debt is the total borrowed over time and not yet repaid.",
      "why": "Each year's deficit adds to the debt.",
-     "example": "Last full fiscal year's deficit: {{live:mts.deficit_full_year}}; debt outstanding: {{live:debt.total}} (Treasury, live).",
+     "example": "Last full fiscal year's deficit or surplus (receipts minus outlays): {{live:mts.deficit_full_year}}; debt outstanding: {{live:debt.total}} (Treasury, live).",
      "mistake": "Using the two words interchangeably.",
      "see_also": ["net-interest", "outlays"]},
     {"id": "net-interest", "term": "Net interest",

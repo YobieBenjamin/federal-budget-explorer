@@ -17,7 +17,8 @@ on:
         required: false
         default: ""
 permissions: { contents: read }
-concurrency: { group: build, cancel-in-progress: false }
+# every workflow that pushes to main shares one group (this is the only one today), so publishes never overlap
+concurrency: { group: publish-main, cancel-in-progress: false }
 jobs:
   build:
     if: ${{ github.event_name != 'workflow_dispatch' || inputs.reattest_sha == '' }}
@@ -45,6 +46,7 @@ jobs:
         run: |
           BUDGET_SEARCH_REVIEW=output/SEARCH_REVIEW.md node tests/search.test.js output/index.json
           node tests/compare.test.js output/index.json
+          node tests/treasury.test.js
       - name: Fiscal-year rollover simulation (fake next-year OMB database; must publish with warnings)
         run: .venv/bin/python tests/rollover.py --data data
       - name: Static pages for search engines and AI assistants (structural tests block)

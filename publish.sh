@@ -10,28 +10,26 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=python3; [[ -x .venv/bin/python ]] && PY=.venv/bin/python
-"$PY" budget_pipeline.py --publish-edition
+export PY
+# the edition and the static pages (deterministic), staged; publish_git.sh runs this again on top of
+# origin/main when another push got there first and the rebase conflicts only in generated files
+regen_edition() {
+  "$PY" budget_pipeline.py --publish-edition
+  # static pages, JSON, sitemaps, robots.txt, llms.txt for search engines and AI assistants
+  "$PY" findability_pages.py
+  "$PY" findability.py check .
+  # cache-busting: index.html loads app.js?v=<sha256-8> etc., so browsers fetch a changed script at once
+  "$PY" stamp_assets.py && "$PY" stamp_assets.py --check
+  # the attestation baseline covers files built outside CI when editions were introduced; after this publish
+  # every file carries an attestation (the next step signs them), so the baseline is retired
+  if [[ "${GITHUB_ACTIONS:-}" == true && -f results/ATTESTATION_BASELINE ]]; then git rm -q results/ATTESTATION_BASELINE; fi
+  git add -A -- results README.md GLOSSARY.md index.html findability-manifest.txt budget api
+  # every generated file (listed in the manifest) and the removal of pages no longer produced
+  cut -c67- findability-manifest.txt | xargs -r git add --
+}
+export -f regen_edition
+regen_edition
 year="$("$PY" -c 'import json; print(json.load(open("results/editions.json"))["current"])')"
-# static pages, JSON, sitemaps, robots.txt, llms.txt for search engines and AI assistants (deterministic)
-cp findability-manifest.txt findability-manifest.prev 2>/dev/null || : > findability-manifest.prev
-"$PY" findability_pages.py
-"$PY" findability.py check .
-
-git config user.name >/dev/null || git config user.name "github-actions[bot]"
-git config user.email >/dev/null || git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-# the attestation baseline covers files built outside CI when editions were introduced; after this publish
-# every file carries an attestation (the next step signs them), so the baseline is retired
-if [[ "${GITHUB_ACTIONS:-}" == true && -f results/ATTESTATION_BASELINE ]]; then git rm -q results/ATTESTATION_BASELINE; fi
-git add results README.md GLOSSARY.md index.html findability-manifest.txt
-# every generated file (listed in the manifest) and the removal of pages no longer produced
-cut -c67- findability-manifest.txt | xargs -r git add --
-git add -u -- budget api 2>/dev/null || true
-git commit -q -m "Publish FY${year} edition $(date -u +%Y-%m-%d)" || { echo "results/ unchanged"; exit 0; }
-[[ "${BUDGET_NO_PUSH:-0}" == 1 ]] && { echo "Committed; not pushed (BUDGET_NO_PUSH=1)."; exit 0; }
-branch="$(git rev-parse --abbrev-ref HEAD)"
-if ! git pull -q --rebase origin "$branch"; then
-  git rebase --abort 2>/dev/null || true
-  echo "Could not rebase onto origin/$branch (someone else changed results/?); not pushing." >&2
-  exit 1
-fi
-git push -q origin HEAD
+# commit and push as a fast-forward of main (explicit refspec, detached HEAD handled, push retried)
+PUBLISH_NO_PUSH="${BUDGET_NO_PUSH:-0}" GENERATED_BLOCKS="index.html README.md GLOSSARY.md" \
+  ./publish_git.sh "Publish FY${year} edition $(date -u +%Y-%m-%d)" "regen_edition" --staged
