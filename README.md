@@ -311,8 +311,16 @@ Notes on this table:
 
 The site is static: `index.html`, `app.js`, `search.js`, `compare.js`, `synonyms.json` and `results/`. It runs entirely in
 the visitor's browser and talks only to its own origin, `api.usaspending.gov` and
-`api.fiscaldata.treasury.gov` (enforced by a Content-Security-Policy). There is no server, no tracking, no
-cookies and no third-party code or fonts.
+`api.fiscaldata.treasury.gov`, and loads one image from `hits.sh` (enforced by a Content-Security-Policy). There
+is no server, no cookies and no third-party code or fonts.
+
+**Page-load count.** Each page, the app and every static page, loads one small image from [hits.sh](https://hits.sh/), an open-source hit
+counter ([github.com/silentsoft/hits](https://github.com/silentsoft/hits)), at the very bottom of the page. Each
+load of the image adds one to this site's count, and the image shows the site's running total. It counts page loads,
+not people, and bots are included; it loads with the page, so every page load is counted. Like any image request, it sends hits.sh the visitor's IP address and browser details; the image is
+requested without a referrer. The site sets no cookies and runs no analytics script. The per-day counts are public
+at https://hits.sh/yobiebenjamin.github.io/federal-budget-explorer/. The counter is set in `site.config.json`
+(`hits`); an empty value removes the image and `https://hits.sh` from the Content-Security-Policy.
 
 OMB's database and the Pentagon's exhibits are spreadsheets with no search API, so a GitHub Actions job
 ([`.github/workflows/build.yml`](.github/workflows/build.yml)) runs every Monday:
@@ -717,6 +725,7 @@ rollover simulation (`tests/rollover.py`), and the current edition's golden quer
 | `tests/assets_test.py` | every script in `index.html` carries its current content hash | CI, blocking |
 | `tests/publish_race_test.sh` | concurrent publishers, re-runs of old commits, conflicts outside generated files | CI, blocking |
 | `tests/rollover.py` | the fiscal-year rollover on a fake next-year database | CI build (needs downloaded sources) |
+| `tests/hits.test.js` | the page-load counter image: on the app and static pages, fixed size, one load per view, no policy violations, no script on static pages, 390 px (needs Playwright; hits.sh stubbed) | by hand: `node tests/hits.test.js <folder with generated pages>` |
 | `tests/check_links_test.py` | the link checker: which addresses it reads, how answers are judged (local server) | CI, blocking |
 | `tests/check_links.py` | every address in README.md, SECURITY.md, GLOSSARY.md, docs/, llms.txt and data/projections.json answers | CI publish, warning only (review issue) |
 

@@ -746,6 +746,9 @@ citation line. Underlying sources: OMB Public Budget Database; Department of Def
 - Accounts and lines are gross; agency and function totals are net of offsetting receipts. Never add search
   results: lines sit inside accounts, accounts inside agencies and functions.
 - {base}budget/how-to-read/ lists the eight questions to ask of any figure.
+- Page-load count: each page loads one image from hits.sh (open source) that counts page loads (not people;
+  bots included) and shows the site total; the image request sends hits.sh the visitor's IP address. The site sets
+  no cookies. Per-day counts: https://hits.sh/yobiebenjamin.github.io/federal-budget-explorer/
 
 ## Pages and JSON (static, no JavaScript needed)
 
@@ -777,6 +780,7 @@ def main():
                                 hub["description"].rstrip(".") + "; programs, a glossary and live contracts and grants. "
                                 "Each figure links to its official source.",
                                 {**hub, "path": ""}))
+    F.update_hits(root / "index.html", site)     # the page-load counter image at the bottom of the footer
     sums = F.write_site(root, site, pages, head, full)
     kinds = {}
     for p in pages:

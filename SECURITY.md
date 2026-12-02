@@ -41,7 +41,10 @@ deterministically, so rebuilding from the same source spreadsheets gives the sam
 ## Design
 
 **The site.**
-- Static files only; no server, accounts, cookies, analytics or third-party scripts, styles or fonts.
+- Static files only; no server, accounts, cookies, analytics scripts or third-party scripts, styles or fonts.
+- One image per page from `https://hits.sh` (an open-source page-load counter; the only outside origin in `img-src`). It
+  receives the visitor's IP address and browser details, as any image request does, and no referrer. See README,
+  “Page-load count”.
 - A Content-Security-Policy limits scripts to the site's own files (no inline script), network requests to the
   site itself, `api.usaspending.gov` and `api.fiscaldata.treasury.gov`, and forbids plugins, `<base>` and form
   submission elsewhere.

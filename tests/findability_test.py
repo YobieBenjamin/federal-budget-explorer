@@ -128,6 +128,15 @@ ok("live-figures page: debt, interest and the Trustees projection from the recor
    and "October–December 2032" in lf and "about 78% of scheduled benefits" in lf, re.sub(r"<[^>]+>", " ", lf)[:600])
 ok("llms.txt: a section for the three figures", "## Debt, interest and Social Security" in (tmp / "llms.txt").read_text())
 
+# the page-load counter image (hits.sh): on the app home and every static page, image origin only, no script added
+site_cfg = F.load_config(tmp, FP.DEFAULTS)
+hp = F.hits_problems(tmp, site_cfg, pages)
+ok(f"hits image on the app home and all {len(pages)} static pages; policy img-src https://hits.sh only", F.hits_key(site_cfg) and not hp, hp[:5])
+off = dict(site_cfg, hits="")
+ok("hits off: no image, the static policy without hits.sh", F.hits_img(off) == "" and "hits.sh" not in F.page_csp(off))
+ok("hits image: fixed size (no layout shift), eager, no referrer, no label text",
+   all(x in F.hits_img(site_cfg) for x in ('width="80"', 'height="14"', 'loading="eager"', 'decoding="async"', 'referrerpolicy="no-referrer"', "label=%20")))
+
 if not keep:
     shutil.rmtree(tmp)
 print(f"\nFINDABILITY TESTS {'FAILED (' + str(fails) + ')' if fails else 'PASSED'}")

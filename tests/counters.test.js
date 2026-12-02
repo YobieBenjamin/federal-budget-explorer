@@ -142,6 +142,10 @@ async function render() {
       rt.fulfill({ contentType: "application/json", body: JSON.stringify({ data }) });
     });
     if (snapshot !== undefined) await p.route("**/results/live_snapshot.json", (rt) => (snapshot ? rt.fulfill({ contentType: "application/json", body: JSON.stringify(snapshot) }) : rt.fulfill({ status: 404, body: "" })));
+    if (snapshot === null) await p.route(/\/results\/(FY\d{4}\/)?index\.json/, async (rt) => {   // no recorded figures anywhere
+      const r = await rt.fetch(); const j = await r.json(); delete j.live_snapshot;
+      rt.fulfill({ response: r, body: JSON.stringify(j) });
+    });
     await p.route("https://api.usaspending.gov/**", (rt) => rt.fulfill({ contentType: "application/json", body: '{"results":[]}' }));
     await p.goto(`http://localhost:${port}/index.html`);
     return { ctx, p };

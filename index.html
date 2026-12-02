@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.usaspending.gov https://api.fiscaldata.treasury.gov; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.usaspending.gov https://api.fiscaldata.treasury.gov; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://hits.sh; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- GENERATED: head (findability_pages.py) -->
 <title>Federal Budget Explorer: 1,783 active federal budget accounts and 2,996 Pentagon program lines</title>
@@ -239,6 +239,11 @@ body.has-tray{padding-bottom:120px}
   <details class="about" id="about"><summary>About the data: sources, timing, reconciliation, limits</summary><div id="about-body"><p>Loading…</p></div></details>
   <p>Runs entirely in your browser. Contracts, grants, agency budgets and Treasury figures are fetched live from official APIs. Budget accounts and defense program lines come from an index rebuilt weekly from OMB’s Public Budget Database and the Pentagon comptroller’s budget exhibits (<span id="built">—</span>). U.S. Government data is public domain. Classified programs appear only as top-line totals or not at all.
   · <a id="dl-acc" href="results/budget_accounts.csv.gz">all accounts (CSV)</a> · <a id="dl-def" href="results/defense_lines.csv.gz">all defense lines (CSV)</a> · <a id="dl-sum" href="results/SHA256SUMS">checksums</a> · <a href="results/editions.json">editions</a> · <a href="https://github.com/YobieBenjamin/federal-budget-explorer">source, method &amp; known problems</a></p>
+
+<!-- GENERATED: hits (findability_pages.py) -->
+<style>img.hits{display:block;width:80px;height:14px;object-fit:contain;object-position:left center;margin:6px 0 0}</style>
+<img class="hits" src="https://hits.sh/yobiebenjamin.github.io/federal-budget-explorer.svg?view=total&amp;style=flat-square&amp;label=%20&amp;color=%23767676" alt="" width="80" height="14" loading="eager" decoding="async" referrerpolicy="no-referrer">
+<!-- END GENERATED: hits -->
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="dlg-title"><button class="close" id="dlg-x" type="button" aria-label="Close">×</button><div class="dlg" id="dlg-body"></div></dialog>
