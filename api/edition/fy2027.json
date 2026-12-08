@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-02 19:43",
+ "built_utc": "2026-12-07 23:58",
  "dod_as_of": {
   "c1": "2026-11-22",
   "m1": "2026-10-01",
@@ -21,7 +21,7 @@
   "anchor_same_source_agency_changes": null,
   "anchor_same_source_rows_changed": 0,
   "budget_year_ok": true,
-  "built_utc": "2026-12-02 19:43",
+  "built_utc": "2026-12-07 23:58",
   "c1_fy_estimate_omb_budget_authority_usd": 19736000000,
   "c1_request_appropriation_usd": 31250315000,
   "c1_request_authorization_usd": 38183658000,
@@ -32,7 +32,7 @@
   "current_fiscal_year": 2027,
   "derived_fixture_mode": false,
   "dod_budget_year": 2027,
-  "dod_channels": "r1: archive, p1: archive, o1: archive, m1: archive, c1: archive, rf1: archive",
+  "dod_channels": "r1: archive, p1: archive, o1: archive, m1: archive, rf1: archive, c1: archive",
   "dod_displayed_total_mismatches": "",
   "dod_enacted_discretionary_usd": 843722741000,
   "dod_enacted_spend_plan_usd": 144586454000,
@@ -79,7 +79,7 @@
   "highest_budget_year_evidence": "editions.json: 2027; git history: 2027",
   "highest_budget_year_recorded": 2027,
   "highest_year_ok": true,
-  "index_bytes": 3068193,
+  "index_bytes": 3068348,
   "index_outlays_fy2025_usd": 7011105000000,
   "omb_accounts": 4427,
   "omb_accounts_in_index": 3194,

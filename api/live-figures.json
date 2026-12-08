@@ -1,26 +1,26 @@
 {
  "debt": {
-  "date": "2026-11-30",
-  "held_by_public": 33083222601776.69,
-  "intragovernmental": 7822821325750.39,
-  "rate_per_second": 78868.11751667575,
-  "total": 40906043927527.08,
-  "year_ago_date": "2025-12-01",
-  "year_ago_total": 38425673178874.63
+  "date": "2026-12-04",
+  "held_by_public": 33053363393257.58,
+  "intragovernmental": 7754331832292.92,
+  "rate_per_second": 76684.59378695455,
+  "total": 40807695225550.5,
+  "year_ago_date": "2025-12-04",
+  "year_ago_total": 38389369875885.1
  },
  "interest": {
   "categories_known": true,
-  "first_month": "2025-11-30",
+  "first_month": "2025-12-31",
   "fiscal_year": 2027,
-  "fytd": 115461243276.48,
-  "intragovernmental": 16845063605.65,
-  "month": "2026-10-31",
-  "past_12_months": 1371454499552.86,
-  "public": 98616179670.83,
-  "rate_per_second": 43483.573017820774
+  "fytd": 245204998430.90002,
+  "intragovernmental": 42802869606.39,
+  "month": "2026-11-30",
+  "past_12_months": 1404943602573.85,
+  "public": 202402128824.51,
+  "rate_per_second": 44550.46938653761
  },
  "page": "https://yobiebenjamin.github.io/federal-budget-explorer/budget/live-figures/",
- "recorded_utc": "2026-12-02 19:43",
+ "recorded_utc": "2026-12-07 23:58",
  "social_security": {
   "assumptions": "intermediate",
   "checked": "2026-12-02",

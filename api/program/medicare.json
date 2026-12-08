@@ -11,7 +11,7 @@
    "type": "function"
   }
  ],
- "data_date": "2026-12-02",
+ "data_date": "2026-12-07",
  "edition": 2027,
  "excludes": "Medicare spending recorded outside function 570 (for example Medicare-eligible retiree health for the military).",
  "id": "medicare",

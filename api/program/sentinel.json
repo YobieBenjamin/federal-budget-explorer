@@ -60,7 +60,7 @@
    "type": "lines_matching"
   }
  ],
- "data_date": "2026-12-02",
+ "data_date": "2026-12-07",
  "edition": 2027,
  "excludes": "The Army 'Sentinel' radar (P-1 0125WK5057) is a different program and is excluded by design; ICBM reentry vehicles and fuzes.",
  "id": "sentinel",

@@ -1,5 +1,5 @@
 # Federal Budget Explorer — index build report
-Generated 2026-12-02 19:43 UTC
+Generated 2026-12-07 23:58 UTC
 
 | metric | value |
 |---|---|
@@ -18,7 +18,7 @@ Generated 2026-12-02 19:43 UTC
 | total outlays fy2027 requested usd | $8.093T |
 | dod budget year | 2027 |
 | dod stale | False |
-| dod channels | r1: archive, p1: archive, o1: archive, m1: archive, c1: archive, rf1: archive |
+| dod channels | r1: archive, p1: archive, o1: archive, m1: archive, rf1: archive, c1: archive |
 | dod lines | 3080 |
 | dod lines all zero dropped | 132 |
 | dod lines memo | 15 |
@@ -57,7 +57,7 @@ Generated 2026-12-02 19:43 UTC
 | anchor same source agency changes | None |
 | change accepted by owner | False |
 | change accepted reason |  |
-| index bytes | 3068193 |
+| index bytes | 3068348 |
 | dod enacted discretionary usd | $843.7B |
 | c1 request authorization usd | $38.2B |
 | c1 request appropriation usd | $31.3B |
@@ -76,11 +76,11 @@ Generated 2026-12-02 19:43 UTC
 | omb last year column | 2031 |
 | budget year ok | True |
 | derived fixture mode | False |
-|  review | [('derived measures', "derived 'hist10_1': source unreachable or unreadable (StopIteration: ); not available in this edition"), ('program registry', "program 'thaad': component R-1 0400D 0603881C: confirm against MDA's RDT&E budget justification (PE 0603881C) on the run with the real exhibits"), ('program registry', "program 'thaad': component R-1 0400D 0604876C: confirm against MDA's RDT&E budget justification (PE 0604876C) on the run with the real exhibits"), ('OMB vs DoD', '021-2032 Missile Procurement, Army: DoD lines differ from OMB budget authority by +5.76B (FY2027)'), ('OMB vs DoD', '097-0300 Procurement, Defense-wide: DoD lines differ from OMB budget authority by -5.76B (FY2027)'), ('sources', 'defense exhibit R1 from: archive'), ('sources', 'defense exhibit P1 from: archive'), ('sources', 'defense exhibit O1 from: archive'), ('sources', 'defense exhibit M1 from: archive'), ('sources', 'defense exhibit C1 from: archive'), ('sources', 'defense exhibit RF1 from: archive'), ('Treasury codes', 'inferred codes: 92 accounts (not linked), e.g. 036-0139, 010-8123, 012-0113, 012-0123, 012-0503, 012-0705, 012-0706, 012-3800'), ('glossary', "glossary 'nominal-vs-real': example dropped (real:acct:070-0702.outlays[y.actual])"), ('glossary', "glossary 'percent-gdp': example dropped (pctgdp:fn:050.outlays[y.actual])")] |
+|  review | [('derived measures', "derived 'hist10_1': source unreachable or unreadable (StopIteration: ); not available in this edition"), ('program registry', "program 'thaad': component R-1 0400D 0603881C: confirm against MDA's RDT&E budget justification (PE 0603881C) on the run with the real exhibits"), ('program registry', "program 'thaad': component R-1 0400D 0604876C: confirm against MDA's RDT&E budget justification (PE 0604876C) on the run with the real exhibits"), ('OMB vs DoD', '021-2032 Missile Procurement, Army: DoD lines differ from OMB budget authority by +5.76B (FY2027)'), ('OMB vs DoD', '097-0300 Procurement, Defense-wide: DoD lines differ from OMB budget authority by -5.76B (FY2027)'), ('sources', 'defense exhibit R1 from: archive'), ('sources', 'defense exhibit P1 from: archive'), ('sources', 'defense exhibit O1 from: archive'), ('sources', 'defense exhibit M1 from: archive'), ('sources', 'defense exhibit RF1 from: archive'), ('sources', 'defense exhibit C1 from: archive'), ('Treasury codes', 'inferred codes: 92 accounts (not linked), e.g. 036-0139, 010-8123, 012-0113, 012-0123, 012-0503, 012-0705, 012-0706, 012-3800'), ('glossary', "glossary 'nominal-vs-real': example dropped (real:acct:070-0702.outlays[y.actual])"), ('glossary', "glossary 'percent-gdp': example dropped (pctgdp:fn:050.outlays[y.actual])")] |
 | glossary lint problems |  |
 
 ## Warnings
-- Some defense exhibits came from the Internet Archive or the seed copy: r1: archive, p1: archive, o1: archive, m1: archive, c1: archive, rf1: archive
+- Some defense exhibits came from the Internet Archive or the seed copy: r1: archive, p1: archive, o1: archive, m1: archive, rf1: archive, c1: archive
 - Treasury agency code inferred (blank in OMB's file): 92 accounts (not linked), e.g. 036-0139, 010-8123, 012-0113, 012-0123, 012-0503, 012-0705, 012-0706, 012-3800
 
 ## Review items (14; publishing continues, see REVIEW.md)
@@ -93,8 +93,8 @@ Generated 2026-12-02 19:43 UTC
 - [sources] defense exhibit P1 from: archive
 - [sources] defense exhibit O1 from: archive
 - [sources] defense exhibit M1 from: archive
-- [sources] defense exhibit C1 from: archive
 - [sources] defense exhibit RF1 from: archive
+- [sources] defense exhibit C1 from: archive
 - [Treasury codes] inferred codes: 92 accounts (not linked), e.g. 036-0139, 010-8123, 012-0113, 012-0123, 012-0503, 012-0705, 012-0706, 012-3800
 - [glossary] glossary 'nominal-vs-real': example dropped (real:acct:070-0702.outlays[y.actual])
 - [glossary] glossary 'percent-gdp': example dropped (pctgdp:fn:050.outlays[y.actual])

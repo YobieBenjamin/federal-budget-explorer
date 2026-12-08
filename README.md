@@ -285,8 +285,8 @@ documentation at each build and lists broken ones in a review issue.
   - `https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2027/p1_display.xlsx`: archive, 2026-10-01
   - `https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2027/o1_display.xlsx`: archive, 2026-10-01
   - `https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2027/m1_display.xlsx`: archive, 2026-10-01
-  - `https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2027/c1_display.xlsx`: archive, 2026-11-22
   - `https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2027/rf1_display.xlsx`: archive, 2026-04-13
+  - `https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2027/c1_display.xlsx`: archive, 2026-11-22
 - Congressional Research Service reports used as cross-checks (via everycrsreport.com, a third-party mirror):
   - R49023, “FY2027 Defense Budget: Funding for Selected Weapon Systems” (updated September 3, 2026): https://www.everycrsreport.com/files/2026-09-03_R49023_c5b46e7b1fc53a3458223b3cb0e736973b0a9a95.pdf
   - IN12755, “FY2027 Proposed Military Construction Appropriations: A Summary” (November 6, 2026): https://www.everycrsreport.com/reports/IN12755.html
@@ -483,19 +483,19 @@ recorded data.
 <!-- GENERATED: live figures (budget_pipeline.py --gen-docs); do not edit by hand -->
 #### Worked example with the figures recorded by the last build
 
-Recorded 2026-12-02 19:43 UTC from the Treasury Fiscal Data API (`results/live_snapshot.json`).
+Recorded 2026-12-07 23:58 UTC from the Treasury Fiscal Data API (`results/live_snapshot.json`).
 
 **National debt** ([Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/)):
 
-- D0 = $40,906,043,927,527 on 2026-11-30 (`tot_pub_debt_out_amt`); held by the public $33,083,222,601,777, intragovernmental holdings $7,822,821,325,750.
-- D−365 = $38,425,673,178,875 on 2025-12-01 (the record date nearest to 365 days earlier).
-- r = ($40,906,043,927,527 − $38,425,673,178,875) / 31,449,600 s = $78,868 per second ($6,814,205,353 per day).
-- One day after the end of 2026-11-30 the page shows D0 + r × 86,400 s = $40,912,858,132,881.
+- D0 = $40,807,695,225,550 on 2026-12-04 (`tot_pub_debt_out_amt`); held by the public $33,053,363,393,258, intragovernmental holdings $7,754,331,832,293.
+- D−365 = $38,389,369,875,885 on 2025-12-04 (the record date nearest to 365 days earlier).
+- r = ($40,807,695,225,550 − $38,389,369,875,885) / 31,536,000 s = $76,685 per second ($6,625,548,903 per day).
+- One day after the end of 2026-12-04 the page shows D0 + r × 86,400 s = $40,814,320,774,454.
 
 **Gross interest on the debt** ([Interest Expense on the Debt Outstanding](https://fiscaldata.treasury.gov/datasets/interest-expense-debt-outstanding/)):
 
-- Fiscal-year-to-date through 2026-10-31 (FY2027): $115,461,243,276 = $98,616,179,671 public issues + $16,845,063,606 Government Account Series (`fytd_expense_amt`).
-- Past 12 months (2025-11-30 to 2026-10-31, `month_expense_amt`): $1,371,454,499,553; r = $43,484 per second ($3,756,980,709 per day).
+- Fiscal-year-to-date through 2026-11-30 (FY2027): $245,204,998,431 = $202,402,128,825 public issues + $42,802,869,606 Government Account Series (`fytd_expense_amt`).
+- Past 12 months (2025-12-31 to 2026-11-30, `month_expense_amt`): $1,404,943,602,574; r = $44,550 per second ($3,849,160,555 per day).
 
 **Social Security** ([2026 Trustees Report summary](https://www.ssa.gov/OACT/TRSUM/index.html)): OASI reserves projected depleted in the fourth quarter of 2032, then 78% of scheduled benefits payable; combined OASDI (hypothetical) third quarter of 2034, 83%. The countdown runs to 2032-10-01 00:00 Eastern time.
 
